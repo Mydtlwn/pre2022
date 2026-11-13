@@ -1,0 +1,6 @@
+
+
+
+
+
+The TA.1, ST.1, and PJ.2.1 strains are currently the fastest-growing branches, with several descendants of the TA.1 strain being the main drivers of its growth. Among these strains, one key branch has also acquired the S:L5F, S:T29I, and S:K440R mutations; so far, it appears to consist of only two sequences. Moreover, the S:L5F mutation is not unique to the TA.1 branch—a similar branch within the ST.1 strain has also acquired this mutation, and some S:L5F mutations can even be found in the sequences of the XHA strain.
