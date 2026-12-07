@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Three.js Basic Scene</title>
+  <link rel="stylesheet" href="css/main.css" />
+
+  <!-- three.js ES module build served from a CDN (import map resolves 'three'). -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <!-- The application entry point; type=module is required for import maps. -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
