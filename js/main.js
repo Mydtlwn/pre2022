@@ -182,6 +182,299 @@ function drawAnnotations(f) {
   footer.innerHTML = html;
 }
 
+// ---- Configurable annotation callout (new-able constructor) -------------
+// An SVG overlay is stacked on top of the three.js canvas. Every coordinate
+// below is a CSS pixel, matching the OrthographicCamera pixel-space above.
+// The "cube" is the wide flat genome bar; its four edges are top / bottom /
+// left / right. An inner point must sit on one of those four edges, and an
+// outer point sits outside the bar to fix the label direction (up or down).
+// Both points own outline + fill styles; the label owns font styles.
+
+const SVGNS = 'http://www.w3.org/2000/svg';
+const calloutRegistry = [];
+
+// Default style sheet. fontSize is INITIALISED to 30 px as required.
+const CALLOUT_DEFAULTS = {
+  id: 'callout',
+  visible: true,
+  zIndex: 20,
+  pointerEvents: 'none',
+  inner: {
+    edge: 'top',            // 'top' | 'bottom' | 'left' | 'right'
+    t: 0.5,                 // 0..1 position along that edge
+    radius: 5,
+    shape: 'circle',        // 'circle' | 'square' | 'diamond'
+    fill: '#e0554e',
+    fillOpacity: 1,
+    outline: { color: '#ffffff', width: 2, dash: [], opacity: 1 },
+  },
+  outer: {
+    direction: 'up',        // 'up' | 'down' (also accepts 'left' | 'right')
+    offset: 86,             // px away from the inner point, outside the bar
+    radius: 5,
+    shape: 'circle',
+    fill: '#26c6da',
+    fillOpacity: 1,
+    outline: { color: '#ffffff', width: 2, dash: [], opacity: 1 },
+  },
+  line: {
+    color: '#9fb3c8',
+    width: 2,
+    dash: [],               // e.g. [6, 4]
+    opacity: 0.9,
+    cap: 'round',
+    elbow: false,           // true -> right-angle polyline
+  },
+  label: {
+    text: 'annotation',
+    fontFamily: 'ui-monospace, Menlo, Consolas, monospace',
+    fontSize: 30,           // px, INITIAL / DEFAULT = 30px
+    fontWeight: 700,
+    color: '#f2f7ff',
+    textAnchor: 'middle',   // 'start' | 'middle' | 'end'
+    gap: 12,                // px between outer point and text
+    letterSpacing: 0.5,
+    background: 'rgba(11, 14, 20, 0.78)',
+    padding: 6,
+    borderRadius: 6,
+    border: { color: 'rgba(159, 179, 200, 0.45)', width: 1 },
+    opacity: 1,
+  },
+};
+
+// Deep merge: nested objects merge, arrays (dash patterns) replace.
+function mergeDefaults(base, extra) {
+  const out = Array.isArray(base) ? base.slice() : { ...base };
+  for (const [k, v] of Object.entries(extra || {})) {
+    const bothObjects = v && typeof v === 'object' && !Array.isArray(v)
+      && out[k] && typeof out[k] === 'object' && !Array.isArray(out[k]);
+    out[k] = bothObjects ? mergeDefaults(out[k], v) : v;
+  }
+  return out;
+}
+
+function svgEl(tag) {
+  return document.createElementNS(SVGNS, tag);
+}
+
+function ensureCalloutLayer(zIndex) {
+  let layer = document.getElementById('callout-layer');
+  if (!layer) {
+    layer = svgEl('svg');
+    layer.id = 'callout-layer';
+    layer.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;'
+      + 'pointer-events:none;z-index:' + zIndex + ';';
+    document.body.appendChild(layer);
+  }
+  layer.style.zIndex = String(zIndex);
+  return layer;
+}
+
+function applyPointStyle(el, cfg) {
+  const r = cfg.radius;
+  if (cfg.shape === 'square') {
+    el.setAttribute('x', -r); el.setAttribute('y', -r);
+    el.setAttribute('width', 2 * r); el.setAttribute('height', 2 * r);
+  } else if (cfg.shape === 'diamond') {
+    el.setAttribute('points', `0,${-r} ${r},0 0,${r} ${-r},0`);
+  } else {
+    el.setAttribute('r', r);
+  }
+  el.setAttribute('fill', cfg.fill);
+  el.setAttribute('fill-opacity', cfg.fillOpacity);
+  el.setAttribute('stroke', cfg.outline.color);
+  el.setAttribute('stroke-width', cfg.outline.width);
+  el.setAttribute('stroke-opacity', cfg.outline.opacity);
+  if (cfg.outline.dash && cfg.outline.dash.length) {
+    el.setAttribute('stroke-dasharray', cfg.outline.dash.join(' '));
+  }
+}
+
+function makePointEl(cfg) {
+  const tag = cfg.shape === 'square' ? 'rect'
+    : cfg.shape === 'diamond' ? 'polygon' : 'circle';
+  const el = svgEl(tag);
+  applyPointStyle(el, cfg);
+  return el;
+}
+
+// Compute the two endpoints. The outer point is forced to stay outside the
+// bar: if a direction would push it back inside, it is flipped to the other
+// side, so "up" / "down" always mean "outside".
+function calloutGeometry(cfg) {
+  const half = BAR_HEIGHT / 2;
+  const barTop = H / 2 - half;
+  const barBottom = H / 2 + half;
+  const barLeft = 0;
+  const barRight = W;
+
+  const e = cfg.inner.edge;
+  const t = Math.min(1, Math.max(0, cfg.inner.t));
+  let ix, iy;
+  if (e === 'bottom')      { ix = barLeft + t * W; iy = barBottom; }
+  else if (e === 'left')   { ix = barLeft; iy = barTop + t * BAR_HEIGHT; }
+  else if (e === 'right')  { ix = barRight; iy = barTop + t * BAR_HEIGHT; }
+  else                     { ix = barLeft + t * W; iy = barTop; }
+
+  let dir = cfg.outer.direction;
+  const off = Math.abs(cfg.outer.offset);
+  if (dir === 'up' && iy >= barBottom - 1) dir = 'up';
+  if (dir === 'down' && iy <= barTop + 1) dir = 'down';
+  // Horizontal edges: up/down are unambiguous. Vertical edges are resolved
+  // by pushing away from the bar center instead.
+  if (e === 'left' || e === 'right') {
+    dir = e === 'left' ? 'left' : 'right';
+  }
+  // Guarantee "outside" for up/down on horizontal edges.
+  if (e === 'top' && dir === 'down') dir = 'up';
+  if (e === 'bottom' && dir === 'up') dir = 'down';
+
+  let ox = ix, oy = iy;
+  if (dir === 'up')        oy = iy - off;
+  else if (dir === 'down') oy = iy + off;
+  else if (dir === 'left') ox = ix - off;
+  else                     ox = ix + off;
+
+  const gap = cfg.label.gap;
+  const fs = cfg.label.fontSize;
+  let lx = ox, ly = oy;
+  if (dir === 'up')        ly = oy - gap;
+  else if (dir === 'down') ly = oy + gap + fs * 0.32;
+  else if (dir === 'left') lx = ox - gap;
+  else                     lx = ox + gap;
+
+  return { ix, iy, ox, oy, lx, ly, dir, barTop, barBottom };
+}
+
+class GenomeCallout {
+  constructor(options = {}) {
+    this.config = mergeDefaults(CALLOUT_DEFAULTS, options);
+    this.layer = ensureCalloutLayer(this.config.zIndex);
+
+    this.root = svgEl('g');
+    this.root.setAttribute('data-callout-id', this.config.id);
+    this.root.style.pointerEvents = this.config.pointerEvents;
+
+    this.lineEl = svgEl('polyline');
+    this.innerEl = makePointEl(this.config.inner);
+    this.outerEl = makePointEl(this.config.outer);
+    this.labelBg = svgEl('rect');
+    this.labelEl = svgEl('text');
+
+    this.root.append(this.lineEl, this.innerEl, this.outerEl,
+                     this.labelBg, this.labelEl);
+    this.layer.appendChild(this.root);
+
+    calloutRegistry.push(this);
+    this.update();
+  }
+
+  update() {
+    const c = this.config;
+    const g = calloutGeometry(c);
+    const l = c.line, lb = c.label;
+
+    this.root.style.visibility = c.visible ? 'visible' : 'hidden';
+
+    const pts = l.elbow
+      ? `${g.ix},${g.iy} ${g.ix},${(g.iy + g.oy) / 2} `
+        + `${g.ox},${(g.iy + g.oy) / 2} ${g.ox},${g.oy}`
+      : `${g.ix},${g.iy} ${g.ox},${g.oy}`;
+    this.lineEl.setAttribute('points', pts);
+    this.lineEl.setAttribute('fill', 'none');
+    this.lineEl.setAttribute('stroke', l.color);
+    this.lineEl.setAttribute('stroke-width', l.width);
+    this.lineEl.setAttribute('stroke-opacity', l.opacity);
+    this.lineEl.setAttribute('stroke-linecap', l.cap);
+    if (l.dash && l.dash.length) {
+      this.lineEl.setAttribute('stroke-dasharray', l.dash.join(' '));
+    }
+
+    applyPointStyle(this.innerEl, c.inner);
+    applyPointStyle(this.outerEl, c.outer);
+    this.innerEl.setAttribute('transform', `translate(${g.ix},${g.iy})`);
+    this.outerEl.setAttribute('transform', `translate(${g.ox},${g.oy})`);
+
+    this.labelEl.textContent = lb.text;
+    this.labelEl.setAttribute('x', g.lx);
+    this.labelEl.setAttribute('y', g.ly);
+    this.labelEl.setAttribute('font-family', lb.fontFamily);
+    this.labelEl.setAttribute('font-size', lb.fontSize);
+    this.labelEl.setAttribute('font-weight', lb.fontWeight);
+    this.labelEl.setAttribute('fill', lb.color);
+    this.labelEl.setAttribute('text-anchor', lb.textAnchor);
+    this.labelEl.setAttribute('letter-spacing', lb.letterSpacing);
+    this.labelEl.setAttribute('opacity', lb.opacity);
+    this.labelEl.setAttribute('dominant-baseline',
+      g.dir === 'down' ? 'hanging' : 'auto');
+
+    const p = lb.padding;
+    const bb = this.labelEl.getBBox();
+    this.labelBg.setAttribute('x', bb.x - p);
+    this.labelBg.setAttribute('y', bb.y - p);
+    this.labelBg.setAttribute('width', bb.width + 2 * p);
+    this.labelBg.setAttribute('height', bb.height + 2 * p);
+    this.labelBg.setAttribute('rx', lb.borderRadius);
+    this.labelBg.setAttribute('fill', lb.background);
+    this.labelBg.setAttribute('stroke', lb.border.color);
+    this.labelBg.setAttribute('stroke-width', lb.border.width);
+    this.labelBg.setAttribute('opacity', lb.opacity);
+  }
+
+  setConfig(patch) {
+    this.config = mergeDefaults(this.config, patch);
+    this.layer.style.zIndex = String(this.config.zIndex);
+    this.update();
+    return this;
+  }
+
+  show() { return this.setConfig({ visible: true }); }
+  hide() { return this.setConfig({ visible: false }); }
+
+  destroy() {
+    this.root.remove();
+    const i = calloutRegistry.indexOf(this);
+    if (i >= 0) calloutRegistry.splice(i, 1);
+  }
+}
+
+// ---- First configuration object: ONE demo instance only -----------------
+// Only one object is created for now. Clone it and change the fields to add
+// more callouts; the constructor does the rest (new GenomeCallout({...})).
+const calloutConfig = {
+  id: 'a475v-demo',
+  inner: {
+    edge: 'top',
+    t: (22986 - 1) / GENOME_LENGTH,  // S:A475V / C22986T, inside the S CDS
+    radius: 6,
+    fill: '#e0554e',
+    outline: { color: '#ffffff', width: 2 },
+  },
+  outer: {
+    direction: 'up',
+    offset: 92,
+    radius: 6,
+    fill: '#26c6da',
+    outline: { color: '#ffffff', width: 2 },
+  },
+  line: {
+    color: '#9fb3c8',
+    width: 2,
+    dash: [6, 4],
+    opacity: 0.95,
+    elbow: false,
+  },
+  label: {
+    text: 'S:A475V  C22986T',
+    fontSize: 30,                  // 30 px initial size, as requested
+    fontWeight: 700,
+    color: '#f2f7ff',
+    textAnchor: 'middle',
+  },
+};
+
+const demoCallout = new GenomeCallout(calloutConfig);
+
 // ---- Render loop + resize --------------------------------------------
 // No rotation any more; the loop is kept as part of the basic scaffold.
 function animate() {
@@ -199,6 +492,7 @@ function onResize() {
   camera.updateProjectionMatrix();
   renderer.setSize(W, H);
   drawAnnotations(buildBar());
+  for (const c of calloutRegistry) c.update();
 }
 
 window.addEventListener('resize', onResize);
