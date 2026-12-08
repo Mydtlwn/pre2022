@@ -10,11 +10,24 @@ body {
   width: 100%;
   height: 100%;
   overflow: hidden;
+  overscroll-behavior: none;
   background: #0b0e14;
+  color: #f2f7ff;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
 }
 
+/* OrbitControls binds to this canvas: touch-action stops the browser from
+   stealing drag/zoom gestures, and user-select avoids accidental selection.
+   All camera-control presentation stays in this file, never in main.js. */
 #scene {
   display: block;
   width: 100%;
   height: 100%;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+#scene:active {
+  cursor: grabbing;
 }

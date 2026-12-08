@@ -1,13 +1,14 @@
 // SARS-CoV-2 genome map in real 3D with three.js.
 // Reference NC_045512.2, 29,903 nt, 1-based inclusive CDS coordinates.
-// OrbitControls is loaded straight from the CDN so the camera can orbit,
-// zoom and pan around the cuboid. The cuboid uses a procedural MARBLE
-// material; callout points, lines and plate sides use METALLIC materials
-// lit by a RoomEnvironment reflection map. All comments are in English.
+// OrbitControls lets the camera orbit, zoom and pan around the cuboid. The
+// cuboid uses a procedural MARBLE material; callout points, lines and plate
+// sides use METALLIC materials lit by a RoomEnvironment reflection map.
+// CDN paths live in the import map in main.html, so here we use bare specifiers.
+// All comments are in English.
 
 import * as THREE from 'three';
-import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
-import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/environments/RoomEnvironment.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 // ---- Genome constants -------------------------------------------------
 const GENOME_LENGTH = 29903;

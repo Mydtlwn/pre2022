@@ -6,11 +6,12 @@
   <title>Three.js Basic Scene</title>
   <link rel="stylesheet" href="css/main.css" />
 
-  <!-- three.js ES module build served from a CDN (import map resolves 'three'). -->
+  <!-- CDN modules are declared here; js/main.js uses bare specifiers only. -->
   <script type="importmap">
   {
     "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
     }
   }
   </script>
