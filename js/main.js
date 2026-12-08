@@ -1,7 +1,13 @@
 // SARS-CoV-2 genome map in real 3D with three.js.
 // Reference NC_045512.2, 29,903 nt, 1-based inclusive CDS coordinates.
+// OrbitControls is loaded straight from the CDN so the camera can orbit,
+// zoom and pan around the cuboid. The cuboid uses a procedural MARBLE
+// material; callout points, lines and plate sides use METALLIC materials
+// lit by a RoomEnvironment reflection map. All comments are in English.
 
 import * as THREE from 'three';
+import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/environments/RoomEnvironment.js';
 
 // ---- Genome constants -------------------------------------------------
 const GENOME_LENGTH = 29903;
@@ -50,12 +56,37 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x0b0e14);
 let W = window.innerWidth;
 let H = window.innerHeight;
-const camera = new THREE.OrthographicCamera(0, W, H, 0, 0.1, 3000);
-camera.position.set(0, 0, 1000);
+// Center-origin orthographic pixel space. Content keeps its local
+// [0, W] x [0, H] coordinates; worldGroup shifts it so that the
+// OrbitControls target (0, 0, 0) is the true center of the viewport.
+const camera = new THREE.OrthographicCamera(-W / 2, W / 2, H / 2, -H / 2, 0.1, 4000);
+camera.position.set(0, 0, 1200);
+camera.lookAt(0, 0, 0);
+
 const canvas = document.getElementById('scene');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.setSize(W, H);
+
+// OrbitControls: drag = orbit, wheel = zoom (camera.zoom), right-drag = pan.
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 0, 0);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.enableRotate = true;
+controls.enableZoom = true;
+controls.enablePan = true;
+controls.screenSpacePanning = true;
+controls.minZoom = 0.35;
+controls.maxZoom = 5;
+controls.update();
+
+// A generated environment map gives the metallic materials something real
+// to reflect; without it, metalness ~0.9 renders almost black.
+const pmrem = new THREE.PMREMGenerator(renderer);
+const environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04);
+scene.environment = environment.texture;
+pmrem.dispose();
 
 const keyLight = new THREE.DirectionalLight(0xffffff, 2.1);
 keyLight.position.set(-0.4 * W, 0.6 * H, 800);
@@ -65,9 +96,76 @@ fillLight.position.set(0.7 * W, -0.3 * H, 500);
 scene.add(fillLight);
 scene.add(new THREE.AmbientLight(0xffffff, 0.55));
 
+// ---- Procedural marble texture (seeded, so it is reproducible) ----------
+let marbleSeed = 20261208;
+function rnd() {
+  marbleSeed = (Math.imul(marbleSeed, 1664525) + 1013904223) >>> 0;
+  return marbleSeed / 4294967296;
+}
+function makeMarbleTexture() {
+  const size = 512;
+  const cv = document.createElement('canvas');
+  cv.width = cv.height = size;
+  const ctx = cv.getContext('2d');
+  const grad = ctx.createLinearGradient(0, 0, size, size);
+  grad.addColorStop(0, '#eef2f7');
+  grad.addColorStop(0.5, '#d7dfe9');
+  grad.addColorStop(1, '#e8eef5');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, size, size);
+  // Distorted sine veins, the classic marble look.
+  for (let i = 0; i < 34; i++) {
+    const y0 = rnd() * size;
+    const amp = 5 + rnd() * 26;
+    const freq = 0.006 + rnd() * 0.018;
+    const phase = rnd() * Math.PI * 2;
+    ctx.beginPath();
+    ctx.moveTo(0, y0);
+    for (let x = 0; x <= size; x += 3) {
+      const y = y0 + Math.sin(x * freq + phase) * amp
+        + Math.sin(x * freq * 2.7 + phase * 1.7) * amp * 0.32;
+      ctx.lineTo(x, y);
+    }
+    const g = 70 + Math.floor(rnd() * 70);
+    ctx.strokeStyle = 'rgba(' + g + ', ' + (g + 12) + ', ' + (g + 30) + ', ' + (0.05 + rnd() * 0.18) + ')';
+    ctx.lineWidth = 0.5 + rnd() * 2.6;
+    ctx.stroke();
+  }
+  // Fine grain.
+  const img = ctx.getImageData(0, 0, size, size);
+  for (let i = 0; i < img.data.length; i += 4) {
+    const noise = (rnd() - 0.5) * 15;
+    img.data[i] += noise; img.data[i + 1] += noise; img.data[i + 2] += noise;
+  }
+  ctx.putImageData(img, 0, 0);
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(3, 1);
+  tex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+  tex.userData.shared = true;   // never disposed by rebuild()
+  return tex;
+}
+const marbleTexture = makeMarbleTexture();
+
+// Metallic preset for the callout points, dashed line and plate sides.
+function metalMaterial(color, extra) {
+  return new THREE.MeshStandardMaterial(Object.assign({
+    color: new THREE.Color(color),
+    metalness: 0.92,
+    roughness: 0.24,
+  }, extra || {}));
+}
+
+// worldGroup re-centers the [0, W] x [0, H] pixel layout around the origin
+// so OrbitControls rotates around the middle of the screen, not its corner.
+const worldGroup = new THREE.Group();
+worldGroup.position.set(-W / 2, -H / 2, 0);
+scene.add(worldGroup);
+
 const genomeGroup = new THREE.Group();
 genomeGroup.rotation.set(TILT_X, TILT_Y, 0);
-scene.add(genomeGroup);
+worldGroup.add(genomeGroup);
 
 // Dispose resources once even when several meshes share a material or geometry.
 function disposeObject(object) {
@@ -82,7 +180,7 @@ function disposeObject(object) {
   });
   for (const geometry of geometries) geometry.dispose();
   for (const material of materials) {
-    if (material.map) material.map.dispose();
+    if (material.map && !(material.map.userData && material.map.userData.shared)) material.map.dispose();
     material.dispose();
   }
 }
@@ -100,9 +198,13 @@ genomeGroup.add(barRoot);
 function buildBar(f) {
   disposeGroupChildren(barRoot);
   const L = f.length3D;
+  // Marble body: the cuboid itself is a veined stone block.
   barRoot.add(new THREE.Mesh(
     new THREE.BoxGeometry(L, BAR_HEIGHT, BAR_DEPTH),
-    new THREE.MeshStandardMaterial({ color: 0x1b2230, roughness: 0.65 })
+    new THREE.MeshStandardMaterial({
+      map: marbleTexture, bumpMap: marbleTexture, bumpScale: 1.4,
+      color: 0xffffff, roughness: 0.38, metalness: 0.04,
+    })
   ));
 
   for (const [name, start, end, color] of SEGMENTS) {
@@ -111,7 +213,10 @@ function buildBar(f) {
     const x = -L / 2 + (start - 1) * f.length3D / GENOME_LENGTH + segLen / 2;
     const seg = new THREE.Mesh(
       new THREE.BoxGeometry(segLen, BAR_HEIGHT - 3, BAR_DEPTH + 3),
-      new THREE.MeshStandardMaterial({ color, roughness: 0.45, metalness: 0.05 })
+      new THREE.MeshStandardMaterial({
+        color, roughness: 0.42, metalness: 0.06,
+        bumpMap: marbleTexture, bumpScale: 0.9,
+      })
     );
     seg.position.set(x, 0, 0);
     seg.userData = { name, start, end, segNt, segAa: segNt / CODON };
@@ -150,7 +255,7 @@ function makePlate(w, h, draw) {
   tex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
   const depth = 8;
   const front = new THREE.MeshBasicMaterial({ map: tex, transparent: true });
-  const side = new THREE.MeshStandardMaterial({ color: 0x263247, roughness: 0.6 });
+  const side = metalMaterial(0x263247, { metalness: 0.82, roughness: 0.3 });
   const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, depth), [side, side, side, side, front, side]);
   mesh.userData.texture = tex;
   return mesh;
@@ -161,7 +266,7 @@ let bottomPlate = null;
 
 function removePlate(plate) {
   if (!plate) return;
-  scene.remove(plate);
+  worldGroup.remove(plate);
   disposeObject(plate);
 }
 
@@ -191,7 +296,7 @@ function buildMarginPlates(f) {
   });
   topPlate.position.set(W / 2, TOP_RESERVE / 2, 0);
   topPlate.rotation.set(-0.05, 0.06, 0);
-  scene.add(topPlate);
+  worldGroup.add(topPlate);
 
   const bw = Math.max(1, W - 8);
   const bh = BOTTOM_RESERVE - 12;
@@ -224,7 +329,7 @@ function buildMarginPlates(f) {
   });
   bottomPlate.position.set(W / 2, H - BOTTOM_RESERVE / 2, 0);
   bottomPlate.rotation.set(-0.05, 0.06, 0);
-  scene.add(bottomPlate);
+  worldGroup.add(bottomPlate);
 }
 
 const calloutRegistry = [];
@@ -262,14 +367,13 @@ function pointGeometry(cfg) {
 function makePoint(cfg) {
   const g = new THREE.Group();
   const geo = pointGeometry(cfg);
-  g.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
-    color: new THREE.Color(cfg.fill), transparent: cfg.fillOpacity < 1,
-    opacity: cfg.fillOpacity, roughness: 0.35, metalness: 0.1,
+  g.add(new THREE.Mesh(geo, metalMaterial(cfg.fill, {
+    transparent: cfg.fillOpacity < 1, opacity: cfg.fillOpacity,
   })));
   const ow = Math.max(0, cfg.outline.width);
   if (ow > 0) {
-    const shell = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({
-      color: new THREE.Color(cfg.outline.color), side: THREE.BackSide,
+    const shell = new THREE.Mesh(geo, metalMaterial(cfg.outline.color, {
+      side: THREE.BackSide,
       transparent: cfg.outline.opacity < 1, opacity: cfg.outline.opacity,
     }));
     shell.scale.setScalar(1 + ow / Math.max(2, cfg.radius) * 0.55);
@@ -290,9 +394,8 @@ function cylinderBetween(a, b, radius, material, radialSegments) {
 
 function makeLine(a, b, cfg) {
   const g = new THREE.Group();
-  const mat = new THREE.MeshStandardMaterial({
-    color: new THREE.Color(cfg.color), transparent: cfg.opacity < 1,
-    opacity: cfg.opacity, roughness: 0.4,
+  const mat = metalMaterial(cfg.color, {
+    transparent: cfg.opacity < 1, opacity: cfg.opacity,
   });
   const dir = new THREE.Vector3().subVectors(b, a);
   const total = dir.length();
@@ -343,7 +446,7 @@ function makeLabelPlate(cfg) {
   const tex = new THREE.CanvasTexture(cv);
   tex.colorSpace = THREE.SRGBColorSpace;
   const front = new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: lb.opacity });
-  const side = new THREE.MeshStandardMaterial({ color: new THREE.Color(lb.plate.sideColor), roughness: 0.55 });
+  const side = metalMaterial(lb.plate.sideColor, { metalness: 0.85, roughness: 0.28 });
   const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, lb.plate.depth), [side, side, side, side, front, side]);
   mesh.userData = { w, h, texture: tex };
   return mesh;
@@ -395,6 +498,8 @@ class GenomeCallout {
     const plate = makeLabelPlate(c);
     const plateShift = c.label.gap + plate.userData.h / 2;
     this.labelHolder.position.copy(outer).add(new THREE.Vector3(0, dir * plateShift, 0));
+    // Billboard is refreshed every frame in animate() so the 3D plate keeps
+    // facing the camera even after OrbitControls rotates it.
     this.labelHolder.quaternion.copy(genomeGroup.quaternion).invert();
     this.labelHolder.add(plate);
   }
@@ -442,16 +547,29 @@ function rebuild() {
   for (const c of calloutRegistry) c.update(L);
 }
 
+// Keep the label plates facing a MOVING camera while staying real 3D boxes.
+const invGenomeQ = new THREE.Quaternion();
+const labelQ = new THREE.Quaternion();
+function faceLabelsToCamera() {
+  invGenomeQ.copy(genomeGroup.quaternion).invert();
+  labelQ.copy(invGenomeQ).multiply(camera.quaternion);
+  for (const c of calloutRegistry) c.labelHolder.quaternion.copy(labelQ);
+}
+
 function animate() {
   requestAnimationFrame(animate);
+  controls.update();
+  faceLabelsToCamera();
   renderer.render(scene, camera);
 }
 
 function onResize() {
   W = Math.max(1, window.innerWidth);
   H = Math.max(1, window.innerHeight);
-  camera.left = 0; camera.right = W; camera.top = H; camera.bottom = 0;
+  camera.left = -W / 2; camera.right = W / 2;
+  camera.top = H / 2; camera.bottom = -H / 2;
   camera.updateProjectionMatrix();
+  worldGroup.position.set(-W / 2, -H / 2, 0);
   renderer.setSize(W, H);
   keyLight.position.set(-0.4 * W, 0.6 * H, 800);
   fillLight.position.set(0.7 * W, -0.3 * H, 500);
