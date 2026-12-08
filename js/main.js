@@ -233,7 +233,7 @@ const CALLOUT_DEFAULTS = {
     color: '#f2f7ff',
     textAnchor: 'middle',   // 'start' | 'middle' | 'end'
     gap: 12,                // px between outer point and text
-    letterSpacing: 0.5,
+    letterSpacing: '0.5px',
     background: 'rgba(11, 14, 20, 0.78)',
     padding: 6,
     borderRadius: 6,
@@ -318,8 +318,6 @@ function calloutGeometry(cfg) {
 
   let dir = cfg.outer.direction;
   const off = Math.abs(cfg.outer.offset);
-  if (dir === 'up' && iy >= barBottom - 1) dir = 'up';
-  if (dir === 'down' && iy <= barTop + 1) dir = 'down';
   // Horizontal edges: up/down are unambiguous. Vertical edges are resolved
   // by pushing away from the bar center instead.
   if (e === 'left' || e === 'right') {
@@ -440,7 +438,7 @@ class GenomeCallout {
 
 // ---- First configuration object: ONE demo instance only -----------------
 // Only one object is created for now. Clone it and change the fields to add
-// more callouts; the constructor does the rest (new GenomeCallout({...})).
+// more callouts; the constructor does the rest when you new it again.
 const calloutConfig = {
   id: 'a475v-demo',
   inner: {
