@@ -459,31 +459,12 @@ function makeLine(a, b, cfg) {
   return g;
 }
 
-// Plate size is pure arithmetic at a FIXED font size, so the layout solver
-// and the rendered mesh always agree on the same rectangle.
-// charCount (mutation body length) infers the displayed character count:
-// the plate shows "S:" + body, hence body length + 2 characters.
-function plateMetrics(c) {
-  const lb = c.label;
-  const fs = lb.fontSize;
-  const n = Math.max(1, (lb.text || '').length);
-  const inferred = c.mutation.charCount ? c.mutation.charCount + 2 : n;
-  const chars = Math.max(n, inferred);
-  const spacing = parseFloat(lb.letterSpacing) || 0;
-  const tw = chars * fs * lb.charWidthFactor + Math.max(0, chars - 1) * spacing;
-  const p = lb.padding, bw = lb.border.width;
-  return {
-    w: tw + 2 * p + 2 * bw,
-    h: fs * 1.35 + 2 * p + 2 * bw,
-    chars,
-  };
-}
-
 function makeLabelPlate(cfg) {
   const lb = cfg.label;
   const s = Math.min(window.devicePixelRatio || 1, 2);
   const font = lb.fontWeight + ' ' + lb.fontSize + 'px ' + lb.fontFamily;
   const { w, h } = plateMetrics(cfg);
+  const bw = lb.border.width;   // was missing: a bare ReferenceError here
   const cv = document.createElement('canvas');
   cv.width = Math.max(1, Math.ceil(w * s));
   cv.height = Math.max(1, Math.ceil(h * s));
@@ -520,96 +501,253 @@ function edgePoint(edge, t, L) {
   }
 }
 
-// ---- Screen-space layout solver ---------------------------------------
-// Edges 1/2 both point UP and edges 3/4 both point DOWN, so labels coming
-// from DIFFERENT edges still collide. We therefore group by direction, not by
-// edge index, and solve rows for the whole up-group / down-group together.
-//
-// Input per callout: inner.t (from charCount -> aa -> nt), label text and
-// charCount -> plate rectangle (w, h) at the FIXED 30px font.
-// Output: lane (row), offset (how far the outer point leaves the cuboid) and
-// xNudge (how far the line slants). All three are computed, not hand-tuned.
-//
-// Aesthetics rule: the line's tilt is bounded by an ANGLE, not by an absolute
-// pixel shift. A higher row has a longer line, so it may shift further while
-// still looking like the same gentle fan. The angle is relaxed only when the
-// viewport cannot fit the resulting number of rows.
-function solveOnce(items, rowHeight, gapX, maxTan, baseOffset) {
-  let maxLaneUsed = 0;
-  for (const dir of [1, -1]) {
-    const group = items.filter((it) => it.dir === dir).sort((a, b) => a.x - b.x);
-    if (!group.length) continue;
-    const rows = [];
-    for (const it of group) {
-      let placed = false;
-      for (let lane = 0; !placed; lane++) {
-        if (!rows[lane]) rows[lane] = [];
-        const occupied = rows[lane];
-        const laneOffset = baseOffset + lane * rowHeight;
-        const maxNudge = maxTan * laneOffset + gapX;
-        let cx = it.x;
-        for (let guard = 0; guard < 32; guard++) {
-          const iv = [cx - it.w / 2 - gapX, cx + it.w / 2 + gapX];
-          const hits = occupied.filter((o) => iv[0] < o[1] && iv[1] > o[0]);
-          if (!hits.length) break;
-          cx = Math.max(...hits.map((o) => o[1])) + it.w / 2 + gapX;
-        }
-        const nudge = cx - it.x;
-        // Reject if the plate would leave the viewport, or slant too steeply.
-        const inside = cx + it.w / 2 <= W / 2 - 8 && cx - it.w / 2 >= -W / 2 + 8;
-        if (nudge <= maxNudge && inside) {
-          occupied.push([cx - it.w / 2 - gapX, cx + it.w / 2 + gapX]);
-          it.lane = lane; it.nudge = nudge; it.cx = cx;
-          maxLaneUsed = Math.max(maxLaneUsed, lane);
-          placed = true;
-        }
-      }
-    }
-  }
-  return maxLaneUsed;
+// ---- LAYOUT_CORE_BEGIN -------------------------------------------------
+// Everything between these markers is PURE: no THREE, no DOM, no renderer,
+// no module-level W/H. The verification harness runs THIS EXACT SOURCE, so
+// the shipped geometry is the geometry that was proven collision-free.
+
+// Plate size is pure arithmetic at a FIXED font size. charCount (the mutation
+// body length, e.g. T22N = 4) infers the displayed character count because
+// the plate shows "S:" + body. That width is what drives the line offset.
+function plateMetrics(c) {
+  const lb = c.label;
+  const fs = lb.fontSize;
+  const n = Math.max(1, (lb.text || '').length);
+  const inferred = c.mutation.charCount ? c.mutation.charCount + 2 : n;
+  const chars = Math.max(n, inferred);
+  const spacing = parseFloat(lb.letterSpacing) || 0;
+  const tw = chars * fs * lb.charWidthFactor + Math.max(0, chars - 1) * spacing;
+  const p = lb.padding, bw = lb.border.width;
+  return { w: tw + 2 * p + 2 * bw, h: fs * 1.35 + 2 * p + 2 * bw, chars };
 }
+
+function rectsOverlap(a, b, padX, padY) {
+  return a.x0 - padX < b.x1 && a.x1 + padX > b.x0
+      && a.y0 - padY < b.y1 && a.y1 + padY > b.y0;
+}
+
+// Liang-Barsky style slab test: does segment P0->P1 cross rectangle r?
+function segmentHitsRect(p0, p1, r, pad) {
+  const x0 = r.x0 - pad, x1 = r.x1 + pad, y0 = r.y0 - pad, y1 = r.y1 + pad;
+  let t0 = 0, t1 = 1;
+  const dx = p1.x - p0.x, dy = p1.y - p0.y;
+  const clip = (p, q) => {
+    if (p === 0) return q >= 0;
+    const t = q / p;
+    if (p < 0) { if (t > t1) return false; if (t > t0) t0 = t; }
+    else { if (t < t0) return false; if (t < t1) t1 = t; }
+    return true;
+  };
+  return clip(-dx, p0.x - x0) && clip(dx, x1 - p0.x)
+      && clip(-dy, p0.y - y0) && clip(dy, y1 - p0.y) && t0 <= t1;
+}
+
+function segmentsCross(a, b, c, d) {
+  const o = (p, q, r) => (q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x);
+  const d1 = o(a, b, c), d2 = o(a, b, d), d3 = o(c, d, a), d4 = o(c, d, b);
+  return ((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0))
+      && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0));
+}
+
+// Analytic projection for the INITIAL camera pose (orbit target at origin,
+// zoom = 1). genomeGroup's world origin is (0,0,0); its rotation is
+// Euler(tiltX, tiltY, 0, 'XYZ') -> R = Rx(tiltX) * Ry(tiltY).
+// Plates are billboarded, so their screen rectangle is axis-aligned, but the
+// anchor / line / outer point live in the TILTED 3D space. That tilt must be
+// computed, otherwise top-front and top-back (z = +/-22.5) are misplaced by
+// pz*sin(tiltY) and labels from different edges can still collide.
+function computeLabelLayout(items, vp) {
+  const cosY = Math.cos(vp.tiltY), sinY = Math.sin(vp.tiltY);
+  const cosX = Math.cos(vp.tiltX), sinX = Math.sin(vp.tiltX);
+  const project = (px, py, pz) => {
+    const x1 = px * cosY + pz * sinY;
+    const z1 = -px * sinY + pz * cosY;
+    const qy = py * cosX - z1 * sinX;
+    return { x: vp.W / 2 + x1, y: vp.H / 2 - qy };
+  };
+  const L = vp.W / cosY;
+  const hy = vp.barHeight / 2, hz = vp.barDepth / 2;
+  const maxH = Math.max(...items.map((it) => it.h));
+  const rowScreen = maxH + vp.gapY;
+  const rowLocal = rowScreen / cosX;   // local y projects with cosX
+  const avail = Math.max(120, vp.H / 2 - vp.reserve - 20);
+  const maxLane = Math.max(1, Math.floor(
+    (avail - vp.baseOffset - vp.labelGap - maxH / 2) / rowScreen
+  ));
+  const hardLimit = Math.max(9, maxLane + 8);  // generous but finite: no infinite loop
+
+  const prepared = items.map((it) => {
+    const px = -L / 2 + it.t * L;
+    const py = (it.edgeIndex <= 2 ? 1 : -1) * hy;
+    const pz = (it.edgeIndex === 1 || it.edgeIndex === 3 ? 1 : -1) * hz;
+    return { ...it, anchor: project(px, py, pz), px, py, pz };
+    // Left-to-right within each direction group makes the greedy placement
+    // follow the genome order instead of the arbitrary material order.
+  }).sort((a, b) => (a.dir - b.dir) || (a.anchor.x - b.anchor.x));
+
+  // HARD: the plate stays in view, no plate/plate overlap, and a line never
+  // crosses its OWN plate -- these are what "information must not occlude"
+  // actually means. SOFT: a long up-row line may pass behind a lower-row
+  // plate, and two leader lines may cross; both are penalised in the score
+  // so the solver avoids them whenever a clean placement exists. Treating
+  // these as hard made high rows geometrically impossible (their lines must
+  // travel past every lower plate), which forced overlapping labels.
+  function attempt(angleDeg) {
+    const maxTan = Math.tan(angleDeg * Math.PI / 180);
+    const placed = [];
+    const slots = new Map();
+    let totalHard = 0, totalSoft = 0;
+    for (const it of prepared) {
+      let best = null;
+      for (let lane = 0; lane <= hardLimit; lane++) {
+        const offsetLocal = vp.baseOffset + lane * rowLocal;
+        const screenDy = offsetLocal * cosX;
+        const maxShift = Math.min(maxTan * screenDy + vp.gapX, vp.W * 0.48);
+        const candidates = [];
+        for (let k = 0; k * vp.step <= maxShift; k++) {
+          candidates.push(k === 0 ? 0 : k * vp.step, k === 0 ? 0 : -k * vp.step);
+        }
+        // A small computed vertical nudge within a row lets two plates with
+        // nearly equal x sit side by side without a full extra row. The line
+        // end moves WITH the plate, so the leader still lands on its label.
+        for (const yShift of [0, 12, -12, 24, -24]) {
+          const offFinal = offsetLocal + yShift;
+          if (offFinal < vp.baseOffset * 0.55) continue;
+          for (const nudge of candidates) {
+            if (Math.abs(nudge) > maxShift + 1e-6) continue;
+            const outer = project(it.px + nudge / cosY,
+                                  it.py + it.dir * offFinal, it.pz);
+            const plate = project(it.px + nudge / cosY,
+                                  it.py + it.dir * (offFinal + vp.labelGap + it.h / 2),
+                                  it.pz);
+            const rect = { x0: plate.x - it.w / 2, x1: plate.x + it.w / 2,
+                           y0: plate.y - it.h / 2, y1: plate.y + it.h / 2 };
+            let hard = 0, soft = 0;
+            if (rect.x0 < 8 || rect.x1 > vp.W - 8 || rect.y0 < 8 || rect.y1 > vp.H - 8) hard++;
+            for (const p of placed) {
+              if (rectsOverlap(rect, p.rect, vp.gapX, vp.gapY)) hard++;
+              if (segmentHitsRect(it.anchor, outer, p.rect, 2)) soft += 150;
+              if (segmentHitsRect(p.anchor, p.outer, rect, 2)) soft += 150;
+              if (segmentsCross(it.anchor, outer, p.anchor, p.outer)) soft += 200;
+            }
+            if (segmentHitsRect(it.anchor, outer, rect, 1)) hard++;
+            const score = lane * 10000 + Math.abs(nudge) + Math.abs(yShift) * 3 + soft;
+            const rank = hard * 1e7 + score;
+            if (!best || rank < best.rank) {
+              best = { id: it.id, charCount: it.charCount, w: it.w, h: it.h,
+                       lane, nudge, offsetLocal: offFinal, yShift,
+                       screenDy: offFinal * cosX, dir: it.dir,
+                       rect, anchor: it.anchor, outer, plate,
+                       hard, soft, score, rank, angleDeg };
+            }
+          }
+        }
+        // lane dominates the score (10000 per row): once a clean row exists,
+        // higher rows cannot beat it, so stop scanning them.
+        if (best && best.hard === 0 && best.soft === 0) break;
+      }
+      totalHard += best.hard;
+      totalSoft += best.soft;
+      placed.push({ rect: best.rect, anchor: best.anchor, outer: best.outer });
+      slots.set(it.id, best);
+    }
+    const maxLaneUsed = Math.max(...[...slots.values()].map((x) => x.lane));
+    return { slots, totalHard, totalSoft, maxLaneUsed };
+  }
+
+  // Relax the tilt only as far as the viewport actually requires; keep the
+  // BEST attempt rather than blindly using the last one.
+  let champion = null, angle = vp.startAngleDeg;
+  const attempts = [];
+  for (let k = 0; k < vp.maxAttempts; k++) {
+    const r = attempt(angle);
+    const quality = r.totalHard * 1e6 + r.totalSoft * 1000
+                  + Math.max(0, r.maxLaneUsed - maxLane) * 100;
+    attempts.push({ angleDeg: angle, totalHard: r.totalHard,
+                    totalSoft: r.totalSoft, maxLaneUsed: r.maxLaneUsed, quality });
+    if (!champion || quality < champion.quality) {
+      champion = { ...r, angleDeg: angle, quality };
+    }
+    if (r.totalHard === 0 && r.totalSoft === 0 && r.maxLaneUsed <= maxLane) break;
+    angle += vp.angleStepDeg;
+  }
+  return { slots: champion.slots, angleDeg: champion.angleDeg, maxLane,
+           maxLaneUsed: champion.maxLaneUsed, rowScreen, rowLocal,
+           totalHard: champion.totalHard, totalSoft: champion.totalSoft,
+           attempts, viewport: { W: vp.W, H: vp.H } };
+}
+
+// ---- LAYOUT_CORE_END ---------------------------------------------------
+
+// ---- Screen-space layout solver (impure adapter) -----------------------
+// Edges 1/2 both point UP and edges 3/4 both point DOWN, so labels coming
+// from DIFFERENT edges still collide. The core solver checks every placed
+// plate / line across BOTH direction groups, not just within one edge.
+const EDGE_INDEX_BY_NAME = {
+  'top-front': 1, 'top-back': 2, 'bottom-front': 3, 'bottom-back': 4,
+  'top': 1, 'bottom': 3,
+};
 
 function solveCalloutLayout() {
   const lb = CALLOUT_DEFAULTS.label;
-  const fs = lb.fontSize;
-  const gapX = 0.25 * fs;
-  const gapY = 0.30 * fs;
-  const baseOffset = CALLOUT_DEFAULTS.layout.baseOffset;
-
   const items = calloutRegistry.map((inst) => {
     const c = inst.config;
     const m = plateMetrics(c);
+    const edgeIndex = c.mutation.edgeIndex
+      || EDGE_INDEX_BY_NAME[c.inner.edge] || 1;
     return {
-      inst, c, w: m.w, h: m.h, x: (c.inner.t - 0.5) * W,
+      id: c.id, t: c.inner.t, charCount: c.mutation.charCount,
+      w: m.w, h: m.h, edgeIndex,
       dir: c.outer.direction === 'down' ? -1 : 1,
     };
   });
-  const maxH = Math.max(...items.map((it) => it.h));
-  const rowHeight = maxH + gapY;
-
-  // Vertical budget: the outermost plate must stay inside the reserved margin.
-  const reserve = Math.max(TOP_RESERVE, BOTTOM_RESERVE);
-  const avail = Math.max(160, H / 2 - reserve - 20);
-  const maxLane = Math.max(1, Math.floor(
-    (avail - baseOffset - lb.gap - maxH / 2) / rowHeight
-  ));
-
-  // Relax the tilt angle only as much as the viewport actually requires.
-  let angleDeg = 30;
-  for (let attempt = 0; attempt < 7; attempt++) {
-    const used = solveOnce(items, rowHeight, gapX,
-                           Math.tan(angleDeg * Math.PI / 180), baseOffset);
-    if (used <= maxLane) break;
-    angleDeg += 7;
+  const vp = {
+    W, H, tiltX: TILT_X, tiltY: TILT_Y,
+    barHeight: BAR_HEIGHT, barDepth: BAR_DEPTH,
+    fontSize: lb.fontSize, gapX: 0.25 * lb.fontSize, gapY: 0.30 * lb.fontSize,
+    labelGap: lb.gap, baseOffset: CALLOUT_DEFAULTS.layout.baseOffset,
+    reserve: Math.max(TOP_RESERVE, BOTTOM_RESERVE),
+    startAngleDeg: 30, angleStepDeg: 6, maxAttempts: 9, step: 6,
+  };
+  const solved = computeLabelLayout(items, vp);
+  const feasible = solved.totalHard === 0;
+  if (!feasible) {
+    // Honest degradation: on a viewport too narrow for 19 fixed-30px plates,
+    // the solver still returns the minimum-conflict arrangement instead of
+    // pretending the labels are clear. Desktop widths are always feasible.
+    console.warn('[GenomeCallout] viewport too narrow for ' + items.length
+      + ' fixed-size labels; overlapping = ' + solved.totalHard
+      + '. Use a wider window / landscape orientation.');
   }
-
-  for (const it of items) {
-    it.c.layout.lane = it.lane;
-    it.c.layout.rowHeight = rowHeight;
-    it.c.outer.offset = it.c.layout.baseOffset + it.lane * rowHeight;
-    // Up rows drift right, down rows drift left: the two fans stay apart.
-    it.inst.xNudge = it.dir * it.nudge;
+  for (const inst of calloutRegistry) {
+    const slot = solved.slots.get(inst.config.id);
+    if (!slot) continue;
+    inst.config.layout.lane = slot.lane;
+    inst.config.layout.rowHeight = solved.rowLocal;
+    inst.config.outer.offset = slot.offsetLocal;
+    // xNudge is a SCREEN-space shift; update() converts it back to the
+    // tilted genomeGroup's local x by multiplying LENGTH_SCALE.
+    inst.xNudge = slot.nudge;
+    inst.layoutSlot = slot;
   }
+  // Read-only geometry table for inspection / verification.
+  window.__calloutLayout = {
+    angleDeg: solved.angleDeg, maxLane: solved.maxLane,
+    maxLaneUsed: solved.maxLaneUsed, rowScreen: solved.rowScreen,
+    totalHard: solved.totalHard, totalSoft: solved.totalSoft, feasible,
+    viewport: solved.viewport,
+    slots: [...solved.slots.values()].map((x) => ({
+      id: x.id, charCount: x.charCount, w: x.w, h: x.h, lane: x.lane,
+      nudge: x.nudge, offset: x.offsetLocal, dir: x.dir, rect: x.rect,
+    })),
+  };
+  return solved;
+}
+
+function relayout() {
+  solveCalloutLayout();
+  const L = fold(W).length3D;
+  for (const c of calloutRegistry) c.update(L);
 }
 
 class GenomeCallout {
@@ -694,7 +832,8 @@ class GenomeCallout {
 
   setConfig(patch) {
     this.config = mergeDefaults(this.config, patch);
-    this.update();
+    // One label changed => every other label may need a new row / slant.
+    relayout();
     return this;
   }
   show() { return this.setConfig({ visible: true }); }
@@ -705,6 +844,7 @@ class GenomeCallout {
     genomeGroup.remove(this.root);
     const i = calloutRegistry.indexOf(this);
     if (i >= 0) calloutRegistry.splice(i, 1);
+    relayout();
   }
 }
 
@@ -760,11 +900,10 @@ const mutationCallouts = MUTATION_MATERIAL.map((m) => new GenomeCallout({ mutati
 function rebuild() {
   const f = fold(W);
   genomeGroup.position.set(W / 2, H / 2, 0);
-  const L = buildBar(f);
+  buildBar(f);
   buildMarginPlates(f);
   // Solve plate rectangles for the current viewport BEFORE repositioning them.
-  solveCalloutLayout();
-  for (const c of calloutRegistry) c.update(L);
+  relayout();
 }
 
 // Keep the label plates facing a MOVING camera while staying real 3D boxes.
