@@ -5,6 +5,8 @@
 // sides use METALLIC materials lit by a RoomEnvironment reflection map.
 // CDN paths live in the import map in main.html, so here we use bare specifiers.
 // All comments are in English.
+// Eighteen Spike mutations are configured as GenomeCallout instances;
+// only label / charCount / edgeIndex are supplied, the rest is inferred.
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -13,6 +15,22 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 // ---- Genome constants -------------------------------------------------
 const GENOME_LENGTH = 29903;
 const CODON = 3;
+// S gene CDS (1-based inclusive) from NC_045512.2, used to fold amino-acid
+// positions into nucleotide coordinates on the linear genome bar.
+const S_CDS_START = 21563;
+const S_CDS_END = 25384;
+// The four long edges of the cuboid, numbered exactly as in the material:
+// 1 = top-front, 2 = top-back, 3 = bottom-front, 4 = bottom-back.
+const EDGE_BY_INDEX = {
+  1: 'top-front', 2: 'top-back', 3: 'bottom-front', 4: 'bottom-back',
+};
+// Colors are derived from the edge index so each lane stays distinguishable.
+const PALETTE_BY_EDGE = {
+  1: { inner: '#e0554e', outer: '#26c6da' },
+  2: { inner: '#f2a65a', outer: '#7e9cff' },
+  3: { inner: '#8bc34a', outer: '#ff8f6b' },
+  4: { inner: '#ab47bc', outer: '#4fd1c5' },
+};
 const BAR_HEIGHT = 45;
 const BAR_DEPTH = 45;
 const TOP_RESERVE = 100;
@@ -336,20 +354,37 @@ function buildMarginPlates(f) {
 const calloutRegistry = [];
 const CALLOUT_DEFAULTS = {
   id: 'callout', visible: true,
-  inner: { edge: 'top-front', t: 0.5, radius: 6, shape: 'sphere', fill: '#e0554e', fillOpacity: 1, outline: { color: '#ffffff', width: 2, opacity: 1 } },
-  outer: { direction: 'up', offset: 92, radius: 6, shape: 'sphere', fill: '#26c6da', fillOpacity: 1, outline: { color: '#ffffff', width: 2, opacity: 1 } },
+  // Only label / charCount / edgeIndex are supplied. Everything else
+  // (aa, nt, t, edge name, direction, lane, color, plate width) is derived.
+  mutation: {
+    label: '', aa: 0, charCount: 0, edgeIndex: 0,
+    nt: 0, t: null, codonCenter: true,
+  },
+  inner: { edge: 'top-front', edgeIndex: 0, t: 0.5, radius: 6, shape: 'sphere', fill: '#e0554e', fillOpacity: 1, outline: { color: '#ffffff', width: 2, opacity: 1 } },
+  outer: { direction: 'up', autoDirection: true, offset: 92, radius: 6, shape: 'sphere', fill: '#26c6da', fillOpacity: 1, outline: { color: '#ffffff', width: 2, opacity: 1 } },
   line: { color: '#9fb3c8', width: 3, dash: [10, 6], opacity: 0.95, radialSegments: 10 },
+  // Staggered lanes keep a dense cluster of labels from piling up.
+  layout: { stagger: true, lane: -1, laneStep: 30, baseOffset: 96, laneXStep: 16 },
   label: {
     text: 'annotation', fontFamily: 'ui-monospace, Menlo, Consolas, monospace', fontSize: 30,
     fontWeight: 700, color: '#f2f7ff', letterSpacing: '0.5px', gap: 14,
     background: 'rgba(11, 14, 20, 0.86)', padding: 8, borderRadius: 8,
     border: { color: 'rgba(159, 179, 200, 0.55)', width: 1.5 }, opacity: 1,
     plate: { depth: 10, sideColor: '#263247' },
+    charCount: 0, minWidthFromChars: true, autoScaleByChars: false, baseFontSize: 30,
   },
 };
 
+function clonePlain(value) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return value;
+  return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, clonePlain(v)]));
+}
+
 function mergeDefaults(base, extra) {
-  const out = Array.isArray(base) ? base.slice() : { ...base };
+  // Deep-clone the defaults: nested groups (inner / outer / label / layout)
+  // must be owned by each instance, otherwise one callout rewrites the shared
+  // defaults and every later instance inherits those values.
+  const out = clonePlain(base);
   for (const [k, v] of Object.entries(extra || {})) {
     const both = v && typeof v === 'object' && !Array.isArray(v)
       && out[k] && typeof out[k] === 'object' && !Array.isArray(out[k]);
@@ -422,14 +457,20 @@ function makeLine(a, b, cfg) {
 function makeLabelPlate(cfg) {
   const lb = cfg.label;
   const s = Math.min(window.devicePixelRatio || 1, 2);
-  const font = lb.fontWeight + ' ' + lb.fontSize + 'px ' + lb.fontFamily;
+  // charCount is the mutation-body length (T22N = 4, K182R = 5, V1264L = 6).
+  // It optionally scales the font and sets a floor on the plate width.
+  const fontSize = (lb.autoScaleByChars && lb.charCount > 0)
+    ? Math.max(14, Math.round(lb.baseFontSize * 4 / lb.charCount)) : lb.fontSize;
+  const font = lb.fontWeight + ' ' + fontSize + 'px ' + lb.fontFamily;
   const probe = document.createElement('canvas').getContext('2d');
   probe.font = font;
   const spacingPx = parseFloat(lb.letterSpacing) || 0;
   const tw = probe.measureText(lb.text).width + Math.max(0, lb.text.length - 1) * spacingPx;
-  const th = lb.fontSize * 1.35;
+  const th = fontSize * 1.35;
   const p = lb.padding, bw = lb.border.width;
-  const w = tw + 2 * p + 2 * bw;
+  const minW = (lb.minWidthFromChars && lb.charCount > 0)
+    ? lb.charCount * fontSize * 0.62 + 2 * p + 2 * bw : 0;
+  const w = Math.max(tw + 2 * p + 2 * bw, minW);
   const h = th + 2 * p + 2 * bw;
   const cv = document.createElement('canvas');
   cv.width = Math.max(1, Math.ceil(w * s));
@@ -470,12 +511,57 @@ function edgePoint(edge, t, L) {
 class GenomeCallout {
   constructor(options = {}) {
     this.config = mergeDefaults(CALLOUT_DEFAULTS, options);
+    this.resolveMutation();
     this.root = new THREE.Group();
     genomeGroup.add(this.root);
     this.labelHolder = new THREE.Group();
     this.root.add(this.labelHolder);
     calloutRegistry.push(this);
     this.update();
+  }
+
+  // Derive every missing field from the three supplied values:
+  //   label     -> amino-acid position (digits) and its digit count
+  //   charCount -> digit-count check (charCount - 2), font scale, plate width
+  //   edgeIndex -> cuboid edge name, outer direction, color, stagger lane
+  resolveMutation() {
+    const c = this.config;
+    const m = c.mutation;
+    if (!m.label) return;
+    const match = /(\d+)/.exec(m.label);
+    m.aa = match ? parseInt(match[1], 10) : 0;
+    // charCount = two amino-acid letters + digit count of the position.
+    if (m.charCount && String(m.aa).length !== m.charCount - 2) {
+      console.warn('[GenomeCallout] charCount mismatch for ' + m.label);
+    }
+    const idx = m.edgeIndex || c.inner.edgeIndex || 1;
+    m.edgeIndex = idx;
+    c.inner.edgeIndex = idx;
+    c.inner.edge = EDGE_BY_INDEX[idx] || 'top-front';
+    // Fold the amino-acid position into a nucleotide coordinate on S CDS.
+    m.nt = S_CDS_START + (m.aa - 1) * CODON + (m.codonCenter ? Math.floor(CODON / 2) : 0);
+    if (m.nt > S_CDS_END) console.warn('[GenomeCallout] position outside S CDS: ' + m.label);
+    if (!m.t) m.t = (m.nt - 0.5) / GENOME_LENGTH;
+    c.inner.t = m.t;
+    const palette = PALETTE_BY_EDGE[idx] || PALETTE_BY_EDGE[1];
+    c.inner.fill = palette.inner;
+    c.outer.fill = palette.outer;
+    // Top edges point up, bottom edges point down.
+    if (c.outer.autoDirection) c.outer.direction = (idx >= 3) ? 'down' : 'up';
+    c.label.text = m.label;
+    c.label.charCount = m.charCount;
+    c.id = m.label.replace(/\s+/g, '_');
+    if (c.layout.stagger) {
+      if (c.layout.lane < 0) {
+        c.layout.lane = calloutRegistry.filter(
+          (x) => x.config.mutation.edgeIndex === idx
+        ).length;
+      }
+      const sign = c.outer.direction === 'down' ? -1 : 1;
+      c.outer.offset = c.layout.baseOffset + c.layout.lane * c.layout.laneStep;
+      // A small horizontal nudge separates plates sharing one vertical lane.
+      this.xNudge = sign * c.layout.lane * c.layout.laneXStep;
+    }
   }
 
   update(L) {
@@ -498,7 +584,7 @@ class GenomeCallout {
     const po = makePoint(c.outer); po.position.copy(outer); this.root.add(po);
     const plate = makeLabelPlate(c);
     const plateShift = c.label.gap + plate.userData.h / 2;
-    this.labelHolder.position.copy(outer).add(new THREE.Vector3(0, dir * plateShift, 0));
+    this.labelHolder.position.copy(outer).add(new THREE.Vector3(this.xNudge || 0, dir * plateShift, 0));
     // Billboard is refreshed every frame in animate() so the 3D plate keeps
     // facing the camera even after OrbitControls rotates it.
     this.labelHolder.quaternion.copy(genomeGroup.quaternion).invert();
@@ -521,6 +607,7 @@ class GenomeCallout {
   }
 }
 
+// Existing single-object example, kept unchanged (S:A475V / C22986T).
 const calloutConfig = {
   id: 'a475v-demo',
   inner: {
@@ -536,9 +623,41 @@ const calloutConfig = {
   },
   line: { color: '#9fb3c8', width: 3, dash: [10, 6], opacity: 0.95 },
   label: { text: 'S:A475V  C22986T', fontSize: 30, fontWeight: 700, color: '#f2f7ff' },
+  layout: { stagger: false },
 };
 
 const demoCallout = new GenomeCallout(calloutConfig);
+
+// ---- Supplied mutation material ---------------------------------------
+// Three fields per entry only. charCount is the length of the mutation body
+// without the "S:" prefix (T22N = 4, K182R = 5, V1264L = 6); edgeIndex picks
+// one of the four long cuboid edges. aa, nt, t, edge, direction, lane, color
+// and plate width are all inferred by GenomeCallout.resolveMutation().
+const MUTATION_MATERIAL = [
+  { label: 'S:T22N', charCount: 4, edgeIndex: 1 },
+  { label: 'S:S31P', charCount: 4, edgeIndex: 2 },
+  { label: 'S:K182R', charCount: 5, edgeIndex: 1 },
+  { label: 'S:R190S', charCount: 5, edgeIndex: 3 },
+  { label: 'S:R346T', charCount: 5, edgeIndex: 3 },
+  { label: 'S:K444R', charCount: 5, edgeIndex: 3 },
+  { label: 'S:H445R', charCount: 5, edgeIndex: 4 },
+  { label: 'S:S446N', charCount: 5, edgeIndex: 1 },
+  { label: 'S:F456L', charCount: 5, edgeIndex: 2 },
+  { label: 'S:N487D', charCount: 5, edgeIndex: 4 },
+  { label: 'S:Q493E', charCount: 5, edgeIndex: 1 },
+  { label: 'S:K529T', charCount: 5, edgeIndex: 2 },
+  { label: 'S:N532S', charCount: 5, edgeIndex: 3 },
+  { label: 'S:T572I', charCount: 5, edgeIndex: 1 },
+  { label: 'S:Q613H', charCount: 5, edgeIndex: 3 },
+  { label: 'S:V642G', charCount: 5, edgeIndex: 2 },
+  { label: 'S:K679R', charCount: 5, edgeIndex: 4 },
+  { label: 'S:V1264L', charCount: 6, edgeIndex: 3 },
+];
+
+const mutationCallouts = MUTATION_MATERIAL.map((m) => new GenomeCallout({
+  mutation: m,
+  label: { autoScaleByChars: true, minWidthFromChars: true },
+}));
 
 function rebuild() {
   const f = fold(W);
