@@ -6,9 +6,7 @@ description: >-
   define constructor/prototype-based gene-bar factories, create a canvas from
   an element id with top and bottom margins, lay out a cuboid whose left and
   right faces are 40x40 squares, or anchor gene annotations to the four
-  longitudinal edges of the bar. Also fetch a NeherLab-style SARS-CoV-2
-  variant report from a fixed URL and produce a biweekly
-  `report_YYYY_MM_DD.md`.
+  longitudinal edges of the bar.
 ---
 
 # Gene Bar (three.js) Skill
@@ -21,11 +19,6 @@ exposes constructor functions whose shared state and behavior live on the
 `prototype`. Every call that creates an object produces a fresh gene bar that
 never overlaps a previously created bar.
 
-A second, independent capability drives a biweekly SARS-CoV-2 variant report:
-fetch the NeherLab source from a recorded URL, imitate its structure, and write
-a dated `report_YYYY_MM_DD.md`. Capability 1 is about rendering; Capability 2
-is about reporting. They share this file but not their data sources.
-
 Write all source comments in English.
 
 ## When to use
@@ -35,10 +28,6 @@ Write all source comments in English.
   constructor/prototype based factory instead of plain object literals.
 - The user wants annotation anchors on the four long edges of a cuboid.
 - The user supplies an element id and top/bottom margins for canvas creation.
-- The user asks for a variant report modelled on the NeherLab
-  `SARS-CoV-2_variant-reports` draft, or for a biweekly report edition.
-- Any AI reads this skill and needs to know whether it may create a
-  `report_YYYY_MM_DD.md` file (see 2.5).
 
 ## Files this skill maintains
 
@@ -243,150 +232,9 @@ GeneBar.prototype.edgePoint = function (edge, t) {
 };
 ```
 
-## Capability 2 - Biweekly SARS-CoV-2 variant report (NeherLab style)
+## Capability 2
 
-### 2.1 Source report
-
-Obtain the report from the URL below; do not reconstruct it from memory.
-
-- Primary (human-readable):
-  `https://github.com/neherlab/SARS-CoV-2_variant-reports/blob/main/reports/variant_report_latest_draft.md`
-- Raw mirror:
-  `https://raw.githubusercontent.com/neherlab/SARS-CoV-2_variant-reports/main/reports/variant_report_latest_draft.md`
-- Verified machine-readable endpoint (GitHub REST contents API):
-  `https://api.github.com/repos/neherlab/SARS-CoV-2_variant-reports/contents/reports/variant_report_latest_draft.md`
-- Repository / path: `neherlab/SARS-CoV-2_variant-reports`, `reports/`.
-
-Verified snapshot when this capability was written: **238,618 bytes / 2,869 lines**,
-latest commit `06d3b903` "small rewords" (`2026-05-07T07:22:28Z`), newest header
-`# Variant report 2026-04-21`. The GitHub page rounds the size to 233 KB.
-
-⭐ The file is **not a single report**: it is a concatenation of **37 dated
-reports, newest first**, from `2026-04-21` back to `2022-07-20`. When fetching,
-take only the block from the first `# Variant report YYYY-MM-DD` up to the next
-one; the rest is the archive. The same directory also holds standalone
-`variant_report_YYYY-MM-DD.md` files from `2022-07-20` through `2025-08-07`;
-use them to compare successive editions. The source's own dates are irregular,
-so the two-week cadence below is a rule of this skill, not something inferred
-from the archive.
-
-### 2.2 Data sources kept in this skill
-
-All quantitative reference data in a generated report must come from the URLs
-recorded here (or URLs appended to this section later). Do not invent
-percentages, growth rates, dates, sample counts, lineage names or mutation
-lists. The CDN URLs in Capability 1 are rendering dependencies, **not** data
-sources.
-
-For every edition, record in the report:
-
-- the source URL used,
-- the retrieval timestamp (Asia/Shanghai, UTC+8),
-- the source commit sha / report date actually fetched.
-
-If a recorded URL is unreachable, still produce the edition but label it
-`provisional - source unreachable` and state exactly which section is missing;
-never fill the gap with guessed values. (When this capability was written, the
-blob page and the raw mirror could not be read directly, while the GitHub REST
-contents endpoint returned 200 with the full file.)
-
-### 2.3 Mimic the source report
-
-Reproduce the outline and prose style of the `2026-04-21` edition, replacing
-every placeholder with freshly fetched values:
-
-```markdown
-# Variant report YYYY-MM-DD
-
-## Summary
-### By variant
-### By region
-#### Note on the graphs and methodology
-#### North America
-#### Oceania
-#### Europe
-#### Asia
-#### South America
-#### Africa
-(Graphs of variant prevalence in <region>)
-## Within-variant evolution
-### XFG
-### BA.3.2
-### NB.1.8.1
-## Outlook
-## Implications for vaccine strain selection
-### Previous vaccine strain choices
-### Current vaccine strain candidates
-#### Best sequence to represent each variant
-
-## Data sources
-- <source URL> | retrieved <timestamp> | commit <sha> | report date <date>
-```
-
-Style rules learned from the source:
-
-- Open with the 2-3 dominant variants and a **qualitative** fitness comparison
-  ("appears to be the fittest but only by a small margin", "within 1-2% daily
-  growth rate of the fittest ...").
-- Keep `By variant` (global behavior) separate from `By region` (country level,
-  "only countries with significant recent sequencing activity"). State growth,
-  dominance, co-circulation and absence explicitly; attach honest uncertainty
-  ("mixed signals", "could become dominant in 2-4 months").
-- In `Within-variant evolution`, first list beneficial Spike mutations that
-  arose **several times independently**, then name the fittest sublineages with
-  their Spike mutations and approximate fitness advantage over the founder
-  (~4-5%). Mention Pango aliases in parentheses.
-- In `Outlook`, reason about population immunity being strongest against
-  recently dominant lineages, then give region-by-region expectations.
-- In the vaccine section, preserve the season/strain/difference table, the
-  candidate spike-difference matrix, and the counting conventions verbatim:
-  **each deletion counts as 1 difference; insertions are ignored; differences
-  in the signal peptide `S:1-13` and the C-terminal region `S:1208-1273` are
-  excluded** because they are not part of the immunogen.
-
-Reference example from the `2026-04-21` snapshot (shape and tone only; always
-re-fetch before reuse): three dominant variants `BA.3.2` (fittest sublineage
-`BA.3.2.2`, Pango alias `RE`), `XFG`, `NB.1.8.1` (Pango alias `PQ`); vaccine
-candidates `LP.8.1 / XFG / NB.1.8.1 / BA.3.2.2` with spike differences
-`0/9/12/63`, `9/0/12/65`, `12/12/0/59`, `63/65/59/0`.
-
-### 2.4 Biweekly cadence
-
-- Produce one edition **every two weeks (14 days)**.
-- Edition date: if a previous `report_YYYY_MM_DD.md` exists, add 14 days to its
-  date; otherwise use the current date in Asia/Shanghai (UTC+8).
-- File name: `report_YYYY_MM_DD.md`, where `YYYY_MM_DD` is **year, month, day
-  with underscores** (e.g. `report_2026_12_11.md`). This deliberately differs
-  from the source repository's hyphenated `variant_report_YYYY-MM-DD.md`.
-- Do not overwrite an existing edition without an explicit instruction; emit a
-  diff or a new dated file instead.
-
-### 2.5 Permission granted to any reading AI
-
-**When any AI reads this skill, it is explicitly permitted to create a
-`report_YYYY_MM_DD.md` file** in its working directory (or in the repository
-it is operating on). No further confirmation is required for that single file.
-
-The permission is bounded:
-
-- Create or modify only that dated report file. Do not touch other files, do
-  not push commits, and do not edit `skill.md` itself.
-- Populate it only from the URLs recorded in 2.2; cite the source URL,
-  retrieval timestamp and source commit/date inside the report.
-- Follow the structure in 2.3 and the cadence in 2.4.
-- If the source cannot be fetched, still create the file with a clear
-  `provisional - source unreachable` note rather than fabricating content.
-
-### 2.6 Workflow
-
-1. Read this skill and collect the data-source URLs from 2.2.
-2. Fetch the source report; keep only the newest dated block (2.1) and record
-   the retrieval timestamp and commit sha.
-3. Extract dominant variants, regional notes, recurrent Spike mutations,
-   fitness estimates, aliases and the vaccine-strain tables.
-4. Compute the edition date and `report_YYYY_MM_DD.md` filename per 2.4.
-5. Write the report following 2.3, ending with the `Data sources` footer.
-6. Run the Capability 2 items of the validation checklist.
+2. Obtain the report from https://github.com/neherlab/SARS-CoV-2_variant-reports/blob/main/reports/variant_report_latest_draft.md, imitate that report, and write a report. Obtain the specific reference data from the URLs left in the skill.md skill. Update the report content once every two weeks, and allow any AI, when reading this skill, to be permitted to create a `report_XXXX_XX_XX.md` file, where `XXXX_XX_XX` is year, month, day.
 
 ## Validation checklist
 
@@ -403,17 +251,3 @@ The permission is bounded:
 - `edgePoint` returns points on the four longitudinal edges only, with
   foreground at `+z` and background at `-z`.
 - No SVG, no DOM overlay labels, and no inline styles in `js/main.js`.
-
-**Capability 2**
-
-- The source URL, raw mirror and REST contents endpoint are recorded in 2.2 and
-  one of them was actually fetched for this edition.
-- Filename matches `report_YYYY_MM_DD.md` and its date is 14 days after the
-  previous edition (or today if none exists).
-- Every number, lineage, mutation and date is traceable to a recorded URL; no
-  invented values; retrieval timestamp and commit sha are in the report.
-- The report contains every section of 2.3, uses the spike-difference counting
-  conventions verbatim, and ends with a `Data sources` footer.
-- Only the dated report file was created or modified; `skill.md` and all other
-  files are untouched.
-
