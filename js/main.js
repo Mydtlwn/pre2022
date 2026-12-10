@@ -6,8 +6,10 @@
 // CDN paths live in the import map in main.html, so here we use bare specifiers.
 // All comments are in English.
 // Eighteen Spike mutations are configured as GenomeCallout instances.
-// Font size is fixed at 30px; charCount infers plate width, and a screen-space
+// Font size is fixed at 20px; charCount infers plate width, and a screen-space
 // solver computes each line's row, offset and slant so labels never overlap.
+// A near/far depth parameter pushes NEAR edges toward the viewer (+z) and FAR
+// edges away from the viewer (-z), so front/back edge labels separate in 3D.
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -367,11 +369,19 @@ const CALLOUT_DEFAULTS = {
   // Rows are solved from the plate height, never hard-coded. baseOffset is the
   // only free distance; lane / offset / xNudge come from solveCalloutLayout().
   layout: { lane: -1, rowHeight: 0, baseOffset: 96 },
+  // Near/far depth. Edges 1 & 3 are FRONT (z = +BAR_DEPTH/2, near the
+  // camera); edges 2 & 4 are BACK (z = -BAR_DEPTH/2, far). Near edges
+  // annotate FORWARD (+z), far edges annotate BACKWARD (-z). The edge always
+  // wins: a supplied depth label is validated against it, never overrides it.
+  depth: {
+    auto: true, label: 'auto', sign: 0, offset: 0, push: 72,
+    nearSign: 1, farSign: -1,
+  },
   label: {
     text: 'annotation', fontFamily: 'ui-monospace, Menlo, Consolas, monospace',
     // fontSize stays CONSTANT. charCount is used only to infer plate width,
     // which in turn decides how far the line must be pushed to avoid overlap.
-    fontSize: 30,
+    fontSize: 20,
     fontWeight: 700, color: '#f2f7ff', letterSpacing: '0.5px', gap: 14,
     background: 'rgba(11, 14, 20, 0.86)', padding: 8, borderRadius: 8,
     border: { color: 'rgba(159, 179, 200, 0.55)', width: 1.5 }, opacity: 1,
@@ -576,7 +586,11 @@ function computeLabelLayout(items, vp) {
     const px = -L / 2 + it.t * L;
     const py = (it.edgeIndex <= 2 ? 1 : -1) * hy;
     const pz = (it.edgeIndex === 1 || it.edgeIndex === 3 ? 1 : -1) * hz;
-    return { ...it, anchor: project(px, py, pz), px, py, pz };
+    // The anchor stays ON the cuboid edge; the outer point and the plate are
+    // pushed forward (+z) for near edges, backward (-z) for far edges. That
+    // shift is part of the SAME projection used by the renderer in update().
+    const pLabel = pz + (it.depthOffset || 0);
+    return { ...it, anchor: project(px, py, pz), px, py, pz, pLabel };
   }).sort((a, b) => (a.dir - b.dir) || (a.anchor.x - b.anchor.x));
 
   function attempt(angleDeg) {
@@ -590,9 +604,9 @@ function computeLabelLayout(items, vp) {
         const offsetLocal = vp.baseOffset + lane * rowLocal;
         const screenDy = offsetLocal * cosX;
         const maxShift = Math.min(maxTan * screenDy + vp.gapX, vp.W * 0.48);
-        const candidates = [];
-        for (let k = 0; k * vp.step <= maxShift; k++) {
-          candidates.push(k === 0 ? 0 : k * vp.step, k === 0 ? 0 : -k * vp.step);
+        const candidates = [0];   // k=0 was pushed twice in the old solver
+        for (let k = 1; k * vp.step <= maxShift; k++) {
+          candidates.push(k * vp.step, -k * vp.step);
         }
         for (const yShift of [0, 12, -12, 24, -24]) {
           const offFinal = offsetLocal + yShift;
@@ -600,10 +614,10 @@ function computeLabelLayout(items, vp) {
           for (const nudge of candidates) {
             if (Math.abs(nudge) > maxShift + 1e-6) continue;
             const outer = project(it.px + nudge / cosY,
-                                  it.py + it.dir * offFinal, it.pz);
+                                  it.py + it.dir * offFinal, it.pLabel);
             const plate = project(it.px + nudge / cosY,
                                   it.py + it.dir * (offFinal + vp.labelGap + it.h / 2),
-                                  it.pz);
+                                  it.pLabel);
             const rect = { x0: plate.x - it.w / 2, x1: plate.x + it.w / 2,
                            y0: plate.y - it.h / 2, y1: plate.y + it.h / 2 };
             let hard = 0, soft = 0;
@@ -618,7 +632,10 @@ function computeLabelLayout(items, vp) {
             const score = lane * 10000 + Math.abs(nudge) + Math.abs(yShift) * 3 + soft;
             const rank = hard * 1e7 + score;
             if (!best || rank < best.rank) {
-              best = { id: it.id, charCount: it.charCount, w: it.w, h: it.h,
+              best = { id: it.id, label: it.label, charCount: it.charCount,
+                       depthOffset: it.depthOffset || 0,
+                       depthSign: it.depthSign || 0,
+                       w: it.w, h: it.h,
                        lane, nudge, offsetLocal: offFinal, yShift,
                        screenDy: offFinal * cosX, dir: it.dir,
                        rect, anchor: it.anchor, outer, plate,
@@ -641,14 +658,20 @@ function computeLabelLayout(items, vp) {
   const attempts = [];
   for (let k = 0; k < vp.maxAttempts; k++) {
     const r = attempt(angle);
-    const quality = r.totalHard * 1e6 + r.totalSoft * 1000
-                  + Math.max(0, r.maxLaneUsed - maxLane) * 100;
+    // Aesthetics: prefer the GENTLEST slant that is collision-free. A steep
+    // angle (70-80 deg) fits plates but looks like a tangled fan, so angle is
+    // weighted explicitly instead of letting soft-collision counts dominate.
+    const quality = r.totalHard * 1e6 + r.totalSoft * 20
+                  + angle * 3000
+                  + Math.max(0, r.maxLaneUsed - maxLane) * 500;
     attempts.push({ angleDeg: angle, totalHard: r.totalHard,
                     totalSoft: r.totalSoft, maxLaneUsed: r.maxLaneUsed, quality });
     if (!champion || quality < champion.quality) {
       champion = { ...r, angleDeg: angle, quality };
     }
-    if (r.totalHard === 0 && r.totalSoft === 0 && r.maxLaneUsed <= maxLane) break;
+    // Stop at the first collision-free angle: soft crossings are only a
+    // preference, not a reason to keep steepening the leader lines.
+    if (r.totalHard === 0 && r.maxLaneUsed <= maxLane) break;
     angle += vp.angleStepDeg;
   }
   return { slots: champion.slots, angleDeg: champion.angleDeg, maxLane,
@@ -672,8 +695,11 @@ function solveCalloutLayout() {
     const edgeIndex = c.mutation.edgeIndex
       || EDGE_INDEX_BY_NAME[c.inner.edge] || 1;
     return {
-      id: c.id, t: c.inner.t, charCount: c.mutation.charCount,
+      // BUG FIX: two mutations with the same label used to share one Map key
+      // and therefore one layout slot. Every instance now has a unique uid.
+      id: inst.uid, label: c.id, t: c.inner.t, charCount: c.mutation.charCount,
       w: m.w, h: m.h, edgeIndex,
+      depthOffset: c.depth.offset, depthSign: c.depth.sign,
       dir: c.outer.direction === 'down' ? -1 : 1,
     };
   });
@@ -683,7 +709,9 @@ function solveCalloutLayout() {
     fontSize: lb.fontSize, gapX: 0.25 * lb.fontSize, gapY: 0.30 * lb.fontSize,
     labelGap: lb.gap, baseOffset: CALLOUT_DEFAULTS.layout.baseOffset,
     reserve: Math.max(TOP_RESERVE, BOTTOM_RESERVE),
-    startAngleDeg: 30, angleStepDeg: 6, maxAttempts: 9, step: 6,
+    // Hard cap: 30 + 6*4 = 54 deg. Beyond that the lines stop looking like
+    // a gentle fan, even if the plates would still fit.
+    startAngleDeg: 30, angleStepDeg: 6, maxAttempts: 5, step: 6,
   };
   const solved = computeLabelLayout(items, vp);
   const feasible = solved.totalHard === 0;
@@ -693,7 +721,7 @@ function solveCalloutLayout() {
       + '. Use a wider window / landscape orientation.');
   }
   for (const inst of calloutRegistry) {
-    const slot = solved.slots.get(inst.config.id);
+    const slot = solved.slots.get(inst.uid);
     if (!slot) continue;
     inst.config.layout.lane = slot.lane;
     inst.config.layout.rowHeight = solved.rowLocal;
@@ -706,8 +734,11 @@ function solveCalloutLayout() {
     maxLaneUsed: solved.maxLaneUsed, rowScreen: solved.rowScreen,
     totalHard: solved.totalHard, totalSoft: solved.totalSoft, feasible,
     viewport: solved.viewport,
+    depthPush: CALLOUT_DEFAULTS.depth.push,
     slots: [...solved.slots.values()].map((x) => ({
-      id: x.id, charCount: x.charCount, w: x.w, h: x.h, lane: x.lane,
+      id: x.id, label: x.label, charCount: x.charCount,
+      depthOffset: x.depthOffset, depthSign: x.depthSign,
+      w: x.w, h: x.h, lane: x.lane,
       nudge: x.nudge, offset: x.offsetLocal, dir: x.dir, rect: x.rect,
     })),
   };
@@ -720,8 +751,11 @@ function relayout() {
   for (const c of calloutRegistry) c.update(L);
 }
 
+let nextCalloutUid = 1;
+
 class GenomeCallout {
   constructor(options = {}) {
+    this.uid = 'callout-' + (nextCalloutUid++);
     this.config = mergeDefaults(CALLOUT_DEFAULTS, options);
     this.resolveMutation();
     this.root = new THREE.Group();
@@ -729,7 +763,9 @@ class GenomeCallout {
     this.labelHolder = new THREE.Group();
     this.root.add(this.labelHolder);
     calloutRegistry.push(this);
-    this.update();
+    // BUG FIX: do not build throw-away geometry here. Eighteen instances used
+    // to create (and immediately dispose) 18 unsolved meshes before rebuild()
+    // ran the solver. The first real geometry now comes from relayout().
   }
 
   resolveMutation() {
@@ -756,6 +792,19 @@ class GenomeCallout {
     c.label.text = m.label;
     c.label.charCount = m.charCount;
     c.id = m.label.replace(/\s+/g, '_');
+    // Near/far depth, derived FROM THE EDGE. The supplied depth label is a
+    // parameter to validate, not a way to override the cuboid geometry.
+    const isNear = (idx === 1 || idx === 3);
+    const expected = isNear ? 'near' : 'far';
+    const requested = c.depth.label;
+    if (!c.depth.auto && requested !== 'auto' && requested !== expected) {
+      console.warn('[GenomeCallout] depth label disagrees with edge for '
+        + m.label + ' (' + requested + ' vs ' + expected + '); edge wins.');
+    }
+    c.depth.label = expected;
+    c.depth.sign = isNear ? c.depth.nearSign : c.depth.farSign;
+    c.depth.offset = c.depth.sign * c.depth.push;   // near -> +z, far -> -z
+    m.depthOffset = c.depth.offset;
   }
 
   update(L) {
@@ -773,8 +822,9 @@ class GenomeCallout {
     if (inner.y < 0 && dir > 0) dir = -1;
     if (inner.y > 0 && dir < 0) dir = 1;
     const outer = inner.clone().add(new THREE.Vector3(
-      (this.xNudge || 0) * LENGTH_SCALE, dir * Math.abs(c.outer.offset), 0
-    )));
+      (this.xNudge || 0) * LENGTH_SCALE, dir * Math.abs(c.outer.offset),
+      c.depth.offset
+    ));
     this.root.add(makeLine(inner, outer, c.line));
     const pi = makePoint(c.inner); pi.position.copy(inner); this.root.add(pi);
     const po = makePoint(c.outer); po.position.copy(outer); this.root.add(po);
@@ -802,44 +852,34 @@ class GenomeCallout {
   }
 }
 
-// Existing single-object example, kept unchanged (S:A475V / C22986T).
-const calloutConfig = {
-  id: 'a475v-demo',
-  inner: {
-    edge: 'top-front',
-    t: (22986 - 0.5) / GENOME_LENGTH,
-    radius: 7, shape: 'sphere', fill: '#e0554e',
-    outline: { color: '#ffffff', width: 2.5 },
-  },
-  outer: {
-    direction: 'up', offset: 96, radius: 7, shape: 'diamond', fill: '#26c6da',
-    outline: { color: '#ffffff', width: 2.5 },
-  },
-  line: { color: '#9fb3c8', width: 3, dash: [10, 6], opacity: 0.95 },
-  label: { text: 'S:A475V  C22986T', fontSize: 30, fontWeight: 700, color: '#f2f7ff' },
-};
-
-const demoCallout = new GenomeCallout(calloutConfig);
-
+// ---- Supplied mutation material ---------------------------------------
+// Four fields per entry. charCount is the length of the mutation body without
+// the "S:" prefix (T22N = 4, K182R = 5, V1264L = 6); it infers plate width,
+// which the solver turns into line offset and slant. edgeIndex picks one of
+// the four long cuboid edges. depth is the near/far parameter: edges 1 & 3
+// are FRONT -> near -> forward (+z); edges 2 & 4 are BACK -> far -> backward
+// (-z). The edge is authoritative; a mismatching depth value only warns.
+// aa, nt, t, edge, direction and color are inferred by resolveMutation().
 const MUTATION_MATERIAL = [
-  { label: 'S:T22N', charCount: 4, edgeIndex: 1 },
-  { label: 'S:S31P', charCount: 4, edgeIndex: 2 },
-  { label: 'S:K182R', charCount: 5, edgeIndex: 1 },
-  { label: 'S:R190S', charCount: 5, edgeIndex: 3 },
-  { label: 'S:R346T', charCount: 5, edgeIndex: 3 },
-  { label: 'S:K444R', charCount: 5, edgeIndex: 3 },
-  { label: 'S:H445R', charCount: 5, edgeIndex: 4 },
-  { label: 'S:S446N', charCount: 5, edgeIndex: 1 },
-  { label: 'S:F456L', charCount: 5, edgeIndex: 2 },
-  { label: 'S:N487D', charCount: 5, edgeIndex: 4 },
-  { label: 'S:Q493E', charCount: 5, edgeIndex: 1 },
-  { label: 'S:K529T', charCount: 5, edgeIndex: 2 },
-  { label: 'S:N532S', charCount: 5, edgeIndex: 3 },
-  { label: 'S:T572I', charCount: 5, edgeIndex: 1 },
-  { label: 'S:Q613H', charCount: 5, edgeIndex: 3 },
-  { label: 'S:V642G', charCount: 5, edgeIndex: 2 },
-  { label: 'S:K679R', charCount: 5, edgeIndex: 4 },
-  { label: 'S:V1264L', charCount: 6, edgeIndex: 3 },
+  { label: 'S:T22N', charCount: 4, edgeIndex: 1, depth: 'near' },
+  { label: 'S:S31P', charCount: 4, edgeIndex: 2, depth: 'far' },
+  { label: 'S:K182R', charCount: 5, edgeIndex: 1, depth: 'near' },
+  { label: 'S:R190S', charCount: 5, edgeIndex: 3, depth: 'near' },
+  { label: 'S:R346T', charCount: 5, edgeIndex: 3, depth: 'near' },
+  { label: 'S:K444R', charCount: 5, edgeIndex: 3, depth: 'near' },
+  { label: 'S:H445R', charCount: 5, edgeIndex: 4, depth: 'far' },
+  { label: 'S:S446N', charCount: 5, edgeIndex: 1, depth: 'near' },
+  { label: 'S:F456L', charCount: 5, edgeIndex: 2, depth: 'far' },
+  { label: 'S:N487D', charCount: 5, edgeIndex: 4, depth: 'far' },
+  { label: 'S:Q493E', charCount: 5, edgeIndex: 1, depth: 'near' },
+  { label: 'S:K529T', charCount: 5, edgeIndex: 2, depth: 'far' },
+  { label: 'S:N532S', charCount: 5, edgeIndex: 3, depth: 'near' },
+  { label: 'S:T572I', charCount: 5, edgeIndex: 1, depth: 'near' },
+  { label: 'S:Q613H', charCount: 5, edgeIndex: 3, depth: 'near' },
+  { label: 'S:V642G', charCount: 5, edgeIndex: 2, depth: 'far' },
+  { label: 'S:K679R', charCount: 5, edgeIndex: 4, depth: 'far' },
+  { label: 'S:V1264L', charCount: 6, edgeIndex: 3, depth: 'near' },
+
 ];
 
 const mutationCallouts = MUTATION_MATERIAL.map((m) => new GenomeCallout({ mutation: m }));
