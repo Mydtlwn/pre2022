@@ -1,14 +1,47 @@
 ---
 name: gene-bar-and-variant-report
-description: Two instructions, translated as-is into English.
+description: >-
+  Two standing instructions for an AI reading this skill: build a three.js
+  gene-bar factory, and maintain a biweekly SARS-CoV-2 variant report modelled
+  on the linked NeherLab draft.
 ---
 
 # Skill
+
+Two independent capabilities. This file states what to do, not a step-by-step
+implementation. Keep source comments in English, and do not add examples or
+extra files beyond what a capability names.
 
 ## Capability 1
 
 1. Create a file that imports threejs and its accompanying orbit file, and in js create some constructors and prototypes, assign some properties and methods on the prototypes. When creating an object, some object can be created. Write the following methods on the prototype. Method one, create a canvas object, and allow the input of three parameters, id, and the top and bottom margins in the top-bottom direction, get the id, and create a cuboid with length, width and height; this cuboid is a gene bar. Each time a call creates an object, a new cuboid is generated that does not overlap the previous one. The left and right faces of this cuboid are 40*40 squares, the others are uniform rectangles with the screen width as their width and 40 as their height. And the four edges of the background and foreground of the core serve as gene annotations.
 
+Normalized reading:
+- The three inputs are `id`, `marginTop` and `marginBottom`: the id resolves
+  the canvas host, the two margins are vertical.
+- Each creation call yields one gene bar, placed so its bounds do not overlap
+  any earlier bar. End faces are squares; the long faces use the current
+  viewport width and a height of 40.
+- The four longitudinal edges are the annotation anchors; foreground and
+  background each contribute two.
+- Imports belong to the page file, styling to the stylesheet, and the
+  constructors and prototypes to the JS module.
+
 ## Capability 2
 
 2. Obtain the report from https://github.com/neherlab/SARS-CoV-2_variant-reports/blob/main/reports/variant_report_latest_draft.md, imitate that report, and write a report. Obtain the specific reference data from the URLs left in the skill.md skill. Update the report content once every two weeks, and allow any AI, when reading this skill, to be permitted to create a `report_XXXX_XX_XX.md` file, where `XXXX_XX_XX` is year, month, day.
+
+Normalized reading:
+- The linked draft is both the source and the structural model; reference data
+  comes only from URLs recorded in this skill.
+- `report_XXXX_XX_XX.md` is the deliverable, one file per edition; the
+  placeholder expands to that edition's year, month and day.
+- "Every two weeks" means one edition per 14 days, dated accordingly.
+- The permission is attached to reading this skill: any AI may create that
+  dated file without a further confirmation step.
+
+## Scope
+
+- The capabilities share this file but not their data sources.
+- Do not overwrite an existing dated report without an explicit instruction.
+- Add new source URLs to this skill rather than assuming unlisted ones.
