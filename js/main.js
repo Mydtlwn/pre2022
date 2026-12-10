@@ -5,8 +5,9 @@
 // sides use METALLIC materials lit by a RoomEnvironment reflection map.
 // CDN paths live in the import map in main.html, so here we use bare specifiers.
 // All comments are in English.
-// Eighteen Spike mutations are configured as GenomeCallout instances;
-// only label / charCount / edgeIndex are supplied, the rest is inferred.
+// Eighteen Spike mutations are configured as GenomeCallout instances.
+// Font size is fixed at 30px; charCount infers plate width, and a screen-space
+// solver computes each line's row, offset and slant so labels never overlap.
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -363,15 +364,19 @@ const CALLOUT_DEFAULTS = {
   inner: { edge: 'top-front', edgeIndex: 0, t: 0.5, radius: 6, shape: 'sphere', fill: '#e0554e', fillOpacity: 1, outline: { color: '#ffffff', width: 2, opacity: 1 } },
   outer: { direction: 'up', autoDirection: true, offset: 92, radius: 6, shape: 'sphere', fill: '#26c6da', fillOpacity: 1, outline: { color: '#ffffff', width: 2, opacity: 1 } },
   line: { color: '#9fb3c8', width: 3, dash: [10, 6], opacity: 0.95, radialSegments: 10 },
-  // Staggered lanes keep a dense cluster of labels from piling up.
-  layout: { stagger: true, lane: -1, laneStep: 30, baseOffset: 96, laneXStep: 16 },
+  // Rows are solved from the plate height, never hard-coded. baseOffset is the
+  // only free distance; lane / offset / xNudge come from solveCalloutLayout().
+  layout: { lane: -1, rowHeight: 0, baseOffset: 96 },
   label: {
-    text: 'annotation', fontFamily: 'ui-monospace, Menlo, Consolas, monospace', fontSize: 30,
+    text: 'annotation', fontFamily: 'ui-monospace, Menlo, Consolas, monospace',
+    // fontSize stays CONSTANT. charCount is used only to infer plate width,
+    // which in turn decides how far the line must be pushed to avoid overlap.
+    fontSize: 30,
     fontWeight: 700, color: '#f2f7ff', letterSpacing: '0.5px', gap: 14,
     background: 'rgba(11, 14, 20, 0.86)', padding: 8, borderRadius: 8,
     border: { color: 'rgba(159, 179, 200, 0.55)', width: 1.5 }, opacity: 1,
     plate: { depth: 10, sideColor: '#263247' },
-    charCount: 0, minWidthFromChars: true, autoScaleByChars: false, baseFontSize: 30,
+    charCount: 0, charWidthFactor: 0.62,
   },
 };
 
@@ -454,24 +459,31 @@ function makeLine(a, b, cfg) {
   return g;
 }
 
+// Plate size is pure arithmetic at a FIXED font size, so the layout solver
+// and the rendered mesh always agree on the same rectangle.
+// charCount (mutation body length) infers the displayed character count:
+// the plate shows "S:" + body, hence body length + 2 characters.
+function plateMetrics(c) {
+  const lb = c.label;
+  const fs = lb.fontSize;
+  const n = Math.max(1, (lb.text || '').length);
+  const inferred = c.mutation.charCount ? c.mutation.charCount + 2 : n;
+  const chars = Math.max(n, inferred);
+  const spacing = parseFloat(lb.letterSpacing) || 0;
+  const tw = chars * fs * lb.charWidthFactor + Math.max(0, chars - 1) * spacing;
+  const p = lb.padding, bw = lb.border.width;
+  return {
+    w: tw + 2 * p + 2 * bw,
+    h: fs * 1.35 + 2 * p + 2 * bw,
+    chars,
+  };
+}
+
 function makeLabelPlate(cfg) {
   const lb = cfg.label;
   const s = Math.min(window.devicePixelRatio || 1, 2);
-  // charCount is the mutation-body length (T22N = 4, K182R = 5, V1264L = 6).
-  // It optionally scales the font and sets a floor on the plate width.
-  const fontSize = (lb.autoScaleByChars && lb.charCount > 0)
-    ? Math.max(14, Math.round(lb.baseFontSize * 4 / lb.charCount)) : lb.fontSize;
-  const font = lb.fontWeight + ' ' + fontSize + 'px ' + lb.fontFamily;
-  const probe = document.createElement('canvas').getContext('2d');
-  probe.font = font;
-  const spacingPx = parseFloat(lb.letterSpacing) || 0;
-  const tw = probe.measureText(lb.text).width + Math.max(0, lb.text.length - 1) * spacingPx;
-  const th = fontSize * 1.35;
-  const p = lb.padding, bw = lb.border.width;
-  const minW = (lb.minWidthFromChars && lb.charCount > 0)
-    ? lb.charCount * fontSize * 0.62 + 2 * p + 2 * bw : 0;
-  const w = Math.max(tw + 2 * p + 2 * bw, minW);
-  const h = th + 2 * p + 2 * bw;
+  const font = lb.fontWeight + ' ' + lb.fontSize + 'px ' + lb.fontFamily;
+  const { w, h } = plateMetrics(cfg);
   const cv = document.createElement('canvas');
   cv.width = Math.max(1, Math.ceil(w * s));
   cv.height = Math.max(1, Math.ceil(h * s));
@@ -505,6 +517,98 @@ function edgePoint(edge, t, L) {
     case 'top':
     case 'top-front':
     default: return new THREE.Vector3(x, hy, hz);
+  }
+}
+
+// ---- Screen-space layout solver ---------------------------------------
+// Edges 1/2 both point UP and edges 3/4 both point DOWN, so labels coming
+// from DIFFERENT edges still collide. We therefore group by direction, not by
+// edge index, and solve rows for the whole up-group / down-group together.
+//
+// Input per callout: inner.t (from charCount -> aa -> nt), label text and
+// charCount -> plate rectangle (w, h) at the FIXED 30px font.
+// Output: lane (row), offset (how far the outer point leaves the cuboid) and
+// xNudge (how far the line slants). All three are computed, not hand-tuned.
+//
+// Aesthetics rule: the line's tilt is bounded by an ANGLE, not by an absolute
+// pixel shift. A higher row has a longer line, so it may shift further while
+// still looking like the same gentle fan. The angle is relaxed only when the
+// viewport cannot fit the resulting number of rows.
+function solveOnce(items, rowHeight, gapX, maxTan, baseOffset) {
+  let maxLaneUsed = 0;
+  for (const dir of [1, -1]) {
+    const group = items.filter((it) => it.dir === dir).sort((a, b) => a.x - b.x);
+    if (!group.length) continue;
+    const rows = [];
+    for (const it of group) {
+      let placed = false;
+      for (let lane = 0; !placed; lane++) {
+        if (!rows[lane]) rows[lane] = [];
+        const occupied = rows[lane];
+        const laneOffset = baseOffset + lane * rowHeight;
+        const maxNudge = maxTan * laneOffset + gapX;
+        let cx = it.x;
+        for (let guard = 0; guard < 32; guard++) {
+          const iv = [cx - it.w / 2 - gapX, cx + it.w / 2 + gapX];
+          const hits = occupied.filter((o) => iv[0] < o[1] && iv[1] > o[0]);
+          if (!hits.length) break;
+          cx = Math.max(...hits.map((o) => o[1])) + it.w / 2 + gapX;
+        }
+        const nudge = cx - it.x;
+        // Reject if the plate would leave the viewport, or slant too steeply.
+        const inside = cx + it.w / 2 <= W / 2 - 8 && cx - it.w / 2 >= -W / 2 + 8;
+        if (nudge <= maxNudge && inside) {
+          occupied.push([cx - it.w / 2 - gapX, cx + it.w / 2 + gapX]);
+          it.lane = lane; it.nudge = nudge; it.cx = cx;
+          maxLaneUsed = Math.max(maxLaneUsed, lane);
+          placed = true;
+        }
+      }
+    }
+  }
+  return maxLaneUsed;
+}
+
+function solveCalloutLayout() {
+  const lb = CALLOUT_DEFAULTS.label;
+  const fs = lb.fontSize;
+  const gapX = 0.25 * fs;
+  const gapY = 0.30 * fs;
+  const baseOffset = CALLOUT_DEFAULTS.layout.baseOffset;
+
+  const items = calloutRegistry.map((inst) => {
+    const c = inst.config;
+    const m = plateMetrics(c);
+    return {
+      inst, c, w: m.w, h: m.h, x: (c.inner.t - 0.5) * W,
+      dir: c.outer.direction === 'down' ? -1 : 1,
+    };
+  });
+  const maxH = Math.max(...items.map((it) => it.h));
+  const rowHeight = maxH + gapY;
+
+  // Vertical budget: the outermost plate must stay inside the reserved margin.
+  const reserve = Math.max(TOP_RESERVE, BOTTOM_RESERVE);
+  const avail = Math.max(160, H / 2 - reserve - 20);
+  const maxLane = Math.max(1, Math.floor(
+    (avail - baseOffset - lb.gap - maxH / 2) / rowHeight
+  ));
+
+  // Relax the tilt angle only as much as the viewport actually requires.
+  let angleDeg = 30;
+  for (let attempt = 0; attempt < 7; attempt++) {
+    const used = solveOnce(items, rowHeight, gapX,
+                           Math.tan(angleDeg * Math.PI / 180), baseOffset);
+    if (used <= maxLane) break;
+    angleDeg += 7;
+  }
+
+  for (const it of items) {
+    it.c.layout.lane = it.lane;
+    it.c.layout.rowHeight = rowHeight;
+    it.c.outer.offset = it.c.layout.baseOffset + it.lane * rowHeight;
+    // Up rows drift right, down rows drift left: the two fans stay apart.
+    it.inst.xNudge = it.dir * it.nudge;
   }
 }
 
@@ -551,17 +655,9 @@ class GenomeCallout {
     c.label.text = m.label;
     c.label.charCount = m.charCount;
     c.id = m.label.replace(/\s+/g, '_');
-    if (c.layout.stagger) {
-      if (c.layout.lane < 0) {
-        c.layout.lane = calloutRegistry.filter(
-          (x) => x.config.mutation.edgeIndex === idx
-        ).length;
-      }
-      const sign = c.outer.direction === 'down' ? -1 : 1;
-      c.outer.offset = c.layout.baseOffset + c.layout.lane * c.layout.laneStep;
-      // A small horizontal nudge separates plates sharing one vertical lane.
-      this.xNudge = sign * c.layout.lane * c.layout.laneXStep;
-    }
+    // lane / offset / xNudge are intentionally NOT set here. They are solved
+    // once for the whole group by solveCalloutLayout(), because labels from
+    // different edges share the same screen space.
   }
 
   update(L) {
@@ -578,13 +674,18 @@ class GenomeCallout {
     let dir = c.outer.direction === 'down' ? -1 : 1;
     if (inner.y < 0 && dir > 0) dir = -1;
     if (inner.y > 0 && dir < 0) dir = 1;
-    const outer = inner.clone().add(new THREE.Vector3(0, dir * Math.abs(c.outer.offset), 0));
+    // The line slants by the solved xNudge. LENGTH_SCALE converts the screen
+    // pixel shift back into the tilted genomeGroup's local x coordinate.
+    const outer = inner.clone().add(new THREE.Vector3(
+      (this.xNudge || 0) * LENGTH_SCALE, dir * Math.abs(c.outer.offset), 0
+    ));
     this.root.add(makeLine(inner, outer, c.line));
     const pi = makePoint(c.inner); pi.position.copy(inner); this.root.add(pi);
     const po = makePoint(c.outer); po.position.copy(outer); this.root.add(po);
     const plate = makeLabelPlate(c);
     const plateShift = c.label.gap + plate.userData.h / 2;
-    this.labelHolder.position.copy(outer).add(new THREE.Vector3(this.xNudge || 0, dir * plateShift, 0));
+    // Plate inherits the outer point's x; adding xNudge again would double it.
+    this.labelHolder.position.copy(outer).add(new THREE.Vector3(0, dir * plateShift, 0));
     // Billboard is refreshed every frame in animate() so the 3D plate keeps
     // facing the camera even after OrbitControls rotates it.
     this.labelHolder.quaternion.copy(genomeGroup.quaternion).invert();
@@ -623,16 +724,16 @@ const calloutConfig = {
   },
   line: { color: '#9fb3c8', width: 3, dash: [10, 6], opacity: 0.95 },
   label: { text: 'S:A475V  C22986T', fontSize: 30, fontWeight: 700, color: '#f2f7ff' },
-  layout: { stagger: false },
 };
 
 const demoCallout = new GenomeCallout(calloutConfig);
 
 // ---- Supplied mutation material ---------------------------------------
 // Three fields per entry only. charCount is the length of the mutation body
-// without the "S:" prefix (T22N = 4, K182R = 5, V1264L = 6); edgeIndex picks
-// one of the four long cuboid edges. aa, nt, t, edge, direction, lane, color
-// and plate width are all inferred by GenomeCallout.resolveMutation().
+// without the "S:" prefix (T22N = 4, K182R = 5, V1264L = 6); it infers the
+// plate width, which the layout solver turns into line offset and slant.
+// edgeIndex picks one of the four long cuboid edges. aa, nt, t, edge,
+// direction and color are inferred by GenomeCallout.resolveMutation().
 const MUTATION_MATERIAL = [
   { label: 'S:T22N', charCount: 4, edgeIndex: 1 },
   { label: 'S:S31P', charCount: 4, edgeIndex: 2 },
@@ -654,16 +755,15 @@ const MUTATION_MATERIAL = [
   { label: 'S:V1264L', charCount: 6, edgeIndex: 3 },
 ];
 
-const mutationCallouts = MUTATION_MATERIAL.map((m) => new GenomeCallout({
-  mutation: m,
-  label: { autoScaleByChars: true, minWidthFromChars: true },
-}));
+const mutationCallouts = MUTATION_MATERIAL.map((m) => new GenomeCallout({ mutation: m }));
 
 function rebuild() {
   const f = fold(W);
   genomeGroup.position.set(W / 2, H / 2, 0);
   const L = buildBar(f);
   buildMarginPlates(f);
+  // Solve plate rectangles for the current viewport BEFORE repositioning them.
+  solveCalloutLayout();
   for (const c of calloutRegistry) c.update(L);
 }
 
