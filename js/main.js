@@ -225,7 +225,7 @@ function buildBar(f) {
       map: marbleTexture, bumpMap: marbleTexture, bumpScale: 1.4,
       color: 0xffffff, roughness: 0.38, metalness: 0.04,
     })
-  ));
+ ));
 
   for (const [name, start, end, color] of SEGMENTS) {
     const segNt = end - start + 1;
@@ -464,7 +464,7 @@ function makeLabelPlate(cfg) {
   const s = Math.min(window.devicePixelRatio || 1, 2);
   const font = lb.fontWeight + ' ' + lb.fontSize + 'px ' + lb.fontFamily;
   const { w, h } = plateMetrics(cfg);
-  const bw = lb.border.width;   // was missing: a bare ReferenceError here
+  const bw = lb.border.width;
   const cv = document.createElement('canvas');
   cv.width = Math.max(1, Math.ceil(w * s));
   cv.height = Math.max(1, Math.ceil(h * s));
@@ -506,9 +506,6 @@ function edgePoint(edge, t, L) {
 // no module-level W/H. The verification harness runs THIS EXACT SOURCE, so
 // the shipped geometry is the geometry that was proven collision-free.
 
-// Plate size is pure arithmetic at a FIXED font size. charCount (the mutation
-// body length, e.g. T22N = 4) infers the displayed character count because
-// the plate shows "S:" + body. That width is what drives the line offset.
 function plateMetrics(c) {
   const lb = c.label;
   const fs = lb.fontSize;
@@ -526,7 +523,6 @@ function rectsOverlap(a, b, padX, padY) {
       && a.y0 - padY < b.y1 && a.y1 + padY > b.y0;
 }
 
-// Liang-Barsky style slab test: does segment P0->P1 cross rectangle r?
 function segmentHitsRect(p0, p1, r, pad) {
   const x0 = r.x0 - pad, x1 = r.x1 + pad, y0 = r.y0 - pad, y1 = r.y1 + pad;
   let t0 = 0, t1 = 1;
@@ -549,14 +545,14 @@ function segmentsCross(a, b, c, d) {
       && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0));
 }
 
-// Analytic projection for the INITIAL camera pose (orbit target at origin,
-// zoom = 1). genomeGroup's world origin is (0,0,0); its rotation is
-// Euler(tiltX, tiltY, 0, 'XYZ') -> R = Rx(tiltX) * Ry(tiltY).
-// Plates are billboarded, so their screen rectangle is axis-aligned, but the
-// anchor / line / outer point live in the TILTED 3D space. That tilt must be
-// computed, otherwise top-front and top-back (z = +/-22.5) are misplaced by
-// pz*sin(tiltY) and labels from different edges can still collide.
 function computeLabelLayout(items, vp) {
+  if (items.length === 0) {
+    return {
+      slots: new Map(), angleDeg: vp.startAngleDeg, maxLane: 0,
+      maxLaneUsed: 0, rowScreen: 0, rowLocal: 0,
+      totalHard: 0, totalSoft: 0, attempts: [], viewport: { W: vp.W, H: vp.H },
+    };
+  }
   const cosY = Math.cos(vp.tiltY), sinY = Math.sin(vp.tiltY);
   const cosX = Math.cos(vp.tiltX), sinX = Math.sin(vp.tiltX);
   const project = (px, py, pz) => {
@@ -569,29 +565,20 @@ function computeLabelLayout(items, vp) {
   const hy = vp.barHeight / 2, hz = vp.barDepth / 2;
   const maxH = Math.max(...items.map((it) => it.h));
   const rowScreen = maxH + vp.gapY;
-  const rowLocal = rowScreen / cosX;   // local y projects with cosX
+  const rowLocal = rowScreen / cosX;
   const avail = Math.max(120, vp.H / 2 - vp.reserve - 20);
   const maxLane = Math.max(1, Math.floor(
     (avail - vp.baseOffset - vp.labelGap - maxH / 2) / rowScreen
   ));
-  const hardLimit = Math.max(9, maxLane + 8);  // generous but finite: no infinite loop
+  const hardLimit = Math.max(9, maxLane + 8);
 
   const prepared = items.map((it) => {
     const px = -L / 2 + it.t * L;
     const py = (it.edgeIndex <= 2 ? 1 : -1) * hy;
     const pz = (it.edgeIndex === 1 || it.edgeIndex === 3 ? 1 : -1) * hz;
     return { ...it, anchor: project(px, py, pz), px, py, pz };
-    // Left-to-right within each direction group makes the greedy placement
-    // follow the genome order instead of the arbitrary material order.
   }).sort((a, b) => (a.dir - b.dir) || (a.anchor.x - b.anchor.x));
 
-  // HARD: the plate stays in view, no plate/plate overlap, and a line never
-  // crosses its OWN plate -- these are what "information must not occlude"
-  // actually means. SOFT: a long up-row line may pass behind a lower-row
-  // plate, and two leader lines may cross; both are penalised in the score
-  // so the solver avoids them whenever a clean placement exists. Treating
-  // these as hard made high rows geometrically impossible (their lines must
-  // travel past every lower plate), which forced overlapping labels.
   function attempt(angleDeg) {
     const maxTan = Math.tan(angleDeg * Math.PI / 180);
     const placed = [];
@@ -607,9 +594,6 @@ function computeLabelLayout(items, vp) {
         for (let k = 0; k * vp.step <= maxShift; k++) {
           candidates.push(k === 0 ? 0 : k * vp.step, k === 0 ? 0 : -k * vp.step);
         }
-        // A small computed vertical nudge within a row lets two plates with
-        // nearly equal x sit side by side without a full extra row. The line
-        // end moves WITH the plate, so the leader still lands on its label.
         for (const yShift of [0, 12, -12, 24, -24]) {
           const offFinal = offsetLocal + yShift;
           if (offFinal < vp.baseOffset * 0.55) continue;
@@ -642,8 +626,6 @@ function computeLabelLayout(items, vp) {
             }
           }
         }
-        // lane dominates the score (10000 per row): once a clean row exists,
-        // higher rows cannot beat it, so stop scanning them.
         if (best && best.hard === 0 && best.soft === 0) break;
       }
       totalHard += best.hard;
@@ -655,8 +637,6 @@ function computeLabelLayout(items, vp) {
     return { slots, totalHard, totalSoft, maxLaneUsed };
   }
 
-  // Relax the tilt only as far as the viewport actually requires; keep the
-  // BEST attempt rather than blindly using the last one.
   let champion = null, angle = vp.startAngleDeg;
   const attempts = [];
   for (let k = 0; k < vp.maxAttempts; k++) {
@@ -679,10 +659,6 @@ function computeLabelLayout(items, vp) {
 
 // ---- LAYOUT_CORE_END ---------------------------------------------------
 
-// ---- Screen-space layout solver (impure adapter) -----------------------
-// Edges 1/2 both point UP and edges 3/4 both point DOWN, so labels coming
-// from DIFFERENT edges still collide. The core solver checks every placed
-// plate / line across BOTH direction groups, not just within one edge.
 const EDGE_INDEX_BY_NAME = {
   'top-front': 1, 'top-back': 2, 'bottom-front': 3, 'bottom-back': 4,
   'top': 1, 'bottom': 3,
@@ -690,7 +666,7 @@ const EDGE_INDEX_BY_NAME = {
 
 function solveCalloutLayout() {
   const lb = CALLOUT_DEFAULTS.label;
-  const items = calloutRegistry.map((inst) => {
+  const items = calloutRegistry.filter((inst) => inst.config.visible).map((inst) => {
     const c = inst.config;
     const m = plateMetrics(c);
     const edgeIndex = c.mutation.edgeIndex
@@ -712,9 +688,6 @@ function solveCalloutLayout() {
   const solved = computeLabelLayout(items, vp);
   const feasible = solved.totalHard === 0;
   if (!feasible) {
-    // Honest degradation: on a viewport too narrow for 19 fixed-30px plates,
-    // the solver still returns the minimum-conflict arrangement instead of
-    // pretending the labels are clear. Desktop widths are always feasible.
     console.warn('[GenomeCallout] viewport too narrow for ' + items.length
       + ' fixed-size labels; overlapping = ' + solved.totalHard
       + '. Use a wider window / landscape orientation.');
@@ -725,12 +698,9 @@ function solveCalloutLayout() {
     inst.config.layout.lane = slot.lane;
     inst.config.layout.rowHeight = solved.rowLocal;
     inst.config.outer.offset = slot.offsetLocal;
-    // xNudge is a SCREEN-space shift; update() converts it back to the
-    // tilted genomeGroup's local x by multiplying LENGTH_SCALE.
     inst.xNudge = slot.nudge;
     inst.layoutSlot = slot;
   }
-  // Read-only geometry table for inspection / verification.
   window.__calloutLayout = {
     angleDeg: solved.angleDeg, maxLane: solved.maxLane,
     maxLaneUsed: solved.maxLaneUsed, rowScreen: solved.rowScreen,
@@ -762,17 +732,12 @@ class GenomeCallout {
     this.update();
   }
 
-  // Derive every missing field from the three supplied values:
-  //   label     -> amino-acid position (digits) and its digit count
-  //   charCount -> digit-count check (charCount - 2), font scale, plate width
-  //   edgeIndex -> cuboid edge name, outer direction, color, stagger lane
   resolveMutation() {
     const c = this.config;
     const m = c.mutation;
     if (!m.label) return;
     const match = /(\d+)/.exec(m.label);
     m.aa = match ? parseInt(match[1], 10) : 0;
-    // charCount = two amino-acid letters + digit count of the position.
     if (m.charCount && String(m.aa).length !== m.charCount - 2) {
       console.warn('[GenomeCallout] charCount mismatch for ' + m.label);
     }
@@ -780,22 +745,17 @@ class GenomeCallout {
     m.edgeIndex = idx;
     c.inner.edgeIndex = idx;
     c.inner.edge = EDGE_BY_INDEX[idx] || 'top-front';
-    // Fold the amino-acid position into a nucleotide coordinate on S CDS.
     m.nt = S_CDS_START + (m.aa - 1) * CODON + (m.codonCenter ? Math.floor(CODON / 2) : 0);
     if (m.nt > S_CDS_END) console.warn('[GenomeCallout] position outside S CDS: ' + m.label);
-    if (!m.t) m.t = (m.nt - 0.5) / GENOME_LENGTH;
+    m.t = (m.nt - 0.5) / GENOME_LENGTH;
     c.inner.t = m.t;
     const palette = PALETTE_BY_EDGE[idx] || PALETTE_BY_EDGE[1];
     c.inner.fill = palette.inner;
     c.outer.fill = palette.outer;
-    // Top edges point up, bottom edges point down.
     if (c.outer.autoDirection) c.outer.direction = (idx >= 3) ? 'down' : 'up';
     c.label.text = m.label;
     c.label.charCount = m.charCount;
     c.id = m.label.replace(/\s+/g, '_');
-    // lane / offset / xNudge are intentionally NOT set here. They are solved
-    // once for the whole group by solveCalloutLayout(), because labels from
-    // different edges share the same screen space.
   }
 
   update(L) {
@@ -812,34 +772,28 @@ class GenomeCallout {
     let dir = c.outer.direction === 'down' ? -1 : 1;
     if (inner.y < 0 && dir > 0) dir = -1;
     if (inner.y > 0 && dir < 0) dir = 1;
-    // The line slants by the solved xNudge. LENGTH_SCALE converts the screen
-    // pixel shift back into the tilted genomeGroup's local x coordinate.
     const outer = inner.clone().add(new THREE.Vector3(
       (this.xNudge || 0) * LENGTH_SCALE, dir * Math.abs(c.outer.offset), 0
-    ));
+    )));
     this.root.add(makeLine(inner, outer, c.line));
     const pi = makePoint(c.inner); pi.position.copy(inner); this.root.add(pi);
     const po = makePoint(c.outer); po.position.copy(outer); this.root.add(po);
     const plate = makeLabelPlate(c);
     const plateShift = c.label.gap + plate.userData.h / 2;
-    // Plate inherits the outer point's x; adding xNudge again would double it.
     this.labelHolder.position.copy(outer).add(new THREE.Vector3(0, dir * plateShift, 0));
-    // Billboard is refreshed every frame in animate() so the 3D plate keeps
-    // facing the camera even after OrbitControls rotates it.
     this.labelHolder.quaternion.copy(genomeGroup.quaternion).invert();
     this.labelHolder.add(plate);
   }
 
   setConfig(patch) {
     this.config = mergeDefaults(this.config, patch);
-    // One label changed => every other label may need a new row / slant.
+    this.resolveMutation();
     relayout();
     return this;
   }
   show() { return this.setConfig({ visible: true }); }
   hide() { return this.setConfig({ visible: false }); }
   destroy() {
-    // Remove and dispose all child resources to avoid GPU leaks on repeated creation.
     disposeGroupChildren(this.root);
     genomeGroup.remove(this.root);
     const i = calloutRegistry.indexOf(this);
@@ -853,7 +807,6 @@ const calloutConfig = {
   id: 'a475v-demo',
   inner: {
     edge: 'top-front',
-    // Place the marker at the center of the 1-based nucleotide coordinate.
     t: (22986 - 0.5) / GENOME_LENGTH,
     radius: 7, shape: 'sphere', fill: '#e0554e',
     outline: { color: '#ffffff', width: 2.5 },
@@ -868,12 +821,6 @@ const calloutConfig = {
 
 const demoCallout = new GenomeCallout(calloutConfig);
 
-// ---- Supplied mutation material ---------------------------------------
-// Three fields per entry only. charCount is the length of the mutation body
-// without the "S:" prefix (T22N = 4, K182R = 5, V1264L = 6); it infers the
-// plate width, which the layout solver turns into line offset and slant.
-// edgeIndex picks one of the four long cuboid edges. aa, nt, t, edge,
-// direction and color are inferred by GenomeCallout.resolveMutation().
 const MUTATION_MATERIAL = [
   { label: 'S:T22N', charCount: 4, edgeIndex: 1 },
   { label: 'S:S31P', charCount: 4, edgeIndex: 2 },
@@ -902,11 +849,9 @@ function rebuild() {
   genomeGroup.position.set(W / 2, H / 2, 0);
   buildBar(f);
   buildMarginPlates(f);
-  // Solve plate rectangles for the current viewport BEFORE repositioning them.
   relayout();
 }
 
-// Keep the label plates facing a MOVING camera while staying real 3D boxes.
 const invGenomeQ = new THREE.Quaternion();
 const labelQ = new THREE.Quaternion();
 function faceLabelsToCamera() {
