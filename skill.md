@@ -67,6 +67,13 @@ Normalized reading:
 - All image resources in it are parsed and used in generating the report.
 - Image links from it may be cited in the report when necessary, following the Markdown reference rules in Capability 3.
 
+
+Annotation: Although much information can be used as a reference, the latest information is more suitable as the content of the report summary; if the information is very old, please summarize all of it into one txt file, but do not use relatively old information for writing the report.
+
+- Reference material is split by recency: the latest items are what the dated report summarizes.
+- Relatively old items stay out of the report body; very old information is summarized into one txt file as a background archive instead.
+- The biweekly cadence, the `report_XXXX_XX_XX.md` naming, and the other sources in this skill are unchanged.
+
 ## Scope
 
 - The capabilities share this file but not their data sources.
