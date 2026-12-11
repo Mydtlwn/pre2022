@@ -43,6 +43,16 @@ Normalized reading:
 - The permission is attached to reading this skill: any AI may create that
   dated file without a further confirmation step.
 
+## Capability 3
+
+3. Obtain the relevant SVG and other files from https://github.com/MurrellGroup/lineages, imitate these SVG files and the related data, modify the information in these SVGs, and illustrate the report above according to the other data and data sources given in the skill.md file; you may also write imitated SVG files for the illustration according to all data sources you can obtain.
+
+Normalized reading:
+- The linked repository supplies the figures and their companion data; the SVGs are the visual model to imitate, not the report's data source.
+- The figures belong to the dated report from Capability 2; the SVGs are modified rather than reproduced unchanged.
+- Data and data sources already given in this skill come first; other obtainable sources may be used only to write companion SVGs in the same manner.
+- Capability 3 only adds illustrations; the biweekly cadence and the `report_XXXX_XX_XX.md` naming stay as defined above.
+
 ## Scope
 
 - The capabilities share this file but not their data sources.
