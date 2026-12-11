@@ -80,6 +80,17 @@ For example, content updated one week to two weeks ago is more valuable as a ref
 - The one-to-two-week window is an example of the latest material above, and is the preferred band for what the report cites.
 - It does not change the biweekly cadence or move relatively old archived material back into the report.
 
+
+## Capability 5
+
+5. Refer to the URL https://github.com/jbloomlab/ for all high-quality repositories under it, and rely on these repositories to study the various properties of amino acids, including ACE2 binding, immune escape, conformation, acidity and basicity, charge, hydrophilicity and other attributes; write the report based on these studies, and use this information with Python and other languages to train models and predict subsequent content; store the above content separately in TOML, YAML, JSON, XML and other format files to serve as training sets. Also predict the subsequent evolutionary routes of the later variant strains in 2026.
+
+Normalized reading:
+- The account URL is the source of the repositories, and the high-quality ones are what the study relies on; the listed amino-acid attributes are the subjects of study.
+- The studies feed both the dated report and the model training / prediction, following the report cadence and naming already in this skill.
+- The TOML, YAML, JSON and XML files are the training-set outputs; Python and other languages are the means of training.
+- Predictions of the 2026 evolutionary routes are projections rather than designations, and do not change any existing source or rule above.
+
 ## Scope
 
 - The capabilities share this file but not their data sources.
