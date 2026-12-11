@@ -74,6 +74,12 @@ Annotation: Although much information can be used as a reference, the latest inf
 - Relatively old items stay out of the report body; very old information is summarized into one txt file as a background archive instead.
 - The biweekly cadence, the `report_XXXX_XX_XX.md` naming, and the other sources in this skill are unchanged.
 
+
+For example, content updated one week to two weeks ago is more valuable as a reference and more important to write into the report.
+
+- The one-to-two-week window is an example of the latest material above, and is the preferred band for what the report cites.
+- It does not change the biweekly cadence or move relatively old archived material back into the report.
+
 ## Scope
 
 - The capabilities share this file but not their data sources.
