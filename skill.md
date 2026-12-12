@@ -112,8 +112,8 @@ Supplement: If a core branch is important enough, one or more sections may also 
 
 Normalized reading:
 - The two repositories of the pango crawl are `https://github.com/cov-lineages/pango-designation` and `https://github.com/sars-cov-2-variants/lineage-proposals`; the two URLs are the information sources for lookup and reference.
-- `pango_designation/alias_key.json` is the alias file, and `lineage_notes.txt` and `lineages.csv` are the lineage txt and csv files; all three belong to `cov-lineages/pango-designation`.
-- `recombinants.tsv`, `add_recomb.txt`, the `add_by_*` scripts and `README.md` are the few important files of `sars-cov-2-variants/lineage-proposals`, read in context for recombinants and special sequences.
+- `pango_designation/alias_key.json` is the alias file, and `lineage_notes.txt` and `lineages.csv` are the lineage txt and csv files; all three belong to `https://github.com/cov-lineages/pango-designation`.
+- `recombinants.tsv`, `add_recomb.txt`, the `add_by_*` scripts and `README.md` are the few important files of `https://github.com/sars-cov-2-variants/lineage-proposals`, read in context for recombinants and special sequences.
 - `lineage_notes.txt` and `lineages.csv` are the main lookup sources; `pango_designation/alias_key.json` resolves the relationships in `lineage_notes.txt`.
 - The issues of the two repositories are read in chronological order; the per-quarter statistics file, its ECharts rendering and the screenshots are intermediate outputs, and only the latest three months go into the dated report.
 - Nothing here changes the report cadence, the `report_XXXX_XX_XX.md` naming, or the other sources in this skill.
