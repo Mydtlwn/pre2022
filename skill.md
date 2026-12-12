@@ -101,6 +101,10 @@ Normalized reading:
 - The important core branches are mentioned in the report and are the core of the summary; the scope of "apart from" is not expanded here.
 - Mid-December each year is when the annual summary and the summary of strains likely to be prevalent in the next year are made.
 - The extra annual, first-half and second-half reports sit alongside the biweekly dated report; no existing source or rule above is changed.
+- A sufficiently important core branch may have one or more sections of its own without an elevated branch.
+- The condition is a growth rate comparable to the elevated branches'; the division basis and the report cadence above are unchanged.
+
+Supplement: If a core branch is important enough, one or more sections may also be set aside to summarize it even when there is no elevated branch, provided that its growth rate is comparable to that of the elevated branches.
 
 ## Scope
 
