@@ -94,12 +94,12 @@ Normalized reading:
 
 ## Capability 6
 
-6. Obtain branch information from the URL https://github.com/nextstrain/ncov, and take this main-branch elevation as the primary basis for the division of the report; apart from the important core branches, mention them in the report and make the summary with them as the core. In addition, in the middle of December each year, make an annual summary and summarize the strains that may be prevalent in the next year. That is, an extra annual report and a first-half report and a second-half report.
+6. Obtain branch information from the URL https://github.com/nextstrain/ncov, and take this main-branch elevation as the primary basis for the division of the report; apart from the important core branches, mention them in the report and make the summary with them as the core. In addition, in mid-December each year, make an annual summary and summarize the strains that may be prevalent in the next year. That is, an extra annual report and a first-half report and a second-half report.
 
 Normalized reading:
 - The URL is the source of the branch information, and the main-branch elevation is what primarily divides the report, following the report cadence and naming already in this skill.
 - The important core branches are mentioned in the report and are the core of the summary; the scope of "apart from" is not expanded here.
-- The middle of December each year is when the annual summary and the summary of strains likely to be prevalent in the next year are made.
+- Mid-December each year is when the annual summary and the summary of strains likely to be prevalent in the next year are made.
 - The extra annual, first-half and second-half reports sit alongside the biweekly dated report; no existing source or rule above is changed.
 
 ## Scope
