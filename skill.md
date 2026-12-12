@@ -106,6 +106,18 @@ Normalized reading:
 
 Supplement: If a core branch is important enough, one or more sections may also be set aside to summarize it even when there is no elevated branch, provided that its growth rate is comparable to that of the elevated branches.
 
+## Capability 7
+
+7. Information on URLs X and Y may be used for lookup and reference, especially for the report; in particular X/U and X/V may serve as the main information for lookup, and X/Z is also extremely important, since the relations on X/U can be distinguished from X/Z, and the mutation information of the strains and the relationships between strains can be confirmed from it. Content on Y/W may serve as some reference for distinguishing recombinants and special sequences. In addition, you may use the titles, comments and statistics in the issues of X and Y to predict information; you may crawl in chronological order, and make a statistics file of the appearance information of each mutation within each three months of each year, reference ECharts for reasonable rendering, take screenshots of the rendered results with a screenshot tool, select the information within the latest three months, and introduce it into the report.
+
+Normalized reading:
+- X and Y are the two repositories of the pango crawl: X is `cov-lineages/pango-designation` and Y is `sars-cov-2-variants/lineage-proposals`.
+- Z, U and V are three files of X: Z is the alias file `pango_designation/alias_key.json`, and U and V are the lineage txt and csv files `lineage_notes.txt` and `lineages.csv`.
+- W is the few important files of Y, read in context as `recombinants.tsv`, `add_recomb.txt`, the `add_by_*` scripts and `README.md`.
+- X/U and X/V are the main lookup sources; X/Z resolves the relationships on X/U, and Y/W helps tell recombinants and special sequences apart.
+- The issues of X and Y are read in chronological order; the per-quarter statistics file, its ECharts rendering and the screenshots are intermediate outputs, and only the latest three months go into the dated report.
+- Nothing here changes the report cadence, the `report_XXXX_XX_XX.md` naming, or the other sources in this skill.
+
 ## Scope
 
 - The capabilities share this file but not their data sources.
