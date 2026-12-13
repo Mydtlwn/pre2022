@@ -129,6 +129,11 @@ Also, the Python language may be used as an alternative implementation choice ke
 - Python with plotting and screenshot tools and the related code is an alternative implementation choice kept in reserve for that rendering and screenshot step, alongside the html, js and css files above.
 - The latest-three-month selection, the dated report, the cadence and the naming above are unchanged.
 
+Although the above URLs need to be referenced, the report also needs higher readability, and readability is taken as the priority, with more information presented in the form of images or charts.
+
+- Referencing the above URLs remains required, but readability of the dated report is the priority in how that information is presented.
+- More information is presented as images or charts; the report cadence, the naming and the other capabilities above are unchanged.
+
 ## Scope
 
 - The capabilities share this file but not their data sources.
