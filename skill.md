@@ -124,9 +124,9 @@ Supplement: At the ECharts rendering, propose creating new html, js and css file
 - The new html, js and css files belong to the ECharts rendering step, with ECharts imported into them; the rendering remains an intermediate output before the screenshots.
 - The screenshot-tool reminder is explicit; only the information within the latest three months from the rendered result goes into the dated report, and the cadence and naming above are unchanged.
 
-Also, the Python language may be used, importing plotting tools and screenshot tools and the related code to accomplish this.
+Also, the Python language may be used as an alternative implementation choice kept in reserve, importing plotting tools and screenshot tools and the related code to accomplish this.
 
-- Python with plotting and screenshot tools and the related code is another way to complete that rendering and screenshot step, alongside the html, js and css files above.
+- Python with plotting and screenshot tools and the related code is an alternative implementation choice kept in reserve for that rendering and screenshot step, alongside the html, js and css files above.
 - The latest-three-month selection, the dated report, the cadence and the naming above are unchanged.
 
 ## Scope
