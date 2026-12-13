@@ -136,8 +136,6 @@ When the sequences arrive as a fasta, `https://github.com/sars-cov-2-variants/li
 
 When they arrive as a file list, `https://github.com/sars-cov-2-variants/lineage-proposals/blob/main/add_by_filelist.py` reads a list of ids or names and writes the same rows. Use it with a file name and an issue name for this third input form.
 
-Finally, `https://github.com/sars-cov-2-variants/lineage-proposals/blob/main/README.md` states the discussion rules of the repository: what the recombinant table holds, the duplicate check, and what to attach when proposing. Read it to set the conventions under which the files above are used.
-
 Supplement: At the ECharts rendering, propose creating new html, js and css files, and import ECharts there; also remind the AI to use a screenshot tool to take screenshots.
 
 - The new html, js and css files belong to the ECharts rendering step, with ECharts imported into them; the rendering remains an intermediate output before the screenshots.
