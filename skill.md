@@ -118,6 +118,11 @@ Normalized reading:
 - The issues of the two repositories are read in chronological order; the per-quarter statistics file, its ECharts rendering and the screenshots are intermediate outputs, and only the latest three months go into the dated report.
 - Nothing here changes the report cadence, the `report_XXXX_XX_XX.md` naming, or the other sources in this skill.
 
+
+Supplement: At the ECharts rendering, propose creating new html, js and css files, and import ECharts there; also remind the AI to use a screenshot tool to take screenshots.
+
+- The new html, js and css files belong to the ECharts rendering step, with ECharts imported into them; the rendering remains an intermediate output before the screenshots.
+- The screenshot-tool reminder is explicit; only the information within the latest three months from the rendered result goes into the dated report, and the cadence and naming above are unchanged.
 ## Scope
 
 - The capabilities share this file but not their data sources.
