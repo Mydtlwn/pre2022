@@ -145,12 +145,18 @@ Normalized reading:
 - Nothing here changes the report cadence, the `report_XXXX_XX_XX.md` naming, or the other capabilities above.
 
 File roles:
-- The dated sequence files (roughly `YYYY-M-D-N.json`) in the above repository are UShER/Auspice subtree datasets carrying the tree, entropy, Pango lineage, Nextstrain clade and amino-acid mutation labels; they are the latest batches whose branch growth is read first.
-- `https://github.com/xz-keg/Lineage-Detector/blob/main/reference_seq.txt` is the numbered Wuhan reference genome; it anchors nucleotide coordinates and is used with the translation table to read codons and call mutations.
-- `https://github.com/xz-keg/Lineage-Detector/blob/main/nextclade_sars-cov-2.json` is a Nextclade/Auspice dataset with genome annotations (CDS start and end) and the phylogeny and clade background; it supports annotation and clade interpretation.
-- `https://github.com/xz-keg/Lineage-Detector/blob/main/des.json` is a later-updated dataset of the same kind, supplying newer genome-annotation and lineage background.
-- `https://github.com/xz-keg/Lineage-Detector/blob/main/analyse_lineages.py` reads the reference and the translation table, splits codons, and screens important branches by country weights and thresholds, producing highlighted output.
-- `https://github.com/xz-keg/Lineage-Detector/blob/main/recomb_detector.py` reads parent-child designation relations from the lineage notes, parses nucleotide mutations, and scores breakpoints to detect recombinants.
+
+Begin with the dated sequence files in the above repository, following the year-month-day-batch naming format (roughly `YYYY-M-D-N.json`). These are UShER/Auspice subtree datasets carrying the tree, entropy, Pango lineage, Nextclade clade and amino-acid mutation labels; read their branch growth first to decide which batches are assigned earlier.
+
+With those subtree labels in hand, `https://github.com/xz-keg/Lineage-Detector/blob/main/reference_seq.txt` is the numbered Wuhan reference genome. It anchors nucleotide coordinates, and is used with the translation table to read codons and call mutations on the branches above.
+
+For annotation beyond raw coordinates, `https://github.com/xz-keg/Lineage-Detector/blob/main/nextclade_sars-cov-2.json` is a Nextclade/Auspice dataset with CDS start and end positions, the phylogeny and the clade background. Use its genome annotations to place mutations in genes and to interpret clade labels consistently with the report.
+
+A later snapshot of the same kind is `https://github.com/xz-keg/Lineage-Detector/blob/main/des.json`, updated more recently than the previous dataset. Use it to refresh genome-annotation and lineage background when the older one has fallen behind, keeping the same interpretation pipeline.
+
+On top of these data files, `https://github.com/xz-keg/Lineage-Detector/blob/main/analyse_lineages.py` reads the reference and the translation table, splits codons, and screens important branches by country weights and thresholds. It is used to produce highlighted branch output, which feeds the growth ordering above.
+
+Finally, `https://github.com/xz-keg/Lineage-Detector/blob/main/recomb_detector.py` reads parent-child designation relations from the lineage notes, parses nucleotide mutations, and scores breakpoints to detect recombinants. Apply it where a branch looks recombinant, so those cases are set apart before the classification into files.
 
 ## Scope
 
