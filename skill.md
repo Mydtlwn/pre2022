@@ -136,13 +136,21 @@ Although the above URLs need to be referenced, the report also needs higher read
 
 ## Capability 8
 
-8. Refer to the latest few batches of sequences in `https://github.com/xz-keg/Lineage-Detector`, and according to the URLs and files of Capability 7, classify them into different files respectively; if such a file does not exist, please create it. According to certain growth rates in the sequence files, those with higher growth rates are assigned first, and those with lower growth rates are assigned relatively later in time. Use some sequence files and files of genome-related information, such as: the dated sequence files in the above repository, which follow a year-month-day-batch naming format (roughly `YYYY-M-D-N.json`), `https://github.com/xz-keg/Lineage-Detector/blob/main/reference_seq.txt`, `https://github.com/xz-keg/Lineage-Detector/blob/main/nextclade_sars-cov-2.json`, as important references to provide an important basis for the content of the report. There are also other important files such as: `https://github.com/xz-keg/Lineage-Detector/blob/main/des.json`, `https://github.com/xz-keg/Lineage-Detector/blob/main/analyse_lineages.py`, `https://github.com/xz-keg/Lineage-Detector/blob/main/recomb_detector.py`, which can be used for more important purposes.
+8. Refer to the latest few batches of sequences in `https://github.com/xz-keg/Lineage-Detector`, and according to the URLs and files of Capability 7, classify them into different files respectively; if such a file does not exist, please create it. According to certain growth rates in the sequence files, those with higher growth rates are assigned first, and those with lower growth rates are assigned relatively later in time. Use some sequence files and files of genome-related information, such as the dated sequence files in the above repository, which follow a year-month-day-batch naming format (roughly `YYYY-M-D-N.json`), together with the reference and annotation files described below, as important references to provide an important basis for the content of the report. There are also other important files such as the analysis and recombination scripts described below, which can be used for more important purposes.
 
 Normalized reading:
 - `https://github.com/xz-keg/Lineage-Detector` is the Xu Zou repository used here; its latest few batches of sequences are the dated sequence files in it.
 - Classification follows the URLs and files of Capability 7, creating missing files; higher growth rates are assigned first and lower ones relatively later in time.
 - The sequence files and genome-related information files are important references for the dated report, while the other important files may serve more important purposes.
 - Nothing here changes the report cadence, the `report_XXXX_XX_XX.md` naming, or the other capabilities above.
+
+File roles:
+- The dated sequence files (roughly `YYYY-M-D-N.json`) in the above repository are UShER/Auspice subtree datasets carrying the tree, entropy, Pango lineage, Nextstrain clade and amino-acid mutation labels; they are the latest batches whose branch growth is read first.
+- `https://github.com/xz-keg/Lineage-Detector/blob/main/reference_seq.txt` is the numbered Wuhan reference genome; it anchors nucleotide coordinates and is used with the translation table to read codons and call mutations.
+- `https://github.com/xz-keg/Lineage-Detector/blob/main/nextclade_sars-cov-2.json` is a Nextclade/Auspice dataset with genome annotations (CDS start and end) and the phylogeny and clade background; it supports annotation and clade interpretation.
+- `https://github.com/xz-keg/Lineage-Detector/blob/main/des.json` is a later-updated dataset of the same kind, supplying newer genome-annotation and lineage background.
+- `https://github.com/xz-keg/Lineage-Detector/blob/main/analyse_lineages.py` reads the reference and the translation table, splits codons, and screens important branches by country weights and thresholds, producing highlighted output.
+- `https://github.com/xz-keg/Lineage-Detector/blob/main/recomb_detector.py` reads parent-child designation relations from the lineage notes, parses nucleotide mutations, and scores breakpoints to detect recombinants.
 
 ## Scope
 
