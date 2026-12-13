@@ -134,6 +134,16 @@ Although the above URLs need to be referenced, the report also needs higher read
 - Referencing the above URLs remains required, but readability of the dated report is the priority in how that information is presented.
 - More information is presented as images or charts; the report cadence, the naming and the other capabilities above are unchanged.
 
+## Capability 8
+
+8. Refer to the latest few batches of sequences in `https://github.com/xz-keg/Lineage-Detector`, and according to the URLs and files of Capability 7, classify them into different files respectively; if such a file does not exist, please create it. According to certain growth rates in the sequence files, those with higher growth rates are assigned first, and those with lower growth rates are assigned relatively later in time. Use some sequence files and files of genome-related information, such as: `https://github.com/xz-keg/Lineage-Detector/blob/main/2026-11-8-1.json`, `https://github.com/xz-keg/Lineage-Detector/blob/main/XFP.fasta`, `https://github.com/xz-keg/Lineage-Detector/blob/main/reference_seq.txt`, `https://github.com/xz-keg/Lineage-Detector/blob/main/nextclade_sars-cov-2.json`, as important references to provide an important basis for the content of the report. There are also other important files such as: `https://github.com/xz-keg/Lineage-Detector/blob/main/lineage_notes.txt`, `https://github.com/xz-keg/Lineage-Detector/blob/main/des.json`, `https://github.com/xz-keg/Lineage-Detector/blob/main/analyse_lineages.py`, `https://github.com/xz-keg/Lineage-Detector/blob/main/recomb_detector.py`, `https://github.com/xz-keg/Lineage-Detector/blob/main/README.md`, which can be used for more important purposes.
+
+Normalized reading:
+- `https://github.com/xz-keg/Lineage-Detector` is the Xu Zou repository used here; its latest few batches of sequences are the dated sequence files in it.
+- Classification follows the URLs and files of Capability 7, creating missing files; higher growth rates are assigned first and lower ones relatively later in time.
+- The sequence files and genome-related information files are important references for the dated report, while the other important files may serve more important purposes.
+- Nothing here changes the report cadence, the `report_XXXX_XX_XX.md` naming, or the other capabilities above.
+
 ## Scope
 
 - The capabilities share this file but not their data sources.
