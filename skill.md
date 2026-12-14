@@ -165,7 +165,7 @@ File roles:
 
 Begin with the dated sequence files in the above repository, following the year-month-day-batch naming format (roughly `YYYY-M-D-N.json`). These are UShER/Auspice subtree datasets carrying the tree, entropy, Pango lineage, Nextclade clade and amino-acid mutation labels; read their branch growth first to decide which batches are assigned earlier.
 
-With those subtree labels in hand, `https://github.com/xz-keg/Lineage-Detector/blob/main/reference_seq.txt` is the numbered Wuhan reference genome. It anchors nucleotide coordinates, and is used with the translation table to read codons and call mutations on the branches above.
+With those subtree labels in hand, `https://github.com/xz-keg/Lineage-Detector/blob/main/reference_seq.txt` is the numbered reference genome. It anchors nucleotide coordinates, and is used with the translation table to read codons and call mutations on the branches above.
 
 For annotation beyond raw coordinates, `https://github.com/xz-keg/Lineage-Detector/blob/main/nextclade_sars-cov-2.json` is a Nextclade/Auspice dataset with CDS start and end positions, the phylogeny and the clade background. Use its genome annotations to place mutations in genes and to interpret clade labels consistently with the report.
 
