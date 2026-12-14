@@ -186,6 +186,12 @@ Normalized reading:
 - The biweekly cadence, the `report_XXXX_XX_XX.md` naming, and the other sources above are unchanged.
 
 
+Supplement: Sequences from the various URLs recorded in the skill.md file may be used to upload the sequences that can be screened out, and the mutation, mutation prediction and mutation query functions may also be used. For a mutation query, the end time is the first day of the month of the current time, and the start time is at least the first day of the month three months ago, and may also be extended to six months ago. Mutations follow a certain format; queries of spike-protein mutations and nucleotide mutations may be tried, and other mutations queried step by step.
+
+- The sequences uploaded for screening come from the URLs recorded in this skill; the mutation, mutation prediction and mutation query functions are further ways to use the site.
+- A mutation query ends on the first day of the current month and starts at least at the first day of the month three months ago, optionally six; mutations follow a certain format, with spike-protein and nucleotide forms tried first and others queried step by step. The cadence and naming above are unchanged.
+
+
 ## Scope
 
 - The capabilities share this file but not their data sources.
