@@ -192,6 +192,12 @@ Supplement: Sequences from the various URLs recorded in the skill.md file may be
 - A mutation query ends on the first day of the current month and starts at least at the first day of the month three months ago, optionally six; mutations follow a certain format, with spike-protein and nucleotide forms tried first and others queried step by step. The cadence and naming above are unchanged.
 
 
+Supplement: If a mutation is already fixed, do not query it again; if the sequences are obtained from https://nextstrain.org, do not upload them as files, since this upload channel is for sequences obtained from other channels.
+
+- Mutations already fixed are excluded from the queries above; the upload channel is reserved for sequences obtained from other channels, not those from https://nextstrain.org.
+- The dated report, the cadence and the naming above are unchanged.
+
+
 ## Scope
 
 - The capabilities share this file but not their data sources.
