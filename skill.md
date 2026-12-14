@@ -175,6 +175,17 @@ On top of these data files, `https://github.com/xz-keg/Lineage-Detector/blob/mai
 
 Finally, `https://github.com/xz-keg/Lineage-Detector/blob/main/recomb_detector.py` reads parent-child designation relations from the lineage notes, parses nucleotide mutations, and scores breakpoints to detect recombinants. Apply it where a branch looks recombinant, so those cases are set apart before the classification into files.
 
+## Capability 9
+
+9. Use a browser tool to visit https://cpredict.cn/spectrum/trends, and obtain the data for each week, each half month, each month, each three months, each region and country, and the world regions; according to certain rules, monitor and summarize the data, and write them into files and the report.
+
+Normalized reading:
+- The browser tool is the way to access it, and https://cpredict.cn/spectrum/trends is the data source.
+- The time bands (each week, half month, month and three months) and the geographic scopes (regions and countries, world regions) are the dimensions along which the data is obtained.
+- Monitoring under certain rules and the summaries are written into files and into the dated report; the rules themselves are left open here.
+- The biweekly cadence, the `report_XXXX_XX_XX.md` naming, and the other sources above are unchanged.
+
+
 ## Scope
 
 - The capabilities share this file but not their data sources.
