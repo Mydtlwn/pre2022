@@ -198,6 +198,16 @@ Supplement: If a mutation is already fixed, do not query it again; if the sequen
 - The dated report, the cadence and the naming above are unchanged.
 
 
+## Capability 10
+
+10. Use https://cov-spectrum.org/collections/42 to monitor the growth rates of the various variants, and take it as one of the reference bases for the report.
+
+Normalized reading:
+- The URL is the source for monitoring the growth rates of the various variants.
+- It is one of the reference bases for the dated report, alongside the sources already given in this skill.
+- The biweekly cadence, the `report_XXXX_XX_XX.md` naming, and the other capabilities above are unchanged.
+
+
 ## Scope
 
 - The capabilities share this file but not their data sources.
