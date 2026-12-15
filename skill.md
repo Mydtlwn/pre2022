@@ -226,10 +226,12 @@ Normalized reading:
 - The example link, the baseline and the query-count rules above are unchanged.
 
 
-Commands follow these formats: 1, advanced search modify condition; 2, advanced search add instruction; 3, advanced search create; 4, advanced search apply; 5, advanced search exclude condition; 6, advanced search insert condition append before, and conversion into other languages is allowed.
+Commands follow these formats: 1, advanced search modify condition; 2, advanced search add instruction; 3, advanced search create; 4, advanced search apply; 5, advanced search exclude condition; 6, advanced search insert condition append before; 7, advanced search insert condition append after; 8, advanced search delete [｜], and conversion into other languages is allowed.
 
 Normalized reading:
-- The six numbered forms above are the command formats used with the command-line style instructions and the advanced-search instructions, and conversion into other languages is allowed.
+- The eight numbered forms above are the command formats used with the command-line style instructions and the advanced-search instructions, and conversion into other languages is allowed.
+- In form 8, the vertical bar inside the brackets marks the start text before it and the end text after it, so the text between them is deleted.
+- These formats are not the site's official advanced search but user-to-AI communication instructions: after the user submits them, the AI creates the actual advanced-search instructions that follow the rules of the site in Capability 10.
 - They are applied with the add, delete, modify, query and apply operations above; the example link, the baseline and the query-count rules are unchanged.
 
 
