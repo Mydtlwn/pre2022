@@ -47,7 +47,7 @@ Normalized reading:
 
 3. Obtain the relevant SVG and other files from https://github.com/MurrellGroup/lineages, imitate these SVG files and the related data, modify the information in these SVGs, and illustrate the report above according to the other data and data sources given in the skill.md file; you may also write imitated SVG files for the illustration according to all data sources you can obtain.
 
-Supplement: In particular, for the MUTTABLE.csv file, please imitate this file and write in new data. In addition, the newly generated CSV files and SVG files must all be correctly introduced into the report file, using the Markdown syntax for image references and the Markdown syntax for references to other files.
+In particular, for the MUTTABLE.csv file, please imitate this file and write in new data. In addition, the newly generated CSV files and SVG files must all be correctly introduced into the report file, using the Markdown syntax for image references and the Markdown syntax for references to other files.
 
 Normalized reading:
 - The linked repository supplies the figures and their companion data; the SVGs are the visual model to imitate, not the report's data source.
@@ -104,7 +104,7 @@ Normalized reading:
 - A sufficiently important core branch may have one or more sections of its own without an elevated branch.
 - The condition is a growth rate comparable to the elevated branches'; the division basis and the report cadence above are unchanged.
 
-Supplement: If a core branch is important enough, one or more sections may also be set aside to summarize it even when there is no elevated branch, provided that its growth rate is comparable to that of the elevated branches.
+If a core branch is important enough, one or more sections may also be set aside to summarize it even when there is no elevated branch, provided that its growth rate is comparable to that of the elevated branches.
 
 ## Capability 7
 
@@ -136,7 +136,7 @@ When the sequences arrive as a fasta, `https://github.com/sars-cov-2-variants/li
 
 When they arrive as a file list, `https://github.com/sars-cov-2-variants/lineage-proposals/blob/main/add_by_filelist.py` reads a list of ids or names and writes the same rows. Use it with a file name and an issue name for this third input form.
 
-Supplement: At the ECharts rendering, propose creating new html, js and css files, and import ECharts there; also remind the AI to use a screenshot tool to take screenshots.
+At the ECharts rendering, propose creating new html, js and css files, and import ECharts there; also remind the AI to use a screenshot tool to take screenshots.
 
 - The new html, js and css files belong to the ECharts rendering step, with ECharts imported into them; the rendering remains an intermediate output before the screenshots.
 - The screenshot-tool reminder is explicit; only the information within the latest three months from the rendered result goes into the dated report, and the cadence and naming above are unchanged.
@@ -186,13 +186,13 @@ Normalized reading:
 - The biweekly cadence, the `report_XXXX_XX_XX.md` naming, and the other sources above are unchanged.
 
 
-Supplement: Sequences from the various URLs recorded in the skill.md file may be used to upload the sequences that can be screened out, and the mutation, mutation prediction and mutation query functions may also be used. For a mutation query, the end time is the first day of the month of the current time, and the start time is at least the first day of the month three months ago, and may also be extended to six months ago. Mutations follow a certain format; queries of spike-protein mutations and nucleotide mutations may be tried, and other mutations queried step by step.
+Sequences from the various URLs recorded in the skill.md file may be used to upload the sequences that can be screened out, and the mutation, mutation prediction and mutation query functions may also be used. For a mutation query, the end time is the first day of the month of the current time, and the start time is at least the first day of the month three months ago, and may also be extended to six months ago. Mutations follow a certain format; queries of spike-protein mutations and nucleotide mutations may be tried, and other mutations queried step by step.
 
 - The sequences uploaded for screening come from the URLs recorded in this skill; the mutation, mutation prediction and mutation query functions are further ways to use the site.
 - A mutation query ends on the first day of the current month and starts at least at the first day of the month three months ago, optionally six; mutations follow a certain format, with spike-protein and nucleotide forms tried first and others queried step by step. The cadence and naming above are unchanged.
 
 
-Supplement: If a mutation is already fixed, do not query it again; if the sequences are obtained from https://nextstrain.org, do not upload them as files, since this upload channel is for sequences obtained from other channels.
+If a mutation is already fixed, do not query it again; if the sequences are obtained from https://nextstrain.org, do not upload them as files, since this upload channel is for sequences obtained from other channels.
 
 - Mutations already fixed are excluded from the queries above; the upload channel is reserved for sequences obtained from other channels, not those from https://nextstrain.org.
 - The dated report, the cadence and the naming above are unchanged.
