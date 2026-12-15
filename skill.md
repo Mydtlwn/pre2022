@@ -218,7 +218,7 @@ Normalized reading:
 
 Advanced search may be used, and the AI proactively asks the user whether to modify the example.
 
-Example: [exactly-8-of: S:346, S:356, S:444, S:445, S:450, S:446, S:452, S:460, S:F486, S:490, S:494, S:493Q]& ! (S:346- | S:356- | S:444- | S:445- | S:450- | S:446- | S:452- | S:F486- | S:490- | S:494-) & !nextcladeClade:21K
+Example: [exactly-8-of: S:346, S:356, S:444, S:445, S:450, S:446, S:452, S:460, S:F486, S:490, S:494, S:493Q]& ! (S:346- | S:356- | S:444- | S:445- | S:450- | S:446- | S:452- | S:F486- | S:490- | S:494-) & !nextstrainClade:21K
 
 Normalized reading:
 - The expression above is an example of advanced search that may be used and that the AI asks the user whether to modify.
