@@ -226,10 +226,10 @@ Normalized reading:
 - The example link, the baseline and the query-count rules above are unchanged.
 
 
-Commands follow these formats: 1，高级搜索 修改条件 ;2，高级搜索 增加指令;3，高级搜索 创建;4，高级搜索 应用;5，高级搜索 排除条件;6，高级搜索 插入条件 追加 前面
+Commands follow these formats: 1, advanced search modify condition; 2, advanced search add instruction; 3, advanced search create; 4, advanced search apply; 5, advanced search exclude condition; 6, advanced search insert condition append before, and conversion into other languages is allowed.
 
 Normalized reading:
-- The six numbered forms above are the command formats used with the command-line style instructions and the advanced-search instructions.
+- The six numbered forms above are the command formats used with the command-line style instructions and the advanced-search instructions, and conversion into other languages is allowed.
 - They are applied with the add, delete, modify, query and apply operations above; the example link, the baseline and the query-count rules are unchanged.
 
 
