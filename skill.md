@@ -226,6 +226,13 @@ Normalized reading:
 - The example link, the baseline and the query-count rules above are unchanged.
 
 
+Commands follow these formats: 1，高级搜索 修改条件 ;2，高级搜索 增加指令;3，高级搜索 创建;4，高级搜索 应用;5，高级搜索 排除条件;6，高级搜索 插入条件 追加 前面
+
+Normalized reading:
+- The six numbered forms above are the command formats used with the command-line style instructions and the advanced-search instructions.
+- They are applied with the add, delete, modify, query and apply operations above; the example link, the baseline and the query-count rules are unchanged.
+
+
 ## Scope
 
 - The capabilities share this file but not their data sources.
