@@ -235,6 +235,13 @@ Normalized reading:
 - These formats are not the site's official advanced search but user-to-AI communication instructions, and belong to a separate communication layer: after the user submits them, the AI creates the actual advanced-search instructions that follow the rules of the site in Capability 10, which these bracket forms do not edit.
 - They are applied with the add, delete, modify, query and apply operations above; the example link, the baseline and the query-count rules are unchanged.
 
+Documentation: https://cov-spectrum.org/about is the official FAQ section "How does the advanced search work?", and https://lapis.cov-spectrum.org/open/v2/docs/concepts/variant-query is the official variant query specification.
+
+Normalized reading:
+- The first document is the site's official explanation of its advanced search: Boolean logic with & (and), | (or) and ! (not), parentheses for the order of operations, [n-of: ...] and [exactly-n-of: ...] for at least or exactly n of a list of expressions, Pango lineage, nextcladePangoLineage and nextstrainClade filters, and insertion queries such as ins_S:214:EPE? with wildcards.
+- The second document is the official specification of the query language passed through the variantQuery parameter, which must be URL-encoded, is not allowed alongside other variant-defining parameters such as pangoLineage or aaMutations, and has a formal ANTLR v4 grammar.
+- These two documents describe the actual advanced-search instructions of the site that the AI generates, and are the authority for that generated layer; they are neither the eight numbered command formats nor the bracket text-edit forms in the separate user-to-AI communication layer above.
+- The example link, the baseline, the query-count rules, the dated report, the cadence and the naming above are unchanged.
 
 ## Scope
 
