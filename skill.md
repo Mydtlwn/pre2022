@@ -242,6 +242,20 @@ Normalized reading:
 - The second document is the official specification of the query language passed through the variantQuery parameter, which must be URL-encoded, is not allowed alongside other variant-defining parameters such as pangoLineage or aaMutations, and has a formal ANTLR v4 grammar.
 - These two documents describe the actual advanced-search instructions of the site that the AI generates, and are the authority for that generated layer; they are neither the eight numbered command formats nor the bracket text-edit forms in the separate user-to-AI communication layer above.
 - The example link, the baseline, the query-count rules, the dated report, the cadence and the naming above are unchanged.
+Documentation: https://lapis.cov-spectrum.org/open/v2/docs/ is the official documentation index for the open SARS-CoV-2 LAPIS instance, describing what LAPIS is and the dashboards it backs.
+Documentation: https://lapis.cov-spectrum.org/open/v2/docs/concepts/advanced-query is the official advanced query reference: the advancedQuery parameter, case-insensitive AND / OR / NOT operators, metadata-field queries with =, <=, >= and .regex, and the /query/parse endpoint for validating a query before use.
+Documentation: https://lapis.cov-spectrum.org/open/v2/docs/concepts/mutation-filters is the official mutation filter reference: nucleotide and amino-acid mutation formats, the available genes, and the . symbol for a confirmed non-mutated position.
+Documentation: https://lapis.cov-spectrum.org/open/v2/docs/concepts/insertion-filters is the official insertion filter reference: ins_ formats for nucleotide and amino-acid insertions, the gene list, and the ? wildcard for partly unknown insertions.
+Documentation: https://lapis.cov-spectrum.org/open/v2/docs/concepts/pango-lineage-query is the official Pango lineage query reference: the trailing * for sub-lineages, the three-number-component limit, aliases, and how full names and alias forms are resolved.
+Documentation: https://lapis.cov-spectrum.org/open/v2/docs/concepts/lineage-queries is the official lineage query reference: hierarchical lineage fields, exact matches, descendant-inclusive * filters, counting every lineage with its sub-lineages, and advanced queries on lineage-indexed fields.
+Documentation: https://lapis.cov-spectrum.org/open/v2/docs/concepts/ambiguous-symbols is the official ambiguous symbol reference: the MAYBE operator in variant queries and how !MAYBE(...) differs from !... for ambiguous codes.
+Documentation: https://lapis.cov-spectrum.org/open/v2/docs/references/filters/ is the official filter reference listing the sequence filters of this instance, their types and their exact, range and regex variants.
+Documentation: https://lapis.cov-spectrum.org/open/v2/swagger-ui/index.html is the official Swagger UI for exploring and testing the LAPIS API interactively.
+Documentation: https://lapis.cov-spectrum.org/open/v2/api-docs is the generated OpenAPI specification for this instance, used to check endpoint methods, response shapes and available parameters.
+
+Normalized reading:
+- These documents are the official reference for the actual query and advanced-search instructions of the site that the AI generates, belong to the same generated layer as the two documentation links above, and are distinct from the eight numbered command formats and the bracket text-edit forms in the separate user-to-AI communication layer.
+- The example link, the baseline, the query-count rules, the dated report, the cadence and the naming above are unchanged.
 
 ## Scope
 
