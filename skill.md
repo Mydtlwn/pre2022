@@ -256,6 +256,12 @@ Documentation: https://lapis.cov-spectrum.org/open/v2/api-docs is the generated 
 Normalized reading:
 - These documents are the official reference for the actual query and advanced-search instructions of the site that the AI generates, belong to the same generated layer as the two documentation links above, and are distinct from the eight numbered command formats and the bracket text-edit forms in the separate user-to-AI communication layer.
 - The example link, the baseline, the query-count rules, the dated report, the cadence and the naming above are unchanged.
+Interaction: For the command-line functionality and its interaction, the AI proactively asks the user whether to start the command line; if the user chooses yes, the AI offers an input box for entering the instructions and asks the user to confirm them, and the content entered by the user may be in other languages but needs to be translated.
+
+Normalized reading:
+- The first proactive question for this interaction is a multiple-choice question on whether to start the command line; the input box is offered only when the user chooses yes.
+- The input box takes the instructions to be filled in and the user is asked to confirm the entered content; input in other languages needs to be translated, consistent with the conversion into other languages allowed for the eight command formats above.
+- This interaction entry sits alongside the existing proactive questions on the baseline, time, variants, mutations and mode; the command formats, the example link, the documentation links, the query-count rules, the dated report, the cadence and the naming are unchanged.
 
 ## Scope
 
