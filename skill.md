@@ -208,6 +208,14 @@ Normalized reading:
 - The biweekly cadence, the `report_XXXX_XX_XX.md` naming, and the other capabilities above are unchanged.
 
 
+Supplement: Add https://cov-spectrum.org/explore/world/AllSamples/Past2M/varians?nextcladePangoLineage=TA.1* as an example link in this capability, and write out this link as the example, in which the baseline of the example is filled in, as well as other links that follow the rules of this site, for accessing and monitoring information on variants and mutations; the baseline is temporarily set to TA.1*, and other variants may also be chosen as the baseline at different times; asking the user may be used to confirm the chosen baseline, time, variants, mutations and mode, and multiple-choice and fill-in-the-blank questions may be used; and the query count defaults to 10, that is, the number of variants selected by one link, and when it exceeds that number two links are used, while when it is lower it is reduced.
+
+Normalized reading:
+- The example link, its baseline TA.1*, and the other links that follow the rules of this site serve the access and monitoring of information on variants and mutations in this capability.
+- The baseline is TA.1* for now and may be changed to another variant at a different time; the user may be asked to confirm the chosen baseline, time, variants, mutations and mode, with multiple-choice and fill-in-the-blank questions as available forms.
+- The default count of 10 is the number of variants selected by one link; more than that uses two links and fewer than that is reduced, while the dated report, the cadence and the naming above are unchanged.
+
+
 ## Scope
 
 - The capabilities share this file but not their data sources.
