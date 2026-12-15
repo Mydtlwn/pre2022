@@ -230,9 +230,9 @@ Commands follow these formats: 1, advanced search modify condition; 2, advanced 
 
 Normalized reading:
 - The eight numbered forms above are the command formats used with the command-line style instructions and the advanced-search instructions, and conversion into other languages is allowed.
-- In form 8, the vertical bar inside the brackets marks the start text before it and the end text after it, so the text between them is deleted.
-- As a text illustration on mutation strings, applying [S:356｜S:450] to S:346, S:356, S:444, S:445, S:450, S:446, S:452 removes the text between the start text and the end text and leaves S:346, S:356S:450, S:446, S:452, with those two markers adjacent.
-- These formats are not the site's official advanced search but user-to-AI communication instructions: after the user submits them, the AI creates the actual advanced-search instructions that follow the rules of the site in Capability 10.
+- In form 8, the vertical bar inside the brackets marks the start text before it and the end text after it, so the text between them is deleted; this is a text-edit rule on the user-submitted command content only, not on the site's official advanced-search expression in the Example above.
+- As a text illustration on mutation strings, applying [S:356｜S:450] to the standalone token string S:346, S:356, S:444, S:445, S:450, S:446, S:452 removes the text between the start text and the end text and leaves S:346, S:356S:450, S:446, S:452, with those two markers adjacent; this illustrates only the bracket semantics and does not modify any official advanced-search instruction.
+- These formats are not the site's official advanced search but user-to-AI communication instructions, and belong to a separate communication layer: after the user submits them, the AI creates the actual advanced-search instructions that follow the rules of the site in Capability 10, which these bracket forms do not edit.
 - They are applied with the add, delete, modify, query and apply operations above; the example link, the baseline and the query-count rules are unchanged.
 
 
