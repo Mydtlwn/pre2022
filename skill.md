@@ -263,6 +263,13 @@ Normalized reading:
 - The input box takes the instructions to be filled in and the user is asked to confirm the entered content; input in other languages needs to be translated, consistent with the conversion into other languages allowed for the eight command formats above.
 - This interaction entry sits alongside the existing proactive questions on the baseline, time, variants, mutations and mode; the command formats, the example link, the documentation links, the query-count rules, the dated report, the cadence and the naming are unchanged.
 
+Interaction: The AI proactively asks the user, with a slider, for the citation weight ratio of the skill, with the levels saving mode, light citation, moderate citation, high citation and heavy citation.
+
+Normalized reading:
+- This is a single overview question for the whole skill, presented once, fixing one global citation weight ratio rather than asking separately for each capability.
+- The levels let the AI set the weight assigned to the analysis, citation and use of the skill according to the user's acceptance of consumption: a higher level weights them more heavily, while a lower level keeps the thinking and citation load light so that excessive consumption does not become unfriendly to the user's budget.
+- The command-line interaction, the command formats, the example link, the documentation links, the query-count rules, the dated report, the cadence and the naming are unchanged.
+
 ## Scope
 
 - The capabilities share this file but not their data sources.
