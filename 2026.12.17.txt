@@ -8,3 +8,8 @@ Of the several branches carrying the S:A475V mutation, only a few are still bein
 Within the TA.1 family, at least two branches deserve designation: in addition to the one carrying the S:F59V mutation, there is also the one carrying the Orf8:S54* mutation.
 
 Recently, the PJ.2.1.1 and PJ.2.1.2 strains have been designated.
+
+
+In recent weeks, recombinant lineages have been arising at a notably high frequency, and several of them appear to have considerable potential. In general, the donors are most often lineages such as XHA, PJ.2.1, TA.1, ST.1 and PQ.16.1.1. Of particular interest are the recombinant formed between TL.1 and TA.1, and the one formed between RF.5.3 and XHA. Both of these recombinants have inherited the advantageous spike mutations from both parents, such as S:L441R in TL.1, the core mutations of the XFG.1.1 family, and many of the spike protein mutations of TA.1.
+
+There is also a branch that has inherited S:A435S and S:L441R while at the same time carrying S:A475V and S:K478T; the combination of these mutations is very interesting. Beyond these, there are many other interesting recombinant branches, although some of them are still being checked.
