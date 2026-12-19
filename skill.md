@@ -263,14 +263,29 @@ Normalized reading:
 - The input box takes the instructions to be filled in and the user is asked to confirm the entered content; input in other languages needs to be translated, consistent with the conversion into other languages allowed for the eight command formats above.
 - This interaction entry sits alongside the existing proactive questions on the baseline, time, variants, mutations and mode; the command formats, the example link, the documentation links, the query-count rules, the dated report, the cadence and the naming are unchanged.
 
-Interaction: The AI proactively asks the user to allocate a citation budget rather than to pick one of several preset levels: present a single fixed pool of 100 citation-budget points and, in one question, ask for a number for each capability from Capability 1 through Capability 10 (for example, "C1 5, C2 15, ..."), so that every capability has its own citation weight ratio set independently. The AI checks that the numbers add up to the pool, reads the per-capability allocation back to the user, and waits for confirmation before applying it; points left unassigned mean that capability carries no citation weight. The wording budget-saving mode describes a small pool or small shares in this allocation and refers to the user's monetary or token cost, not to saving network traffic or shortening the output; it is a description of the budget size, not an option offered in a choice question.
+Interaction: The AI proactively asks the user to allocate a citation budget rather than to pick one of several preset levels: present a single fixed pool of 100 citation-budget points and, in one question, list all ten capabilities by their readable names with a one-line topic description each, then ask the user to fill in a number next to each name (for example, "three.js gene-bar factory 5, biweekly variant report 15, ..."), so that every capability has its own citation weight ratio set independently. Do not use bare labels such as C1, C2 or "Capability 1" alone in the question: a user cannot tell which skill they stand for, so the readable name and its short topic must appear with every number. The AI checks that the numbers add up to the pool, reads the allocation back name by name to the user, and waits for confirmation before applying it; points left unassigned mean that capability carries no citation weight. The wording budget-saving mode describes a small pool or small shares in this allocation and refers to the user's monetary or token cost, not to saving network traffic or shortening the output; it is a description of the budget size, not an option offered in a choice question.
+
+Allocation labels (use these readable names with their short topics, never bare codes):
+
+- three.js gene-bar factory — canvas gene bars, constructors and prototypes.
+- biweekly variant report — the NeherLab draft as structural model, dated `report_XXXX_XX_XX.md`.
+- SVG and CSV illustrations — MurrellGroup/lineages figures and MUTTABLE.csv.
+- genome images — Mike-Honey/covid-19-genomes weekly or biweekly image resources.
+- amino-acid studies and model training — jbloomlab repositories, TOML, YAML, JSON and XML training sets, 2026 route prediction.
+- branch-based report division — nextstrain/ncov main-branch elevation, annual, first-half and second-half reports.
+- pango and proposals crawl — lineage notes, lineages.csv, alias_key.json, issues, per-quarter mutation statistics and ECharts screenshots.
+- sequence-batch classification — xz-keg/Lineage-Detector dated `YYYY-M-D-N.json` batches and analysis scripts.
+- variant trends monitoring — cpredict.cn/spectrum/trends weekly to three-month and regional data.
+- cov-spectrum growth monitoring — collections/42, the example link, advanced search and command-line interaction.
 
 Normalized reading:
-- This interaction is not a multiple-choice question and not a slider with preset levels; it is one allocation question in which the user distributes a fixed budget by filling in one number per capability.
+- This interaction is not a multiple-choice question and not a slider with preset levels; it is one allocation question in which the user distributes a fixed budget by filling in one number next to each readable capability name.
 - The pool is 100 citation-budget points, split across Capability 1 through Capability 10; each capability's citation weight ratio is set separately, so there is no single global citation weight ratio.
-- The AI verifies that the numbers add up to the pool, reads the per-capability allocation back, and proceeds only after the user confirms it; unassigned points give that capability zero citation weight.
+- The "Allocation labels" list gives the ten readable names and their short topics; the question must show the name plus its topic for every number, never a bare `C1`, `C2` or `Capability 1` code alone, since a user cannot tell which skill a bare code refers to.
+- The AI verifies that the numbers add up to the pool, reads the allocation back name by name, and proceeds only after the user confirms it; unassigned points give that capability zero citation weight.
 - "budget-saving mode" names a small budget in terms of the user's cost or token consumption; it must not be read as a data-saving or traffic-saving mode, nor as shortening the output, and it is not one of the options in a choice question.
 - A larger share weights that capability's analysis, citation and use more heavily, while a smaller share keeps the thinking and citation load light so that excessive consumption does not become unfriendly to the user's budget.
+- The "Allocation labels" list only supplies names for this question; it does not add an eleventh capability and does not change any capability's data sources, cadence or naming.
 - The command-line interaction, the command formats, the example link, the documentation links, the query-count rules, the dated report, the cadence and the naming are unchanged.
 
 ## Scope
