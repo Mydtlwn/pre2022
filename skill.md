@@ -263,11 +263,14 @@ Normalized reading:
 - The input box takes the instructions to be filled in and the user is asked to confirm the entered content; input in other languages needs to be translated, consistent with the conversion into other languages allowed for the eight command formats above.
 - This interaction entry sits alongside the existing proactive questions on the baseline, time, variants, mutations and mode; the command formats, the example link, the documentation links, the query-count rules, the dated report, the cadence and the naming are unchanged.
 
-Interaction: The AI proactively asks the user, with a slider, for the citation weight ratio of the skill, with the levels saving mode, light citation, moderate citation, high citation and heavy citation.
+Interaction: The AI proactively asks the user to allocate a citation budget rather than to pick one of several preset levels: present a single fixed pool of 100 citation-budget points and, in one question, ask for a number for each capability from Capability 1 through Capability 10 (for example, "C1 5, C2 15, ..."), so that every capability has its own citation weight ratio set independently. The AI checks that the numbers add up to the pool, reads the per-capability allocation back to the user, and waits for confirmation before applying it; points left unassigned mean that capability carries no citation weight. The wording budget-saving mode describes a small pool or small shares in this allocation and refers to the user's monetary or token cost, not to saving network traffic or shortening the output; it is a description of the budget size, not an option offered in a choice question.
 
 Normalized reading:
-- This is a single overview question for the whole skill, presented once, fixing one global citation weight ratio rather than asking separately for each capability.
-- The levels let the AI set the weight assigned to the analysis, citation and use of the skill according to the user's acceptance of consumption: a higher level weights them more heavily, while a lower level keeps the thinking and citation load light so that excessive consumption does not become unfriendly to the user's budget.
+- This interaction is not a multiple-choice question and not a slider with preset levels; it is one allocation question in which the user distributes a fixed budget by filling in one number per capability.
+- The pool is 100 citation-budget points, split across Capability 1 through Capability 10; each capability's citation weight ratio is set separately, so there is no single global citation weight ratio.
+- The AI verifies that the numbers add up to the pool, reads the per-capability allocation back, and proceeds only after the user confirms it; unassigned points give that capability zero citation weight.
+- "budget-saving mode" names a small budget in terms of the user's cost or token consumption; it must not be read as a data-saving or traffic-saving mode, nor as shortening the output, and it is not one of the options in a choice question.
+- A larger share weights that capability's analysis, citation and use more heavily, while a smaller share keeps the thinking and citation load light so that excessive consumption does not become unfriendly to the user's budget.
 - The command-line interaction, the command formats, the example link, the documentation links, the query-count rules, the dated report, the cadence and the naming are unchanged.
 
 ## Scope
