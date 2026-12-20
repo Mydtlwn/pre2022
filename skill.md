@@ -30,6 +30,34 @@ Normalized reading:
 Assumption:
 If the screen width is below 1000px, the gene bar width is the screen width multiplied by 3, and overflow scrolling is allowed. If the screen width is from 1000px to 1800px, the gene bar width is this value multiplied by 2.5, and overflow scrolling is allowed. If the screen width is above 1800px, the gene bar width is this value multiplied by 2, and overflow scrolling is allowed.
 
+Shortcut setting:
+
+(G) is the declared shortcut key for Capability 1, standing for the gene-bar
+creation call. This is a setting recorded in this skill file only, not an
+implemented key binding: it states which key is associated with invoking one
+creation call of the factory, and it does not add any key listener, event
+handler or shortcut-handling code to the page file, the JS module or the
+stylesheet, nor does it create an extra file. The constructors, prototypes,
+the three inputs, the margins, the end faces, the long faces, the annotation
+edges, the non-overlap rule and the screen-width assumptions above are
+unchanged; the shortcut merely names the invocation of an existing creation
+call. Any AI reading this skill treats (G) as the declared shortcut of
+Capability 1 and applies that association only when an implementation of
+key bindings or a use of the shortcut is actually requested, without wiring
+up a binding on its own.
+
+Normalized reading:
+- (G) is the declared shortcut setting of Capability 1, associated with the
+  gene-bar creation call; it is a setting in this file, not an implemented
+  key binding, so no listener, handler, shortcut code or extra file is added.
+- The shortcut names an existing creation call only; the imports,
+  constructors, prototypes, inputs, dimensions, annotation edges,
+  non-overlap rule and screen-width assumptions are unchanged.
+- The AI applies the (G) association when key bindings are actually
+  implemented or the shortcut is actually used, and does not add a binding
+  on its own; the other capabilities' rules, sources, cadence and naming
+  are unchanged.
+
 ## Capability 2
 
 2. Obtain the report from https://github.com/neherlab/SARS-CoV-2_variant-reports/blob/main/reports/variant_report_latest_draft.md, imitate that report, and write a report. Obtain the specific reference data from the URLs left in the skill.md skill. Update the report content once every two weeks, and allow any AI, when reading this skill, to be permitted to create a `report_XXXX_XX_XX.md` file, where `XXXX_XX_XX` is year, month, day.
