@@ -65,6 +65,10 @@ Normalized reading:
 - MUTTABLE.csv is the named template: keep its shape and write new data into it.
 - Generated CSV and SVG files are referenced from the dated report in Markdown: SVGs as images, CSVs as links to other files.
 
+Shortcut setting:
+
+(I) is the shortcut for Capability 3 (SVG and CSV illustrations). When the user fills in allocation weights, I with a number means that number is the weight for this capability.
+
 ## Capability 4
 
 4. Use the files and content updated weekly or biweekly in https://github.com/Mike-Honey/covid-19-genomes as one of the information reference sources for the report file; in particular, parse all the image resources in it and use them for the generation of the report, and when necessary the image links inside may be cited.
