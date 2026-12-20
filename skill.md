@@ -30,6 +30,10 @@ Normalized reading:
 Assumption:
 If the screen width is below 1000px, the gene bar width is the screen width multiplied by 3, and overflow scrolling is allowed. If the screen width is from 1000px to 1800px, the gene bar width is this value multiplied by 2.5, and overflow scrolling is allowed. If the screen width is above 1800px, the gene bar width is this value multiplied by 2, and overflow scrolling is allowed.
 
+Shortcut setting:
+
+(G) is the shortcut for Capability 1 (three.js gene-bar factory). When the user fills in allocation weights, G with a number means that number is the weight for this capability.
+
 ## Capability 2
 
 2. Obtain the report from https://github.com/neherlab/SARS-CoV-2_variant-reports/blob/main/reports/variant_report_latest_draft.md, imitate that report, and write a report. Obtain the specific reference data from the URLs left in the skill.md skill. Update the report content once every two weeks, and allow any AI, when reading this skill, to be permitted to create a `report_XXXX_XX_XX.md` file, where `XXXX_XX_XX` is year, month, day.
