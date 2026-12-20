@@ -183,6 +183,10 @@ Although the above URLs need to be referenced, the report also needs higher read
 - Referencing the above URLs remains required, but readability of the dated report is the priority in how that information is presented.
 - More information is presented as images or charts; the report cadence, the naming and the other capabilities above are unchanged.
 
+Shortcut setting:
+
+(V) is the shortcut for Capability 7 (pango and proposals crawl). When the user fills in allocation weights, V with a number means that number is the weight for this capability.
+
 ## Capability 8
 
 8. Refer to the latest few batches of sequences in `https://github.com/xz-keg/Lineage-Detector`, and according to the URLs and files of Capability 7, classify them into different files respectively; if such a file does not exist, please create it. According to certain growth rates in the sequence files, those with higher growth rates are assigned first, and those with lower growth rates are assigned relatively later in time. Use some sequence files and files of genome-related information, such as the dated sequence files in the above repository, which follow a year-month-day-batch naming format (roughly `YYYY-M-D-N.json`), together with the reference and annotation files described below, as important references to provide an important basis for the content of the report. There are also other important files such as the analysis and recombination scripts described below, which can be used for more important purposes.
