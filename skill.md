@@ -238,6 +238,10 @@ If a mutation is already fixed, do not query it again; if the sequences are obta
 - The dated report, the cadence and the naming above are unchanged.
 
 
+Shortcut setting:
+
+(Q) is the shortcut for Capability 9 (variant trends monitoring). When the user fills in allocation weights, Q with a number means that number is the weight for this capability.
+
 ## Capability 10
 
 10. Use https://cov-spectrum.org/collections/42 to monitor the growth rates of the various variants, and take it as one of the reference bases for the report.
