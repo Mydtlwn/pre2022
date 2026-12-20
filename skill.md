@@ -47,6 +47,10 @@ Normalized reading:
 - The permission is attached to reading this skill: any AI may create that
   dated file without a further confirmation step.
 
+Shortcut setting:
+
+(R) is the shortcut for Capability 2 (biweekly variant report). When the user fills in allocation weights, R with a number means that number is the weight for this capability.
+
 ## Capability 3
 
 3. Obtain the relevant SVG and other files from https://github.com/MurrellGroup/lineages, imitate these SVG files and the related data, modify the information in these SVGs, and illustrate the report above according to the other data and data sources given in the skill.md file; you may also write imitated SVG files for the illustration according to all data sources you can obtain.
