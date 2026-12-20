@@ -108,6 +108,10 @@ Normalized reading:
 - Predictions of the 2026 evolutionary routes are projections rather than designations, and do not change any existing source or rule above.
 
 
+Shortcut setting:
+
+(D) is the shortcut for Capability 5 (amino-acid studies and model training). When the user fills in allocation weights, D with a number means that number is the weight for this capability.
+
 ## Capability 6
 
 6. Obtain branch information from the URL https://github.com/nextstrain/ncov, and take this main-branch elevation as the primary basis for the division of the report; apart from the important core branches, mention them in the report and make the summary with them as the core. In addition, in mid-December each year, make an annual summary and summarize the strains that may be prevalent in the next year. That is, an extra annual report and a first-half report and a second-half report. In addition, as a standing part of this capability, the AI watches the main-branch elevation activity within the last 10 days, and when a lineage has been elevated to a main branch inside that window, it proactively gives the user a detailed introduction of that lineage and its main core information. Drawing on the branch information at https://github.com/nextstrain/ncov together with the lineage notes, the lineage csv and the alias file, it sets out what the lineage is, which parent branch it descends from, when and in which build it was elevated, its defining mutations and the relations to its neighbouring branches, where it has been seen and what its growth or prevalence looks like, so that the user receives a full account of the newly elevated lineage rather than only a mention inside a report section. This is an outward-facing, proactive report to the user, additional to using main-branch elevation as the division basis of the report, and it does not change the report cadence, the `report_XXXX_XX_XX.md` naming, the annual, first-half and second-half reports, or the other capabilities in this skill.
