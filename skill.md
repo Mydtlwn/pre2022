@@ -211,6 +211,10 @@ On top of these data files, `https://github.com/xz-keg/Lineage-Detector/blob/mai
 
 Finally, `https://github.com/xz-keg/Lineage-Detector/blob/main/recomb_detector.py` reads parent-child designation relations from the lineage notes, parses nucleotide mutations, and scores breakpoints to detect recombinants. Apply it where a branch looks recombinant, so those cases are set apart before the classification into files.
 
+Shortcut setting:
+
+(S) is the shortcut for Capability 8 (sequence-batch classification). When the user fills in allocation weights, S with a number means that number is the weight for this capability.
+
 ## Capability 9
 
 9. Use a browser tool to visit https://cpredict.cn/spectrum/trends, and obtain the data for each week, each half month, each month, each three months, each region and country, and the world regions; according to certain rules, monitor and summarize the data, and write them into files and the report.
