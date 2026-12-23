@@ -10,4 +10,4 @@
 - [N_MCMC_mutations.svg](https://github.com/Mydtlwn/pre2022/blob/main/figures/N_MCMC_mutations.svg)
 - [all_lineages_MCMC_lineage_growths.svg](https://github.com/Mydtlwn/pre2022/blob/main/figures/all_lineages_MCMC_lineage_growths.svg)
 
-两份 blob 分别为 `5f03ac7d19497d0f`、`d36889cb4abf1bff`，与 `hosted/` 图床中同名文件逐字节相同；本地 `figures/` 下亦为同一份可编辑母版。
+两份 blob 分别为 `ee76ad6857790c11`、`409532fe1e65f741`，与 `hosted/` 图床中同名文件逐字节相同；本地 `figures/` 下亦为同一份可编辑母版。
