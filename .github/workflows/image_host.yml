@@ -1,0 +1,98 @@
+name: open image host
+
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      image_url:
+        description: 'public https URL of an image to host'
+        required: true
+      filename:
+        description: 'optional target filename (image extension)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  host:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      startsWith(github.event.issue.title, '[image-host]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract the image URL from the intake
+        id: intake
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          DISPATCH_URL: ${{ inputs.image_url }}
+          DISPATCH_NAME: ${{ inputs.filename }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import os, re
+          body = os.environ.get('ISSUE_BODY') or ''
+          url = os.environ.get('DISPATCH_URL') or ''
+          if os.environ.get('EVENT_NAME') != 'workflow_dispatch':
+              url = ''
+              for line in body.splitlines():
+                  line = line.strip().strip('`').strip()
+                  if re.fullmatch(r"https://[^\s<>\"']+", line) and re.search(r'\.(svg|png|jpe?g|gif|webp|bmp|ico|avif)(\?.*)?$', line, re.I):
+                      url = line
+                      break
+          name = (os.environ.get('DISPATCH_NAME') or '').strip()
+          print('url=' + url)
+          print('filename=' + name)
+          PY
+
+      - name: Host the image
+        id: upload
+        if: steps.intake.outputs.url != ''
+        env:
+          IMAGE_HOST_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HOST_URL: ${{ steps.intake.outputs.url }}
+          HOST_FILENAME: ${{ steps.intake.outputs.filename }}
+        run: |
+          set -e
+          python3 image_host/intake.py > host_result.json
+          cat host_result.json
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          d = json.load(open('host_result.json'))
+          lines = ['Hosted %d file(s) via the open image host.' % len(d['files'])]
+          for f in d['files']:
+              lines.append('- `%s` (%s, %s)' % (f['name'], f['bytes'], f['state']))
+              lines.append(f['markdown'])
+              lines.append('  view: ' + f['page'])
+          print('comment<<EOF')
+          print('\n'.join(lines))
+          print('EOF')
+          PY
+
+      - name: Reply with the embed link
+        if: github.event_name == 'issues' && steps.intake.outputs.url != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          COMMENT: ${{ steps.upload.outputs.comment }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          body = os.environ['COMMENT'] or 'No valid https image URL found in the issue body.'
+          data = json.dumps({'body': body}).encode()
+          req = urllib.request.Request(
+              'https://api.github.com/repos/%s/issues/%s/comments' % (os.environ['GITHUB_REPOSITORY'], os.environ['NUMBER']),
+              data=data, method='POST',
+              headers={'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
+                       'Accept': 'application/vnd.github+json',
+                       'X-GitHub-Api-Version': '2022-11-28',
+                       'User-Agent': 'pre2022-open-image-host',
+                       'Content-Type': 'application/json'})
+          with urllib.request.urlopen(req, timeout=60) as r:
+              print('comment posted', r.status)
+          PY
