@@ -60,6 +60,7 @@ In particular, take the data of `N_MCMC_mutations.svg` and `all_lineages_MCMC_li
 Keep the original colour style as far as possible and do not change the fixed colour palettes of the two files; if a colour change is necessary, choose highly saturated colours or colours with stronger aesthetic appeal. When obtaining the data, remove noise from it so that erroneous information is avoided.
 Operation steps for the SVG files: first change an SVG file to a txt file, modify its information into current real-time or latest data according to the actual data, and then change it back to an svg file; for screenshots, stack the `.html` suffix onto the name as `svg.html`, use the screenshot tool to capture it, and then change the name back to the svg file.
 As an alternative to the screenshot tool, the SVG link may be introduced directly into the report so that the SVG file is displayed clearly.
+Mandatory: the file data must actually be modified with the latest real data before uploading; laziness is prohibited, so uploading the original or unchanged files, or treating verification, metadata-only edits or re-uploading as a rewrite, is not allowed.
 
 Normalized reading:
 - The linked repository supplies the figures and their companion data; the SVGs are the visual model to imitate, not the report's data source.
@@ -72,6 +73,7 @@ Normalized reading:
 - Keep the original colour style: the fixed colour palettes of the two files stay unchanged, and a necessary colour change uses highly saturated or more aesthetic colours; noise is removed from the obtained data to avoid erroneous information.
 - SVG files are edited as txt with real-time or latest data and renamed back to svg; screenshots use the stacked `svg.html` suffix and the name is changed back to svg afterwards.
 - Instead of the screenshot tool, SVG links may be introduced directly into the report to ensure the SVG files are displayed clearly.
+- Before upload, the file data must really be rewritten with the latest real data; laziness is prohibited: uploading original or unchanged files, or passing off checks, metadata-only edits or re-uploads as modification, is not allowed.
 
 Shortcut setting:
 
