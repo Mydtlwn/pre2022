@@ -1,5 +1,7 @@
 # figures/test.md
 
-The two SVGs in this directory have been removed as requested; this file no longer imports any SVG files.
+Local SVG illustrations in this directory (visible data regenerated from lineage_notes.txt and pango-designation commits):
 
-Report illustrations and image-host files live under `hosted/`; the absolute links in the report are unaffected by this removal.
+![Latest mutation frequency](./latest_mutation_frequency_2026_12_23.svg)
+
+![Latest designation timeline](./latest_designation_timeline_2026_12_23.svg)
