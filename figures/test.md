@@ -1,5 +1,5 @@
 # figures/test.md
 
-同目录的两个 SVG 已按要求删除，本文件不再引入任何 SVG 文件。
+The two SVGs in this directory have been removed as requested; this file no longer imports any SVG files.
 
-报告插图与图床文件位于 `hosted/`，报告中的绝对链接不受此次删除影响。
+Report illustrations and image-host files live under `hosted/`; the absolute links in the report are unaffected by this removal.
