@@ -57,6 +57,7 @@ Shortcut setting:
 
 In particular, for the MUTTABLE.csv file, please imitate this file and write in new data. In addition, the newly generated CSV files and SVG files must all be correctly introduced into the report file, using the Markdown syntax for image references and the Markdown syntax for references to other files.
 In particular, take the data of `N_MCMC_mutations.svg` and `all_lineages_MCMC_lineage_growths.svg` as references, modify the information in them with current real-time data, and use the modified content as illustrations in the dated report.
+Keep the original colour style as far as possible and do not change the fixed colour palettes of the two files; if a colour change is necessary, choose highly saturated colours or colours with stronger aesthetic appeal. When obtaining the data, remove noise from it so that erroneous information is avoided.
 
 Normalized reading:
 - The linked repository supplies the figures and their companion data; the SVGs are the visual model to imitate, not the report's data source.
@@ -66,6 +67,7 @@ Normalized reading:
 - MUTTABLE.csv is the named template: keep its shape and write new data into it.
 - Generated CSV and SVG files are referenced from the dated report in Markdown: SVGs as images, CSVs as links to other files.
 - `N_MCMC_mutations.svg` and `all_lineages_MCMC_lineage_growths.svg` are named data references: their information is updated with current real-time data and the modified versions are used as report illustrations.
+- Keep the original colour style: the fixed colour palettes of the two files stay unchanged, and a necessary colour change uses highly saturated or more aesthetic colours; noise is removed from the obtained data to avoid erroneous information.
 
 Shortcut setting:
 
