@@ -39,8 +39,7 @@ families:
   RK.1:
     color: "#D900A3"
   PQ.2.1:
-    color: "#FF0078"
-    opacity: 0.5
+    color: "#FF007880"
   NB.1.8.1:
     color: "#FF2248"
   RE.2.2:
