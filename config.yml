@@ -41,3 +41,9 @@ families:
   PQ.2.1:
     color: "#FF0078"
     opacity: 0.5
+  NB.1.8.1:
+    color: "#FF2248"
+  RE.2.2:
+    color: "#0800FF"
+  RE.1.1:
+    color: "#0070FF"
