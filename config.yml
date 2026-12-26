@@ -72,3 +72,5 @@ families:
     color: "#0822FF"
   XFZ:
     color: "#D8B4FE"
+mutations:
+  color: "#FF77FF80"
