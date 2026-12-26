@@ -46,3 +46,5 @@ families:
     color: "#0800FF"
   RE.1.1:
     color: "#0070FF"
+  TA.1:
+    color: "#00C4D9"
