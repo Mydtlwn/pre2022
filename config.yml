@@ -72,5 +72,7 @@ families:
     color: "#0822FF"
   XFZ:
     color: "#D8B4FE"
+  XHA:
+    color: "#FF6B6B80"
 mutations:
   color: "#FF77FF80"
