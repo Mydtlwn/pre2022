@@ -54,3 +54,13 @@ families:
     color: "#D9A300"
   RW.1.1:
     color: "#8B00B2"
+  XFG:
+    color: "#15FF00"
+  XFG.1.1:
+    color: "#80FF80"
+  ST.1:
+    color: "#AAFF00"
+  SW.2.1:
+    color: "#00B277"
+  SB.1.1.1:
+    color: "#005900"
