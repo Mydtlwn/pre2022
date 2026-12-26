@@ -33,3 +33,6 @@ variants:
       - "S:V642G"
       - "S:K679R"
       - "S:V1264L"
+families:
+  PQ.16.1.1:
+    color: "#B20064"
