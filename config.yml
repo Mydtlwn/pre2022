@@ -36,3 +36,8 @@ variants:
 families:
   PQ.16.1.1:
     color: "#B20064"
+  RK.1:
+    color: "#D900A3"
+  PQ.2.1:
+    color: "#FF0078"
+    opacity: 0.5
