@@ -12,9 +12,6 @@ Two independent capabilities. This file states what to do, not a step-by-step
 implementation. Keep source comments in English, and do not add examples or
 extra files beyond what a capability names.
 
-Once a task is finished, provide the generated files to the user rather than
-uploading them, and make sure the user can download the files.
-
 ## Capability 1
 
 1. Create a file that imports threejs and its accompanying orbit file, and in js create some constructors and prototypes, assign some properties and methods on the prototypes. When creating an object, some object can be created. Write the following methods on the prototype. Method one, create a canvas object, and allow the input of three parameters, id, and the top and bottom margins in the top-bottom direction, get the id, and create a cuboid with length, width and height; this cuboid is a gene bar. Each time a call creates an object, a new cuboid is generated that does not overlap the previous one. The left and right faces of this cuboid are 40*40 squares, the others are uniform rectangles with the screen width as their width and 40 as their height. And the four edges of the background and foreground of the core serve as gene annotations.
@@ -444,3 +441,6 @@ Normalized reading:
 - The capabilities share this file but not their data sources.
 - Do not overwrite an existing dated report without an explicit instruction.
 - Add new source URLs to this skill rather than assuming unlisted ones.
+
+Once a task is finished, provide the generated files to the user rather than
+uploading them, and make sure the user can download the files.
