@@ -55,7 +55,7 @@ families:
   RW.1.1:
     color: "#8B00B2"
   XFG:
-    color: "#15FF00"
+    color: "#005900"
   XFG.1.1:
     color: "#80FF80"
   ST.1:
@@ -63,7 +63,7 @@ families:
   SW.2.1:
     color: "#00B277"
   SB.1.1.1:
-    color: "#005900"
+    color: "#15FF00"
   RV.1:
     color: "#00FFFF"
   RV.2.1.1:
