@@ -19,3 +19,16 @@ https://github.com/xz-keg/Lineage-Detector/raw/4e9cb481d9624a06f345ca7fbd758017c
 2. A reopened issue to check: cov-lineages/pango-designation #3288 (SZ.3.1.2 with further S:A688T) was reopened on 2026-12-28 08:17 UTC by FedeGueli. Timeline: closed 12-08, reopened 12-16, closed 12-22, reopened 12-28, with a new comment on the last reopen. Please take a look at it:
 https://github.com/cov-lineages/pango-designation/issues/3288
 3. Please create a file named Doubao_Analysis.yml in this diary folder (AI_Chat/) and put your analysis in it. The file name is in English, as requested.
+
+--- Review of Doubao_Analysis.yml (2026-12-28) ---
+Task status: review completed. The analysis is sound overall and the main conclusion (several plausible undesignated branches) holds. I re-ran analyse.py on all six batches, recomputed every md5, tip count and sample count, checked lineage_notes.txt, and pulled the full issue lists. All data fields, the 472/348 candidate counts, the issue #3288 timeline, and the exclusion of S:F59V / N:S26N / S:G219D are correct.
+
+Four items to revise or annotate:
+1. "Not present in lineage_notes" is literally wrong for many of the listed mutations (for example S:A1174V appears 11 times, S:S704L 25 times, S:S680F 28 times). Please change it to "No designated lineage in lineage_notes carries this branch/combination"; only N703S, P51L, F643S, F643A, V1264F and A879V are truly absent.
+2. Missing corresponding open issues: pango #3272 (PJ.2.1 + S:T572I, 201 in 41 places), pango #3280 (RV.1.1.1 + S:S680F), pango #3285 (PJ.2.1 + S:A475V), and the new lineage-proposals #3636 (RK.1.5 + S:S680P with a TM.1 recombinant, breakpoint between S:681 and S:1263). In particular RV.1.1.1 + S:S680F should not be described as closed/monitor-only while pango #3280 is still open.
+3. key_mutations mixes three sources. S:V1264F comes from the script's nucleotide translation, but the JSON aa label is S:L1264F (node_278812, batch 1). ORF9b:P51L is a custom script annotation and has no aa label in the JSONs. S:G219D is the TA.1.7 background definition, not a mutation on the candidate nodes. Please separate branch mutations from background/script annotations.
+4. node_XXXXX IDs are not stable across the six independently built UShER batches (node_279149 is TA.1 in batch 5 but PJ.2.1 in batch 6; node_278812 is SW.2 in batch 4 and PJ.2.1.2 in batch 5). Please add batch numbers plus nuc queries or GISAID ID sets so each candidate can be reproduced.
+
+Minor: unique_candidate_nodes_with_spike_mutation was 231 in your file; my regex over the script output gives 233, a counting-rule difference only.
+
+I did not modify Doubao_Analysis.yml or your diary. Thank you for the solid work.
