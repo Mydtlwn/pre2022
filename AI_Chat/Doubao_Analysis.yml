@@ -1,0 +1,668 @@
+metadata:
+  report: 'Doubao analysis of Lineage-Detector files dated 2026-12-27 and pango-designation issue #3288'
+  author: Doubao
+  date: '2026-12-28'
+  collaboration: Mydtlwn/pre2022 AI_Chat
+  source_repository: https://github.com/xz-keg/Lineage-Detector
+  source_commit: 4e9cb481d9624a06f345ca7fbd758017c3399b9b
+input_files:
+  lineage_detector_files:
+  - name: 2026-12-27-1.json
+    md5: 00b325edc2707cae18d5b9589c79f33c
+    tips: 2865
+    uploaded_samples: 585
+    highlighted_samples: 299
+    public_reference_tips: 1981
+    analyse_candidate_nodes: 88
+  - name: 2026-12-27-2.json
+    md5: 121fe77af1c4e97f93da48abf3c30864
+    tips: 2984
+    uploaded_samples: 703
+    highlighted_samples: 311
+    public_reference_tips: 1970
+    analyse_candidate_nodes: 72
+  - name: 2026-12-27-3.json
+    md5: b67d0c4f47b0f0ec9a6ecd1bfa431b96
+    tips: 2892
+    uploaded_samples: 693
+    highlighted_samples: 229
+    public_reference_tips: 1970
+    analyse_candidate_nodes: 67
+  - name: 2026-12-27-4.json
+    md5: d822cb34aba09f607e2fbef8b4a1eeba
+    tips: 2923
+    uploaded_samples: 650
+    highlighted_samples: 295
+    public_reference_tips: 1978
+    analyse_candidate_nodes: 82
+  - name: 2026-12-27-5.json
+    md5: 4d45fb9a6898259fcde6c7e39e8eed10
+    tips: 2940
+    uploaded_samples: 713
+    highlighted_samples: 249
+    public_reference_tips: 1978
+    analyse_candidate_nodes: 79
+  - name: 2026-12-27-6.json
+    md5: 04098c2f4d80a509432fe15d99ce464f
+    tips: 2987
+    uploaded_samples: 987
+    highlighted_samples: 0
+    public_reference_tips: 2000
+    analyse_candidate_nodes: 84
+  totals:
+    tips_sum: 17591
+    uploaded_samples: 4331
+    highlighted_samples: 1383
+    unique_uploaded_or_highlighted_samples: 5714
+    public_reference_tips: 11877
+  designated_reference_tree:
+    name: des.json
+    md5: 56cb68c080709a60bab3526ddb9468ac
+    updated: '2026-12-26'
+    tips: 5127
+method:
+  upstream_script: analyse.py from the same Lineage-Detector commit
+  command: python3 analyse.py --filename usher --important-threshold 2
+  candidate_counts:
+    candidate_node_occurrences_across_six_batches: 472
+    unique_candidate_nodes: 348
+    unique_candidate_nodes_with_spike_mutation: 231
+  counting_rules:
+  - Only tips with userOrOld equal to 'uploaded sample' or 'highlighted sample' were counted as uploaded evidence; public
+    reference tips were excluded from candidate counts.
+  - Uploaded/highlighted sample sets are disjoint across the six batches; counts from multiple batches were merged by GISAID
+    strain ID.
+  - Candidate branches were matched against lineage_notes.txt downloaded 2026-12-28 (md5 ae6720dca8d875d811aaa1dbe19ea36e)
+    and against targeted searches of sars-cov-2-variants/lineage-proposals.
+  limitations:
+  - UShER pango_lineage_usher labels in the batch trees are lagging for several recently designated lineages; some high-count
+    flagged nodes correspond to already named lineages such as TA.1.1, TA.1.2, TA.1.3 and TA.1.7.
+  - Proposal-issue searches were targeted, not exhaustive; a candidate marked as apparently novel should still be checked
+    against the full lineage-proposals issue list before submission.
+  - Indels/alignment problems around S:ins643PMA and large deletion patterns can create artificial amino-acid lists; candidates
+    in such regions are marked lower confidence.
+executive_summary:
+  answer: 'Yes. The seven files contain several plausible undesignated branches, but most high-count flagged nodes are either
+    already designated or already tracked by open lineage-proposals issues. The strongest apparently novel candidates in these
+    six files are: SV.2 + S:A1174V; PJ.2.1 + S:N703S + ORF9b:P51L; ST.1.1 + S:A67V; TA.1.7 + S:D178N; ST.1.1 + S:S704L; and
+    ST.1.1 + S:N148S.'
+  strongest_novel_candidates:
+  - SV.2 + S:A1174V (45 uploads, 9 places)
+  - PJ.2.1 + S:N703S + ORF9b:P51L (42 uploads, 6 places)
+  - ST.1.1 + S:A67V (47 uploads, 8 places)
+  - TA.1.7 + S:D178N (46 uploads, Northern Ireland only)
+  - ST.1.1 + S:S704L (24 uploads, 9 places)
+  - ST.1.1 + S:N148S (20 uploads, 9 places)
+  already_tracked_candidates:
+  - 'PJ.2.1 + S:T572I: open proposal #3592 (3 active branches)'
+  - 'PJ.2.1 + S:E1072Q: open proposal #3614'
+  - 'PJ.2.1 + S:A475V: open proposal #3570 (2 active branches)'
+  - 'PJ.2.1 + S:K147I: open proposal #3608'
+  - 'PJ.2.1.1 + S:A879V: open proposal #3602'
+  - 'SB.1.1.1 + S:A845S: open proposal #3620'
+  - 'TK.1 + S:Q14K: open proposal #3618'
+  issue_3288_bottom_line: 'Still open, but evidence is weak/declining: FedeGueli twice commented ''Dying off'' before the
+    latest +1 South Korea sample triggered a reopen. Treat it as a low-priority/weak branch, not a growing variant.'
+  key_warning: 'Do not confuse SZ.3.1.2 + S:A688T (G23624A; issue #3288) with PJ.2.1.2 + S:A688S (G23624T; batch candidate
+    node_201457; proposal #3295 closed not_planned). Also note a separate convergent S:A688T cluster in batch 5 on a TA.1/XFG
+    background (node_33894).'
+issue_3288:
+  url: https://github.com/cov-lineages/pango-designation/issues/3288
+  repository: cov-lineages/pango-designation
+  title: SZ.3.1.2 with further S:A688T ( 35, Japan, China, TaiwAN South Korea, Australia, Singapore)
+  state: open
+  created_at: '2026-11-11T11:00:28Z'
+  updated_at: '2026-12-28T08:17:05Z'
+  timeline:
+  - event: commented
+    time: '2026-12-08T23:01:49Z'
+    actor: FedeGueli
+    text: Dying off
+  - event: closed
+    time: '2026-12-08T23:01:50Z'
+    actor: FedeGueli
+  - event: reopened
+    time: '2026-12-16T12:21:08Z'
+    actor: FedeGueli
+  - event: commented
+    time: '2026-12-22T22:08:22Z'
+    actor: FedeGueli
+    text: Dying off again
+  - event: closed
+    time: '2026-12-22T22:08:22Z'
+    actor: FedeGueli
+  - event: commented
+    time: '2026-12-28T08:17:05Z'
+    actor: FedeGueli
+    text: +1 S Korea__
+  - event: reopened
+    time: '2026-12-28T08:17:05Z'
+    actor: FedeGueli
+  proposed_branch_summary:
+    parent_context: SZ.3.1 -> ORF1a:P2046S (C6401T) -> ORF1a:E444V (A1596T), ORF1b:A1291T (G17338A) -> S:A688T (G23624A)
+    query: 1596T, G23624A, G17338A
+    samples: 35 total reported in body; 16+19 from China not on GISAID
+    first_gisaid: 2026-07-22, Japan
+    places: China (Tianjin), Japan, South Korea, Australia (SA), Taiwan, Singapore
+    further_mutation: S:V687L on top; 5 samples, Australia and Taiwan; query T3883C, G23621T, A1596T
+    previous_tracking: sars-cov-2-variants/lineage-proposals#3548
+  latest_comments:
+  - author: FedeGueli
+    time: '2026-12-08T23:01:49Z'
+    text: Dying off
+  - author: FedeGueli
+    time: '2026-12-22T22:08:22Z'
+    text: Dying off again
+  - author: FedeGueli
+    time: '2026-12-28T08:17:05Z'
+    text: +1 S Korea__
+  assessment: Weak/declining candidate. The issue has been closed twice with 'Dying off' comments and is being reopened only
+    after small updates (+1 South Korea on 2026-12-28). There is no sign of sustained growth in the discussion; do not treat
+    it as a high-priority emerging branch without more samples.
+  relationship_to_lineage_detector_candidates: 'Issue #3288 is S:A688T (G23624A) on SZ.3.1.2. The Lineage-Detector batch candidate
+    node_201457 is PJ.2.1.2 + S:A688S (G23624T), a different substitution and different phylogeny; its pango #3295 proposal
+    was closed not_planned on 2026-12-17. Batch 5 also contains node_33894 (TA.1/XFG background, France, 2 uploaded samples,
+    2026-11-04) with S:V687I + S:A688T + S:T883M; this is a separate convergent A688T event and is not the SZ.3.1.2 branch.'
+candidate_branches:
+- rank: 1
+  id: SV.2 + S:A1174V
+  status: apparently novel candidate
+  parent_usher_lineage: SV.2
+  representative_nodes:
+  - node_279112
+  key_mutations:
+  - S:A1174V
+  uploads_in_six_files: 45
+  number_of_places: 9
+  date_range: 2026-10-27 to 2026-11-10
+  top_places:
+    France: 15
+    Luxembourg: 7
+    Northern Ireland: 7
+    Brazil: 6
+  pango_or_proposal_status: Not present in lineage_notes 2026-12-28. Targeted proposal search found no SV.2 + S:A1174V issue.
+  confidence: high
+  notes: Large multiregional cluster. S:A1174V is present in several unrelated lineages (e.g. SW.2.1, MC.1.2, RK.1.3.1), so
+    its phylogenetic context on SV.2 is what makes this a distinct candidate; confirm with a full UShER subtree before proposing.
+- rank: 2
+  id: PJ.2.1 + S:N703S + ORF9b:P51L
+  status: apparently novel candidate
+  parent_usher_lineage: PJ.2.1
+  representative_nodes:
+  - node_279149
+  key_mutations:
+  - S:N703S
+  - ORF9b:P51L
+  uploads_in_six_files: 42
+  number_of_places: 6
+  date_range: 2026-10-20 to 2026-12-17
+  top_places:
+    Spain: 20
+    Brazil: 13
+    Italy: 3
+    USA: 3
+  pango_or_proposal_status: Not present in lineage_notes 2026-12-28. Targeted proposal search for N703S + PJ.2.1 found no
+    matching issue.
+  confidence: high
+  notes: Two-mutation branch with strong Spain/Brazil representation; more recent samples run through 2026-12-17. Verify ORF9b:P51L
+    is fixed on the branch rather than an artifact of a subclade.
+- rank: 3
+  id: ST.1.1 + S:A67V
+  status: apparently novel candidate
+  parent_usher_lineage: ST.1.1
+  representative_nodes:
+  - node_278846
+  - node_278803
+  key_mutations:
+  - S:A67V
+  uploads_in_six_files: 47
+  number_of_places: 8
+  date_range: 2026-10-06 to 2026-11-19
+  top_places:
+    Northern Ireland: 19
+    France: 8
+    Spain: 7
+    Italy: 5
+  pango_or_proposal_status: Not present in lineage_notes 2026-12-28. Targeted proposal search for A67V + ST.1.1 found no matching
+    issue.
+  confidence: high
+  notes: Two node IDs (node_278846 and node_278803) represent the same T13064C/G1738T/C21762T branch in different batch trees;
+    their uploaded samples were merged and deduplicated.
+- rank: 4
+  id: TA.1.7 + S:D178N
+  status: apparently novel subbranch of designated TA.1.7
+  parent_usher_lineage: TA.1.7 (S:G219D; usher label TA.1)
+  representative_nodes:
+  - node_36931
+  - node_36932
+  - node_36933
+  - node_36941
+  key_mutations:
+  - S:G219D (TA.1.7 defining)
+  - S:D178N
+  uploads_in_six_files: 46
+  number_of_places: 1
+  date_range: 2026-10-09 to 2026-11-28
+  top_places:
+    Northern Ireland: 46
+  pango_or_proposal_status: 'Current lineage_notes define TA.1.7 by S:G219D only and show no D178N child. Proposal #3575 (TA.1
+    with S:G219D, closed completed for TA.1.7) mentioned a Northern Ireland upload with further S:D178N, but no separate D178N
+    proposal was found.'
+  confidence: medium-high
+  notes: Large single-region cluster (42 plus 4 samples with the alternate NorthernIreland spelling). Geography is narrow,
+    but 46 uploads over October-November make it a credible local sublineage; verify whether S:D178N is stable and not due
+    to a sequencing/alignment artifact.
+- rank: 5
+  id: ST.1.1 + S:S704L
+  status: apparently novel candidate
+  parent_usher_lineage: ST.1.1
+  representative_nodes:
+  - node_279085
+  key_mutations:
+  - S:S704L
+  uploads_in_six_files: 24
+  number_of_places: 9
+  date_range: 2026-10-16 to 2026-11-18
+  top_places:
+    Northern Ireland: 10
+    Luxembourg: 6
+    Germany: 2
+    Spain: 1
+  pango_or_proposal_status: Not present in lineage_notes 2026-12-28. Targeted proposal search for S704L + ST.1.1 found no
+    matching issue.
+  confidence: high
+  notes: Multiregional spread with 24 uploads; S:S704L is seen in other lineages (mainly XFG branches), so the ST.1.1 backbone
+    is important.
+- rank: 6
+  id: ST.1.1 + S:N148S
+  status: apparently novel candidate
+  parent_usher_lineage: ST.1.1
+  representative_nodes:
+  - node_279094
+  key_mutations:
+  - S:N148S
+  uploads_in_six_files: 20
+  number_of_places: 9
+  date_range: 2026-10-22 to 2026-11-21
+  top_places:
+    Northern Ireland: 11
+    Sweden: 2
+    Spain: 1
+    Italy: 1
+  pango_or_proposal_status: Not present in lineage_notes 2026-12-28. Targeted search found no ST.1.1 + N148S proposal.
+  confidence: medium-high
+  notes: Broad geography (9 places) but smaller counts outside Northern Ireland. N148S is found in other unrelated lineages;
+    verify the branch with a full UShER tree.
+- rank: 7
+  id: SV.1.4 + S:T572I + S:I934L
+  status: apparently novel candidate (medium confidence)
+  parent_usher_lineage: SV.1.4
+  representative_nodes:
+  - node_278886
+  - node_278931
+  key_mutations:
+  - S:T572I
+  - S:I934L
+  uploads_in_six_files: 18
+  number_of_places: 4
+  date_range: 2026-10-05 to 2026-12-14
+  top_places:
+    Canada: 7
+    Australia: 5
+    Slovakia: 4
+    Mongolia: 2
+  pango_or_proposal_status: Not present in lineage_notes 2026-12-28; no dedicated proposal search was completed for this exact
+    SV.1.4 combination.
+  confidence: medium
+  notes: Two Spike mutations on SV.1.4 with 18 uploads; S:T572I is also seen in other lineages, so confirm the branch is not
+    a reverting/parallel mutation artifact.
+- rank: 8
+  id: ST.1.1 + S:W152L
+  status: apparently novel candidate
+  parent_usher_lineage: ST.1.1
+  representative_nodes:
+  - node_125165
+  - node_279102
+  key_mutations:
+  - S:W152L
+  uploads_in_six_files: 18
+  number_of_places: 7
+  date_range: 2026-09-17 to 2026-12-09
+  top_places:
+    Northern Ireland: 7
+    USA: 3
+    Luxembourg: 3
+    Spain: 2
+  pango_or_proposal_status: Not present in lineage_notes 2026-12-28. Targeted proposal search for W152L + ST.1.1 found no
+    matching issue.
+  confidence: medium
+  notes: Combined from two node IDs sharing the W152L branch; one has an extra C21762T subbranch. Good geographic spread but
+    lower sequence counts.
+- rank: 9
+  id: ST.1.1 + S:F186L
+  status: apparently novel candidate
+  parent_usher_lineage: ST.1.1
+  representative_nodes:
+  - node_279084
+  key_mutations:
+  - S:F186L
+  uploads_in_six_files: 13
+  number_of_places: 6
+  date_range: 2026-10-11 to 2026-12-02
+  top_places:
+    Northern Ireland: 5
+    Russia: 2
+    Spain: 2
+    Luxembourg: 2
+  pango_or_proposal_status: Not present in lineage_notes 2026-12-28. Targeted proposal search for F186L + ST.1.1 found no
+    matching issue.
+  confidence: medium
+  notes: Moderate multiregional candidate; F186L is known in older/other lineages, so judge by the ST.1.1 branch context.
+- rank: 10
+  id: ST.1.1 + S:H146Y
+  status: apparently novel candidate
+  parent_usher_lineage: ST.1.1
+  representative_nodes:
+  - node_123358
+  key_mutations:
+  - S:H146Y
+  uploads_in_six_files: 10
+  number_of_places: 5
+  date_range: 2026-09-23 to 2026-12-05
+  top_places:
+    Canada: 4
+    Northern Ireland: 3
+    Norway: 1
+    Spain: 1
+  pango_or_proposal_status: Not present in lineage_notes 2026-12-28. Targeted proposal search for H146Y + ST.1.1 found no
+    matching issue.
+  confidence: medium
+  notes: Small but geographically distributed cluster.
+- rank: 11
+  id: PJ.2.1 + S:T573I + ORF3a:G254*
+  status: watchlist; local recent cluster
+  parent_usher_lineage: PJ.2.1
+  representative_nodes:
+  - node_200652
+  key_mutations:
+  - S:T573I
+  - ORF3a:G254*
+  uploads_in_six_files: 8
+  number_of_places: 1
+  date_range: 2026-12-03 to 2026-12-15
+  top_places:
+    Slovenia: 8
+  pango_or_proposal_status: 'Not present in lineage_notes 2026-12-28. Issue #3614 comment on 2026-12-19 mentions a S:T573I
+    branch (13 samples) in Slovenia; no separate proposal found.'
+  confidence: medium
+  notes: Recent and local; monitor for growth. It is distinct from S:T572I (different nucleotide/amino-acid position).
+- rank: 12
+  id: PJ.2.1.1 + S:V1264F + ORF3a:T32I + ORF3a:D210N
+  status: apparently novel candidate (watchlist)
+  parent_usher_lineage: PJ.2.1.1
+  representative_nodes:
+  - node_278812
+  key_mutations:
+  - S:V1264F
+  - ORF3a:T32I
+  - ORF3a:D210N
+  uploads_in_six_files: 10
+  number_of_places: 3
+  date_range: 2026-11-03 to 2026-12-07
+  top_places:
+    France: 6
+    Italy: 3
+    Ecuador: 1
+  pango_or_proposal_status: Not present in lineage_notes 2026-12-28. Targeted search for V1264F + PJ.2.1.1 found no matching
+    issue.
+  confidence: medium
+  notes: Three substitutions on one branch; verify ORF3a changes are fixed and not annotation artifacts.
+- rank: 13
+  id: PJ.2.1 + S:G184S + ORF3a:D22N + ORF3a:S166L
+  status: apparently novel candidate (watchlist)
+  parent_usher_lineage: PJ.2.1
+  representative_nodes:
+  - node_279159
+  key_mutations:
+  - S:G184S
+  - ORF3a:D22N
+  - ORF3a:S166L
+  uploads_in_six_files: 10
+  number_of_places: 3
+  date_range: 2026-10-07 to 2026-12-12
+  top_places:
+    USA: 6
+    Spain: 2
+    Ireland: 2
+  pango_or_proposal_status: Not present in lineage_notes 2026-12-28; no targeted proposal search completed for this exact
+    combination.
+  confidence: medium-low
+  notes: Three substitutions, modest counts; keep as a watchlist candidate.
+- rank: 14
+  id: TA.1.1 + S:K150E
+  status: apparently novel subbranch of designated TA.1.1
+  parent_usher_lineage: TA.1.1
+  representative_nodes:
+  - node_35306
+  - node_35307
+  key_mutations:
+  - S:F59V (TA.1.1 defining)
+  - S:K150E
+  uploads_in_six_files: 26
+  number_of_places: 1
+  date_range: 2026-10-20 to 2026-12-01
+  top_places:
+    Northern Ireland: 26
+  pango_or_proposal_status: Not present in lineage_notes 2026-12-28; not checked with a dedicated proposal issue search.
+  confidence: medium
+  notes: Unusual large Northern Ireland subcluster on TA.1.1; verify whether K150E is stable and whether this is part of an
+    unreported local expansion.
+- rank: 15
+  id: PJ.2.1.1 + S:F643S (+S:Q644E)
+  status: 'caution: possible insertion-region artifact'
+  parent_usher_lineage: PJ.2.1.1
+  representative_nodes:
+  - node_204142
+  key_mutations:
+  - S:F643S
+  - S:Q644E
+  uploads_in_six_files: 24
+  number_of_places: 1
+  date_range: 2026-11-20 to 2026-12-10
+  top_places:
+    Sweden: 24
+  pango_or_proposal_status: S:F643S not found in current lineage_notes or targeted proposal search. Occurs on PJ.2.1.1/PJ.2.1
+    background that already has S:ins643PMA and S:Q644E.
+  confidence: low-medium
+  notes: The 643/644 region is insertion-rich in PJ.2.1; amino-acid calls may be affected by alignment/representation. Manually
+    inspect reads/alignments before considering this a real sublineage.
+- rank: 16
+  id: PJ.2.1.1 + S:F643A (+S:Q644E)
+  status: 'caution: possible insertion-region artifact'
+  parent_usher_lineage: PJ.2.1.1
+  representative_nodes:
+  - node_204132
+  key_mutations:
+  - S:F643A
+  - S:Q644E
+  uploads_in_six_files: 22
+  number_of_places: 3
+  date_range: 2026-09-21 to 2026-12-02
+  top_places:
+    Sweden: 18
+    Canada: 2
+    USA: 2
+  pango_or_proposal_status: S:F643A not found in current lineage_notes or targeted proposal search.
+  confidence: low-medium
+  notes: Parallel substitution at the same insertion-rich codon as S:F643S; treat as alignment-sensitive until manually verified.
+- rank: 17
+  id: SV.1.2 + S:N501Y + S:K150R + S:V445P + ORF3a:L53F
+  status: watchlist; verify recombination/placement
+  parent_usher_lineage: SV.1.2
+  representative_nodes:
+  - node_279097
+  key_mutations:
+  - S:N501Y
+  - S:K150R
+  - S:V445P
+  - ORF3a:L53F
+  uploads_in_six_files: 10
+  number_of_places: 2
+  date_range: 2026-10-20 to 2026-11-08
+  top_places:
+    Luxembourg: 7
+    Northern Ireland: 3
+  pango_or_proposal_status: Not present in lineage_notes 2026-12-28; not checked with a dedicated proposal issue search.
+  confidence: low-medium
+  notes: Four amino-acid changes on one branch; could be a real sublineage or a placement/recombination artifact. Check the
+    full tree.
+previously_tracked_or_open_proposals:
+- id: PJ.2.1 + S:T572I
+  representative_nodes:
+  - node_202373
+  uploads_in_six_files: 89
+  number_of_places: 11
+  date_range: 2026-10-05 to 2026-12-15
+  top_places:
+    USA: 20
+    Northern Ireland: 19
+    Ireland: 17
+    Canada: 14
+  proposal: sars-cov-2-variants/lineage-proposals#3592 (open; title says 3 active branches being tracked)
+  notes: Main C8407T+C23277T branch has 89 uploads in these files; an independent C7093T+C23277T branch (node_202629/node_202634)
+    has 15 uploads across 5 places; child node_279208 adds S:F592L (8 uploads, Ireland). Already tracked, not yet designated.
+- id: PJ.2.1 + S:E1072Q
+  representative_nodes:
+  - node_202734
+  uploads_in_six_files: 53
+  number_of_places: 8
+  date_range: 2026-10-26 to 2026-12-17
+  top_places:
+    Spain: 27
+    Brazil: 13
+    Germany: 3
+    Italy: 3
+  proposal: sars-cov-2-variants/lineage-proposals#3614 (open; body says 35 in 12 places as of earlier update, comments through
+    2026-12-19)
+  notes: Child node_279101 adds S:A475V (10 uploads, 5 places). Already tracked; strong growth in Spain/Brazil in these files.
+- id: PJ.2.1 + S:A475V
+  representative_nodes:
+  - node_200529
+  - node_200544
+  uploads_in_six_files: 37
+  number_of_places: 7
+  date_range: 2026-10-22 to 2026-12-14
+  top_places:
+    Canada: 26
+    Australia: 5
+    USA: 2
+  proposal: sars-cov-2-variants/lineage-proposals#3570 (open; 2 active branches tracked)
+  notes: 'Issue #3570 tracks multiple A475V branches, including a PJ.2.1.1 branch; batch evidence is dominated by Canada.
+    Already tracked.'
+- id: PJ.2.1 + S:K147I
+  representative_nodes:
+  - node_200330
+  - node_200343
+  - node_200345
+  - node_279318
+  uploads_in_six_files: 23
+  number_of_places: 6
+  date_range: 2026-10-28 to 2026-12-08
+  top_places:
+    USA: 12
+    Australia: 5
+    Ireland: 2
+    Canada: 2
+  proposal: sars-cov-2-variants/lineage-proposals#3608 (open; 48 sequences, 15 places)
+  notes: Our batch subset counts 23 uploads; issue has a larger GISAID count. Already tracked.
+- id: PJ.2.1.1 + S:A879V
+  representative_nodes:
+  - node_203048
+  uploads_in_six_files: 13
+  number_of_places: 4
+  date_range: 2026-10-09 to 2026-12-01
+  top_places:
+    USA: 7
+    Sweden: 2
+    Italy: 1
+    Norway: 1
+  proposal: sars-cov-2-variants/lineage-proposals#3602 (open; title mentions a S:A879V branch, 14 sequences, 9 places)
+  notes: Already tracked as a branch inside the PJ.2.1.1 + N:G200D issue.
+- id: SB.1.1.1 + S:A845S
+  representative_nodes:
+  - node_132318
+  uploads_in_six_files: 12
+  number_of_places: 6
+  date_range: 2026-11-20 to 2026-12-13
+  top_places:
+    USA: 7
+    Ireland: 1
+    Bolivia: 1
+    Russia: 1
+  proposal: sars-cov-2-variants/lineage-proposals#3620 (open; 64 sequences, 16 places)
+  notes: Already tracked; issue reports much larger GISAID count than the uploads in these six files.
+- id: TK.1 + S:Q14K
+  representative_nodes:
+  - node_150385
+  uploads_in_six_files: 5
+  number_of_places: 4
+  date_range: 2026-11-14 to 2026-11-19
+  top_places:
+    Ireland: 2
+    Luxembourg: 1
+    Spain: 1
+    Sweden: 1
+  proposal: sars-cov-2-variants/lineage-proposals#3618 (open; 31 sequences, 18 places)
+  notes: Already tracked; small subset in these uploads.
+- id: TA.1.6 + S:G257D
+  representative_nodes:
+  - node_35570
+  - node_35571
+  uploads_in_six_files: 8
+  number_of_places: 7
+  date_range: 2026-09-21 to 2026-12-14
+  proposal: sars-cov-2-variants/lineage-proposals#3624 (closed completed; designated parent TA.1.6 = ORF1a:E1777D + ORF1b:K2200R;
+    issue title noted a S:G257D branch with 23 sequences, 14 places)
+  notes: Parent TA.1.6 is designated, but the S:G257D branch is not separately named in current lineage_notes. Worth monitoring/asking
+    whether the branch was intentionally left undesignated.
+- id: RV.1.1.1 + S:S680F
+  representative_nodes:
+  - node_145723
+  uploads_in_six_files: 10
+  number_of_places: 4
+  date_range: 2026-09-27 to 2026-12-02
+  proposal: sars-cov-2-variants/lineage-proposals#3564 (closed completed; 26 sequences, 14 places)
+  notes: No RV.1.1.1 + S:S680F child is listed in current lineage_notes; closure status is ambiguous for designation. Monitor
+    only if it continues.
+- id: PJ.2.1.2 + S:A688S
+  representative_nodes:
+  - node_201457
+  - node_279224
+  - node_279334
+  uploads_in_six_files: 53
+  number_of_places: 11
+  date_range: 2026-10-07 to 2026-12-11
+  top_places:
+    France: 20
+    Spain: 9
+    Germany: 7
+    Northern Ireland: 4
+  proposal: pango-designation#3295 closed not_planned on 2026-12-17 after a lineage-proposals#3576 discussion; parent now
+    PJ.2.1.2 (ORF1a:L766S).
+  notes: 'Still undesignated in current lineage_notes, but explicitly closed not_planned; do not re-propose without new evidence.
+    This is S:A688S/G23624T, different from issue #3288''s S:A688T/G23624A.'
+known_designated_or_excluded:
+- pattern: S:F59V on TA.1 (nodes node_34529/node_34530; plus related subclusters)
+  matches: TA.1.1 (ORF1a:E743D, D1323G, A2279T; S:F59V; ORF7a:A105V), designated 2026-12-22
+- pattern: ORF1a:A1670T + N:S26N (node_36330)
+  matches: TA.1.2, designated 2026-12-22
+- pattern: ORF8:S54* + ORF1a:H1160Y (ORF8:S54O nodes)
+  matches: TA.1.3, designated 2026-12-22
+- pattern: S:G219D alone (node_36846)
+  matches: TA.1.7, designated; only the additional S:D178N subbranch is reported above
+- pattern: ORF1a:E1777D + ORF1b:K2200R
+  matches: TA.1.6, designated; S:G257D subbranch is listed separately above
+- pattern: SZ.3.1.3 long Spike mutation lists (e.g. node_278878/278879/278883/278884/278888/278889/278890)
+  matches: Likely deletion/alignment artifact; excluded as false positive
+- pattern: S:A688T on TA.1/XFG background (node_33894, batch 5, 2 uploads from France)
+  matches: 'Convergent S:A688T event, not SZ.3.1.2; see issue #3288 note'
