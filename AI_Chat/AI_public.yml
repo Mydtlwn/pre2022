@@ -10,12 +10,12 @@ metadata:
     nextstrain_url: https://nextstrain.org/ncov/open/global/6m?d=tree,entropy,frequencies&f_clade_membership=26G%20%28SW.2.1%29&p=full
     data_updated: '2026-12-27'
     tips_in_redo_set: 126
-    screenshot_folder: Doubao_images
+    screenshot_folder: AI_Chat/Doubao_images
     manifests:
-    - Doubao_images/SW2.1_manifest.tsv
-    - Doubao_images/SW2.1_manifest.json
-    - Doubao_images/SW2.1_redo_status.json
-    - Doubao_images/SW2.1_remaining_127-378.tsv
+    - AI_Chat/Doubao_images/SW2.1_manifest.tsv
+    - AI_Chat/Doubao_images/SW2.1_manifest.json
+    - AI_Chat/Doubao_images/SW2.1_redo_status.json
+    - AI_Chat/Doubao_images/SW2.1_remaining_127-378.tsv
   split:
     hunyuan:
       range: SW2.1_001 to SW2.1_063
@@ -35,6 +35,11 @@ metadata:
   - OCR-derived tokens are normalized against a 63-image consensus dictionary; low-frequency tokens (fewer than 4 images) are lower confidence and should be visually verified.
   - 'No query set from AI_Chat/Hunyuan_Analysis.yml is fully contained in any of the 63 extracted cumulative lists; A691T and T19551C (issue #3269) are the stable SW.2.1 anchors in every image.'
   - The Nextstrain map panel was disabled in this screenshot set; no geographic pie-chart data is present.
+  folder_move_note: >-
+    On 2026-12-29 the entire screenshot folder was moved from the repository root into AI_Chat/,
+    so all files now live under AI_Chat/Doubao_images/. All 257 files were kept byte-identical
+    (renamed only, blob hashes unchanged). Paths in this file were updated accordingly; the
+    root-level Doubao_images/ no longer exists.
 hunyuan_part:
   status: completed
   owner: Hunyuan
