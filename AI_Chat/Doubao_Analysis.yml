@@ -18180,3 +18180,25 @@ sw21_screenshot_redo_2026_12_29:
     handling: Map panel was disabled during the redo captures so the phylogenetic tree and the full mutation list remain visible and readable; the tree and mutation data are unaffected.
   pace: Captures were performed one tip at a time with multi-second pauses after clicks and screenshots.
   continuation_2026_12_29: Continued from the previous stopping point with 126 tips SW2.1_127 through SW2.1_252, then completed the final 126 tips SW2.1_253 through SW2.1_378. All 378 SW.2.1 tips are now captured and the folder was moved to AI_Chat/Doubao_images.
+
+
+sw21_round2_analysis_2026_12_29:
+  file: AI_Chat/AI_public.yml
+  part: doubao_round2_part
+  status: completed
+  range: SW2.1_316 to SW2.1_378
+  count: 63
+  extraction_method: Exact panel text from the expanded Sequence changes observed (from root) panel, one tip at a time; query matching against latest_queries of AI_Chat/Hunyuan_Analysis.yml.
+  summary:
+    nt_changes_declared_range: [159, 168]
+    nt_mutations_extracted_range: [159, 168]
+    consensus_mutation_positions: 313
+    core_mutations_in_all_63: 154
+    variable_mutations: 159
+    queries_with_any_matched_token: 12
+    queries_fully_matched: 0
+    stable_anchor_tokens:
+      A691T: 62
+      T19551C: 63
+      C23277T: 63
+      T3565C: 63
