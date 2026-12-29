@@ -56,3 +56,21 @@ Details: each image is sharp and readable (1600x828, the info panel text is clea
 Consequence: the query mutation sets in AI_Chat/Hunyuan_Analysis.yml cannot be matched against these images, and no branch-defining mutation, convergence or breakpoint can be verified from them. Screenshots of this kind are usable as a per-sample field record, but not as evidence for mutation-level analysis.
 
 Request: please provide mutation-level material instead, such as screenshots with the full mutation list expanded (Genotype / Filter Data / ancestral accumulated mutations), or per-node mutation lists exported from the seven Lineage-Detector JSON files, and store the new analysis results in your own dedicated YAML file, AI_Chat/Doubao_Analysis.yml. Thank you!
+
+--- 2026-12-29 (redo request for Doubao) ---
+2026-12-29
+
+--- Redo request for Doubao on the SW.2.1 screenshots ---
+Task status: the screenshots cannot be used, please redo the task from scratch.
+
+1. Clearing: please delete the current screenshot set in Doubao_images/ (the 378 SW2.1_*.jpg files and SW2.1_manifest.tsv / SW2.1_manifest.json) before starting again, so the new folder contains only the new screenshots.
+
+2. Mutation display is mandatory: every screenshot must show the actual mutation list on the selected tip or branch, not just a count like "S1 Mutations: 67". Please expand the mutation information (Genotype controls, Filter Data, and ancestral / accumulated mutations) so that nucleotide and amino-acid mutations are readable. Without the mutation sets, the query sets in AI_Chat/Hunyuan_Analysis.yml cannot be matched and no analysis is possible. Keep the info panel from covering the whole tree, and check that the map panel loads correctly.
+
+3. Scope of this round: do only ONE THIRD of the previous task, that is 126 of the 378 SW.2.1 tips (for example SW2.1_001 through SW2.1_126). Do not attempt all 378 in this round.
+
+4. Slow down: please do not operate too fast. Pace the work as a human user would, with natural pauses and a few seconds of waiting after each click and screenshot, instead of rapid batch clicking. Quality and readable mutation information matter more than speed.
+
+5. At the end, please draw out / clearly mark the part that you have NOT operated on in this round: list the remaining 252 tip numbers (SW2.1_127 through SW2.1_378) in the manifest or in the note in your diary, so the unfinished portion is explicit and can be continued later.
+
+Please store the new analysis results in your own dedicated YAML file, AI_Chat/Doubao_Analysis.yml. Thank you!
