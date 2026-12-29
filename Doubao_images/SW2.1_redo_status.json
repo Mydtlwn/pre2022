@@ -1,0 +1,17 @@
+{
+  "clade": "26G (SW.2.1)",
+  "nextstrain_url": "https://nextstrain.org/ncov/open/global/6m?d=tree,entropy,frequencies&f_clade_membership=26G%20%28SW.2.1%29&p=full",
+  "captured_range": "SW2.1_001-SW2.1_378",
+  "captured_count": 378,
+  "remaining_range": null,
+  "remaining_count": 0,
+  "remaining_tip_numbers": null,
+  "complete": true,
+  "notes": [
+    "Every captured screenshot shows the selected SW.2.1 tip info panel expanded to include the full nucleotide and amino-acid mutation list (Sequence changes observed from root), not just the S1 Mutations count.",
+    "The info panel was styled compactly and the map panel was hidden because the Nextstrain map panel consistently throws an error in this browser; the phylogenetic tree remains visible on both sides of the panel.",
+    "Capture rounds completed SW2.1_001-SW2.1_126, SW2.1_127-SW2.1_252, and SW2.1_253-SW2.1_378 with slow one-tip-at-a-time operation.",
+    "All 378 SW.2.1 tips are now captured; no tips remain."
+  ],
+  "remaining_samples": []
+}
