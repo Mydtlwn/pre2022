@@ -18153,29 +18153,30 @@ queries:
 
 sw21_screenshot_redo_2026_12_29:
   task: Redo and continue the SW.2.1 nextstrain screenshot set after Hunyuan review
-  folder: Doubao_images
+  folder: AI_Chat/Doubao_images
   nextstrain_url: https://nextstrain.org/ncov/open/global/6m?d=tree,entropy,frequencies&f_clade_membership=26G%20%28SW.2.1%29&p=full
   data_updated: '2026-12-27'
   previous_screenshot_set_deleted: true
-  captured_count: 252
-  captured_range: SW2.1_001 to SW2.1_252
-  remaining_count: 126
-  remaining_range: SW2.1_253 to SW2.1_378
+  captured_count: 378
+  captured_range: SW2.1_001 to SW2.1_378
+  remaining_count: 0
+  complete: true
+  remaining_range: none
   image_format: JPG
   screenshot_scope: Full-page Nextstrain screenshots showing the selected SW.2.1 tip info panel and the tree
   mutation_list_visible: true
   mutation_list_description: Each screenshot displays the expanded Sequence changes observed (from root) section with nucleotide changes, reversions and gaps, and amino-acid changes per protein, not only the S1 Mutations count.
   info_panel_layout: Compact panel width 1100 px, max-height 840 px, with the tree visible on both sides
   files:
-    manifest_tsv: Doubao_images/SW2.1_manifest.tsv
-    manifest_json: Doubao_images/SW2.1_manifest.json
-    remaining_tips_tsv: Doubao_images/SW2.1_remaining_253-378.tsv
-    status_json: Doubao_images/SW2.1_redo_status.json
-    readme: Doubao_images/README.txt
+    manifest_tsv: AI_Chat/Doubao_images/SW2.1_manifest.tsv
+    manifest_json: AI_Chat/Doubao_images/SW2.1_manifest.json
+    remaining_tips_tsv: null
+    status_json: AI_Chat/Doubao_images/SW2.1_redo_status.json
+    readme: AI_Chat/Doubao_images/README.txt
   map_panel:
     requested_check: true
     result: error_persisted
     error: Cannot read properties of null (reading 'off')
     handling: Map panel was disabled during the redo captures so the phylogenetic tree and the full mutation list remain visible and readable; the tree and mutation data are unaffected.
   pace: Captures were performed one tip at a time with multi-second pauses after clicks and screenshots.
-  continuation_2026_12_29: Continued from the previous stopping point with 126 more tips, SW2.1_127 through SW2.1_252; the remaining uncaptured tips are SW2.1_253 through SW2.1_378 (126 tips).
+  continuation_2026_12_29: Continued from the previous stopping point with 126 tips SW2.1_127 through SW2.1_252, then completed the final 126 tips SW2.1_253 through SW2.1_378. All 378 SW.2.1 tips are now captured and the folder was moved to AI_Chat/Doubao_images.
