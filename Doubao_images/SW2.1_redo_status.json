@@ -1,0 +1,1532 @@
+{
+  "clade": "26G (SW.2.1)",
+  "nextstrain_url": "https://nextstrain.org/ncov/open/global/6m?d=tree,entropy,frequencies&f_clade_membership=26G%20%28SW.2.1%29&p=full",
+  "captured_range": "SW2.1_001-SW2.1_126",
+  "captured_count": 126,
+  "remaining_range": "SW2.1_127-SW2.1_378",
+  "remaining_count": 252,
+  "remaining_tip_numbers": [
+    127,
+    378
+  ],
+  "notes": [
+    "Every captured screenshot shows the selected SW.2.1 tip info panel expanded to include the full nucleotide and amino-acid mutation list (Sequence changes observed from root), not just the S1 Mutations count.",
+    "The info panel was styled compactly and the map panel was hidden because the Nextstrain map panel consistently throws an error in this browser; the phylogenetic tree remains visible on both sides of the panel.",
+    "The old 378-image set and its manifests were deleted from Doubao_images before this redo.",
+    "Only tips SW2.1_001 to SW2.1_126 were recaptured in this pass; SW2.1_127 to SW2.1_378 remain uncaptured."
+  ],
+  "remaining_samples": [
+    {
+      "index": 127,
+      "sample": "USA/CA-LACPHL-AY16847/2026",
+      "genbank_accession": "PZ924243",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 128,
+      "sample": "USA/CA-LACPHL-AY18036/2026",
+      "genbank_accession": "QB197613",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 129,
+      "sample": "USA/CO-CDPHE-47659931/2026",
+      "genbank_accession": "QB020752",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 130,
+      "sample": "USA/UT-UPHL-260904929386/2026",
+      "genbank_accession": "QB034823",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 131,
+      "sample": "USA/CA-LACPHL-AY16933/2026",
+      "genbank_accession": "PZ960050",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 132,
+      "sample": "USA/CA-LACPHL-AY16973/2026",
+      "genbank_accession": "PZ960090",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 133,
+      "sample": "USA/MN-MDH-50824/2026",
+      "genbank_accession": "QB212734",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 134,
+      "sample": "USA/FL-BPHL-0059/2026",
+      "genbank_accession": "PZ900552",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 135,
+      "sample": "USA/CA-LACPHL-AY17297/2026",
+      "genbank_accession": "QB040517",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 136,
+      "sample": "USA/CA-LACPHL-AY17538/2026",
+      "genbank_accession": "QB078411",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 137,
+      "sample": "USA/CA-LACPHL-AY16911/2026",
+      "genbank_accession": "PZ960028",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 138,
+      "sample": "USA/CO-CDPHE-47532048/2026",
+      "genbank_accession": "PZ898188",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 139,
+      "sample": "USA/MD-MDH-13456/2026",
+      "genbank_accession": "QB134762",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 140,
+      "sample": "OZ574553",
+      "genbank_accession": "OZ574553",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 141,
+      "sample": "USA/SC-COVID26-0066/2026",
+      "genbank_accession": "QB423285",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 142,
+      "sample": "USA/UT-UPHL-261016865406/2026",
+      "genbank_accession": "QB253996",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 143,
+      "sample": "USA/MI-MDHHS-SC46076/2026",
+      "genbank_accession": "QB342771",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 144,
+      "sample": "USA/TX-USAFSAM-S25084/2026",
+      "genbank_accession": "QB215250",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 145,
+      "sample": "USA/CA-LACPHL-AY16666/2026",
+      "genbank_accession": "PZ863864",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 146,
+      "sample": "USA/CO-CDPHE-48005190/2026",
+      "genbank_accession": "QB301875",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 147,
+      "sample": "USA/CA-LACPHL-AY18359/2026",
+      "genbank_accession": "QB318787",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 148,
+      "sample": "OZ588777",
+      "genbank_accession": "OZ588777",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 149,
+      "sample": "USA/UT-UPHL-260911909118/2026",
+      "genbank_accession": "QB034845",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 150,
+      "sample": "USA/CA-LACPHL-AY18713/2026",
+      "genbank_accession": "QB411610",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 151,
+      "sample": "USA/CA-LACPHL-AY18750/2026",
+      "genbank_accession": "QB411647",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 152,
+      "sample": "USA/CA-LACPHL-AY18866/2026",
+      "genbank_accession": "QB457530",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 153,
+      "sample": "USA/CA-LACPHL-AY18773/2026",
+      "genbank_accession": "QB411670",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 154,
+      "sample": "USA/CA-LACPHL-AY18778/2026",
+      "genbank_accession": "QB411675",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 155,
+      "sample": "USA/MN-MDH-50655/2026",
+      "genbank_accession": "PZ962056",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 156,
+      "sample": "USA/CA-CDC-10399933-001/2026",
+      "genbank_accession": "QB062521",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 157,
+      "sample": "USA/TX-DSHS-26984/2026",
+      "genbank_accession": "PZ959281",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 158,
+      "sample": "USA/OSPHL11316/2026",
+      "genbank_accession": "QB367412",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 159,
+      "sample": "USA/CA-LACPHL-AY16746/2026",
+      "genbank_accession": "PZ885154",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 160,
+      "sample": "USA/CA-LACPHL-AY17068/2026",
+      "genbank_accession": "QB007118",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 161,
+      "sample": "USA/MN-MDH-50781/2026",
+      "genbank_accession": "QB160520",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 162,
+      "sample": "USA/CA-CDPH-500151960/2026",
+      "genbank_accession": "QB180878",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 163,
+      "sample": "USA/CA-LACPHL-AY18501/2026",
+      "genbank_accession": "QB337517",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 164,
+      "sample": "USA/UT-UPHL-261016211853/2026",
+      "genbank_accession": "QB253986",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 165,
+      "sample": "USA/CA-LACPHL-AY18654/2026",
+      "genbank_accession": "QB382213",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 166,
+      "sample": "USA/CA-LACPHL-AY17152/2026",
+      "genbank_accession": "QB007201",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 167,
+      "sample": "USA/CO-CDPHE-48005225/2026",
+      "genbank_accession": "QB302081",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 168,
+      "sample": "USA/WI-WSLH-2601830/2026",
+      "genbank_accession": "QB302762",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 169,
+      "sample": "USA/IL-RIPHL_16326_G/2026",
+      "genbank_accession": "PZ938067",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 170,
+      "sample": "USA/CA-LACPHL-AY17409/2026",
+      "genbank_accession": "QB078282",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 171,
+      "sample": "USA/CA-LACPHL-AY17712/2026",
+      "genbank_accession": "QB137909",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 172,
+      "sample": "USA/CA-CDPH-6000023964/2026",
+      "genbank_accession": "QB261457",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 173,
+      "sample": "USA/CA-LACPHL-AY16955/2026",
+      "genbank_accession": "PZ960072",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 174,
+      "sample": "USA/TX-DSHS-26966/2026",
+      "genbank_accession": "PZ809281",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 175,
+      "sample": "USA/2026CV0423/2026",
+      "genbank_accession": "QB285153",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 176,
+      "sample": "USA/MN-MDH-50634/2026",
+      "genbank_accession": "PZ962035",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 177,
+      "sample": "USA/CA-LACPHL-AY17937/2026",
+      "genbank_accession": "QB197515",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 178,
+      "sample": "USA/NJ-PHEL-V26009759/2026",
+      "genbank_accession": "QB010767",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 179,
+      "sample": "USA/MD-MDH-13770/2026",
+      "genbank_accession": "QB364680",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 180,
+      "sample": "USA/FL-BPHL-0046/2026",
+      "genbank_accession": "PZ900539",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 181,
+      "sample": "USA/CA-LACPHL-AY17253/2026",
+      "genbank_accession": "QB040473",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 182,
+      "sample": "USA/CA-LACPHL-AY16525/2026",
+      "genbank_accession": "PZ746614",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 183,
+      "sample": "USA/CA-LACPHL-AY17132/2026",
+      "genbank_accession": "QB007181",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 184,
+      "sample": "USA/CA-LACPHL-AY18000/2026",
+      "genbank_accession": "QB197577",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 185,
+      "sample": "USA/CA-LACPHL-AY16794/2026",
+      "genbank_accession": "PZ924191",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 186,
+      "sample": "USA/2026CV0259/2026",
+      "genbank_accession": "PZ933954",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 187,
+      "sample": "USA/SFO-GKISBBBK21003/2026",
+      "genbank_accession": "QB207717",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 188,
+      "sample": "USA/CA-LACPHL-AY17806/2026",
+      "genbank_accession": "QB175154",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 189,
+      "sample": "USA/CA-LACPHL-AY17302/2026",
+      "genbank_accession": "QB040522",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 190,
+      "sample": "USA/CA-LACPHL-AY17193/2026",
+      "genbank_accession": "QB040413",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 191,
+      "sample": "USA/CA-CDC-10308828-001/2026",
+      "genbank_accession": "PZ988704",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 192,
+      "sample": "USA/WI-WSLH-2601708/2026",
+      "genbank_accession": "QB062610",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 193,
+      "sample": "USA/CA-LACPHL-AY17090/2026",
+      "genbank_accession": "QB007140",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 194,
+      "sample": "USA/CA-LACPHL-AY16857/2026",
+      "genbank_accession": "PZ924253",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 195,
+      "sample": "USA/2026CV0334/2026",
+      "genbank_accession": "QB078470",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 196,
+      "sample": "USA/CA-LACPHL-AY17817/2026",
+      "genbank_accession": "QB175165",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 197,
+      "sample": "IGS-10285-CVDP-80B86785-E329-40AF-8468-41781530D258",
+      "genbank_accession": "",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 198,
+      "sample": "USA/WI-WSLH-2601706/2026",
+      "genbank_accession": "QB062608",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 199,
+      "sample": "USA/AZ-USAFSAM-S24936/2026",
+      "genbank_accession": "QB036194",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 200,
+      "sample": "USA/MN-MDH-50638/2026",
+      "genbank_accession": "PZ962039",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 201,
+      "sample": "USA/NC-USAFSAM-S24873/2026",
+      "genbank_accession": "PZ988765",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 202,
+      "sample": "USA/NMDOH-2026021343/2026",
+      "genbank_accession": "QB053113",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 203,
+      "sample": "USA/CA-LACPHL-AY17466/2026",
+      "genbank_accession": "QB078339",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 204,
+      "sample": "USA/WI-WSLH-2601835/2026",
+      "genbank_accession": "QB302767",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 205,
+      "sample": "USA/NY-USAFSAM-S24977/2026",
+      "genbank_accession": "QB069861",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 206,
+      "sample": "USA/MD-MDH-13445/2026",
+      "genbank_accession": "QB134752",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 207,
+      "sample": "USA/CA-LACPHL-AY17675/2026",
+      "genbank_accession": "QB123303",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 208,
+      "sample": "USA/CA-LACPHL-AY18146/2026",
+      "genbank_accession": "QB237748",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 209,
+      "sample": "USA/CA-LACPHL-AY17938/2026",
+      "genbank_accession": "QB197516",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 210,
+      "sample": "USA/CA-LACPHL-AY16519/2026",
+      "genbank_accession": "PZ746608",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 211,
+      "sample": "USA/CA-LACPHL-AY18097/2026",
+      "genbank_accession": "QB237700",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 212,
+      "sample": "USA/CA-LACPHL-AY16786/2026",
+      "genbank_accession": "PZ924183",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 213,
+      "sample": "USA/CA-LACPHL-AY18878/2026",
+      "genbank_accession": "QB457542",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 214,
+      "sample": "USA/CA-LACPHL-AY18195/2026",
+      "genbank_accession": "QB282668",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 215,
+      "sample": "USA/CA-LACPHL-AY16531/2026",
+      "genbank_accession": "PZ746620",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 216,
+      "sample": "USA/CA-LACPHL-AY17972/2026",
+      "genbank_accession": "QB197550",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 217,
+      "sample": "USA/CO-CDPHE-48005188/2026",
+      "genbank_accession": "QB302016",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 218,
+      "sample": "USA/AZ-USAFSAM-S25003/2026",
+      "genbank_accession": "QB149219",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 219,
+      "sample": "USA/CA-LACPHL-AY17787/2026",
+      "genbank_accession": "QB175136",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 220,
+      "sample": "USA/MI-MDHHS-SC46092/2026",
+      "genbank_accession": "QB426404",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 221,
+      "sample": "USA/CA-LACPHL-AY16956/2026",
+      "genbank_accession": "PZ960073",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 222,
+      "sample": "USA/MN-MDH-50606/2026",
+      "genbank_accession": "PZ859732",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 223,
+      "sample": "USA/CA-LACPHL-AY16797/2026",
+      "genbank_accession": "PZ924194",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 224,
+      "sample": "USA/CA-LACPHL-AY16787/2026",
+      "genbank_accession": "PZ924184",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 225,
+      "sample": "IGS-10285-CVDP-9C09AF0E-62D9-4973-8457-D4BF13AC0AFE",
+      "genbank_accession": "",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 226,
+      "sample": "USA/UT-UPHL-261002761134/2026",
+      "genbank_accession": "QB208086",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 227,
+      "sample": "IRL/GIRL00055937/2026",
+      "genbank_accession": "PZ988543",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 228,
+      "sample": "IRL/GIRL00055931/2026",
+      "genbank_accession": "PZ988542",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 229,
+      "sample": "IRL/GIRL00055930/2026",
+      "genbank_accession": "PZ988541",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 230,
+      "sample": "USA/IL-RIPHL_16337_G/2026",
+      "genbank_accession": "QB135608",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 231,
+      "sample": "USA/MN-MDH-50649/2026",
+      "genbank_accession": "PZ962050",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 232,
+      "sample": "USA/CA-LACPHL-AY16783/2026",
+      "genbank_accession": "PZ924180",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 233,
+      "sample": "OZ579447",
+      "genbank_accession": "OZ579447",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 234,
+      "sample": "USA/UT-UPHL-261023009792/2026",
+      "genbank_accession": "QB264009",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 235,
+      "sample": "USA/SEA-GKISBBBK48390/2026",
+      "genbank_accession": "QB420499",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 236,
+      "sample": "USA/CA-LACPHL-AY16535/2026",
+      "genbank_accession": "PZ746624",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 237,
+      "sample": "USA/CA-LACPHL-AY16754/2026",
+      "genbank_accession": "PZ885162",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 238,
+      "sample": "USA/CA-LACPHL-AY17947/2026",
+      "genbank_accession": "QB197525",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 239,
+      "sample": "USA/SC2-20261007-024/2026",
+      "genbank_accession": "QB336072",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 240,
+      "sample": "USA/SC2-20261007-023/2026",
+      "genbank_accession": "QB336089",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 241,
+      "sample": "USA/WI-WSLH-2601819/2026",
+      "genbank_accession": "QB308608",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 242,
+      "sample": "USA/LA-CDC-10399829-001/2026",
+      "genbank_accession": "QB062488",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 243,
+      "sample": "USA/LA-CDC-10399831-001/2026",
+      "genbank_accession": "QB062508",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 244,
+      "sample": "USA/MIA-GKISBBBJ09605/2026",
+      "genbank_accession": "PZ818924",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 245,
+      "sample": "USA/CA-LACPHL-AY18647/2026",
+      "genbank_accession": "QB382206",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 246,
+      "sample": "USA/CA-LACPHL-AY16744/2026",
+      "genbank_accession": "PZ885152",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 247,
+      "sample": "USA/TN-SPHL-1905/2026",
+      "genbank_accession": "QB031755",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 248,
+      "sample": "USA/CA-LACPHL-AY16990/2026",
+      "genbank_accession": "PZ960107",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 249,
+      "sample": "USA/UT-UPHL-260918167645/2026",
+      "genbank_accession": "QB130697",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 250,
+      "sample": "USA/CA-LACPHL-AY16644/2026",
+      "genbank_accession": "PZ863842",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 251,
+      "sample": "USA/CA-LACPHL-AY17039/2026",
+      "genbank_accession": "QB007089",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 252,
+      "sample": "USA/CA-LACPHL-AY16728/2026",
+      "genbank_accession": "PZ885136",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 253,
+      "sample": "USA/WI-WSLH-2601722/2026",
+      "genbank_accession": "QB062622",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 254,
+      "sample": "USA/CA-LACPHL-AY17013/2026",
+      "genbank_accession": "QB007063",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 255,
+      "sample": "USA/CA-LACPHL-AY16761/2026",
+      "genbank_accession": "PZ885169",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 256,
+      "sample": "USA/CA-LACPHL-AY16846/2026",
+      "genbank_accession": "PZ924242",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 257,
+      "sample": "USA/MI-MDHHS-SC46026/2026",
+      "genbank_accession": "QB022356",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 258,
+      "sample": "USA/MI-MDHHS-SC46032/2026",
+      "genbank_accession": "QB022362",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 259,
+      "sample": "USA/CA-CDPH-6000023904/2026",
+      "genbank_accession": "QB180912",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 260,
+      "sample": "USA/CO-CDPHE-48005271/2026",
+      "genbank_accession": "QB301893",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 261,
+      "sample": "USA/CA-LACPHL-AY17269/2026",
+      "genbank_accession": "QB040489",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 262,
+      "sample": "USA/MN-MDH-50747/2026",
+      "genbank_accession": "QB160486",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 263,
+      "sample": "USA/TX-USAFSAM-S25090/2026",
+      "genbank_accession": "QB215256",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 264,
+      "sample": "USA/CA-LACPHL-AY18689/2026",
+      "genbank_accession": "QB382248",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 265,
+      "sample": "USA/CA-LACPHL-AY18562/2026",
+      "genbank_accession": "QB382122",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 266,
+      "sample": "USA/CA-CDPH-6000023955/2026",
+      "genbank_accession": "QB261449",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 267,
+      "sample": "USA/CA-LACPHL-AY16514/2026",
+      "genbank_accession": "PZ746603",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 268,
+      "sample": "USA/CA-LACPHL-AY16631/2026",
+      "genbank_accession": "PZ863829",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 269,
+      "sample": "USA/CA-LACPHL-AY18546/2026",
+      "genbank_accession": "QB382106",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 270,
+      "sample": "USA/CA-LACPHL-AY17028/2026",
+      "genbank_accession": "QB007078",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 271,
+      "sample": "USA/CA-LACPHL-AY16671/2026",
+      "genbank_accession": "PZ863869",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 272,
+      "sample": "USA/OSPHL11223/2026",
+      "genbank_accession": "QB184565",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 273,
+      "sample": "USA/CO-CDPHE-47659868/2026",
+      "genbank_accession": "QB020728",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 274,
+      "sample": "USA/CA-LACPHL-AY17194/2026",
+      "genbank_accession": "QB040414",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 275,
+      "sample": "USA/CA-LACPHL-AY18090/2026",
+      "genbank_accession": "QB237693",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 276,
+      "sample": "USA/CA-LACPHL-AY17824/2026",
+      "genbank_accession": "QB175171",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 277,
+      "sample": "USA/CA-CDPH-6000023962/2026",
+      "genbank_accession": "QB261455",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 278,
+      "sample": "USA/CA-LACPHL-AY18145/2026",
+      "genbank_accession": "QB237747",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 279,
+      "sample": "USA/CA-LACPHL-AY17782/2026",
+      "genbank_accession": "QB175131",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 280,
+      "sample": "USA/CA-LACPHL-AY17560/2026",
+      "genbank_accession": "QB123189",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 281,
+      "sample": "USA/OSPHL11255/2026",
+      "genbank_accession": "QB220648",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 282,
+      "sample": "USA/CA-LACPHL-AY17221/2026",
+      "genbank_accession": "QB040441",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 283,
+      "sample": "USA/CA-LACPHL-AY17128/2026",
+      "genbank_accession": "QB007177",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 284,
+      "sample": "USA/IL-RIPHL_16322_G/2026",
+      "genbank_accession": "PZ938063",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 285,
+      "sample": "USA/CA-CDPH-6000023956/2026",
+      "genbank_accession": "QB261450",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 286,
+      "sample": "USA/2026CV0403/2026",
+      "genbank_accession": "QB282535",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 287,
+      "sample": "USA/2026CV0295/2026",
+      "genbank_accession": "PZ962607",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 288,
+      "sample": "USA/2026CV0388/2026",
+      "genbank_accession": "QB282523",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 289,
+      "sample": "USA/2026CV0287/2026",
+      "genbank_accession": "PZ962601",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 290,
+      "sample": "USA/CA-LACPHL-AY16852/2026",
+      "genbank_accession": "PZ924248",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 291,
+      "sample": "USA/CA-LACPHL-AY17860/2026",
+      "genbank_accession": "QB175207",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 292,
+      "sample": "USA/CO-CDPHE-48005206/2026",
+      "genbank_accession": "QB301971",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 293,
+      "sample": "USA/CA-LACPHL-AY17387/2026",
+      "genbank_accession": "QB078260",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 294,
+      "sample": "USA/CO-CDPHE-47659929/2026",
+      "genbank_accession": "QB020716",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 295,
+      "sample": "USA/CA-LACPHL-AY17410/2026",
+      "genbank_accession": "QB078283",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 296,
+      "sample": "OZ571117",
+      "genbank_accession": "OZ571117",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 297,
+      "sample": "OZ571066",
+      "genbank_accession": "OZ571066",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 298,
+      "sample": "OZ570619",
+      "genbank_accession": "OZ570619",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 299,
+      "sample": "USA/CA-LACPHL-AY17460/2026",
+      "genbank_accession": "QB078333",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 300,
+      "sample": "USA/CA-LACPHL-AY17843/2026",
+      "genbank_accession": "QB175190",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 301,
+      "sample": "USA/SEA-GKISBBBJ50307/2026",
+      "genbank_accession": "QB011584",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 302,
+      "sample": "USA/CA-LACPHL-AY18065/2026",
+      "genbank_accession": "QB237668",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 303,
+      "sample": "USA/CA-LACPHL-AY18711/2026",
+      "genbank_accession": "QB411608",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 304,
+      "sample": "USA/CA-LACPHL-AY18591/2026",
+      "genbank_accession": "QB382151",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 305,
+      "sample": "IGS-10285-CVDP-29942547-C6BC-45F0-996A-8B95A1BC58AB",
+      "genbank_accession": "",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 306,
+      "sample": "USA/MI-MDHHS-SC46062/2026",
+      "genbank_accession": "QB311813",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 307,
+      "sample": "USA/IAD-GKISBBBK18609/2026",
+      "genbank_accession": "QB207750",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 308,
+      "sample": "USA/CO-CDPHE-48005417/2026",
+      "genbank_accession": "QB301862",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 309,
+      "sample": "IGS-10285-CVDP-6F998048-9EFA-48B9-BE80-537ECE4A1366",
+      "genbank_accession": "",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 310,
+      "sample": "USA/CA-LACPHL-AY17779/2026",
+      "genbank_accession": "QB175128",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 311,
+      "sample": "USA/CA-LACPHL-AY17769/2026",
+      "genbank_accession": "QB175118",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 312,
+      "sample": "USA/CA-LACPHL-AY18280/2026",
+      "genbank_accession": "QB282751",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 313,
+      "sample": "USA/OSPHL11246/2026",
+      "genbank_accession": "QB220639",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 314,
+      "sample": "USA/MN-MDH-50780/2026",
+      "genbank_accession": "QB160519",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 315,
+      "sample": "USA/MI-MDHHS-SC46083/2026",
+      "genbank_accession": "QB426396",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 316,
+      "sample": "USA/CA-LACPHL-AY18475/2026",
+      "genbank_accession": "QB337491",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 317,
+      "sample": "USA/CA-LACPHL-AY18203/2026",
+      "genbank_accession": "QB282676",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 318,
+      "sample": "USA/CA-LACPHL-AY18720/2026",
+      "genbank_accession": "QB411617",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 319,
+      "sample": "IGS-10285-CVDP-E6071784-328B-4408-B398-8DF6A715A4BA",
+      "genbank_accession": "",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 320,
+      "sample": "USA/CA-LACPHL-AY18725/2026",
+      "genbank_accession": "QB411622",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 321,
+      "sample": "USA/OSPHL11319/2026",
+      "genbank_accession": "QB367415",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 322,
+      "sample": "USA/CA-LACPHL-AY16808/2026",
+      "genbank_accession": "PZ924205",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 323,
+      "sample": "USA/CA-LACPHL-AY18480/2026",
+      "genbank_accession": "QB337496",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 324,
+      "sample": "USA/CA-LACPHL-AY18608/2026",
+      "genbank_accession": "QB382168",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 325,
+      "sample": "USA/CA-LACPHL-AY17384/2026",
+      "genbank_accession": "QB078257",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 326,
+      "sample": "USA/CA-LACPHL-AY17449/2026",
+      "genbank_accession": "QB078322",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 327,
+      "sample": "USA/CA-LACPHL-AY17362/2026",
+      "genbank_accession": "QB078236",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 328,
+      "sample": "USA/OSPHL11204/2026",
+      "genbank_accession": "QB184548",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 329,
+      "sample": "USA/CA-LACPHL-AY18482/2026",
+      "genbank_accession": "QB337498",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 330,
+      "sample": "USA/MN-MDH-50645/2026",
+      "genbank_accession": "PZ962046",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 331,
+      "sample": "USA/CA-LACPHL-AY16992/2026",
+      "genbank_accession": "PZ960109",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 332,
+      "sample": "OZ561495",
+      "genbank_accession": "OZ561495",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 333,
+      "sample": "USA/CA-LACPHL-AY18849/2026",
+      "genbank_accession": "QB457513",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 334,
+      "sample": "USA/CA-LACPHL-AY16922/2026",
+      "genbank_accession": "PZ960039",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 335,
+      "sample": "USA/CA-LACPHL-AY16937/2026",
+      "genbank_accession": "PZ960054",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 336,
+      "sample": "USA/2026CV0393/2026",
+      "genbank_accession": "QB282528",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 337,
+      "sample": "USA/2026CV0344/2026",
+      "genbank_accession": "QB078480",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 338,
+      "sample": "USA/2026CV0386/2026",
+      "genbank_accession": "QB282521",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 339,
+      "sample": "USA/2026CV0387/2026",
+      "genbank_accession": "QB282522",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 340,
+      "sample": "USA/CA-LACPHL-AY18747/2026",
+      "genbank_accession": "QB411644",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 341,
+      "sample": "USA/OSPHL11137/2026",
+      "genbank_accession": "QB060478",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 342,
+      "sample": "USA/CA-LACPHL-AY16696/2026",
+      "genbank_accession": "PZ885104",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 343,
+      "sample": "IGS-10285-CVDP-006B7997-3C46-464A-9F23-4EC93D92C349",
+      "genbank_accession": "",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 344,
+      "sample": "USA/CA-LACPHL-AY17114/2026",
+      "genbank_accession": "QB007163",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 345,
+      "sample": "USA/CA-LACPHL-AY18790/2026",
+      "genbank_accession": "QB411687",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 346,
+      "sample": "USA/OSPHL11268/2026",
+      "genbank_accession": "QB240329",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 347,
+      "sample": "USA/CA-LACPHL-AY17201/2026",
+      "genbank_accession": "QB040421",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 348,
+      "sample": "USA/CA-LACPHL-AY17265/2026",
+      "genbank_accession": "QB040485",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 349,
+      "sample": "USA/CA-LACPHL-AY16832/2026",
+      "genbank_accession": "PZ924228",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 350,
+      "sample": "USA/CA-LACPHL-AY18473/2026",
+      "genbank_accession": "QB337489",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 351,
+      "sample": "USA/CA-LACPHL-AY17057/2026",
+      "genbank_accession": "QB007107",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 352,
+      "sample": "USA/2026CV0338/2026",
+      "genbank_accession": "QB078474",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 353,
+      "sample": "USA/CA-LACPHL-AY16902/2026",
+      "genbank_accession": "PZ960019",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 354,
+      "sample": "USA/CA-LACPHL-AY18270/2026",
+      "genbank_accession": "QB282741",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 355,
+      "sample": "USA/CA-LACPHL-AY18485/2026",
+      "genbank_accession": "QB337501",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 356,
+      "sample": "USA/CA-LACPHL-AY18202/2026",
+      "genbank_accession": "QB282675",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 357,
+      "sample": "USA/OK-CDC-10399814-001/2026",
+      "genbank_accession": "QB062584",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 358,
+      "sample": "USA/2026CV0373/2026",
+      "genbank_accession": "QB282509",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 359,
+      "sample": "USA/CA-CDPH-6000024059/2026",
+      "genbank_accession": "QB389967",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 360,
+      "sample": "USA/2026CV0253/2026",
+      "genbank_accession": "PZ933949",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 361,
+      "sample": "USA/OSPHL11101/2026",
+      "genbank_accession": "QB014798",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 362,
+      "sample": "USA/OSPHL11100/2026",
+      "genbank_accession": "QB014797",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 363,
+      "sample": "USA/OSPHL11103/2026",
+      "genbank_accession": "QB014800",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 364,
+      "sample": "IGS-10285-CVDP-704D408B-691F-42BD-94DF-DDE85B22E234",
+      "genbank_accession": "",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 365,
+      "sample": "USA/WI-WSLH-2601792/2026",
+      "genbank_accession": "QB308584",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 366,
+      "sample": "USA/MN-MDH-50700/2026",
+      "genbank_accession": "QB138776",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 367,
+      "sample": "USA/MD-MDH-13670/2026",
+      "genbank_accession": "QB259711",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 368,
+      "sample": "USA/CA-LACPHL-AY18733/2026",
+      "genbank_accession": "QB411630",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 369,
+      "sample": "USA/CA-LACPHL-AY18754/2026",
+      "genbank_accession": "QB411651",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 370,
+      "sample": "USA/CA-LACPHL-AY18325/2026",
+      "genbank_accession": "QB282796",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 371,
+      "sample": "USA/CA-LACPHL-AY17019/2026",
+      "genbank_accession": "QB007069",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 372,
+      "sample": "USA/CA-LACPHL-AY18665/2026",
+      "genbank_accession": "QB382224",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 373,
+      "sample": "IGS-10285-CVDP-35606C7D-E79D-4369-8CDA-3988DD139930",
+      "genbank_accession": "",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 374,
+      "sample": "USA/CA-LACPHL-AY18717/2026",
+      "genbank_accession": "QB411614",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 375,
+      "sample": "USA/CA-LACPHL-AY18329/2026",
+      "genbank_accession": "QB282800",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 376,
+      "sample": "USA/CA-LACPHL-AY18277/2026",
+      "genbank_accession": "QB282748",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 377,
+      "sample": "USA/CA-LACPHL-AY18595/2026",
+      "genbank_accession": "QB382155",
+      "status": "not_captured_in_redo"
+    },
+    {
+      "index": 378,
+      "sample": "USA/CA-LACPHL-AY18758/2026",
+      "genbank_accession": "QB411655",
+      "status": "not_captured_in_redo"
+    }
+  ]
+}
