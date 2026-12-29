@@ -18202,3 +18202,27 @@ sw21_round2_analysis_2026_12_29:
       T19551C: 63
       C23277T: 63
       T3565C: 63
+
+
+sw21_round3_analysis_2026_12_29:
+  file: AI_Chat/AI_public.yml
+  part: doubao_round3_part
+  status: completed
+  range: SW2.1_190 to SW2.1_252
+  count: 63
+  extraction_method: Exact panel text from the expanded Sequence changes observed (from root) panel, one tip at a time; query matching against latest_queries of AI_Chat/Hunyuan_Analysis.yml.
+  summary:
+    nt_changes_declared_range: [160, 173]
+    nt_mutations_extracted_range: [160, 173]
+    consensus_mutation_positions: 339
+    core_mutations_in_all_63: 153
+    variable_mutations: 186
+    queries_with_any_matched_token: 13
+    queries_fully_matched: 5
+    full_match_issue: 3257
+    full_match_tips: [SW2.1_201, SW2.1_202, SW2.1_203, SW2.1_204, SW2.1_205]
+    stable_anchor_tokens:
+      A691T: 62
+      T19551C: 63
+      C23277T: 63
+      T3565C: 63
