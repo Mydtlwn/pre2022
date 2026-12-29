@@ -1,0 +1,817 @@
+{
+  "task": "ST.1 screenshot capture (half, 1/2)",
+  "clade": "26H (ST.1)",
+  "source_url": "https://nextstrain.org/ncov/open/global/6m?d=tree,entropy,frequencies&f_clade_membership=26H%20%28ST.1%29&p=full",
+  "data_updated": "2026-12-27",
+  "date": "2026-12-29",
+  "folder": "AI_Chat/Doubao_images/ST.1/2026_12_29/",
+  "total_tips": 264,
+  "captured_count": 132,
+  "captured_range": "ST.1_001-ST.1_132",
+  "remaining_count": 132,
+  "remaining_range": "ST.1_133-ST.1_264",
+  "first_captured_sample": "OZ578856",
+  "last_captured_sample": "IGS-10285-CVDP-88B510D7-04E9-4C90-A114-9C60A9B0EC9C",
+  "first_remaining_sample": "IGS-10285-CVDP-026F50EF-68D1-4092-98AD-FA776FAD1C21",
+  "last_remaining_sample": "IGS-10285-CVDP-36C5D0E2-AC8A-4755-8068-36450D3EEF74",
+  "remaining_tips_file": "ST.1_remaining_133-264.tsv",
+  "manifest_tsv": "ST.1_manifest.tsv",
+  "manifest_json": "ST.1_manifest.json",
+  "capture_standard": "Each screenshot shows the selected tip info panel with the expanded full Sequence changes observed (from root) mutation list (nucleotide changes, reversions, gaps, and amino-acid changes per protein) and keeps the tree visible on both sides. Captured one tip at a time with multi-second pauses.",
+  "map_panel_note": "Nextstrain map panel remains disabled because of its persistent browser-side error.",
+  "remaining_tips": [
+    {
+      "index": 133,
+      "sample": "IGS-10285-CVDP-026F50EF-68D1-4092-98AD-FA776FAD1C21",
+      "tip_id": "tip_IGS-10285-CVDP-026F50EF-68D1-4092-98AD-FA776FAD1C21",
+      "status": "not_captured"
+    },
+    {
+      "index": 134,
+      "sample": "IGS-10285-CVDP-49BED61D-2DEF-4626-BF46-25FAD792F7EA",
+      "tip_id": "tip_IGS-10285-CVDP-49BED61D-2DEF-4626-BF46-25FAD792F7EA",
+      "status": "not_captured"
+    },
+    {
+      "index": 135,
+      "sample": "IGS-10285-CVDP-59BE80AF-A06A-469F-9A48-2A68BE957624",
+      "tip_id": "tip_IGS-10285-CVDP-59BE80AF-A06A-469F-9A48-2A68BE957624",
+      "status": "not_captured"
+    },
+    {
+      "index": 136,
+      "sample": "IGS-10285-CVDP-6B074F2A-11DC-4E1A-AA42-BF8A457EA879",
+      "tip_id": "tip_IGS-10285-CVDP-6B074F2A-11DC-4E1A-AA42-BF8A457EA879",
+      "status": "not_captured"
+    },
+    {
+      "index": 137,
+      "sample": "IGS-10285-CVDP-BB816FC1-48C4-4AB8-91C9-A3AFB609BA4F",
+      "tip_id": "tip_IGS-10285-CVDP-BB816FC1-48C4-4AB8-91C9-A3AFB609BA4F",
+      "status": "not_captured"
+    },
+    {
+      "index": 138,
+      "sample": "IGS-10285-CVDP-5A0D3A6C-E9B1-4087-9EDD-7CCE8B81CEF2",
+      "tip_id": "tip_IGS-10285-CVDP-5A0D3A6C-E9B1-4087-9EDD-7CCE8B81CEF2",
+      "status": "not_captured"
+    },
+    {
+      "index": 139,
+      "sample": "IGS-10285-CVDP-E3D3F90F-6504-4A60-B083-61F846564554",
+      "tip_id": "tip_IGS-10285-CVDP-E3D3F90F-6504-4A60-B083-61F846564554",
+      "status": "not_captured"
+    },
+    {
+      "index": 140,
+      "sample": "OZ581281",
+      "tip_id": "tip_OZ581281",
+      "status": "not_captured"
+    },
+    {
+      "index": 141,
+      "sample": "IGS-10285-CVDP-EABE5E5D-C037-4585-BF20-A5665E5C81CF",
+      "tip_id": "tip_IGS-10285-CVDP-EABE5E5D-C037-4585-BF20-A5665E5C81CF",
+      "status": "not_captured"
+    },
+    {
+      "index": 142,
+      "sample": "IGS-10285-CVDP-995D5EDD-0C41-40D1-9EDA-7B1CC031F7B0",
+      "tip_id": "tip_IGS-10285-CVDP-995D5EDD-0C41-40D1-9EDA-7B1CC031F7B0",
+      "status": "not_captured"
+    },
+    {
+      "index": 143,
+      "sample": "OZ571138",
+      "tip_id": "tip_OZ571138",
+      "status": "not_captured"
+    },
+    {
+      "index": 144,
+      "sample": "USA-JFK-GKISBBBJ50845-2026",
+      "tip_id": "tip_USA-JFK-GKISBBBJ50845-2026",
+      "status": "not_captured"
+    },
+    {
+      "index": 145,
+      "sample": "OZ561469",
+      "tip_id": "tip_OZ561469",
+      "status": "not_captured"
+    },
+    {
+      "index": 146,
+      "sample": "OZ567880",
+      "tip_id": "tip_OZ567880",
+      "status": "not_captured"
+    },
+    {
+      "index": 147,
+      "sample": "OZ567890",
+      "tip_id": "tip_OZ567890",
+      "status": "not_captured"
+    },
+    {
+      "index": 148,
+      "sample": "OZ567865",
+      "tip_id": "tip_OZ567865",
+      "status": "not_captured"
+    },
+    {
+      "index": 149,
+      "sample": "OZ568839",
+      "tip_id": "tip_OZ568839",
+      "status": "not_captured"
+    },
+    {
+      "index": 150,
+      "sample": "OZ567872",
+      "tip_id": "tip_OZ567872",
+      "status": "not_captured"
+    },
+    {
+      "index": 151,
+      "sample": "OZ567902",
+      "tip_id": "tip_OZ567902",
+      "status": "not_captured"
+    },
+    {
+      "index": 152,
+      "sample": "OZ581269",
+      "tip_id": "tip_OZ581269",
+      "status": "not_captured"
+    },
+    {
+      "index": 153,
+      "sample": "USA-CA-LACPHL-AY18083-2026",
+      "tip_id": "tip_USA-CA-LACPHL-AY18083-2026",
+      "status": "not_captured"
+    },
+    {
+      "index": 154,
+      "sample": "IGS-10285-CVDP-34B5F0AE-AD46-4E94-B051-C0310F61795B",
+      "tip_id": "tip_IGS-10285-CVDP-34B5F0AE-AD46-4E94-B051-C0310F61795B",
+      "status": "not_captured"
+    },
+    {
+      "index": 155,
+      "sample": "OZ579066",
+      "tip_id": "tip_OZ579066",
+      "status": "not_captured"
+    },
+    {
+      "index": 156,
+      "sample": "OZ581405",
+      "tip_id": "tip_OZ581405",
+      "status": "not_captured"
+    },
+    {
+      "index": 157,
+      "sample": "IGS-10285-CVDP-A1DD6008-1FC4-4115-9397-F2673EB09444",
+      "tip_id": "tip_IGS-10285-CVDP-A1DD6008-1FC4-4115-9397-F2673EB09444",
+      "status": "not_captured"
+    },
+    {
+      "index": 158,
+      "sample": "OZ588709",
+      "tip_id": "tip_OZ588709",
+      "status": "not_captured"
+    },
+    {
+      "index": 159,
+      "sample": "OZ593697",
+      "tip_id": "tip_OZ593697",
+      "status": "not_captured"
+    },
+    {
+      "index": 160,
+      "sample": "OZ593627",
+      "tip_id": "tip_OZ593627",
+      "status": "not_captured"
+    },
+    {
+      "index": 161,
+      "sample": "IGS-10285-CVDP-78E2F738-5C45-4D6E-A18E-FEA5849C068A",
+      "tip_id": "tip_IGS-10285-CVDP-78E2F738-5C45-4D6E-A18E-FEA5849C068A",
+      "status": "not_captured"
+    },
+    {
+      "index": 162,
+      "sample": "IGS-10285-CVDP-49351AEC-B328-4DCB-A71B-6291A972E11F",
+      "tip_id": "tip_IGS-10285-CVDP-49351AEC-B328-4DCB-A71B-6291A972E11F",
+      "status": "not_captured"
+    },
+    {
+      "index": 163,
+      "sample": "IGS-10285-CVDP-B9BA8392-B7A5-4BDE-8ED2-7F00FD2F69D6",
+      "tip_id": "tip_IGS-10285-CVDP-B9BA8392-B7A5-4BDE-8ED2-7F00FD2F69D6",
+      "status": "not_captured"
+    },
+    {
+      "index": 164,
+      "sample": "IGS-10285-CVDP-17204FBF-A478-4BDE-A476-D0606BD1790B",
+      "tip_id": "tip_IGS-10285-CVDP-17204FBF-A478-4BDE-A476-D0606BD1790B",
+      "status": "not_captured"
+    },
+    {
+      "index": 165,
+      "sample": "IGS-10285-CVDP-C30B333F-8016-4733-9D4B-C49DE0FC2DFB",
+      "tip_id": "tip_IGS-10285-CVDP-C30B333F-8016-4733-9D4B-C49DE0FC2DFB",
+      "status": "not_captured"
+    },
+    {
+      "index": 166,
+      "sample": "IGS-10285-CVDP-57C664E3-7E30-485E-A3E9-A55C0796B9AE",
+      "tip_id": "tip_IGS-10285-CVDP-57C664E3-7E30-485E-A3E9-A55C0796B9AE",
+      "status": "not_captured"
+    },
+    {
+      "index": 167,
+      "sample": "OZ581422",
+      "tip_id": "tip_OZ581422",
+      "status": "not_captured"
+    },
+    {
+      "index": 168,
+      "sample": "OZ579122",
+      "tip_id": "tip_OZ579122",
+      "status": "not_captured"
+    },
+    {
+      "index": 169,
+      "sample": "OZ574557",
+      "tip_id": "tip_OZ574557",
+      "status": "not_captured"
+    },
+    {
+      "index": 170,
+      "sample": "USA-SC-COVID26-0047-2026",
+      "tip_id": "tip_USA-SC-COVID26-0047-2026",
+      "status": "not_captured"
+    },
+    {
+      "index": 171,
+      "sample": "OZ593645",
+      "tip_id": "tip_OZ593645",
+      "status": "not_captured"
+    },
+    {
+      "index": 172,
+      "sample": "OZ593658",
+      "tip_id": "tip_OZ593658",
+      "status": "not_captured"
+    },
+    {
+      "index": 173,
+      "sample": "IGS-10285-CVDP-6F35A066-A923-4B3A-9DA9-9003E7979F6C",
+      "tip_id": "tip_IGS-10285-CVDP-6F35A066-A923-4B3A-9DA9-9003E7979F6C",
+      "status": "not_captured"
+    },
+    {
+      "index": 174,
+      "sample": "IGS-10285-CVDP-07742431-BCA7-4174-8357-19F872429598",
+      "tip_id": "tip_IGS-10285-CVDP-07742431-BCA7-4174-8357-19F872429598",
+      "status": "not_captured"
+    },
+    {
+      "index": 175,
+      "sample": "IGS-10285-CVDP-935E877A-0560-4913-BE2A-6015AD873D31",
+      "tip_id": "tip_IGS-10285-CVDP-935E877A-0560-4913-BE2A-6015AD873D31",
+      "status": "not_captured"
+    },
+    {
+      "index": 176,
+      "sample": "IGS-10285-CVDP-E89011E2-B646-4823-B97D-D1D65289B903",
+      "tip_id": "tip_IGS-10285-CVDP-E89011E2-B646-4823-B97D-D1D65289B903",
+      "status": "not_captured"
+    },
+    {
+      "index": 177,
+      "sample": "OZ571140",
+      "tip_id": "tip_OZ571140",
+      "status": "not_captured"
+    },
+    {
+      "index": 178,
+      "sample": "OZ571087",
+      "tip_id": "tip_OZ571087",
+      "status": "not_captured"
+    },
+    {
+      "index": 179,
+      "sample": "OZ571073",
+      "tip_id": "tip_OZ571073",
+      "status": "not_captured"
+    },
+    {
+      "index": 180,
+      "sample": "OZ571102",
+      "tip_id": "tip_OZ571102",
+      "status": "not_captured"
+    },
+    {
+      "index": 181,
+      "sample": "USA-SEA-GKISBBBJ26706-2026",
+      "tip_id": "tip_USA-SEA-GKISBBBJ26706-2026",
+      "status": "not_captured"
+    },
+    {
+      "index": 182,
+      "sample": "IGS-10285-CVDP-9826995A-4D70-457B-8D42-2E1351B6FC87",
+      "tip_id": "tip_IGS-10285-CVDP-9826995A-4D70-457B-8D42-2E1351B6FC87",
+      "status": "not_captured"
+    },
+    {
+      "index": 183,
+      "sample": "IGS-10285-CVDP-5717612A-46E5-4BFE-B504-B01D6AFCD1EE",
+      "tip_id": "tip_IGS-10285-CVDP-5717612A-46E5-4BFE-B504-B01D6AFCD1EE",
+      "status": "not_captured"
+    },
+    {
+      "index": 184,
+      "sample": "OZ588755",
+      "tip_id": "tip_OZ588755",
+      "status": "not_captured"
+    },
+    {
+      "index": 185,
+      "sample": "IGS-10285-CVDP-C323D845-59BA-4BC9-8A01-A2227413AF19",
+      "tip_id": "tip_IGS-10285-CVDP-C323D845-59BA-4BC9-8A01-A2227413AF19",
+      "status": "not_captured"
+    },
+    {
+      "index": 186,
+      "sample": "IGS-10285-CVDP-AA67CBE1-A6A4-4626-85E2-8CAAB1909C15",
+      "tip_id": "tip_IGS-10285-CVDP-AA67CBE1-A6A4-4626-85E2-8CAAB1909C15",
+      "status": "not_captured"
+    },
+    {
+      "index": 187,
+      "sample": "IGS-10285-CVDP-DC1FE65B-E763-418B-AC5B-BD27697D7C4D",
+      "tip_id": "tip_IGS-10285-CVDP-DC1FE65B-E763-418B-AC5B-BD27697D7C4D",
+      "status": "not_captured"
+    },
+    {
+      "index": 188,
+      "sample": "OZ579081",
+      "tip_id": "tip_OZ579081",
+      "status": "not_captured"
+    },
+    {
+      "index": 189,
+      "sample": "OZ578804",
+      "tip_id": "tip_OZ578804",
+      "status": "not_captured"
+    },
+    {
+      "index": 190,
+      "sample": "OZ570754",
+      "tip_id": "tip_OZ570754",
+      "status": "not_captured"
+    },
+    {
+      "index": 191,
+      "sample": "OZ570741",
+      "tip_id": "tip_OZ570741",
+      "status": "not_captured"
+    },
+    {
+      "index": 192,
+      "sample": "OZ570635",
+      "tip_id": "tip_OZ570635",
+      "status": "not_captured"
+    },
+    {
+      "index": 193,
+      "sample": "OZ567818",
+      "tip_id": "tip_OZ567818",
+      "status": "not_captured"
+    },
+    {
+      "index": 194,
+      "sample": "OZ570691",
+      "tip_id": "tip_OZ570691",
+      "status": "not_captured"
+    },
+    {
+      "index": 195,
+      "sample": "OZ567873",
+      "tip_id": "tip_OZ567873",
+      "status": "not_captured"
+    },
+    {
+      "index": 196,
+      "sample": "OZ567829",
+      "tip_id": "tip_OZ567829",
+      "status": "not_captured"
+    },
+    {
+      "index": 197,
+      "sample": "IGS-10285-CVDP-943BD34A-43EE-481C-B788-7ED25C741E26",
+      "tip_id": "tip_IGS-10285-CVDP-943BD34A-43EE-481C-B788-7ED25C741E26",
+      "status": "not_captured"
+    },
+    {
+      "index": 198,
+      "sample": "IGS-10285-CVDP-19410DEA-8B14-4FC8-99BE-67ABFFCFC983",
+      "tip_id": "tip_IGS-10285-CVDP-19410DEA-8B14-4FC8-99BE-67ABFFCFC983",
+      "status": "not_captured"
+    },
+    {
+      "index": 199,
+      "sample": "IGS-10285-CVDP-6ACD9B98-ECFE-4B75-9745-0C548F30C606",
+      "tip_id": "tip_IGS-10285-CVDP-6ACD9B98-ECFE-4B75-9745-0C548F30C606",
+      "status": "not_captured"
+    },
+    {
+      "index": 200,
+      "sample": "OZ581386",
+      "tip_id": "tip_OZ581386",
+      "status": "not_captured"
+    },
+    {
+      "index": 201,
+      "sample": "OZ588763",
+      "tip_id": "tip_OZ588763",
+      "status": "not_captured"
+    },
+    {
+      "index": 202,
+      "sample": "IGS-10285-CVDP-20058E31-B162-4BD4-AD7D-6F6E9951C336",
+      "tip_id": "tip_IGS-10285-CVDP-20058E31-B162-4BD4-AD7D-6F6E9951C336",
+      "status": "not_captured"
+    },
+    {
+      "index": 203,
+      "sample": "OZ579457",
+      "tip_id": "tip_OZ579457",
+      "status": "not_captured"
+    },
+    {
+      "index": 204,
+      "sample": "OZ567852",
+      "tip_id": "tip_OZ567852",
+      "status": "not_captured"
+    },
+    {
+      "index": 205,
+      "sample": "OZ567853",
+      "tip_id": "tip_OZ567853",
+      "status": "not_captured"
+    },
+    {
+      "index": 206,
+      "sample": "OZ567845",
+      "tip_id": "tip_OZ567845",
+      "status": "not_captured"
+    },
+    {
+      "index": 207,
+      "sample": "OZ568837",
+      "tip_id": "tip_OZ568837",
+      "status": "not_captured"
+    },
+    {
+      "index": 208,
+      "sample": "OZ561744",
+      "tip_id": "tip_OZ561744",
+      "status": "not_captured"
+    },
+    {
+      "index": 209,
+      "sample": "OZ567878",
+      "tip_id": "tip_OZ567878",
+      "status": "not_captured"
+    },
+    {
+      "index": 210,
+      "sample": "OZ567825",
+      "tip_id": "tip_OZ567825",
+      "status": "not_captured"
+    },
+    {
+      "index": 211,
+      "sample": "OZ568822",
+      "tip_id": "tip_OZ568822",
+      "status": "not_captured"
+    },
+    {
+      "index": 212,
+      "sample": "USA-CA-LACPHL-AY18128-2026",
+      "tip_id": "tip_USA-CA-LACPHL-AY18128-2026",
+      "status": "not_captured"
+    },
+    {
+      "index": 213,
+      "sample": "IGS-10285-CVDP-7EB6600D-F91C-48AC-B9B8-E6E344D36F19",
+      "tip_id": "tip_IGS-10285-CVDP-7EB6600D-F91C-48AC-B9B8-E6E344D36F19",
+      "status": "not_captured"
+    },
+    {
+      "index": 214,
+      "sample": "IGS-10285-CVDP-9638C311-89DE-4E19-A7B3-8CF9BF0B5D62",
+      "tip_id": "tip_IGS-10285-CVDP-9638C311-89DE-4E19-A7B3-8CF9BF0B5D62",
+      "status": "not_captured"
+    },
+    {
+      "index": 215,
+      "sample": "IGS-10285-CVDP-1A4A47FA-7A00-4AD0-8382-12D2C16B5CB5",
+      "tip_id": "tip_IGS-10285-CVDP-1A4A47FA-7A00-4AD0-8382-12D2C16B5CB5",
+      "status": "not_captured"
+    },
+    {
+      "index": 216,
+      "sample": "IGS-10285-CVDP-682B3910-C9BE-430C-A536-487B03BE5728",
+      "tip_id": "tip_IGS-10285-CVDP-682B3910-C9BE-430C-A536-487B03BE5728",
+      "status": "not_captured"
+    },
+    {
+      "index": 217,
+      "sample": "OZ568814",
+      "tip_id": "tip_OZ568814",
+      "status": "not_captured"
+    },
+    {
+      "index": 218,
+      "sample": "IGS-10285-CVDP-D2026BF7-F8BD-4944-B376-2D5B3D4A18E0",
+      "tip_id": "tip_IGS-10285-CVDP-D2026BF7-F8BD-4944-B376-2D5B3D4A18E0",
+      "status": "not_captured"
+    },
+    {
+      "index": 219,
+      "sample": "OZ581365",
+      "tip_id": "tip_OZ581365",
+      "status": "not_captured"
+    },
+    {
+      "index": 220,
+      "sample": "OZ588758",
+      "tip_id": "tip_OZ588758",
+      "status": "not_captured"
+    },
+    {
+      "index": 221,
+      "sample": "OZ581283",
+      "tip_id": "tip_OZ581283",
+      "status": "not_captured"
+    },
+    {
+      "index": 222,
+      "sample": "OZ567849",
+      "tip_id": "tip_OZ567849",
+      "status": "not_captured"
+    },
+    {
+      "index": 223,
+      "sample": "USA-JFK-GKISBBBK08037-2026",
+      "tip_id": "tip_USA-JFK-GKISBBBK08037-2026",
+      "status": "not_captured"
+    },
+    {
+      "index": 224,
+      "sample": "IGS-10285-CVDP-ACE62FB9-5E18-4D30-A85F-1EB6DA4DA6D2",
+      "tip_id": "tip_IGS-10285-CVDP-ACE62FB9-5E18-4D30-A85F-1EB6DA4DA6D2",
+      "status": "not_captured"
+    },
+    {
+      "index": 225,
+      "sample": "IGS-10285-CVDP-393B397E-EBDE-46F8-84DF-7920DE122E2B",
+      "tip_id": "tip_IGS-10285-CVDP-393B397E-EBDE-46F8-84DF-7920DE122E2B",
+      "status": "not_captured"
+    },
+    {
+      "index": 226,
+      "sample": "IGS-10285-CVDP-BC078F36-39A4-48FC-AE2D-6BBB88ED6956",
+      "tip_id": "tip_IGS-10285-CVDP-BC078F36-39A4-48FC-AE2D-6BBB88ED6956",
+      "status": "not_captured"
+    },
+    {
+      "index": 227,
+      "sample": "IGS-10285-CVDP-82223725-25EB-4992-B59A-63ED5CEE4177",
+      "tip_id": "tip_IGS-10285-CVDP-82223725-25EB-4992-B59A-63ED5CEE4177",
+      "status": "not_captured"
+    },
+    {
+      "index": 228,
+      "sample": "IGS-10285-CVDP-E146A964-5EC9-4B0D-8D8C-C130CFE9489F",
+      "tip_id": "tip_IGS-10285-CVDP-E146A964-5EC9-4B0D-8D8C-C130CFE9489F",
+      "status": "not_captured"
+    },
+    {
+      "index": 229,
+      "sample": "OZ588710",
+      "tip_id": "tip_OZ588710",
+      "status": "not_captured"
+    },
+    {
+      "index": 230,
+      "sample": "OZ586777",
+      "tip_id": "tip_OZ586777",
+      "status": "not_captured"
+    },
+    {
+      "index": 231,
+      "sample": "OZ581261",
+      "tip_id": "tip_OZ581261",
+      "status": "not_captured"
+    },
+    {
+      "index": 232,
+      "sample": "USA-JFK-GKISBBBJ93588-2026",
+      "tip_id": "tip_USA-JFK-GKISBBBJ93588-2026",
+      "status": "not_captured"
+    },
+    {
+      "index": 233,
+      "sample": "IGS-10285-CVDP-AA2EAAAA-6401-4262-B822-9E636FC55E00",
+      "tip_id": "tip_IGS-10285-CVDP-AA2EAAAA-6401-4262-B822-9E636FC55E00",
+      "status": "not_captured"
+    },
+    {
+      "index": 234,
+      "sample": "IGS-10285-CVDP-A11B1A4D-B0F2-43B1-819A-655A4424C24F",
+      "tip_id": "tip_IGS-10285-CVDP-A11B1A4D-B0F2-43B1-819A-655A4424C24F",
+      "status": "not_captured"
+    },
+    {
+      "index": 235,
+      "sample": "IGS-10285-CVDP-18EA8678-12A1-408C-ACE7-DFF62DE1999E",
+      "tip_id": "tip_IGS-10285-CVDP-18EA8678-12A1-408C-ACE7-DFF62DE1999E",
+      "status": "not_captured"
+    },
+    {
+      "index": 236,
+      "sample": "IGS-10285-CVDP-0CDE95FE-10A4-4236-9746-D6DFEC9DEC6F",
+      "tip_id": "tip_IGS-10285-CVDP-0CDE95FE-10A4-4236-9746-D6DFEC9DEC6F",
+      "status": "not_captured"
+    },
+    {
+      "index": 237,
+      "sample": "IGS-10285-CVDP-1B31968F-0783-4129-99CB-EF58A8127F03",
+      "tip_id": "tip_IGS-10285-CVDP-1B31968F-0783-4129-99CB-EF58A8127F03",
+      "status": "not_captured"
+    },
+    {
+      "index": 238,
+      "sample": "IGS-10285-CVDP-C84D45A0-75F4-441D-92A2-58DDB684B4AB",
+      "tip_id": "tip_IGS-10285-CVDP-C84D45A0-75F4-441D-92A2-58DDB684B4AB",
+      "status": "not_captured"
+    },
+    {
+      "index": 239,
+      "sample": "OZ582435",
+      "tip_id": "tip_OZ582435",
+      "status": "not_captured"
+    },
+    {
+      "index": 240,
+      "sample": "IGS-10285-CVDP-714E394C-6747-4160-99B6-C8A678DC5CB3",
+      "tip_id": "tip_IGS-10285-CVDP-714E394C-6747-4160-99B6-C8A678DC5CB3",
+      "status": "not_captured"
+    },
+    {
+      "index": 241,
+      "sample": "IGS-10285-CVDP-5C457EFB-639B-4DA6-9EE3-085449F7D96B",
+      "tip_id": "tip_IGS-10285-CVDP-5C457EFB-639B-4DA6-9EE3-085449F7D96B",
+      "status": "not_captured"
+    },
+    {
+      "index": 242,
+      "sample": "IGS-10285-CVDP-81C74024-D088-46A4-A25A-33DE7CE958CB",
+      "tip_id": "tip_IGS-10285-CVDP-81C74024-D088-46A4-A25A-33DE7CE958CB",
+      "status": "not_captured"
+    },
+    {
+      "index": 243,
+      "sample": "IGS-10285-CVDP-46310295-80E3-4659-A222-4099C8F389D7",
+      "tip_id": "tip_IGS-10285-CVDP-46310295-80E3-4659-A222-4099C8F389D7",
+      "status": "not_captured"
+    },
+    {
+      "index": 244,
+      "sample": "IGS-10285-CVDP-59FAB6BB-7F92-41F0-9B19-3EE02B9FE0D6",
+      "tip_id": "tip_IGS-10285-CVDP-59FAB6BB-7F92-41F0-9B19-3EE02B9FE0D6",
+      "status": "not_captured"
+    },
+    {
+      "index": 245,
+      "sample": "IGS-10285-CVDP-77C7A4B2-3240-4D4B-A819-93A9B8DB28FD",
+      "tip_id": "tip_IGS-10285-CVDP-77C7A4B2-3240-4D4B-A819-93A9B8DB28FD",
+      "status": "not_captured"
+    },
+    {
+      "index": 246,
+      "sample": "OZ582444",
+      "tip_id": "tip_OZ582444",
+      "status": "not_captured"
+    },
+    {
+      "index": 247,
+      "sample": "IGS-10285-CVDP-75C1AEA7-7422-4882-AD2B-661C6C6D1C10",
+      "tip_id": "tip_IGS-10285-CVDP-75C1AEA7-7422-4882-AD2B-661C6C6D1C10",
+      "status": "not_captured"
+    },
+    {
+      "index": 248,
+      "sample": "OZ586764",
+      "tip_id": "tip_OZ586764",
+      "status": "not_captured"
+    },
+    {
+      "index": 249,
+      "sample": "IGS-10285-CVDP-A92938CF-0E95-4D06-821D-4F3C0674156C",
+      "tip_id": "tip_IGS-10285-CVDP-A92938CF-0E95-4D06-821D-4F3C0674156C",
+      "status": "not_captured"
+    },
+    {
+      "index": 250,
+      "sample": "IGS-10285-CVDP-044A55DF-52B3-4894-9518-BB6BAA57CE6D",
+      "tip_id": "tip_IGS-10285-CVDP-044A55DF-52B3-4894-9518-BB6BAA57CE6D",
+      "status": "not_captured"
+    },
+    {
+      "index": 251,
+      "sample": "IGS-10285-CVDP-930599D4-8838-4B54-AD48-B4DDC6D1803A",
+      "tip_id": "tip_IGS-10285-CVDP-930599D4-8838-4B54-AD48-B4DDC6D1803A",
+      "status": "not_captured"
+    },
+    {
+      "index": 252,
+      "sample": "IGS-10285-CVDP-DAB27951-C2D3-47D6-8C86-4A813B3A5FB1",
+      "tip_id": "tip_IGS-10285-CVDP-DAB27951-C2D3-47D6-8C86-4A813B3A5FB1",
+      "status": "not_captured"
+    },
+    {
+      "index": 253,
+      "sample": "OZ593668",
+      "tip_id": "tip_OZ593668",
+      "status": "not_captured"
+    },
+    {
+      "index": 254,
+      "sample": "IGS-10285-CVDP-9ABFD695-BC0A-4D41-B4C3-A1162D65070E",
+      "tip_id": "tip_IGS-10285-CVDP-9ABFD695-BC0A-4D41-B4C3-A1162D65070E",
+      "status": "not_captured"
+    },
+    {
+      "index": 255,
+      "sample": "IGS-10285-CVDP-AC023701-B05B-474E-A43D-D5982854983A",
+      "tip_id": "tip_IGS-10285-CVDP-AC023701-B05B-474E-A43D-D5982854983A",
+      "status": "not_captured"
+    },
+    {
+      "index": 256,
+      "sample": "IGS-10285-CVDP-D5403114-56CD-4CA4-86C0-E984541066EC",
+      "tip_id": "tip_IGS-10285-CVDP-D5403114-56CD-4CA4-86C0-E984541066EC",
+      "status": "not_captured"
+    },
+    {
+      "index": 257,
+      "sample": "OZ588711",
+      "tip_id": "tip_OZ588711",
+      "status": "not_captured"
+    },
+    {
+      "index": 258,
+      "sample": "USA-CA-LACPHL-AY18624-2026",
+      "tip_id": "tip_USA-CA-LACPHL-AY18624-2026",
+      "status": "not_captured"
+    },
+    {
+      "index": 259,
+      "sample": "IGS-10285-CVDP-331CC8BF-656F-47E6-9EBF-8FB21599B46D",
+      "tip_id": "tip_IGS-10285-CVDP-331CC8BF-656F-47E6-9EBF-8FB21599B46D",
+      "status": "not_captured"
+    },
+    {
+      "index": 260,
+      "sample": "IGS-10285-CVDP-A5802937-9A55-4A01-A67C-A33210BB386B",
+      "tip_id": "tip_IGS-10285-CVDP-A5802937-9A55-4A01-A67C-A33210BB386B",
+      "status": "not_captured"
+    },
+    {
+      "index": 261,
+      "sample": "IGS-10285-CVDP-08292102-4D6D-412A-9FE9-41BDB20D532C",
+      "tip_id": "tip_IGS-10285-CVDP-08292102-4D6D-412A-9FE9-41BDB20D532C",
+      "status": "not_captured"
+    },
+    {
+      "index": 262,
+      "sample": "IGS-10285-CVDP-5F1E663B-63AA-45A0-9989-FDCD8479AEC9",
+      "tip_id": "tip_IGS-10285-CVDP-5F1E663B-63AA-45A0-9989-FDCD8479AEC9",
+      "status": "not_captured"
+    },
+    {
+      "index": 263,
+      "sample": "IGS-10285-CVDP-FFEF7200-9CDB-41CD-8667-5AD7FE9E5CF7",
+      "tip_id": "tip_IGS-10285-CVDP-FFEF7200-9CDB-41CD-8667-5AD7FE9E5CF7",
+      "status": "not_captured"
+    },
+    {
+      "index": 264,
+      "sample": "IGS-10285-CVDP-36C5D0E2-AC8A-4755-8068-36450D3EEF74",
+      "tip_id": "tip_IGS-10285-CVDP-36C5D0E2-AC8A-4755-8068-36450D3EEF74",
+      "status": "not_captured"
+    }
+  ],
+  "status": "partial_completed_half"
+}
