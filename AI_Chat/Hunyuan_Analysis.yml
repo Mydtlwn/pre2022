@@ -1,0 +1,1940 @@
+metadata:
+  report: 'Hunyuan analysis: latest nucleotide query per strain in the newest 50 issues of the pango-designation main repository'
+  repository: cov-lineages/pango-designation
+  main_repo_only: true
+  scope: 50 newest issues by number, descending; pull requests excluded
+  issue_range: '#3297 to #3238'
+  generated_at: '2026-12-29T10:42:14+08:00'
+  source: GitHub REST API, read-only GET with the default access credential
+  api_requests_for_this_yml: 51
+  issues_count: 50
+  issues_with_query: 48
+  total_queries: 119
+  query_format: Normalized nucleotide mutation lists; leading - denotes a reversion; shorthand like 1596T is kept as written.
+  latest_query_rule: Chronologically last query among issue body (stamped with created_at) and all comments; body edits cannot be timestamped separately, so issue updated_at is kept for reference.
+  strain_rule: First Pango-lineage-like token in the issue title; null for non-lineage issues.
+  author: Hunyuan
+  own_analysis_file: true
+  repository_code: P
+  source_issues: The 50 newest non-PR issues (by number, descending) of cov-lineages/pango-designation
+  issue_numbers:
+  - 3297
+  - 3296
+  - 3295
+  - 3293
+  - 3292
+  - 3291
+  - 3290
+  - 3289
+  - 3288
+  - 3287
+  - 3286
+  - 3285
+  - 3284
+  - 3283
+  - 3282
+  - 3280
+  - 3279
+  - 3278
+  - 3277
+  - 3276
+  - 3275
+  - 3274
+  - 3273
+  - 3272
+  - 3271
+  - 3269
+  - 3268
+  - 3267
+  - 3266
+  - 3265
+  - 3264
+  - 3263
+  - 3262
+  - 3261
+  - 3260
+  - 3259
+  - 3258
+  - 3257
+  - 3256
+  - 3255
+  - 3253
+  - 3252
+  - 3250
+  - 3249
+  - 3246
+  - 3245
+  - 3243
+  - 3242
+  - 3241
+  - 3238
+  repo_code_note: 'Repository codes: P, S and N each map to a repository name; S and N are intentionally left as empty strings for now.'
+repository_codes:
+  P: cov-lineages/pango-designation
+  S: ''
+  N: ''
+latest_queries:
+- strain: XFG.10.4
+  issue: 3297
+  title: XFG.10.4+Orf1a:T1638I + ORF3a:S26P, E:I9T reversion (21 Argentina, NZL, Paraguay , HK, Chile, US) with a growing 444S+446N+681H+688V branch (13, Argentina, Paraguay, Chile, HK)
+  state: open
+  query: G1186T, T22306C, C4331T, C5812T, C20436T, 23625T, C26936T
+  query_source: issue_body
+  query_at: '2026-12-12T08:50:11Z'
+  query_label: Query
+  url: https://github.com/cov-lineages/pango-designation/issues/3297
+- strain: PJ.2.1
+  issue: 3296
+  title: PJ.2.1/RC.5* Recombinant (7 seq, 2 continents)
+  state: closed
+  query: C25671T, G25793A, C14697T, C10416T
+  query_source: comment
+  query_at: '2026-12-08T04:10:14Z'
+  query_label: Thx @ryhisner ! alt query
+  url: https://github.com/cov-lineages/pango-designation/issues/3296
+- strain: PJ.2.1
+  issue: 3295
+  title: PJ.2.1 Sublineage with S:A688S (81 sequences)
+  state: closed
+  query: T2562C, G4255A, G23624T
+  query_source: issue_body
+  query_at: '2026-12-05T20:40:26Z'
+  query_label: Nucleotide
+  url: https://github.com/cov-lineages/pango-designation/issues/3295
+- strain: RE.2.2.5
+  issue: 3293
+  title: RE.2.2.5+ S:G1099S ( 11, Brazil ES,MG)
+  state: closed
+  query: G373T, A5541T, T11713C
+  query_source: issue_body
+  query_at: '2026-11-23T22:59:07Z'
+  query_label: SAMPLES
+  url: https://github.com/cov-lineages/pango-designation/issues/3293
+- strain: ST.1
+  issue: 3292
+  title: ST.1 + Orf8:I9N, M:K15R (65 Samples, 24 Places)
+  state: closed
+  query: T13737C, T27919A
+  query_source: issue_body
+  query_at: '2026-11-12T10:34:05Z'
+  query_label: Query
+  url: https://github.com/cov-lineages/pango-designation/issues/3292
+- strain: RE.2.2.7
+  issue: 3291
+  title: RE.2.2.7 + S:C1247F (30, 8 American States) with a sub branch with further S:M153I+ S:A445S (8, US)
+  state: closed
+  query: G22021T, G22895T, G25302T
+  query_source: issue_body
+  query_at: '2026-11-12T10:02:37Z'
+  query_label: Query
+  url: https://github.com/cov-lineages/pango-designation/issues/3291
+- strain: RW.1.1
+  issue: 3290
+  title: RW.1.1  got S:K444R (71, 23 Places) convergently with RF.5
+  state: closed
+  query: C29281T, C11962T, A22893G, -C25413T, -T8719C, -A4675G
+  query_source: issue_body
+  query_at: '2026-11-11T11:13:54Z'
+  query_label: Query
+  url: https://github.com/cov-lineages/pango-designation/issues/3290
+- strain: TA.1
+  issue: 3289
+  title: TA.1 + S:G219D (128, 29 Places)
+  state: closed
+  query: C2485T, C22971A, T14808C
+  query_source: issue_body
+  query_at: '2026-11-11T11:08:34Z'
+  query_label: Query
+  url: https://github.com/cov-lineages/pango-designation/issues/3289
+- strain: SZ.3.1.2
+  issue: 3288
+  title: 'SZ.3.1.2 with further S:A688T ( 35, Japan, China, TaiwAN South Korea, Australia, Singapore)  '
+  state: open
+  query: T3883C, G23621T, A1596T
+  query_source: issue_body
+  query_at: '2026-11-11T11:00:28Z'
+  query_label: Query
+  url: https://github.com/cov-lineages/pango-designation/issues/3288
+- strain: SW.2.1
+  issue: 3287
+  title: SW.2.1+S:A1174V (76, 15 Places) with a S:K679R sub branch (30, 9 Places)
+  state: closed
+  query: C25083T, C6354T, 23598G
+  query_source: issue_body
+  query_at: '2026-11-11T10:56:11Z'
+  query_label: query
+  url: https://github.com/cov-lineages/pango-designation/issues/3287
+- strain: TL.1
+  issue: 3286
+  title: TL.1+S:A435S (16, 12 places) emerged likely in Cameroun
+  state: open
+  query: C6538G, T3565C, C11986T, -A5431G
+  query_source: issue_body
+  query_at: '2026-11-11T10:48:34Z'
+  query_label: Query for S
+  url: https://github.com/cov-lineages/pango-designation/issues/3286
+- strain: PJ.2.1
+  issue: 3285
+  title: PJ.2.1+ S:A475V (84, 19 places)
+  state: open
+  query: A28715G, G4255A, C22986T, -A26197T, -T7265C, -C2881A, -C8407T
+  query_source: issue_body
+  query_at: '2026-11-11T09:34:22Z'
+  query_label: Query
+  url: https://github.com/cov-lineages/pango-designation/issues/3285
+- strain: TA.1
+  issue: 3284
+  title: TA.1 sublineage with Orf8:S54* (313, 23 countries)
+  state: closed
+  query: A16454G, A23157G, -C28054A
+  query_source: issue_body
+  query_at: '2026-10-23T10:25:58Z'
+  query_label: Query for sequence without C28054A
+  url: https://github.com/cov-lineages/pango-designation/issues/3284
+- strain: RE.2.5
+  issue: 3283
+  title: RE.2.5 sublineage with Orf9b:A82V, Orf1a:del81-85 and Orf1b:S1003G (108, 4 countries)
+  state: open
+  query: C4084T, C8290T, A16474G, -C28528T
+  query_source: issue_body
+  query_at: '2026-10-23T03:08:07Z'
+  query_label: C4084T, A16474G, C23638T, -C28528T (1)
+  url: https://github.com/cov-lineages/pango-designation/issues/3283
+- strain: null
+  issue: 3282
+  title: The output files of usher (dev version) can't be batch downloaded.
+  state: closed
+  query: null
+  query_source: null
+  query_at: null
+  query_label: null
+  url: https://github.com/cov-lineages/pango-designation/issues/3282
+- strain: RV.1.1.1
+  issue: 3280
+  title: RV.1.1.1 + S:S680F (62, 26 Places)
+  state: open
+  query: C23601T, C26326T, T3565C
+  query_source: issue_body
+  query_at: '2026-10-19T11:04:59Z'
+  query_label: Query
+  url: https://github.com/cov-lineages/pango-designation/issues/3280
+- strain: RV.1.1
+  issue: 3279
+  title: Two  RV.1.1 branches  with S:R681H ( BR.1 62, Br.2 95)
+  state: closed
+  query: C23057A, A23532G, G21724T, A21814G
+  query_source: comment
+  query_at: '2026-10-30T15:45:03Z'
+  query_label: Query
+  url: https://github.com/cov-lineages/pango-designation/issues/3279
+- strain: SB.1.1
+  issue: 3278
+  title: SB.1.1 + S:R182I circulating in Europe (35, 20 Places)
+  state: closed
+  query: C6016T, C25469T, 22107T
+  query_source: issue_body
+  query_at: '2026-10-19T09:44:27Z'
+  query_label: Query
+  url: https://github.com/cov-lineages/pango-designation/issues/3278
+- strain: RV.1
+  issue: 3277
+  title: RV.1+Orf1b:L2213F,Orf3a:I37T,Orf6:L61P(98 seqs, >20 places) 88% throughout Iran
+  state: closed
+  query: A27950G, T25502C
+  query_source: issue_body
+  query_at: '2026-10-16T13:48:41Z'
+  query_label: Query
+  url: https://github.com/cov-lineages/pango-designation/issues/3277
+- strain: RV.1.5
+  issue: 3276
+  title: RV.1.5+Orf1b:P1427S,Orf3a:S177I(42 seqs, >20 places)
+  state: open
+  query: C17746T, G25922T, T11980C
+  query_source: issue_body
+  query_at: '2026-10-16T11:56:04Z'
+  query_label: Query
+  url: https://github.com/cov-lineages/pango-designation/issues/3276
+- strain: SV.3
+  issue: 3275
+  title: SV.3+ S:H445P + Orf3a:V62L, N:T271I (31, 9 Places)
+  state: open
+  query: G28077C, C29085T, 22896C
+  query_source: issue_body
+  query_at: '2026-10-16T10:19:56Z'
+  query_label: Query
+  url: https://github.com/cov-lineages/pango-designation/issues/3275
+- strain: RF.5.4.1
+  issue: 3274
+  title: RF.5.4.1+Orf3a:K21N(75 seqs, >20 places)
+  state: closed
+  query: T9412A, C18252T, G25455T
+  query_source: issue_body
+  query_at: '2026-10-16T09:34:37Z'
+  query_label: Query
+  url: https://github.com/cov-lineages/pango-designation/issues/3274
+- strain: RF.5.3
+  issue: 3273
+  title: 'RF.5.3 + S:N417T (27, 13 Places) with two branches: Br.1 with S:W64R ( 12, 7 Places), Br.2 with S:t572I (13, 5 Places including Iran)'
+  state: closed
+  query: C12924T, C13743T, C23277T
+  query_source: issue_body
+  query_at: '2026-10-14T21:33:51Z'
+  query_label: and another old singlet with S
+  url: https://github.com/cov-lineages/pango-designation/issues/3273
+- strain: PJ.2.1
+  issue: 3272
+  title: PJ.2.1 + S:T572I (201 in 41 places and in 5 continents) with further S:A475V (6 in MD, NY, WI, Finland, Alberta)
+  state: open
+  query: C22986T, C23277T, C8407T, A25067T
+  query_source: issue_body
+  query_at: '2026-10-14T20:49:49Z'
+  query_label: Query with A475V
+  url: https://github.com/cov-lineages/pango-designation/issues/3272
+- strain: SV.1.5
+  issue: 3271
+  title: SV.1.5 + S:A348P + S:h505Y ( 11, 8 Places )
+  state: open
+  query: A4870G, G25522A, G22604C
+  query_source: issue_body
+  query_at: '2026-10-13T21:20:55Z'
+  query_label: Query
+  url: https://github.com/cov-lineages/pango-designation/issues/3271
+- strain: SW.2.1
+  issue: 3269
+  title: SW.2.1 + S:R681H (46, 15 places)
+  state: closed
+  query: A691T, T19551C, 23604A, -C1943T
+  query_source: issue_body
+  query_at: '2026-10-06T06:48:05Z'
+  query_label: Query
+  url: https://github.com/cov-lineages/pango-designation/issues/3269
+- strain: RK.1.2
+  issue: 3268
+  title: Fast RK.1.2 + N:M322I branch with S:K679R (274, >35 Places) and further S:S680F (63, Singapore, HK, US, UK, Ireland, Ontario, Philippines, AUS, NZL,Japan)
+  state: closed
+  query: C14265T, C18131T, C22326T
+  query_source: comment
+  query_at: '2026-12-13T22:52:02Z'
+  query_label: One singlet from Alberta had 417T
+  url: https://github.com/cov-lineages/pango-designation/issues/3268
+- strain: SV.1.2
+  issue: 3267
+  title: Expanding SV.1.2 + S:H445P branch [57, NZL, AUS(SA,QLD), US(NY,CA,TX), Singapore, South Korea, China, Netherlands]
+  state: closed
+  query: C22373G, C27673A, C664T
+  query_source: issue_body
+  query_at: '2026-10-05T09:39:14Z'
+  query_label: Query
+  url: https://github.com/cov-lineages/pango-designation/issues/3267
+- strain: TA.1
+  issue: 3266
+  title: TA.1 sublineage with N:S26N/Orf9b:V23I (424 samples, >30 Places) with a recent S:N394S branch ( 15, 9 places)
+  state: closed
+  query: A22743G, G11146A, T3565C
+  query_source: issue_body
+  query_at: '2026-10-05T09:30:30Z'
+  query_label: Query
+  url: https://github.com/cov-lineages/pango-designation/issues/3266
+- strain: RF.5.3
+  issue: 3265
+  title: 'RF.5.3 + S:P251S ( 180, Brazil, US, French Guyana, Suriname)  '
+  state: closed
+  query: C22313T, T16908C, -G922T, -G3509T, -C197T
+  query_source: issue_body
+  query_at: '2026-10-05T09:22:08Z'
+  query_label: Query
+  url: https://github.com/cov-lineages/pango-designation/issues/3265
+- strain: TA.1
+  issue: 3264
+  title: TA.1 + S:A684V with NSP12_K160N and a double close mutation at NSP14 (NSP14_K433R, NSP14_S434G) spreading in US (65, US, Canada , Ethiopia, France, NZL, Thailand,UK)
+  state: closed
+  query: A19337G, A19339G, G13920T
+  query_source: issue_body
+  query_at: '2026-10-05T09:18:10Z'
+  query_label: Query
+  url: https://github.com/cov-lineages/pango-designation/issues/3264
+- strain: TA.1
+  issue: 3263
+  title: TA.1+Orf1a:D1323G+Orf1a:A2279T got ORF1a:E743D and Orf7a:A105V and then S:F59V (568 >50 Places) with a S:T500A branch (5, Russia, Kenya)
+  state: closed
+  query: A435T, G6236A, C10263T, T10651C
+  query_source: comment
+  query_at: '2026-10-21T21:44:56Z'
+  query_label: +1 Basque Country with further S
+  url: https://github.com/cov-lineages/pango-designation/issues/3263
+- strain: SV.2.4
+  issue: 3262
+  title: SV.2.4+Orf1b:E513D,Orf3a:S74A(73 seqs, 18 places)
+  state: open
+  query: G1397T, G25019C, A28553G
+  query_source: comment
+  query_at: '2026-12-28T08:17:51Z'
+  query_label: query
+  url: https://github.com/cov-lineages/pango-designation/issues/3262
+- strain: XFG.14.1
+  issue: 3261
+  title: XFG.14.1 + S:K679R (40 samples, 13 places)
+  state: closed
+  query: C13680T, C13665T, 23598G
+  query_source: issue_body
+  query_at: '2026-09-20T15:40:17Z'
+  query_label: Query
+  url: https://github.com/cov-lineages/pango-designation/issues/3261
+- strain: PQ.16.1.1
+  issue: 3260
+  title: Sixth branch of PQ.16.1.1 with C8782T (30, 11 Places) and a sub branch with S:Q218E (8, HK,NY,ON,Singapore)
+  state: closed
+  query: G22021T, C25669T, T22930A
+  query_source: issue_body
+  query_at: '2026-09-19T15:43:01Z'
+  query_label: Branch 2 with S
+  url: https://github.com/cov-lineages/pango-designation/issues/3260
+- strain: ST.1
+  issue: 3259
+  title: ST.1+Orf3a:R6K,K21N(2485 seqs, >10 places)
+  state: closed
+  query: T10936C, A23592G
+  query_source: comment
+  query_at: '2026-12-10T21:01:09Z'
+  query_label: query
+  url: https://github.com/cov-lineages/pango-designation/issues/3259
+- strain: XFG.10.4
+  issue: 3258
+  title: XFG.10.4+Orf1a:T1638I( 94 seqs, >20 places, 7 with Orf3a:S26P, 26 with Orf3a:T151I)
+  state: open
+  query: T26394C, C5178T, G18462T, C25844T
+  query_source: issue_body
+  query_at: '2026-09-04T08:39:15Z'
+  query_label: Query for Orf3a
+  url: https://github.com/cov-lineages/pango-designation/issues/3258
+- strain: SW.2.1
+  issue: 3257
+  title: SW.2.1+Orf1a:R560C (268，>20 Places) +Orf9b:R25K(83 seqs, >10 places)+Orf3a:Q57H(8 seqs, 3 places)+S:Q1208H(4 seqs, 2 places)
+  state: closed
+  query: C19011T, T23600C, C1943T
+  query_source: comment
+  query_at: '2026-09-13T16:19:44Z'
+  query_label: 2 for a S
+  url: https://github.com/cov-lineages/pango-designation/issues/3257
+- strain: SV.2
+  issue: 3256
+  title: SV.2 + S:P793S ( 14, Can BC, Aus QLD SA, Taiwan, NZL, Norway,HK )
+  state: closed
+  query: C26415T, G2324A, T22930A
+  query_source: issue_body
+  query_at: '2026-08-25T08:38:45Z'
+  query_label: Query
+  url: https://github.com/cov-lineages/pango-designation/issues/3256
+- strain: QF.2.1
+  issue: 3255
+  title: QF.2.1 sublineage with S:W258-,T345S and Orf1a:P1640L (100, 5 countries, mainly found in Brazil)
+  state: open
+  query: T4214C, C5184T, T18426C, -C22596G
+  query_source: issue_body
+  query_at: '2026-08-25T08:34:59Z'
+  query_label: Query for sequences without C22596G
+  url: https://github.com/cov-lineages/pango-designation/issues/3255
+- strain: HK.3.11
+  issue: 3253
+  title: HK.3.11 listed as both active and withdrawn in lineage_notes.txt
+  state: open
+  query: null
+  query_source: null
+  query_at: null
+  query_label: null
+  url: https://github.com/cov-lineages/pango-designation/issues/3253
+- strain: SF.1.1
+  issue: 3252
+  title: SF.1.1 + S:G213R ( 6, NZL)
+  state: closed
+  query: G22199A, T6868C, T22930A
+  query_source: issue_body
+  query_at: '2026-08-18T14:05:54Z'
+  query_label: Query
+  url: https://github.com/cov-lineages/pango-designation/issues/3252
+- strain: RK.1
+  issue: 3250
+  title: RK.1+Orf3a:Q57H(69 seqs, >15 Places)
+  state: closed
+  query: A12088G, G25563C, C27143T
+  query_source: issue_body
+  query_at: '2026-08-11T09:55:07Z'
+  query_label: Query
+  url: https://github.com/cov-lineages/pango-designation/issues/3250
+- strain: SF.1
+  issue: 3249
+  title: SF.1 (478T) + S:T572I (33, 7 Places) with further ORF3a:Q57H,N:T49I in 24 (NZ, 4 counties)
+  state: open
+  query: C2878T, C12073T, C23277T
+  query_source: issue_body
+  query_at: '2026-08-10T21:40:00Z'
+  query_label: Query
+  url: https://github.com/cov-lineages/pango-designation/issues/3249
+- strain: SV.2
+  issue: 3246
+  title: SV.2+S:H445Q (28, Singapore, US-CA NY, AUS-NSW, HK, Taiwan-imported, Canada Ontario) now dominant in Ontario
+  state: closed
+  query: G100C
+  query_source: comment
+  query_at: '2026-10-16T14:00:56Z'
+  query_label: +6 South Korea with ORF1a
+  url: https://github.com/cov-lineages/pango-designation/issues/3246
+- strain: RV.1
+  issue: 3245
+  title: RV.1 + S:V1264L (23, Egypt, South Africa, Spain-CT-AS, HK, AUS-VIC SA, CAN-ON, US-NY CO CA MN UT, FRA)
+  state: closed
+  query: A15873C, G25352T
+  query_source: issue_body
+  query_at: '2026-08-03T15:14:56Z'
+  query_label: Query
+  url: https://github.com/cov-lineages/pango-designation/issues/3245
+- strain: RF.5.3
+  issue: 3243
+  title: RF.5.3+ Orf1a:1006-25del, S:V1264L expanding in India (33 seqs , >15 places)
+  state: closed
+  query: G25352C, T16908C
+  query_source: issue_body
+  query_at: '2026-07-28T02:58:01Z'
+  query_label: Query
+  url: https://github.com/cov-lineages/pango-designation/issues/3243
+- strain: PQ.2.1.16
+  issue: 3242
+  title: Recent PQ.2.1.16 (478T+1264L) branch with S:G268S (61, Malaysia, Singapore, Western Australia, Thailand)
+  state: closed
+  query: C8326T, C13517T, T17505C, T24235C
+  query_source: issue_body
+  query_at: '2026-07-23T09:42:36Z'
+  query_label: Query
+  url: https://github.com/cov-lineages/pango-designation/issues/3242
+- strain: LF.7.11
+  issue: 3241
+  title: LF.7.11+ S:T572I and Orf7a:T28I ( 54, 18 Places)
+  state: closed
+  query: G6759A, C23277T, C27476T
+  query_source: issue_body
+  query_at: '2026-07-21T16:30:04Z'
+  query_label: Query
+  url: https://github.com/cov-lineages/pango-designation/issues/3241
+- strain: RF.5.4
+  issue: 3238
+  title: RF.5.4 with a Orf3a:P42L, N:R204Q sub-branch(90 seqs, >10 places)
+  state: closed
+  query: 22926G, C11752T, C25517T
+  query_source: comment
+  query_at: '2026-09-13T17:12:43Z'
+  query_label: 1 sample from Ontario got S
+  url: https://github.com/cov-lineages/pango-designation/issues/3238
+issues:
+- number: 3297
+  strain: XFG.10.4
+  title: XFG.10.4+Orf1a:T1638I + ORF3a:S26P, E:I9T reversion (21 Argentina, NZL, Paraguay , HK, Chile, US) with a growing 444S+446N+681H+688V branch (13, Argentina, Paraguay, Chile, HK)
+  state: open
+  created_at: '2026-12-12T08:50:11Z'
+  updated_at: '2026-12-12T08:53:11Z'
+  comments: 0
+  comments_fetched: 0
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3297
+  query_count: 2
+  latest_query: G1186T, T22306C, C4331T, C5812T, C20436T, 23625T, C26936T
+  queries:
+  - query: G18462T, C5178T, T25468C, G27754C
+    label: Query
+    source: issue_body
+    at: '2026-12-12T08:50:11Z'
+    author: ''
+    raw_line: 'Query: G18462T,C5178T,T25468C, G27754C'
+  - query: G1186T, T22306C, C4331T, C5812T, C20436T, 23625T, C26936T
+    label: Query
+    source: issue_body
+    at: '2026-12-12T08:50:11Z'
+    author: ''
+    raw_line: 'Query: New G1186T, T22306C,C4331T, C5812T ( or C20436T, 23625T, C26936T that doesn''t catch the Argentinian sample)'
+- number: 3296
+  strain: PJ.2.1
+  title: PJ.2.1/RC.5* Recombinant (7 seq, 2 continents)
+  state: closed
+  created_at: '2026-12-07T23:15:28Z'
+  updated_at: '2026-12-18T08:08:09Z'
+  comments: 6
+  comments_fetched: 6
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3296
+  query_count: 3
+  latest_query: C25671T, G25793A, C14697T, C10416T
+  queries:
+  - query: A3948G, A13121T, A24389G
+    label: GISAID Nucleotide Query
+    source: issue_body
+    at: '2026-12-07T23:15:28Z'
+    author: ''
+    raw_line: 'GISAID Nucleotide Query: A3948G, A13121T, A24389G'
+  - query: T12166C, G28798A
+    label: Private Nuc Mutations
+    source: issue_body
+    at: '2026-12-07T23:15:28Z'
+    author: ''
+    raw_line: 'Private Nuc Mutations: T12166C, G28798A'
+  - query: C25671T, G25793A, C14697T, C10416T
+    label: Thx @ryhisner ! alt query
+    source: comment
+    at: '2026-12-08T04:10:14Z'
+    author: FedeGueli
+    raw_line: 'Thx @ryhisner ! alt query: C25671T, G25793A,C14697T,C10416T'
+- number: 3295
+  strain: PJ.2.1
+  title: PJ.2.1 Sublineage with S:A688S (81 sequences)
+  state: closed
+  created_at: '2026-12-05T20:40:26Z'
+  updated_at: '2026-12-17T19:54:13Z'
+  comments: 5
+  comments_fetched: 5
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3295
+  query_count: 2
+  latest_query: T2562C, G4255A, G23624T
+  queries:
+  - query: G4255A, T2562C, G23624T
+    label: GISAID Nucleotide Query
+    source: issue_body
+    at: '2026-12-05T20:40:26Z'
+    author: ''
+    raw_line: 'GISAID Nucleotide Query: G4255A, T2562C, G23624T'
+  - query: T2562C, G4255A, G23624T
+    label: Nucleotide
+    source: issue_body
+    at: '2026-12-05T20:40:26Z'
+    author: ''
+    raw_line: 'Nucleotide: T2562C, G4255A, G23624T'
+- number: 3293
+  strain: RE.2.2.5
+  title: RE.2.2.5+ S:G1099S ( 11, Brazil ES,MG)
+  state: closed
+  created_at: '2026-11-23T22:59:07Z'
+  updated_at: '2026-12-09T18:32:47Z'
+  comments: 2
+  comments_fetched: 2
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3293
+  query_count: 2
+  latest_query: G373T, A5541T, T11713C
+  queries:
+  - query: T1107C, G3880A, A24043C, G24857A
+    label: QUERY
+    source: issue_body
+    at: '2026-11-23T22:59:07Z'
+    author: ''
+    raw_line: 'QUERY: T1107C, G3880A, A24043C,G24857A'
+  - query: G373T, A5541T, T11713C
+    label: SAMPLES
+    source: issue_body
+    at: '2026-11-23T22:59:07Z'
+    author: ''
+    raw_line: 'SAMPLES: 11 BRAZIL (ES,MG) (1 not caught by the query from ES)'
+- number: 3292
+  strain: ST.1
+  title: ST.1 + Orf8:I9N, M:K15R (65 Samples, 24 Places)
+  state: closed
+  created_at: '2026-11-12T10:34:05Z'
+  updated_at: '2026-12-13T22:44:39Z'
+  comments: 2
+  comments_fetched: 2
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3292
+  query_count: 1
+  latest_query: T13737C, T27919A
+  queries:
+  - query: T13737C, T27919A
+    label: Query
+    source: issue_body
+    at: '2026-11-12T10:34:05Z'
+    author: ''
+    raw_line: 'Query: T13737C, T27919A'
+- number: 3291
+  strain: RE.2.2.7
+  title: RE.2.2.7 + S:C1247F (30, 8 American States) with a sub branch with further S:M153I+ S:A445S (8, US)
+  state: closed
+  created_at: '2026-11-12T10:02:37Z'
+  updated_at: '2026-12-17T21:34:14Z'
+  comments: 7
+  comments_fetched: 7
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3291
+  query_count: 2
+  latest_query: G22021T, G22895T, G25302T
+  queries:
+  - query: C3817T, C5835T, A1388G, G13043C
+    label: Query
+    source: issue_body
+    at: '2026-11-12T10:02:37Z'
+    author: ''
+    raw_line: 'Query: C3817T, C5835T, A1388G, G13043C'
+  - query: G22021T, G22895T, G25302T
+    label: Query
+    source: issue_body
+    at: '2026-11-12T10:02:37Z'
+    author: ''
+    raw_line: 'Query: G22021T, G22895T, G25302T'
+- number: 3290
+  strain: RW.1.1
+  title: RW.1.1  got S:K444R (71, 23 Places) convergently with RF.5
+  state: closed
+  created_at: '2026-11-11T11:13:54Z'
+  updated_at: '2026-12-18T05:43:01Z'
+  comments: 3
+  comments_fetched: 3
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3290
+  query_count: 2
+  latest_query: C29281T, C11962T, A22893G, -C25413T, -T8719C, -A4675G
+  queries:
+  - query: A22893G
+    label: RW.1.1 >> S
+    source: issue_body
+    at: '2026-11-11T11:13:54Z'
+    author: ''
+    raw_line: RW.1.1 >> S:K444R (A22893G)
+  - query: C29281T, C11962T, A22893G, -C25413T, -T8719C, -A4675G
+    label: Query
+    source: issue_body
+    at: '2026-11-11T11:13:54Z'
+    author: ''
+    raw_line: Query:C29281T, C11962T,A22893G,-C25413T,-T8719C,-A4675G (new)
+- number: 3289
+  strain: TA.1
+  title: TA.1 + S:G219D (128, 29 Places)
+  state: closed
+  created_at: '2026-11-11T11:08:34Z'
+  updated_at: '2026-12-22T21:30:31Z'
+  comments: 4
+  comments_fetched: 4
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3289
+  query_count: 4
+  latest_query: C2485T, C22971A, T14808C
+  queries:
+  - query: G22218A
+    label: TA.1 >> C2485T, S
+    source: issue_body
+    at: '2026-11-11T11:08:34Z'
+    author: ''
+    raw_line: TA.1 >> C2485T, S:G219D (G22218A)
+  - query: C2485T, G22218A, T14808C
+    label: Query
+    source: issue_body
+    at: '2026-11-11T11:08:34Z'
+    author: ''
+    raw_line: 'Query: C2485T, G22218A,T14808C'
+  - query: T14808C, C19763T, G22094A
+    label: Query
+    source: issue_body
+    at: '2026-11-11T11:08:34Z'
+    author: ''
+    raw_line: 'Query: T14808C, C19763T, G22094A'
+  - query: C2485T, C22971A, T14808C
+    label: Query
+    source: issue_body
+    at: '2026-11-11T11:08:34Z'
+    author: ''
+    raw_line: Query:C2485T, C22971A, T14808C
+- number: 3288
+  strain: SZ.3.1.2
+  title: 'SZ.3.1.2 with further S:A688T ( 35, Japan, China, TaiwAN South Korea, Australia, Singapore)  '
+  state: open
+  created_at: '2026-11-11T11:00:28Z'
+  updated_at: '2026-12-28T08:17:05Z'
+  comments: 3
+  comments_fetched: 3
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3288
+  query_count: 2
+  latest_query: T3883C, G23621T, A1596T
+  queries:
+  - query: A688T, 1596T, G23624A, G17338A
+    label: Query for S
+    source: issue_body
+    at: '2026-11-11T11:00:28Z'
+    author: ''
+    raw_line: 'Query for S:A688T: 1596T, G23624A ,G17338A'
+  - query: T3883C, G23621T, A1596T
+    label: Query
+    source: issue_body
+    at: '2026-11-11T11:00:28Z'
+    author: ''
+    raw_line: 'Query: T3883C, G23621T,A1596T'
+- number: 3287
+  strain: SW.2.1
+  title: SW.2.1+S:A1174V (76, 15 Places) with a S:K679R sub branch (30, 9 Places)
+  state: closed
+  created_at: '2026-11-11T10:56:11Z'
+  updated_at: '2026-12-21T15:26:19Z'
+  comments: 5
+  comments_fetched: 5
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3287
+  query_count: 2
+  latest_query: C25083T, C6354T, 23598G
+  queries:
+  - query: C25083T, C20380T, A12174G, T3565C
+    label: Query
+    source: issue_body
+    at: '2026-11-11T10:56:11Z'
+    author: ''
+    raw_line: 'Query: C25083T,C20380T,A12174G,T3565C'
+  - query: C25083T, C6354T, 23598G
+    label: query
+    source: issue_body
+    at: '2026-11-11T10:56:11Z'
+    author: ''
+    raw_line: 'query: C25083T,,C6354T, 23598G'
+- number: 3286
+  strain: TL.1
+  title: TL.1+S:A435S (16, 12 places) emerged likely in Cameroun
+  state: open
+  created_at: '2026-11-11T10:48:34Z'
+  updated_at: '2026-12-17T17:49:25Z'
+  comments: 3
+  comments_fetched: 3
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3286
+  query_count: 2
+  latest_query: C6538G, T3565C, C11986T, -A5431G
+  queries:
+  - query: G22865T, T24028C, C26340T, C28087T
+    label: C6538G, T15939C, C16338T, S
+    source: issue_body
+    at: '2026-11-11T10:48:34Z'
+    author: ''
+    raw_line: C6538G, T15939C, C16338T, S:A435S (G22865T), T24028C, C26340T, ORF8:A65V (C28087T)
+  - query: C6538G, T3565C, C11986T, -A5431G
+    label: Query for S
+    source: issue_body
+    at: '2026-11-11T10:48:34Z'
+    author: ''
+    raw_line: 'Query for S:A435S: NEW C6538G,T3565C ,C11986T,-A5431G [old:C6538G,T24028C,T3565C ]'
+- number: 3285
+  strain: PJ.2.1
+  title: PJ.2.1+ S:A475V (84, 19 places)
+  state: open
+  created_at: '2026-11-11T09:34:22Z'
+  updated_at: '2026-12-17T08:15:09Z'
+  comments: 3
+  comments_fetched: 3
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3285
+  query_count: 2
+  latest_query: A28715G, G4255A, C22986T, -A26197T, -T7265C, -C2881A, -C8407T
+  queries:
+  - query: C22986T
+    label: PJ.2.1 >> G4255A > S
+    source: issue_body
+    at: '2026-11-11T09:34:22Z'
+    author: ''
+    raw_line: PJ.2.1 >> G4255A > S:A475V (C22986T)
+  - query: A28715G, G4255A, C22986T, -A26197T, -T7265C, -C2881A, -C8407T
+    label: Query
+    source: issue_body
+    at: '2026-11-11T09:34:22Z'
+    author: ''
+    raw_line: 'Query: A28715G , G4255A ,C22986T,-A26197T,,-T7265C,-C2881A,-C8407T'
+- number: 3284
+  strain: TA.1
+  title: TA.1 sublineage with Orf8:S54* (313, 23 countries)
+  state: closed
+  created_at: '2026-10-23T10:25:58Z'
+  updated_at: '2026-12-22T21:31:37Z'
+  comments: 10
+  comments_fetched: 10
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3284
+  query_count: 2
+  latest_query: A16454G, A23157G, -C28054A
+  queries:
+  - query: A23157G, C28054A
+    label: Query
+    source: issue_body
+    at: '2026-10-23T10:25:58Z'
+    author: ''
+    raw_line: 'Query: A23157G, C28054A (67, 1 uncaught, 60 not on GISAID)'
+  - query: A16454G, A23157G, -C28054A
+    label: Query for sequence without C28054A
+    source: issue_body
+    at: '2026-10-23T10:25:58Z'
+    author: ''
+    raw_line: 'Query for sequence without C28054A: A16454G, A23157G, -C28054A (1)'
+- number: 3283
+  strain: RE.2.5
+  title: RE.2.5 sublineage with Orf9b:A82V, Orf1a:del81-85 and Orf1b:S1003G (108, 4 countries)
+  state: open
+  created_at: '2026-10-23T03:08:07Z'
+  updated_at: '2026-12-22T22:08:55Z'
+  comments: 4
+  comments_fetched: 4
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3283
+  query_count: 4
+  latest_query: C4084T, C8290T, A16474G, -C28528T
+  queries:
+  - query: A16474G, C28528T
+    label: Query
+    source: issue_body
+    at: '2026-10-23T03:08:07Z'
+    author: ''
+    raw_line: 'Query: A16474G, C28528T'
+  - query: C4084T, A16474G, G28851C, -C28528T
+    label: ''
+    source: issue_body
+    at: '2026-10-23T03:08:07Z'
+    author: ''
+    raw_line: Queries for sequences without C28528T
+  - query: C4084T, A16474G, C23638T, -C28528T
+    label: C4084T, A16474G, G28851C, -C28528T (4)
+    source: issue_body
+    at: '2026-10-23T03:08:07Z'
+    author: ''
+    raw_line: C4084T, A16474G, C23638T, -C28528T (1)
+  - query: C4084T, C8290T, A16474G, -C28528T
+    label: C4084T, A16474G, C23638T, -C28528T (1)
+    source: issue_body
+    at: '2026-10-23T03:08:07Z'
+    author: ''
+    raw_line: C4084T, C8290T, A16474G, -C28528T (1)
+- number: 3282
+  strain: null
+  title: The output files of usher (dev version) can't be batch downloaded.
+  state: closed
+  created_at: '2026-10-22T16:31:15Z'
+  updated_at: '2026-10-22T21:48:01Z'
+  comments: 2
+  comments_fetched: 2
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3282
+  query_count: 0
+  latest_query: null
+  queries: []
+- number: 3280
+  strain: RV.1.1.1
+  title: RV.1.1.1 + S:S680F (62, 26 Places)
+  state: open
+  created_at: '2026-10-19T11:04:59Z'
+  updated_at: '2026-12-22T22:11:47Z'
+  comments: 4
+  comments_fetched: 4
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3280
+  query_count: 2
+  latest_query: C23601T, C26326T, T3565C
+  queries:
+  - query: C23601T, C26326T
+    label: RV.1.1.1 >> C5812T > S
+    source: issue_body
+    at: '2026-10-19T11:04:59Z'
+    author: ''
+    raw_line: RV.1.1.1 >> C5812T > S:S680F (C23601T), C26326T
+  - query: C23601T, C26326T, T3565C
+    label: Query
+    source: issue_body
+    at: '2026-10-19T11:04:59Z'
+    author: ''
+    raw_line: 'Query: C23601T, C26326T,T3565C'
+- number: 3279
+  strain: RV.1.1
+  title: Two  RV.1.1 branches  with S:R681H ( BR.1 62, Br.2 95)
+  state: closed
+  created_at: '2026-10-19T10:57:40Z'
+  updated_at: '2026-12-08T22:56:23Z'
+  comments: 8
+  comments_fetched: 8
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3279
+  query_count: 4
+  latest_query: C23057A, A23532G, G21724T, A21814G
+  queries:
+  - query: C23604A, A12709C, T16452C
+    label: Query
+    source: issue_body
+    at: '2026-10-19T10:57:40Z'
+    author: ''
+    raw_line: 'Query: C23604A, A12709C,T16452C'
+  - query: G23604A
+    label: RV.1.1.1 >> C5812T > S
+    source: issue_body
+    at: '2026-10-19T10:57:40Z'
+    author: ''
+    raw_line: RV.1.1.1 >> C5812T > S:R681H (G23604A)
+  - query: 23604A, G28079T, C5812T, T606C
+    label: Query
+    source: issue_body
+    at: '2026-10-19T10:57:40Z'
+    author: ''
+    raw_line: 'Query: 23604A, G28079T,C5812T, T606C'
+  - query: C23057A, A23532G, G21724T, A21814G
+    label: Query
+    source: comment
+    at: '2026-10-30T15:45:03Z'
+    author: FedeGueli
+    raw_line: 'Query: C23057A, A23532G ,G21724T, A21814G'
+- number: 3278
+  strain: SB.1.1
+  title: SB.1.1 + S:R182I circulating in Europe (35, 20 Places)
+  state: closed
+  created_at: '2026-10-19T09:44:27Z'
+  updated_at: '2026-12-17T22:29:17Z'
+  comments: 6
+  comments_fetched: 6
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3278
+  query_count: 2
+  latest_query: C6016T, C25469T, 22107T
+  queries:
+  - query: C25469T, C6016T, G22107T
+    label: SB.1.1 >> Orf3a
+    source: issue_body
+    at: '2026-10-19T09:44:27Z'
+    author: ''
+    raw_line: SB.1.1 >> Orf3a:S26L (C25469T) > C6016T, S:R182I (G22107T )
+  - query: C6016T, C25469T, 22107T
+    label: Query
+    source: issue_body
+    at: '2026-10-19T09:44:27Z'
+    author: ''
+    raw_line: 'Query: C6016T, C25469T, 22107T'
+- number: 3277
+  strain: RV.1
+  title: RV.1+Orf1b:L2213F,Orf3a:I37T,Orf6:L61P(98 seqs, >20 places) 88% throughout Iran
+  state: closed
+  created_at: '2026-10-16T13:48:41Z'
+  updated_at: '2026-12-24T18:19:28Z'
+  comments: 9
+  comments_fetched: 9
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3277
+  query_count: 1
+  latest_query: A27950G, T25502C
+  queries:
+  - query: A27950G, T25502C
+    label: Query
+    source: issue_body
+    at: '2026-10-16T13:48:41Z'
+    author: ''
+    raw_line: 'Query: A27950G,T25502C'
+- number: 3276
+  strain: RV.1.5
+  title: RV.1.5+Orf1b:P1427S,Orf3a:S177I(42 seqs, >20 places)
+  state: open
+  created_at: '2026-10-16T11:56:04Z'
+  updated_at: '2026-12-22T22:12:44Z'
+  comments: 6
+  comments_fetched: 6
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3276
+  query_count: 1
+  latest_query: C17746T, G25922T, T11980C
+  queries:
+  - query: C17746T, G25922T, T11980C
+    label: Query
+    source: issue_body
+    at: '2026-10-16T11:56:04Z'
+    author: ''
+    raw_line: 'Query: C17746T,G25922T, T11980C'
+- number: 3275
+  strain: SV.3
+  title: SV.3+ S:H445P + Orf3a:V62L, N:T271I (31, 9 Places)
+  state: open
+  created_at: '2026-10-16T10:19:56Z'
+  updated_at: '2026-12-28T20:59:42Z'
+  comments: 3
+  comments_fetched: 3
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3275
+  query_count: 2
+  latest_query: G28077C, C29085T, 22896C
+  queries:
+  - query: G28077C, G28747T, C29085T, A22896C
+    label: SV.3 >> ORF
+    source: issue_body
+    at: '2026-10-16T10:19:56Z'
+    author: ''
+    raw_line: SV.3 >> ORF:V62L (G28077C), G28747T, N:T271I (C29085T) > S:H445P (A22896C)
+  - query: G28077C, C29085T, 22896C
+    label: Query
+    source: issue_body
+    at: '2026-10-16T10:19:56Z'
+    author: ''
+    raw_line: 'Query: G28077C, C29085T, 22896C'
+- number: 3274
+  strain: RF.5.4.1
+  title: RF.5.4.1+Orf3a:K21N(75 seqs, >20 places)
+  state: closed
+  created_at: '2026-10-16T09:34:37Z'
+  updated_at: '2026-12-24T18:19:43Z'
+  comments: 7
+  comments_fetched: 7
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3274
+  query_count: 1
+  latest_query: T9412A, C18252T, G25455T
+  queries:
+  - query: T9412A, C18252T, G25455T
+    label: Query
+    source: issue_body
+    at: '2026-10-16T09:34:37Z'
+    author: ''
+    raw_line: 'Query: T9412A,C18252T,G25455T'
+- number: 3273
+  strain: RF.5.3
+  title: 'RF.5.3 + S:N417T (27, 13 Places) with two branches: Br.1 with S:W64R ( 12, 7 Places), Br.2 with S:t572I (13, 5 Places including Iran)'
+  state: closed
+  created_at: '2026-10-14T21:33:51Z'
+  updated_at: '2026-12-25T02:06:14Z'
+  comments: 7
+  comments_fetched: 7
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3273
+  query_count: 6
+  latest_query: C12924T, C13743T, C23277T
+  queries:
+  - query: 22812C, T3565C, C22986T
+    label: Query
+    source: issue_body
+    at: '2026-10-14T21:33:51Z'
+    author: ''
+    raw_line: 'Query: new 22812C, T3565C,C22986T'
+  - query: T21752C, C5826T, C9118T
+    label: Query
+    source: issue_body
+    at: '2026-10-14T21:33:51Z'
+    author: ''
+    raw_line: Query:T21752C ,C5826T, C9118T
+  - query: T1390C, T27941C, C23277T
+    label: Query
+    source: issue_body
+    at: '2026-10-14T21:33:51Z'
+    author: ''
+    raw_line: Query:T1390C, T27941C,C23277T
+  - query: T1390C, G3929A, T3930A
+    label: Query
+    source: issue_body
+    at: '2026-10-14T21:33:51Z'
+    author: ''
+    raw_line: 'Query: T1390C, G3929A, T3930A'
+  - query: A2895C, C13026T, C18247T
+    label: Query
+    source: issue_body
+    at: '2026-10-14T21:33:51Z'
+    author: ''
+    raw_line: 'Query: A2895C, C13026T, C18247T'
+  - query: C12924T, C13743T, C23277T
+    label: and another old singlet with S
+    source: issue_body
+    at: '2026-10-14T21:33:51Z'
+    author: ''
+    raw_line: 'and another old singlet with S:D420N from Singapore: C12924T, C13743T, C23277T'
+- number: 3272
+  strain: PJ.2.1
+  title: PJ.2.1 + S:T572I (201 in 41 places and in 5 continents) with further S:A475V (6 in MD, NY, WI, Finland, Alberta)
+  state: open
+  created_at: '2026-10-14T20:49:49Z'
+  updated_at: '2026-12-26T03:41:32Z'
+  comments: 51
+  comments_fetched: 51
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3272
+  query_count: 3
+  latest_query: C22986T, C23277T, C8407T, A25067T
+  queries:
+  - query: C23277T
+    label: PJ.2.1 >> G4255A > C8407T > S
+    source: issue_body
+    at: '2026-10-14T20:49:49Z'
+    author: ''
+    raw_line: PJ.2.1 >> G4255A > C8407T > S:T572I (C23277T)
+  - query: C26985A, C23277T, C8407T, G4255A
+    label: QUERY
+    source: issue_body
+    at: '2026-10-14T20:49:49Z'
+    author: ''
+    raw_line: 'QUERY: C26985A,C23277T, C8407T, G4255A'
+  - query: C22986T, C23277T, C8407T, A25067T
+    label: Query with A475V
+    source: issue_body
+    at: '2026-10-14T20:49:49Z'
+    author: ''
+    raw_line: 'Query with A475V: C22986T,C23277T,C8407T,A25067T'
+- number: 3271
+  strain: SV.1.5
+  title: SV.1.5 + S:A348P + S:h505Y ( 11, 8 Places )
+  state: open
+  created_at: '2026-10-13T21:20:55Z'
+  updated_at: '2026-12-25T19:21:19Z'
+  comments: 7
+  comments_fetched: 7
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3271
+  query_count: 2
+  latest_query: A4870G, G25522A, G22604C
+  queries:
+  - query: G25522A, G22604C, C23075T
+    label: SV.1.5 >> A27372T > A4870G, Orf3a
+    source: issue_body
+    at: '2026-10-13T21:20:55Z'
+    author: ''
+    raw_line: SV.1.5 >> A27372T > A4870G, Orf3a:G44R (G25522A) > S:A348P (G22604C) S:H505Y (C23075T rev)
+  - query: A4870G, G25522A, G22604C
+    label: Query
+    source: issue_body
+    at: '2026-10-13T21:20:55Z'
+    author: ''
+    raw_line: Query:A4870G, G25522A,G22604C (new)
+- number: 3269
+  strain: SW.2.1
+  title: SW.2.1 + S:R681H (46, 15 places)
+  state: closed
+  created_at: '2026-10-06T06:48:05Z'
+  updated_at: '2026-12-08T22:49:31Z'
+  comments: 4
+  comments_fetched: 4
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3269
+  query_count: 2
+  latest_query: A691T, T19551C, 23604A, -C1943T
+  queries:
+  - query: G23604A
+    label: SW.2.1 >> S
+    source: issue_body
+    at: '2026-10-06T06:48:05Z'
+    author: ''
+    raw_line: SW.2.1 >> S:R681H (G23604A)
+  - query: A691T, T19551C, 23604A, -C1943T
+    label: Query
+    source: issue_body
+    at: '2026-10-06T06:48:05Z'
+    author: ''
+    raw_line: 'Query: A691T,,T19551C,23604A,-C1943T'
+- number: 3268
+  strain: RK.1.2
+  title: Fast RK.1.2 + N:M322I branch with S:K679R (274, >35 Places) and further S:S680F (63, Singapore, HK, US, UK, Ireland, Ontario, Philippines, AUS, NZL,Japan)
+  state: closed
+  created_at: '2026-10-06T06:27:36Z'
+  updated_at: '2026-12-17T22:11:01Z'
+  comments: 23
+  comments_fetched: 23
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3268
+  query_count: 4
+  latest_query: C14265T, C18131T, C22326T
+  queries:
+  - query: G29239A, A23598G
+    label: RK.1.2 >> N
+    source: issue_body
+    at: '2026-10-06T06:27:36Z'
+    author: ''
+    raw_line: RK.1.2 >> N:M322I (G29239A) > S:K679R (A23598G)
+  - query: 23598G, C7006T, T15264C, A18735G, 23598G, G29239A
+    label: Query
+    source: issue_body
+    at: '2026-10-06T06:27:36Z'
+    author: ''
+    raw_line: 'Query: 23598G,C7006T,T15264C (alt. Query:A18735G ,23598G,G29239A)'
+  - query: T15264C, C23601T, T22930A
+    label: Places
+    source: issue_body
+    at: '2026-10-06T06:27:36Z'
+    author: ''
+    raw_line: 'Places: South Korea, Singapore, Taiwan, Norway, AUS (NSW SA QLD WA), Canada (NB,ON,AB,BC), US (CA,AZ,NV,OR,HI,MN,NY,IL,MI), Uk (2 PRM, 4 not on Gisaid), Japan (Saitama, Chiba, Okayama), Netherlands,
+      Spain (PV), Israel, F'
+  - query: C14265T, C18131T, C22326T
+    label: One singlet from Alberta had 417T
+    source: comment
+    at: '2026-12-13T22:52:02Z'
+    author: FedeGueli
+    raw_line: 'One singlet from Alberta had 417T : C14265T, C18131T, C22326T'
+- number: 3267
+  strain: SV.1.2
+  title: Expanding SV.1.2 + S:H445P branch [57, NZL, AUS(SA,QLD), US(NY,CA,TX), Singapore, South Korea, China, Netherlands]
+  state: closed
+  created_at: '2026-10-05T09:39:14Z'
+  updated_at: '2026-10-29T22:34:27Z'
+  comments: 8
+  comments_fetched: 8
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3267
+  query_count: 2
+  latest_query: C22373G, C27673A, C664T
+  queries:
+  - query: T17895C, A27950G
+    label: Query
+    source: issue_body
+    at: '2026-10-05T09:39:14Z'
+    author: ''
+    raw_line: Query:T17895C, A27950G
+  - query: C22373G, C27673A, C664T
+    label: Query
+    source: issue_body
+    at: '2026-10-05T09:39:14Z'
+    author: ''
+    raw_line: 'Query: C22373G, C27673A,C664T'
+- number: 3266
+  strain: TA.1
+  title: TA.1 sublineage with N:S26N/Orf9b:V23I (424 samples, >30 Places) with a recent S:N394S branch ( 15, 9 places)
+  state: closed
+  created_at: '2026-10-05T09:30:30Z'
+  updated_at: '2026-12-26T23:41:13Z'
+  comments: 9
+  comments_fetched: 9
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3266
+  query_count: 2
+  latest_query: A22743G, G11146A, T3565C
+  queries:
+  - query: A24604G, G28350A, T3565C
+    label: Query
+    source: issue_body
+    at: '2026-10-05T09:30:30Z'
+    author: ''
+    raw_line: 'Query: A24604G,G28350A,T3565C'
+  - query: A22743G, G11146A, T3565C
+    label: Query
+    source: issue_body
+    at: '2026-10-05T09:30:30Z'
+    author: ''
+    raw_line: 'Query: A22743G,G11146A,T3565C'
+- number: 3265
+  strain: RF.5.3
+  title: 'RF.5.3 + S:P251S ( 180, Brazil, US, French Guyana, Suriname)  '
+  state: closed
+  created_at: '2026-10-05T09:22:08Z'
+  updated_at: '2026-12-13T22:39:46Z'
+  comments: 9
+  comments_fetched: 9
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3265
+  query_count: 2
+  latest_query: C22313T, T16908C, -G922T, -G3509T, -C197T
+  queries:
+  - query: C22313T
+    label: RF.5.3 >> S
+    source: issue_body
+    at: '2026-10-05T09:22:08Z'
+    author: ''
+    raw_line: RF.5.3 >> S:P251S (C22313T)
+  - query: C22313T, T16908C, -G922T, -G3509T, -C197T
+    label: Query
+    source: issue_body
+    at: '2026-10-05T09:22:08Z'
+    author: ''
+    raw_line: 'Query: new C22313T,T16908C, -G922T,-G3509T,-C197T [old:C22313T,T16908C, T3565C]'
+- number: 3264
+  strain: TA.1
+  title: TA.1 + S:A684V with NSP12_K160N and a double close mutation at NSP14 (NSP14_K433R, NSP14_S434G) spreading in US (65, US, Canada , Ethiopia, France, NZL, Thailand,UK)
+  state: closed
+  created_at: '2026-10-05T09:18:10Z'
+  updated_at: '2026-12-22T21:40:02Z'
+  comments: 5
+  comments_fetched: 5
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3264
+  query_count: 1
+  latest_query: A19337G, A19339G, G13920T
+  queries:
+  - query: A19337G, A19339G, G13920T
+    label: Query
+    source: issue_body
+    at: '2026-10-05T09:18:10Z'
+    author: ''
+    raw_line: 'Query: A19337G,A19339G,G13920T'
+- number: 3263
+  strain: TA.1
+  title: TA.1+Orf1a:D1323G+Orf1a:A2279T got ORF1a:E743D and Orf7a:A105V and then S:F59V (568 >50 Places) with a S:T500A branch (5, Russia, Kenya)
+  state: closed
+  created_at: '2026-09-29T09:23:09Z'
+  updated_at: '2026-12-22T21:38:56Z'
+  comments: 29
+  comments_fetched: 29
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3263
+  query_count: 6
+  latest_query: A435T, G6236A, C10263T, T10651C
+  queries:
+  - query: T21737G, G2494T
+    label: Query
+    source: issue_body
+    at: '2026-09-29T09:23:09Z'
+    author: ''
+    raw_line: 'Query: T21737G,G2494T'
+  - query: T500A
+    label: Branch with S
+    source: issue_body
+    at: '2026-09-29T09:23:09Z'
+    author: ''
+    raw_line: Branch with S:T500A from Kenya
+  - query: T21737G, G2494T, A23060G
+    label: Query
+    source: issue_body
+    at: '2026-09-29T09:23:09Z'
+    author: ''
+    raw_line: 'Query: T21737G,G2494T,A23060G'
+  - query: A435T
+    label: Singlet from Basque country with S
+    source: issue_body
+    at: '2026-09-29T09:23:09Z'
+    author: ''
+    raw_line: Singlet from Basque country with S:A435T
+  - query: G6236A, C10263T, T10651C
+    label: Query
+    source: issue_body
+    at: '2026-09-29T09:23:09Z'
+    author: ''
+    raw_line: Query:G6236A, C10263T, T10651C,t3565C
+  - query: A435T, G6236A, C10263T, T10651C
+    label: +1 Basque Country with further S
+    source: comment
+    at: '2026-10-21T21:44:56Z'
+    author: FedeGueli
+    raw_line: '+1 Basque Country with further S:A435T (Query: G6236A, C10263T, T10651C,t3565C)'
+- number: 3262
+  strain: SV.2.4
+  title: SV.2.4+Orf1b:E513D,Orf3a:S74A(73 seqs, 18 places)
+  state: open
+  created_at: '2026-09-26T07:19:07Z'
+  updated_at: '2026-12-28T08:21:00Z'
+  comments: 26
+  comments_fetched: 26
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3262
+  query_count: 3
+  latest_query: G1397T, G25019C, A28553G
+  queries:
+  - query: G15006T, T25612G
+    label: Query
+    source: issue_body
+    at: '2026-09-26T07:19:07Z'
+    author: ''
+    raw_line: 'Query: G15006T,T25612G'
+  - query: 346T
+    label: +25. Experimenting with S
+    source: comment
+    at: '2026-11-16T14:17:44Z'
+    author: Jjjjjjjjjjg
+    raw_line: +25. Experimenting with S:680F or S:346T (or even S:346I)
+  - query: G1397T, G25019C, A28553G
+    label: query
+    source: comment
+    at: '2026-12-28T08:17:51Z'
+    author: FedeGueli
+    raw_line: 'query: G1397T, G25019C, A28553G'
+- number: 3261
+  strain: XFG.14.1
+  title: XFG.14.1 + S:K679R (40 samples, 13 places)
+  state: closed
+  created_at: '2026-09-20T15:40:17Z'
+  updated_at: '2026-12-08T22:39:01Z'
+  comments: 6
+  comments_fetched: 6
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3261
+  query_count: 2
+  latest_query: C13680T, C13665T, 23598G
+  queries:
+  - query: C4113T, C13680T, C8320T, C13665T, A23598G
+    label: XFG.14.1 >> ORF1a
+    source: issue_body
+    at: '2026-09-20T15:40:17Z'
+    author: ''
+    raw_line: XFG.14.1 >> ORF1a:A1283V (C4113T), C13680T > C8320T, C13665T > S:K679R (A23598G)
+  - query: C13680T, C13665T, 23598G
+    label: Query
+    source: issue_body
+    at: '2026-09-20T15:40:17Z'
+    author: ''
+    raw_line: Query:C13680T, C13665T, 23598G
+- number: 3260
+  strain: PQ.16.1.1
+  title: Sixth branch of PQ.16.1.1 with C8782T (30, 11 Places) and a sub branch with S:Q218E (8, HK,NY,ON,Singapore)
+  state: closed
+  created_at: '2026-09-19T15:43:01Z'
+  updated_at: '2026-11-02T07:37:08Z'
+  comments: 1
+  comments_fetched: 1
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3260
+  query_count: 3
+  latest_query: G22021T, C25669T, T22930A
+  queries:
+  - query: G12079A, C8782T, T22930A
+    label: Query
+    source: issue_body
+    at: '2026-09-19T15:43:01Z'
+    author: ''
+    raw_line: 'Query: G12079A , C8782T, T22930A'
+  - query: G1820A, C22214G, T22930A
+    label: Sub branch 1 with S
+    source: issue_body
+    at: '2026-09-19T15:43:01Z'
+    author: ''
+    raw_line: 'Sub branch 1 with S:Q218E: G1820A,C22214G,T22930A'
+  - query: G22021T, C25669T, T22930A
+    label: Branch 2 with S
+    source: issue_body
+    at: '2026-09-19T15:43:01Z'
+    author: ''
+    raw_line: 'Branch 2 with S:M153I: G22021T, C25669T,T22930A'
+- number: 3259
+  strain: ST.1
+  title: ST.1+Orf3a:R6K,K21N(2485 seqs, >10 places)
+  state: closed
+  created_at: '2026-09-04T15:37:14Z'
+  updated_at: '2026-12-13T22:43:58Z'
+  comments: 46
+  comments_fetched: 46
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3259
+  query_count: 8
+  latest_query: T10936C, A23592G
+  queries:
+  - query: G25409A, G25455T, T12178C
+    label: Query
+    source: issue_body
+    at: '2026-09-04T15:37:14Z'
+    author: ''
+    raw_line: 'Query: G25409A,G25455T,T12178C'
+  - query: G25409A, G25455T, C23896T
+    label: better query
+    source: comment
+    at: '2026-09-08T22:19:08Z'
+    author: FedeGueli
+    raw_line: 'better query: G25409A, G25455T,C23896T finds one more sample from NY uplaoded today'
+  - query: T232C, C29762T, C23934T
+    label: ''
+    source: comment
+    at: '2026-09-17T15:34:27Z'
+    author: FedeGueli
+    raw_line: Queries
+  - query: 22893C, 22894A, 23934T, T3565C
+    label: R444T
+    source: comment
+    at: '2026-09-17T15:34:27Z'
+    author: FedeGueli
+    raw_line: 'R444T: 22893C,22894A,23934T,T3565C'
+  - query: G24816A, C9050T, G20578T
+    label: Query
+    source: comment
+    at: '2026-09-26T16:17:45Z'
+    author: FedeGueli
+    raw_line: 'Query: G24816A,C9050T, G20578T'
+  - query: G1738T, G22017T, G25409A
+    label: Query
+    source: comment
+    at: '2026-09-26T16:17:45Z'
+    author: FedeGueli
+    raw_line: 'Query: G1738T,G22017T,G25409A'
+  - query: G25409A, G25455T, C23679T
+    label: S
+    source: comment
+    at: '2026-10-14T09:06:40Z'
+    author: FedeGueli
+    raw_line: S:A706V. branch G25409A,G25455T,C23679T
+  - query: T10936C, A23592G
+    label: query
+    source: comment
+    at: '2026-12-10T21:01:09Z'
+    author: FedeGueli
+    raw_line: 'query: T10936C, A23592G'
+- number: 3258
+  strain: XFG.10.4
+  title: XFG.10.4+Orf1a:T1638I( 94 seqs, >20 places, 7 with Orf3a:S26P, 26 with Orf3a:T151I)
+  state: open
+  created_at: '2026-09-04T08:39:15Z'
+  updated_at: '2026-12-08T22:36:32Z'
+  comments: 5
+  comments_fetched: 5
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3258
+  query_count: 3
+  latest_query: T26394C, C5178T, G18462T, C25844T
+  queries:
+  - query: T26394C, C5178T, G18462T
+    label: Query
+    source: issue_body
+    at: '2026-09-04T08:39:15Z'
+    author: ''
+    raw_line: 'Query: T26394C, C5178T, G18462T'
+  - query: T26394C, C5178T, G18462T, T25468C
+    label: Query for Orf3a
+    source: issue_body
+    at: '2026-09-04T08:39:15Z'
+    author: ''
+    raw_line: 'Query for Orf3a:S26P: T26394C, C5178T, G18462T,T25468C'
+  - query: T26394C, C5178T, G18462T, C25844T
+    label: Query for Orf3a
+    source: issue_body
+    at: '2026-09-04T08:39:15Z'
+    author: ''
+    raw_line: 'Query for Orf3a: T151I: T26394C, C5178T, G18462T,C25844T'
+- number: 3257
+  strain: SW.2.1
+  title: SW.2.1+Orf1a:R560C (268，>20 Places) +Orf9b:R25K(83 seqs, >10 places)+Orf3a:Q57H(8 seqs, 3 places)+S:Q1208H(4 seqs, 2 places)
+  state: closed
+  created_at: '2026-08-31T09:47:33Z'
+  updated_at: '2026-12-24T18:19:13Z'
+  comments: 11
+  comments_fetched: 11
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3257
+  query_count: 5
+  latest_query: C19011T, T23600C, C1943T
+  queries:
+  - query: C1943T, C20380T, T3565C
+    label: Query for Orf1a
+    source: issue_body
+    at: '2026-08-31T09:47:33Z'
+    author: ''
+    raw_line: 'Query for Orf1a:R560C: QUery: C1943T,C20380T,T3565C'
+  - query: C20380T, C1943T, G28357A
+    label: Query for Orf9b
+    source: issue_body
+    at: '2026-08-31T09:47:33Z'
+    author: ''
+    raw_line: 'Query for Orf9b:R25K: C20380T,C1943T,G28357A'
+  - query: C20380T, C1943T, G28357A, G25563C
+    label: Query for Orf3a
+    source: issue_body
+    at: '2026-08-31T09:47:33Z'
+    author: ''
+    raw_line: 'Query for Orf3a:Q57H: C20380T,C1943T,G28357A,G25563C'
+  - query: C934T, G25186T, G25563C
+    label: Query for S
+    source: issue_body
+    at: '2026-08-31T09:47:33Z'
+    author: ''
+    raw_line: 'Query for S:Q1208H: C934T,G25186T,G25563C'
+  - query: C19011T, T23600C, C1943T
+    label: 2 for a S
+    source: comment
+    at: '2026-09-13T16:19:44Z'
+    author: FedeGueli
+    raw_line: '2 for a S:S680P branch with the query: C19011T, T23600C,C1943T'
+- number: 3256
+  strain: SV.2
+  title: SV.2 + S:P793S ( 14, Can BC, Aus QLD SA, Taiwan, NZL, Norway,HK )
+  state: closed
+  created_at: '2026-08-25T08:38:45Z'
+  updated_at: '2026-08-25T16:39:25Z'
+  comments: 2
+  comments_fetched: 2
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3256
+  query_count: 1
+  latest_query: C26415T, G2324A, T22930A
+  queries:
+  - query: C26415T, G2324A, T22930A
+    label: Query
+    source: issue_body
+    at: '2026-08-25T08:38:45Z'
+    author: ''
+    raw_line: 'Query: new C26415T,G2324A,T22930A [old:T6262C, C23114T, C26415T,T22930A]'
+- number: 3255
+  strain: QF.2.1
+  title: QF.2.1 sublineage with S:W258-,T345S and Orf1a:P1640L (100, 5 countries, mainly found in Brazil)
+  state: open
+  created_at: '2026-08-25T08:34:59Z'
+  updated_at: '2026-12-12T11:29:23Z'
+  comments: 10
+  comments_fetched: 10
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3255
+  query_count: 2
+  latest_query: T4214C, C5184T, T18426C, -C22596G
+  queries:
+  - query: C5184T, C22596G
+    label: Query
+    source: issue_body
+    at: '2026-08-25T08:34:59Z'
+    author: ''
+    raw_line: 'Query: C5184T, C22596G (1 not on GISAID, OZ477293.1)'
+  - query: T4214C, C5184T, T18426C, -C22596G
+    label: Query for sequences without C22596G
+    source: issue_body
+    at: '2026-08-25T08:34:59Z'
+    author: ''
+    raw_line: 'Query for sequences without C22596G: T4214C, C5184T, T18426C, -C22596G (5)'
+- number: 3253
+  strain: HK.3.11
+  title: HK.3.11 listed as both active and withdrawn in lineage_notes.txt
+  state: open
+  created_at: '2026-08-20T20:26:58Z'
+  updated_at: '2026-08-20T20:26:58Z'
+  comments: 0
+  comments_fetched: 0
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3253
+  query_count: 0
+  latest_query: null
+  queries: []
+- number: 3252
+  strain: SF.1.1
+  title: SF.1.1 + S:G213R ( 6, NZL)
+  state: closed
+  created_at: '2026-08-18T14:05:54Z'
+  updated_at: '2026-08-18T14:49:01Z'
+  comments: 1
+  comments_fetched: 1
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3252
+  query_count: 2
+  latest_query: G22199A, T6868C, T22930A
+  queries:
+  - query: G11417T, T6868C, G22199A
+    label: SF.1.1 >> A26855G > A13036T > Orf1a
+    source: issue_body
+    at: '2026-08-18T14:05:54Z'
+    author: ''
+    raw_line: SF.1.1 >> A26855G > A13036T > Orf1a:V3718F (G11417T) > T6868C > S:G213R (G22199A)
+  - query: G22199A, T6868C, T22930A
+    label: Query
+    source: issue_body
+    at: '2026-08-18T14:05:54Z'
+    author: ''
+    raw_line: 'Query: G22199A, T6868C, T22930A'
+- number: 3250
+  strain: RK.1
+  title: RK.1+Orf3a:Q57H(69 seqs, >15 Places)
+  state: closed
+  created_at: '2026-08-11T09:55:07Z'
+  updated_at: '2026-08-17T18:41:06Z'
+  comments: 3
+  comments_fetched: 3
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3250
+  query_count: 1
+  latest_query: A12088G, G25563C, C27143T
+  queries:
+  - query: A12088G, G25563C, C27143T
+    label: Query
+    source: issue_body
+    at: '2026-08-11T09:55:07Z'
+    author: ''
+    raw_line: 'Query: A12088G,G25563C,C27143T'
+- number: 3249
+  strain: SF.1
+  title: SF.1 (478T) + S:T572I (33, 7 Places) with further ORF3a:Q57H,N:T49I in 24 (NZ, 4 counties)
+  state: open
+  created_at: '2026-08-10T21:40:00Z'
+  updated_at: '2026-09-07T09:54:46Z'
+  comments: 4
+  comments_fetched: 4
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3249
+  query_count: 2
+  latest_query: C2878T, C12073T, C23277T
+  queries:
+  - query: C23277T, C24553T, C28087T
+    label: SF.1 >> A349G > C2878T, C12073T, S
+    source: issue_body
+    at: '2026-08-10T21:40:00Z'
+    author: ''
+    raw_line: SF.1 >> A349G > C2878T, C12073T, S:T572I (C23277T), C24553T, Orf8:A65V (C28087T)
+  - query: C2878T, C12073T, C23277T
+    label: Query
+    source: issue_body
+    at: '2026-08-10T21:40:00Z'
+    author: ''
+    raw_line: 'Query: C2878T, C12073T, C23277T'
+- number: 3246
+  strain: SV.2
+  title: SV.2+S:H445Q (28, Singapore, US-CA NY, AUS-NSW, HK, Taiwan-imported, Canada Ontario) now dominant in Ontario
+  state: closed
+  created_at: '2026-08-05T05:19:59Z'
+  updated_at: '2026-12-25T15:24:35Z'
+  comments: 36
+  comments_fetched: 36
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3246
+  query_count: 5
+  latest_query: G100C
+  queries:
+  - query: T22897G
+    label: SV.2 >> S
+    source: issue_body
+    at: '2026-08-05T05:19:59Z'
+    author: ''
+    raw_line: SV.2 >> S:H445Q (T22897G)
+  - query: T22897G, G2324A, T22930A
+    label: Query
+    source: issue_body
+    at: '2026-08-05T05:19:59Z'
+    author: ''
+    raw_line: 'Query: T22897G,G2324A,T22930A (new)'
+  - query: 74A
+    label: +1 Singapore EPI_ISL_20517435, with orf3a
+    source: comment
+    at: '2026-08-25T17:21:21Z'
+    author: Jjjjjjjjjjg
+    raw_line: +1 Singapore EPI_ISL_20517435, with orf3a:74A
+  - query: T3226C, C19186T, T8041C
+    label: Query
+    source: comment
+    at: '2026-09-16T12:45:16Z'
+    author: FedeGueli
+    raw_line: 'Query: T3226C, C19186T,T8041C'
+  - query: G100C
+    label: +6 South Korea with ORF1a
+    source: comment
+    at: '2026-10-16T14:00:56Z'
+    author: Jjjjjjjjjjg
+    raw_line: +6 South Korea with ORF1a:T4087I and ORF3a:G100C (!)
+- number: 3245
+  strain: RV.1
+  title: RV.1 + S:V1264L (23, Egypt, South Africa, Spain-CT-AS, HK, AUS-VIC SA, CAN-ON, US-NY CO CA MN UT, FRA)
+  state: closed
+  created_at: '2026-08-03T15:14:56Z'
+  updated_at: '2026-08-17T13:20:45Z'
+  comments: 2
+  comments_fetched: 2
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3245
+  query_count: 1
+  latest_query: A15873C, G25352T
+  queries:
+  - query: A15873C, G25352T
+    label: Query
+    source: issue_body
+    at: '2026-08-03T15:14:56Z'
+    author: ''
+    raw_line: 'Query: A15873C,G25352T'
+- number: 3243
+  strain: RF.5.3
+  title: RF.5.3+ Orf1a:1006-25del, S:V1264L expanding in India (33 seqs , >15 places)
+  state: closed
+  created_at: '2026-07-28T02:58:01Z'
+  updated_at: '2026-08-04T04:13:22Z'
+  comments: 5
+  comments_fetched: 5
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3243
+  query_count: 1
+  latest_query: G25352C, T16908C
+  queries:
+  - query: G25352C, T16908C
+    label: Query
+    source: issue_body
+    at: '2026-07-28T02:58:01Z'
+    author: ''
+    raw_line: 'Query: G25352C,T16908C'
+- number: 3242
+  strain: PQ.2.1.16
+  title: Recent PQ.2.1.16 (478T+1264L) branch with S:G268S (61, Malaysia, Singapore, Western Australia, Thailand)
+  state: closed
+  created_at: '2026-07-23T09:42:36Z'
+  updated_at: '2026-08-03T13:51:50Z'
+  comments: 2
+  comments_fetched: 2
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3242
+  query_count: 1
+  latest_query: C8326T, C13517T, T17505C, T24235C
+  queries:
+  - query: C8326T, C13517T, T17505C, T24235C
+    label: Query
+    source: issue_body
+    at: '2026-07-23T09:42:36Z'
+    author: ''
+    raw_line: 'Query: C8326T, C13517T, T17505C,T24235C'
+- number: 3241
+  strain: LF.7.11
+  title: LF.7.11+ S:T572I and Orf7a:T28I ( 54, 18 Places)
+  state: closed
+  created_at: '2026-07-21T16:30:04Z'
+  updated_at: '2026-12-08T22:34:18Z'
+  comments: 9
+  comments_fetched: 9
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3241
+  query_count: 1
+  latest_query: G6759A, C23277T, C27476T
+  queries:
+  - query: G6759A, C23277T, C27476T
+    label: Query
+    source: issue_body
+    at: '2026-07-21T16:30:04Z'
+    author: ''
+    raw_line: Query:G6759A, C23277T, C27476T
+- number: 3238
+  strain: RF.5.4
+  title: RF.5.4 with a Orf3a:P42L, N:R204Q sub-branch(90 seqs, >10 places)
+  state: closed
+  created_at: '2026-07-08T08:22:19Z'
+  updated_at: '2026-09-13T17:12:43Z'
+  comments: 22
+  comments_fetched: 22
+  labels: []
+  url: https://github.com/cov-lineages/pango-designation/issues/3238
+  query_count: 3
+  latest_query: 22926G, C11752T, C25517T
+  queries:
+  - query: C5178A, G11851T, C1722T, G22021T
+    label: Query
+    source: issue_body
+    at: '2026-07-08T08:22:19Z'
+    author: ''
+    raw_line: 'Query: C5178A,G11851T,C1722T,G22021T,-5554'
+  - query: C25517T, G28884A, C15656T
+    label: Query for Orf3a
+    source: issue_body
+    at: '2026-07-08T08:22:19Z'
+    author: ''
+    raw_line: 'Query for Orf3a:P42L, N:R204Q sub-branch: C25517T,G28884A, C15656T'
+  - query: 22926G, C11752T, C25517T
+    label: 1 sample from Ontario got S
+    source: comment
+    at: '2026-09-13T17:12:43Z'
+    author: FedeGueli
+    raw_line: '1 sample from Ontario got S:S455W query: 22926G ,C11752T, C25517T'
+issues_without_query:
+- issue: 3282
+  title: The output files of usher (dev version) can't be batch downloaded.
+  state: closed
+  reason: non-lineage / infrastructure or status issue, no nucleotide query in body or comments
+- issue: 3253
+  title: HK.3.11 listed as both active and withdrawn in lineage_notes.txt
+  state: open
+  reason: non-lineage / infrastructure or status issue, no nucleotide query in body or comments
+pull_requests_excluded_from_window:
+- number: 3298
+  title: Update lineage_notes.txt
+- number: 3294
+  title: add 27 autorefs
+- number: 3281
+  title: 'Fix: use alias NB.1.8.1 instead of XDV.1.5.1.1.8.1 as XHD parent'
+- number: 3270
+  title: Bump actions/download-artifact from 8.0.1 to 8.0.2
+- number: 3254
+  title: Fix aliases in lineage_notes.txt
+- number: 3251
+  title: Update mutation S446N to S446D in XFZ.5.1
+- number: 3248
+  title: add_40_autorefs
+- number: 3247
+  title: Update lineage_notes.txt
+- number: 3244
+  title: Update QF.2.6.1 alias mutation from S:S446N to S:S446D
+- number: 3240
+  title: Correct defining of PQ.2.5.7 from S:S690P to S:S680P in lineage notes
+- number: 3239
+  title: Bump actions/setup-python from 6 to 7
+- number: 3231
+  title: Update lineage_notes.txt
+- number: 3230
+  title: Bump actions/checkout from 6 to 7
+- number: 3224
+  title: add_95_autorefs
+- number: 3223
+  title: 'Update: i ve corrected  alias for SW.2 : XFG.6.3.3.2 (not .1)'
+- number: 3221
+  title: Update lineage_notes.txt
+- number: 3220
+  title: Update S:G1058R to S:G1085R in lineage notes (PQ.2.15)
+- number: 3208
+  title: Fix formatting issues in lineage_notes.txt
+- number: 3199
+  title: Fix alias description for SQ.1 in lineage notes (Orf9b:R47P added)
