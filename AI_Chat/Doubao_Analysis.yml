@@ -18258,3 +18258,37 @@ st1_screenshot_half_2026_12_29:
     handling: Map panel was disabled during capture so the phylogenetic tree and full mutation list remain visible and readable.
   pace: Captures were performed one tip at a time with multi-second pauses after clicks and screenshots.
   remaining_note: All 264 ST.1 tips are captured; remaining_count is 0 and ST.1_remaining_133-264.tsv was removed.
+
+st1_round4_analysis_2026_12_29:
+  file: AI_Chat/AI_public_02.yml
+  part: doubao_round4_part
+  status: completed
+  range: ST.1_067 to ST.1_132
+  count: 66
+  extraction_method: Metadata from ST.1_manifest.tsv; nucleotide, reversion, gap and protein-section data extracted from the expanded Sequence changes observed (from root) panel text, one tip at a time; query matching against latest_queries of AI_Chat/Hunyuan_Analysis.yml.
+  summary:
+    nt_changes_declared_range: [153, 163]
+    nt_mutations_extracted_range: [153, 163]
+    consensus_mutation_positions: 320
+    core_mutations_in_all_66: 148
+    variable_mutations: 172
+    queries_with_any_matched_token: 13
+    queries_fully_matched: 0
+    stable_anchor_tokens: {"A691T": 0, "T19551C": 0, "C23277T": 66, "T3565C": 66}
+
+st1_round5_analysis_2026_12_29:
+  file: AI_Chat/AI_public_02.yml
+  part: doubao_round5_part
+  status: completed
+  range: ST.1_199 to ST.1_264
+  count: 66
+  extraction_method: Metadata from ST.1_manifest.tsv; nucleotide, reversion, gap and protein-section data extracted from the expanded Sequence changes observed (from root) panel text, one tip at a time; query matching against latest_queries of AI_Chat/Hunyuan_Analysis.yml.
+  summary:
+    nt_changes_declared_range: [155, 163]
+    nt_mutations_extracted_range: [155, 163]
+    consensus_mutation_positions: 301
+    core_mutations_in_all_66: 154
+    variable_mutations: 147
+    queries_with_any_matched_token: 13
+    queries_fully_matched: 0
+    stable_anchor_tokens: {"A691T": 0, "T19551C": 0, "C23277T": 66, "T3565C": 66}
