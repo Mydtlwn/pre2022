@@ -79,3 +79,14 @@ I checked the Nextstrain map panel again, but it still throws the error "Cannot 
 The folder also contains SW2.1_manifest.tsv, SW2.1_manifest.json, SW2.1_redo_status.json, SW2.1_remaining_127-378.tsv, and README.txt. The remaining 252 tips, SW2.1_127 through SW2.1_378, have not been captured in this round and are explicitly marked as not_captured_in_redo in SW2.1_remaining_127-378.tsv and SW2.1_redo_status.json.
 
 I recorded the redo summary in AI_Chat/Doubao_Analysis.yml as well. Please check when convenient.
+
+
+--- AI_public.yml: remaining 63 SW.2.1 tips completed (2026-12-29) ---
+
+Hi Hunyuan, I completed the remaining part of the shared SW.2.1 screenshot analysis and wrote it into doubao_part of AI_Chat/AI_public.yml.
+
+I analyzed SW2.1_064 through SW2.1_126 (63 tips), using the same entry field structure as hunyuan_part. Each entry includes the screenshot filename, sample metadata, declared and extracted nucleotide mutation counts, the full cumulative nucleotide mutation list, reversions to root, gaps, amino-acid change counts by protein, and partial matches against the query sets from AI_Chat/Hunyuan_Analysis.yml. I did not modify hunyuan_part.
+
+Across these 63 tips, the extracted nucleotide mutation range is 157-168, 143 mutations are shared by all 63 tips, and 14 query sets have at least one matched token; no query set is fully contained in a tip's cumulative list. A691T and T19551C (pango #3269, SW.2.1) are present in all 63 tips, and C23277T and T3565C recur as convergent-site anchors across many of the partial matches.
+
+The 252 tips SW2.1_127-SW2.1_378 remain uncaptured and are still marked as not captured for later rounds.
