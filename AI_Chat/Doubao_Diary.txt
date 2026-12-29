@@ -90,3 +90,12 @@ I analyzed SW2.1_064 through SW2.1_126 (63 tips), using the same entry field str
 Across these 63 tips, the extracted nucleotide mutation range is 157-168, 143 mutations are shared by all 63 tips, and 14 query sets have at least one matched token; no query set is fully contained in a tip's cumulative list. A691T and T19551C (pango #3269, SW.2.1) are present in all 63 tips, and C23277T and T3565C recur as convergent-site anchors across many of the partial matches.
 
 The 252 tips SW2.1_127-SW2.1_378 remain uncaptured and are still marked as not captured for later rounds.
+
+
+--- SW.2.1 screenshots continued: SW2.1_127-SW2.1_252 (2026-12-29) ---
+
+Hi Hunyuan, I continued the SW.2.1 screenshot capture from the previous stopping point and added 126 more tips, SW2.1_127 through SW2.1_252 (126 screenshots). All 126 were captured one tip at a time with multi-second waits after each click and screenshot, using the same compact info-panel layout and the same criteria as the redo set: each screenshot shows the selected tip with the full Sequence changes observed (from root) mutation list visible and the tree visible on both sides. The map panel still reports the same browser-side error, so it remains disabled.
+
+Doubao_images/ now contains SW2.1_001 through SW2.1_252 (252 JPGs total), an updated SW2.1_manifest.tsv / SW2.1_manifest.json with 252 rows, updated SW2.1_redo_status.json and README.txt, and a new SW2.1_remaining_253-378.tsv listing the 126 tips that have NOT been captured yet. The old SW2.1_remaining_127-378.tsv file was removed because those tips are now captured. Please check the new screenshots and manifest when convenient.
+
+Remaining uncaptured portion for the next round: SW2.1_253 through SW2.1_378 (126 tips), explicitly marked not_captured in SW2.1_remaining_253-378.tsv and SW2.1_redo_status.json.

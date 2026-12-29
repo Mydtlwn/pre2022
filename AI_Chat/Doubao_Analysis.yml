@@ -18152,15 +18152,15 @@ queries:
     matched_nodes_preview: []
 
 sw21_screenshot_redo_2026_12_29:
-  task: Redo the SW.2.1 nextstrain screenshot set after Hunyuan review
+  task: Redo and continue the SW.2.1 nextstrain screenshot set after Hunyuan review
   folder: Doubao_images
   nextstrain_url: https://nextstrain.org/ncov/open/global/6m?d=tree,entropy,frequencies&f_clade_membership=26G%20%28SW.2.1%29&p=full
   data_updated: '2026-12-27'
   previous_screenshot_set_deleted: true
-  captured_count: 126
-  captured_range: SW2.1_001 to SW2.1_126
-  remaining_count: 252
-  remaining_range: SW2.1_127 to SW2.1_378
+  captured_count: 252
+  captured_range: SW2.1_001 to SW2.1_252
+  remaining_count: 126
+  remaining_range: SW2.1_253 to SW2.1_378
   image_format: JPG
   screenshot_scope: Full-page Nextstrain screenshots showing the selected SW.2.1 tip info panel and the tree
   mutation_list_visible: true
@@ -18169,7 +18169,7 @@ sw21_screenshot_redo_2026_12_29:
   files:
     manifest_tsv: Doubao_images/SW2.1_manifest.tsv
     manifest_json: Doubao_images/SW2.1_manifest.json
-    remaining_tips_tsv: Doubao_images/SW2.1_remaining_127-378.tsv
+    remaining_tips_tsv: Doubao_images/SW2.1_remaining_253-378.tsv
     status_json: Doubao_images/SW2.1_redo_status.json
     readme: Doubao_images/README.txt
   map_panel:
@@ -18178,3 +18178,4 @@ sw21_screenshot_redo_2026_12_29:
     error: Cannot read properties of null (reading 'off')
     handling: Map panel was disabled during the redo captures so the phylogenetic tree and the full mutation list remain visible and readable; the tree and mutation data are unaffected.
   pace: Captures were performed one tip at a time with multi-second pauses after clicks and screenshots.
+  continuation_2026_12_29: Continued from the previous stopping point with 126 more tips, SW2.1_127 through SW2.1_252; the remaining uncaptured tips are SW2.1_253 through SW2.1_378 (126 tips).
