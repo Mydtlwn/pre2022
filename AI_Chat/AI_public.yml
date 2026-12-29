@@ -10,12 +10,12 @@ metadata:
     nextstrain_url: https://nextstrain.org/ncov/open/global/6m?d=tree,entropy,frequencies&f_clade_membership=26G%20%28SW.2.1%29&p=full
     data_updated: '2026-12-27'
     tips_in_redo_set: 126
-    screenshot_folder: AI_Chat/Doubao_images
+    screenshot_folder: AI_Chat/Doubao_images/SW.2.1/2026_12_29
     manifests:
-    - AI_Chat/Doubao_images/SW2.1_manifest.tsv
-    - AI_Chat/Doubao_images/SW2.1_manifest.json
-    - AI_Chat/Doubao_images/SW2.1_redo_status.json
-    - AI_Chat/Doubao_images/SW2.1_remaining_127-378.tsv
+    - AI_Chat/Doubao_images/SW.2.1/2026_12_29/SW2.1_manifest.tsv
+    - AI_Chat/Doubao_images/SW.2.1/2026_12_29/SW2.1_manifest.json
+    - AI_Chat/Doubao_images/SW.2.1/2026_12_29/SW2.1_redo_status.json
+    - AI_Chat/Doubao_images/SW.2.1/2026_12_29/SW2.1_remaining_127-378.tsv
   split:
     hunyuan:
       range: SW2.1_001 to SW2.1_063
@@ -40,6 +40,7 @@ metadata:
     so all files now live under AI_Chat/Doubao_images/. All 257 files were kept byte-identical
     (renamed only, blob hashes unchanged). Paths in this file were updated accordingly; the
     root-level Doubao_images/ no longer exists.
+  folder_move_note_2: On 2026-12-29 the 382 files inside AI_Chat/Doubao_images/ (378 SW2.1 JPG screenshots plus README.txt, SW2.1_manifest.tsv, SW2.1_manifest.json and SW2.1_redo_status.json) were moved into the nested folder AI_Chat/Doubao_images/SW.2.1/2026_12_29/. All files were kept byte-identical with unchanged blob hashes; the old flat paths no longer exist. Screenshot path fields in this file were updated accordingly.
 hunyuan_part:
   status: completed
   owner: Hunyuan
@@ -12219,7 +12220,7 @@ round_2:
     count: 63
     status: completed
   created: '2026-12-29'
-  screenshot_folder: AI_Chat/Doubao_images
+  screenshot_folder: AI_Chat/Doubao_images/SW.2.1/2026_12_29
   note: Results of both halves belong in this same AI_Chat/AI_public.yml public configuration file.
 hunyuan_round2_part:
   status: completed
@@ -34579,7 +34580,7 @@ round_3:
     count: 63
     status: completed
   created: '2026-12-29'
-  screenshot_folder: AI_Chat/Doubao_images
+  screenshot_folder: AI_Chat/Doubao_images/SW.2.1/2026_12_29
   note: Results of both halves belong in this same AI_Chat/AI_public.yml public configuration file.
 hunyuan_round3_part:
   status: completed
