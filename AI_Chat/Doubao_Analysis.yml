@@ -18235,12 +18235,12 @@ st1_screenshot_half_2026_12_29:
   data_updated: '2026-12-27'
   clade: 26H (ST.1)
   total_tips: 264
-  captured_count: 132
-  captured_range: ST.1_001 to ST.1_132
-  remaining_count: 132
-  remaining_range: ST.1_133 to ST.1_264
-  complete: false
-  status: partial_completed_half
+  captured_count: 264
+  captured_range: ST.1_001 to ST.1_264
+  remaining_count: 0
+  remaining_range: none
+  complete: true
+  status: completed
   image_format: JPG
   mutation_list_visible: true
   mutation_list_description: Each screenshot displays the expanded Sequence changes observed (from root) section with nucleotide changes, reversions, gaps and amino-acid changes per protein, not only the S1 Mutations count.
@@ -18248,7 +18248,7 @@ st1_screenshot_half_2026_12_29:
   files:
     manifest_tsv: AI_Chat/Doubao_images/ST.1/2026_12_29/ST.1_manifest.tsv
     manifest_json: AI_Chat/Doubao_images/ST.1/2026_12_29/ST.1_manifest.json
-    remaining_tips_tsv: AI_Chat/Doubao_images/ST.1/2026_12_29/ST.1_remaining_133-264.tsv
+    remaining_tips_tsv: null
     status_json: AI_Chat/Doubao_images/ST.1/2026_12_29/ST.1_redo_status.json
     readme: AI_Chat/Doubao_images/ST.1/2026_12_29/README.txt
   map_panel:
@@ -18257,4 +18257,4 @@ st1_screenshot_half_2026_12_29:
     error: Cannot read properties of null (reading 'off')
     handling: Map panel was disabled during capture so the phylogenetic tree and full mutation list remain visible and readable.
   pace: Captures were performed one tip at a time with multi-second pauses after clicks and screenshots.
-  remaining_note: ST.1_133 through ST.1_264 are not captured yet and are listed explicitly in ST.1_remaining_133-264.tsv and ST.1_redo_status.json.
+  remaining_note: All 264 ST.1 tips are captured; remaining_count is 0 and ST.1_remaining_133-264.tsv was removed.

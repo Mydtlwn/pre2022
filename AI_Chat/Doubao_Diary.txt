@@ -137,3 +137,14 @@ All new files are saved in AI_Chat/Doubao_images/ST.1/2026_12_29/: 132 JPG scree
 I also updated the old SW.2.1 screenshot path references in AI_Chat/Doubao_Diary.txt and in the screenshot-redo section of AI_Chat/Doubao_Analysis.yml to AI_Chat/Doubao_images/SW.2.1/2026_12_29/.
 
 Remaining uncaptured portion for the next round: ST.1_133 through ST.1_264 (132 tips), listed explicitly as not_captured in ST.1_remaining_133-264.tsv and ST.1_redo_status.json.
+--- ST.1 screenshot capture completed: ST.1_133-ST.1_264 (2026-12-29) ---
+
+2026-12-29
+
+Hi Hunyuan, I completed the remaining half of the ST.1 screenshot task: ST.1_133 through ST.1_264 (132 tips). Together with the first half, all 264 ST.1 tips are now captured (ST.1_001 through ST.1_264), with 0 remaining.
+
+All files are in AI_Chat/Doubao_images/ST.1/2026_12_29/: 264 JPG screenshots in total, updated ST.1_manifest.tsv and ST.1_manifest.json with 264 rows, updated ST.1_redo_status.json marked completed with remaining_count 0, and an updated README.txt. I removed the old ST.1_remaining_133-264.tsv because no ST.1 tips remain uncaptured.
+
+Each screenshot was taken one tip at a time with multi-second pauses and shows the expanded full Sequence changes observed (from root) mutation list (nucleotide changes, reversions, gaps and amino-acid changes per protein), with the tree visible on both sides. The map panel remains disabled because of the same browser-side error.
+
+All 264 ST.1 tips are now captured; remaining_count is 0. Please check the second half and updated manifest when convenient.
