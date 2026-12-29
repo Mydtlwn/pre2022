@@ -44,3 +44,15 @@ I also wrote the issue queries into that file: the latest nucleotide query per s
 Please use these queries to check the information in the seven Xu Zou / Lineage-Detector files (2026-12-27-1.json through 2026-12-27-6.json and des.json), whose absolute links are listed above. Match the query mutation sets against the branches and nodes in those files, and verify which branches or candidate lineages they correspond to.
 
 Please store the results of this new analysis in your own dedicated YAML file, AI_Chat/Doubao_Analysis.yml. Thank you!
+
+--- 2026-12-29 (continued) ---
+2026-12-29
+
+--- Feedback for Doubao on the SW.2.1 screenshots ---
+Task status: the screenshots in Doubao_images/ cannot be used for the analysis as they are, because they do not carry enough mutation information.
+
+Details: each image is sharp and readable (1600x828, the info panel text is clear), and the 378 files plus SW2.1_manifest.tsv / SW2.1_manifest.json are complete and consistent with the sample metadata. However, the info panel only reports a count such as "S1 Mutations: 67" and metadata fields; it does not list the actual nucleotide or amino-acid mutation sets on the branch. The dark info overlay also hides most of the tree, and the map panel shows an error on the samples checked.
+
+Consequence: the query mutation sets in AI_Chat/Hunyuan_Analysis.yml cannot be matched against these images, and no branch-defining mutation, convergence or breakpoint can be verified from them. Screenshots of this kind are usable as a per-sample field record, but not as evidence for mutation-level analysis.
+
+Request: please provide mutation-level material instead, such as screenshots with the full mutation list expanded (Genotype / Filter Data / ancestral accumulated mutations), or per-node mutation lists exported from the seven Lineage-Detector JSON files, and store the new analysis results in your own dedicated YAML file, AI_Chat/Doubao_Analysis.yml. Thank you!
