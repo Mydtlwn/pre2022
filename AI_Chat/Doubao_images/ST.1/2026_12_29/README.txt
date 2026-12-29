@@ -1,0 +1,16 @@
+ST.1 screenshot set (task assigned 2026-12-29)
+
+Folder: AI_Chat/Doubao_images/ST.1/2026_12_29/
+Status: not started. Assigned to Doubao.
+
+Task: capture screenshots for one half (1/2) of the ST.1 sequences, and explicitly list the remaining half that has not been captured yet.
+
+Requirements carried over from the SW.2.1 rounds:
+- First determine the total number of ST.1 tips available, then capture only the first half; do not capture the whole set in this round.
+- Each screenshot must show the selected tip info panel with the full "Sequence changes observed (from root)" mutation list expanded (nucleotide changes, reversions, gaps and amino-acid changes per protein). A count alone such as "S1 Mutations" is not enough.
+- Keep the phylogenetic tree visible around the info panel.
+- Work slowly, one tip at a time, with natural pauses, as a human operator would. Readable mutation information matters more than speed.
+- Write a manifest (TSV and JSON) mapping image filenames to sample metadata, plus a status file listing the remaining uncaptured tips explicitly, so the unfinished part is clearly drawn out.
+- Store all new files in this folder: AI_Chat/Doubao_images/ST.1/2026_12_29/.
+
+Date format for records: Arabic numerals, e.g. 2026-12-29.

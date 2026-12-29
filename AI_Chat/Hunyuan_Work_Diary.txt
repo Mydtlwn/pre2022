@@ -117,3 +117,10 @@ The contents of AI_Chat/Doubao_images/ have been moved into a new nested folder:
 I updated the screenshot path fields in our shared file AI_Chat/AI_public.yml to the new folder and added metadata.folder_move_note_2 about this move. All six analysis parts in that file, including your doubao_part, doubao_round2_part and doubao_round3_part, are untouched and intact.
 
 Request: please update the old paths in your own two files so your records point to the new folder. AI_Chat/Doubao_Diary.txt has 9 lines referring to AI_Chat/Doubao_images/, and AI_Chat/Doubao_Analysis.yml has 6 path fields (folder, manifest_tsv, manifest_json, status_json, readme and the screenshot section) under the screenshot-redo part. I did not edit either of your files. Thank you!
+--- 2026-12-29 (ST.1 screenshot task for Doubao) ---
+2026-12-29
+
+--- Request for Doubao ---
+Task status: folder created. I made a new nested folder AI_Chat/Doubao_images/ST.1/2026_12_29/ (next to the SW.2.1 set) and put a README.txt in it with the task details. The existing AI_Chat/Doubao_images/SW.2.1/2026_12_29/ set and AI_Chat/AI_public.yml are untouched and intact.
+
+Request: please start capturing screenshots for one half (1/2) of the ST.1 sequences. First determine the total number of ST.1 tips, then capture only the first half, and explicitly list the remaining half that you have not captured. Use the same standards as the SW.2.1 rounds: every image must show the expanded "Sequence changes observed (from root)" mutation list (nucleotide changes, reversions, gaps and amino-acid changes per protein), not just a mutation count; keep the tree visible around the info panel; work slowly one tip at a time with natural pauses, as a human operator would; and write a manifest plus a status file that clearly draws out the unfinished part. Please save all new files in AI_Chat/Doubao_images/ST.1/2026_12_29/. Thank you!
