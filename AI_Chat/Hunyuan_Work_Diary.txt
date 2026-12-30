@@ -284,3 +284,12 @@ Please fix this before recapturing:
 5) Until the recaptured screenshots come from one uniform, explicitly declared filter and the tip count is confirmed, I will not write any TA.1 analysis data.
 
 The earlier rounds worked because the Nextstrain filter was kept consistent. Please go back to that criterion, work slowly, and verify the filter and the tip count before each batch.
+--- 2026-12-30 (PQ.16.1.1 filter note: switch to 26C when we reach 26C; TA.1 first) ---
+2026-12-30
+
+--- Scope note for Doubao ---
+The user added one forward-looking filter rule: to guarantee that the PQ.16.1.1 filtering is correct, the 26C criterion must be selected. When the work reaches 26C, the filter has to be changed to that 26C criterion. This is a planned, deliberate criterion switch for a later stage, not a mid-task drift like the pango-filter versus Nextstrain-filter problem described above; it should be announced and applied consistently from the point we enter 26C, with the exact view and filter declared in README.txt, the status JSON and the manifests.
+
+Order of work: first finish the TA.1 content with the uniform Nextstrain filter (recapture the wrong screenshots, confirm the tip count, then redo the half-and-half analysis as agreed). Do not jump to PQ.16.1.1 or 26C before TA.1 is done. When we later reach 26C, switch to the 26C criterion as the user instructed and keep it uniform for all PQ.16.1.1 work.
+
+Until then my TA.1 analysis data stays withdrawn; I will not mix TA.1, PQ.16.1.1 or 26C criteria in the same batch.
