@@ -91510,6 +91510,7 @@ hunyuan_st1_redo_round4_part:
         required_nt:
         - T23599A
       completed_from_batch_consensus: []
+      alt_corrected_by_batch_consensus: []
   - index: 2
     image: ST.1_002_OZ588715.jpg
     sample: OZ588715
@@ -91852,6 +91853,7 @@ hunyuan_st1_redo_round4_part:
         required_nt:
         - T23599A
       completed_from_batch_consensus: []
+      alt_corrected_by_batch_consensus: []
   - index: 3
     image: ST.1_003_USA_TX-USAFSAM-S24970_2026.jpg
     sample: USA/TX-USAFSAM-S24970/2026
@@ -92194,6 +92196,7 @@ hunyuan_st1_redo_round4_part:
         required_nt:
         - T23599A
       completed_from_batch_consensus: []
+      alt_corrected_by_batch_consensus: []
   - index: 4
     image: ST.1_004_OZ567881.jpg
     sample: OZ567881
@@ -92536,6 +92539,7 @@ hunyuan_st1_redo_round4_part:
         required_nt:
         - T23599A
       completed_from_batch_consensus: []
+      alt_corrected_by_batch_consensus: []
   - index: 5
     image: ST.1_005_OZ567844.jpg
     sample: OZ567844
@@ -92879,6 +92883,7 @@ hunyuan_st1_redo_round4_part:
         required_nt:
         - T23599A
       completed_from_batch_consensus: []
+      alt_corrected_by_batch_consensus: []
   - index: 6
     image: ST.1_006_OZ561426.jpg
     sample: OZ561426
@@ -93222,6 +93227,7 @@ hunyuan_st1_redo_round4_part:
         required_nt:
         - T23599A
       completed_from_batch_consensus: []
+      alt_corrected_by_batch_consensus: []
   - index: 7
     image: ST.1_007_OZ556515.jpg
     sample: OZ556515
@@ -93563,6 +93569,7 @@ hunyuan_st1_redo_round4_part:
         required_nt:
         - T23599A
       completed_from_batch_consensus: []
+      alt_corrected_by_batch_consensus: []
   - index: 8
     image: ST.1_008_OZ567819.jpg
     sample: OZ567819
@@ -93902,6 +93909,7 @@ hunyuan_st1_redo_round4_part:
         required_nt:
         - T23599A
       completed_from_batch_consensus: []
+      alt_corrected_by_batch_consensus: []
   - index: 9
     image: ST.1_009_OZ568830.jpg
     sample: OZ568830
@@ -94242,6 +94250,7 @@ hunyuan_st1_redo_round4_part:
         required_nt:
         - T23599A
       completed_from_batch_consensus: []
+      alt_corrected_by_batch_consensus: []
   - index: 10
     image: ST.1_010_OZ570636.jpg
     sample: OZ570636
@@ -94581,6 +94590,7 @@ hunyuan_st1_redo_round4_part:
         required_nt:
         - T23599A
       completed_from_batch_consensus: []
+      alt_corrected_by_batch_consensus: []
   - index: 11
     image: ST.1_011_OZ593664.jpg
     sample: OZ593664
@@ -94904,6 +94914,7 @@ hunyuan_st1_redo_round4_part:
         required_nt:
         - T23599A
       completed_from_batch_consensus: []
+      alt_corrected_by_batch_consensus: []
   - index: 12
     image: ST.1_012_OZ574559.jpg
     sample: OZ574559
@@ -95254,6 +95265,7 @@ hunyuan_st1_redo_round4_part:
       - 371
       - 493
       - 954
+      alt_corrected_by_batch_consensus: []
   - index: 13
     image: ST.1_013_OZ567835.jpg
     sample: OZ567835
@@ -95597,6 +95609,7 @@ hunyuan_st1_redo_round4_part:
         required_nt:
         - T23599A
       completed_from_batch_consensus: []
+      alt_corrected_by_batch_consensus: []
   - index: 14
     image: ST.1_014_OZ567862.jpg
     sample: OZ567862
@@ -95936,6 +95949,7 @@ hunyuan_st1_redo_round4_part:
         required_nt:
         - T23599A
       completed_from_batch_consensus: []
+      alt_corrected_by_batch_consensus: []
   - index: 15
     image: ST.1_015_OZ561491.jpg
     sample: OZ561491
@@ -96278,6 +96292,7 @@ hunyuan_st1_redo_round4_part:
         required_nt:
         - T23599A
       completed_from_batch_consensus: []
+      alt_corrected_by_batch_consensus: []
   - index: 16
     image: ST.1_016_OZ567900.jpg
     sample: OZ567900
@@ -96621,6 +96636,7 @@ hunyuan_st1_redo_round4_part:
         required_nt:
         - T23599A
       completed_from_batch_consensus: []
+      alt_corrected_by_batch_consensus: []
   - index: 17
     image: ST.1_017_OZ567867.jpg
     sample: OZ567867
@@ -96964,6 +96980,7 @@ hunyuan_st1_redo_round4_part:
         required_nt:
         - T23599A
       completed_from_batch_consensus: []
+      alt_corrected_by_batch_consensus: []
   - index: 18
     image: ST.1_018_OZ568851.jpg
     sample: OZ568851
@@ -97308,6 +97325,7 @@ hunyuan_st1_redo_round4_part:
         required_nt:
         - T23599A
       completed_from_batch_consensus: []
+      alt_corrected_by_batch_consensus: []
   - index: 19
     image: ST.1_019_USA_CA-LACPHL-AY17076_2026.jpg
     sample: USA/CA-LACPHL-AY17076/2026
@@ -97589,7 +97607,7 @@ hunyuan_st1_redo_round4_part:
     - E484K
     - F486P
     - N487D
-    - Q493G
+    - Q493E
     - Y505H
     - E554K
     - A570V
@@ -97612,7 +97630,7 @@ hunyuan_st1_redo_round4_part:
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 43
+      nt_aa_consistent_from_own_nt_list: 44
       nt_aa_consistent_from_batch_ocr_pool: 12
       nt_aa_conflicts:
       - s_aa: L212I
@@ -97627,16 +97645,15 @@ hunyuan_st1_redo_round4_part:
       - s_aa: F456L
         required_nt:
         - T22930A
-      - s_aa: Q493G
-        required_nt:
-        - C23039G
-        - A23040G
       - s_aa: N679K
         required_nt:
         - T23599A
       completed_from_batch_consensus:
       - 376
       - 1143
+      alt_corrected_by_batch_consensus:
+      - - Q493G
+        - Q493E
   - index: 20
     image: ST.1_020_OZ578370.jpg
     sample: OZ578370
@@ -97897,7 +97914,7 @@ hunyuan_st1_redo_round4_part:
     - G339H
     - R346T
     - K356T
-    - S371E
+    - S371F
     - T376A
     - R403K
     - D405N
@@ -97943,17 +97960,12 @@ hunyuan_st1_redo_round4_part:
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 45
+      nt_aa_consistent_from_own_nt_list: 46
       nt_aa_consistent_from_batch_ocr_pool: 10
       nt_aa_conflicts:
       - s_aa: L212I
         required_nt:
         - T22196A
-      - s_aa: S371E
-        required_nt:
-        - T22673G
-        - C22674A
-        - C22675A
       - s_aa: R408S
         required_nt:
         - A22786T
@@ -97983,6 +97995,9 @@ hunyuan_st1_redo_round4_part:
       - 954
       - 969
       - 1143
+      alt_corrected_by_batch_consensus:
+      - - S371E
+        - S371F
   - index: 21
     image: ST.1_021_USA_CA-LACPHL-AY18151_2026.jpg
     sample: USA/CA-LACPHL-AY18151/2026
@@ -98301,6 +98316,7 @@ hunyuan_st1_redo_round4_part:
         - T23599A
       completed_from_batch_consensus:
       - 1143
+      alt_corrected_by_batch_consensus: []
   - index: 22
     image: ST.1_022_IGS-10285-CVDP-E3AF43B3-3F41-4482-8B2E-A5FCA65A4975.jpg
     sample: IGS-10285-CVDP-E3AF43B3-3F41-4482-8B2E-A5FCA65A4975
@@ -98542,7 +98558,7 @@ hunyuan_st1_redo_round4_part:
     - G339H
     - R346T
     - K356T
-    - S371E
+    - S371F
     - T376A
     - R403K
     - D405N
@@ -98588,17 +98604,12 @@ hunyuan_st1_redo_round4_part:
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 45
+      nt_aa_consistent_from_own_nt_list: 46
       nt_aa_consistent_from_batch_ocr_pool: 10
       nt_aa_conflicts:
       - s_aa: L212I
         required_nt:
         - T22196A
-      - s_aa: S371E
-        required_nt:
-        - T22673G
-        - C22674A
-        - C22675A
       - s_aa: R408S
         required_nt:
         - A22786T
@@ -98617,6 +98628,9 @@ hunyuan_st1_redo_round4_part:
       - 679
       - 796
       - 954
+      alt_corrected_by_batch_consensus:
+      - - S371E
+        - S371F
   - index: 23
     image: ST.1_023_IGS-10285-CVDP-670DEF29-83FB-498C-B4C2-876154CEA895.jpg
     sample: IGS-10285-CVDP-670DEF29-83FB-498C-B4C2-876154CEA895
@@ -98889,7 +98903,7 @@ hunyuan_st1_redo_round4_part:
     - G339H
     - R346T
     - K356T
-    - S371E
+    - S371F
     - T376A
     - R403K
     - D405N
@@ -98935,17 +98949,12 @@ hunyuan_st1_redo_round4_part:
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 47
+      nt_aa_consistent_from_own_nt_list: 48
       nt_aa_consistent_from_batch_ocr_pool: 8
       nt_aa_conflicts:
       - s_aa: L212I
         required_nt:
         - T22196A
-      - s_aa: S371E
-        required_nt:
-        - T22673G
-        - C22674A
-        - C22675A
       - s_aa: R408S
         required_nt:
         - A22786T
@@ -98964,6 +98973,9 @@ hunyuan_st1_redo_round4_part:
       - 679
       - 796
       - 954
+      alt_corrected_by_batch_consensus:
+      - - S371E
+        - S371F
   - index: 24
     image: ST.1_024_IGS-10285-CVDP-89EF05A8-AFA8-403A-9361-42C6CDED7D5E.jpg
     sample: IGS-10285-CVDP-89EF05A8-AFA8-403A-9361-42C6CDED7D5E
@@ -99227,7 +99239,7 @@ hunyuan_st1_redo_round4_part:
     - G339H
     - R346T
     - K356T
-    - S371E
+    - S371F
     - T376A
     - R403K
     - D405N
@@ -99273,17 +99285,12 @@ hunyuan_st1_redo_round4_part:
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 46
+      nt_aa_consistent_from_own_nt_list: 47
       nt_aa_consistent_from_batch_ocr_pool: 9
       nt_aa_conflicts:
       - s_aa: L212I
         required_nt:
         - T22196A
-      - s_aa: S371E
-        required_nt:
-        - T22673G
-        - C22674A
-        - C22675A
       - s_aa: R408S
         required_nt:
         - A22786T
@@ -99302,6 +99309,9 @@ hunyuan_st1_redo_round4_part:
       - 679
       - 796
       - 954
+      alt_corrected_by_batch_consensus:
+      - - S371E
+        - S371F
   - index: 25
     image: ST.1_025_OZ561403.jpg
     sample: OZ561403
@@ -99623,6 +99633,7 @@ hunyuan_st1_redo_round4_part:
         required_nt:
         - T23599A
       completed_from_batch_consensus: []
+      alt_corrected_by_batch_consensus: []
   - index: 26
     image: ST.1_026_OZ559352.jpg
     sample: OZ559352
@@ -99966,6 +99977,7 @@ hunyuan_st1_redo_round4_part:
         required_nt:
         - T23599A
       completed_from_batch_consensus: []
+      alt_corrected_by_batch_consensus: []
   - index: 27
     image: ST.1_027_OZ576006.jpg
     sample: OZ576006
@@ -100309,6 +100321,7 @@ hunyuan_st1_redo_round4_part:
         required_nt:
         - T23599A
       completed_from_batch_consensus: []
+      alt_corrected_by_batch_consensus: []
   - index: 28
     image: ST.1_028_OZ570620.jpg
     sample: OZ570620
@@ -100630,6 +100643,7 @@ hunyuan_st1_redo_round4_part:
         required_nt:
         - T23599A
       completed_from_batch_consensus: []
+      alt_corrected_by_batch_consensus: []
   - index: 29
     image: ST.1_029_OZ570776.jpg
     sample: OZ570776
@@ -100935,6 +100949,7 @@ hunyuan_st1_redo_round4_part:
         - T23599A
       completed_from_batch_consensus:
       - 1143
+      alt_corrected_by_batch_consensus: []
   - index: 30
     image: ST.1_030_IGS-10285-CVDP-3AD9E8DE-A30F-4713-B9DB-45DFAC0F29AA.jpg
     sample: IGS-10285-CVDP-3AD9E8DE-A30F-4713-B9DB-45DFAC0F29AA
@@ -101198,7 +101213,7 @@ hunyuan_st1_redo_round4_part:
     - G339H
     - R346T
     - K356T
-    - S371E
+    - S371F
     - T376A
     - R403K
     - D405N
@@ -101244,17 +101259,12 @@ hunyuan_st1_redo_round4_part:
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 48
+      nt_aa_consistent_from_own_nt_list: 49
       nt_aa_consistent_from_batch_ocr_pool: 7
       nt_aa_conflicts:
       - s_aa: L212I
         required_nt:
         - T22196A
-      - s_aa: S371E
-        required_nt:
-        - T22673G
-        - C22674A
-        - C22675A
       - s_aa: R408S
         required_nt:
         - A22786T
@@ -101273,6 +101283,9 @@ hunyuan_st1_redo_round4_part:
       - 679
       - 796
       - 954
+      alt_corrected_by_batch_consensus:
+      - - S371E
+        - S371F
   - index: 31
     image: ST.1_031_OZ575982.jpg
     sample: OZ575982
@@ -101597,6 +101610,7 @@ hunyuan_st1_redo_round4_part:
         - T23599A
       completed_from_batch_consensus:
       - 1143
+      alt_corrected_by_batch_consensus: []
   - index: 32
     image: ST.1_032_OZ588708.jpg
     sample: OZ588708
@@ -101926,6 +101940,7 @@ hunyuan_st1_redo_round4_part:
         required_nt:
         - T23599A
       completed_from_batch_consensus: []
+      alt_corrected_by_batch_consensus: []
   - index: 33
     image: ST.1_033_OZ567854.jpg
     sample: OZ567854
@@ -102263,6 +102278,7 @@ hunyuan_st1_redo_round4_part:
         required_nt:
         - T23599A
       completed_from_batch_consensus: []
+      alt_corrected_by_batch_consensus: []
   - index: 34
     image: ST.1_034_IGS-10285-CVDP-0AF2621A-D807-419E-A502-53F8FE671904.jpg
     sample: IGS-10285-CVDP-0AF2621A-D807-419E-A502-53F8FE671904
@@ -102502,7 +102518,7 @@ hunyuan_st1_redo_round4_part:
     - G339H
     - R346T
     - K356T
-    - S371E
+    - S371F
     - T376A
     - R403K
     - D405N
@@ -102548,17 +102564,12 @@ hunyuan_st1_redo_round4_part:
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 36
+      nt_aa_consistent_from_own_nt_list: 37
       nt_aa_consistent_from_batch_ocr_pool: 19
       nt_aa_conflicts:
       - s_aa: L212I
         required_nt:
         - T22196A
-      - s_aa: S371E
-        required_nt:
-        - T22673G
-        - C22674A
-        - C22675A
       - s_aa: R408S
         required_nt:
         - A22786T
@@ -102572,6 +102583,9 @@ hunyuan_st1_redo_round4_part:
         required_nt:
         - T23599A
       completed_from_batch_consensus: []
+      alt_corrected_by_batch_consensus:
+      - - S371E
+        - S371F
   - index: 35
     image: ST.1_035_OZ578840.jpg
     sample: OZ578840
@@ -102915,6 +102929,7 @@ hunyuan_st1_redo_round4_part:
         required_nt:
         - T23599A
       completed_from_batch_consensus: []
+      alt_corrected_by_batch_consensus: []
   - index: 36
     image: ST.1_036_OZ579036.jpg
     sample: OZ579036
@@ -103261,6 +103276,7 @@ hunyuan_st1_redo_round4_part:
         required_nt:
         - T23599A
       completed_from_batch_consensus: []
+      alt_corrected_by_batch_consensus: []
   - index: 37
     image: ST.1_037_OZ579086.jpg
     sample: OZ579086
@@ -103606,6 +103622,7 @@ hunyuan_st1_redo_round4_part:
       completed_from_batch_consensus:
       - 213
       - 376
+      alt_corrected_by_batch_consensus: []
   - index: 38
     image: ST.1_038_IGS-10285-CVDP-A1A2CE92-1621-4CEF-B466-93A8F67FF7FD.jpg
     sample: IGS-10285-CVDP-A1A2CE92-1621-4CEF-B466-93A8F67FF7FD
@@ -103878,7 +103895,7 @@ hunyuan_st1_redo_round4_part:
     - G339H
     - R346T
     - K356T
-    - S371E
+    - S371F
     - T376A
     - R403K
     - D405N
@@ -103924,17 +103941,12 @@ hunyuan_st1_redo_round4_part:
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 45
+      nt_aa_consistent_from_own_nt_list: 46
       nt_aa_consistent_from_batch_ocr_pool: 10
       nt_aa_conflicts:
       - s_aa: L212I
         required_nt:
         - T22196A
-      - s_aa: S371E
-        required_nt:
-        - T22673G
-        - C22674A
-        - C22675A
       - s_aa: R408S
         required_nt:
         - A22786T
@@ -103964,6 +103976,9 @@ hunyuan_st1_redo_round4_part:
       - 954
       - 969
       - 1143
+      alt_corrected_by_batch_consensus:
+      - - S371E
+        - S371F
   - index: 39
     image: ST.1_039_IGS-10285-CVDP-A06F2639-8965-4408-8C0B-914520C2C6B2.jpg
     sample: IGS-10285-CVDP-A06F2639-8965-4408-8C0B-914520C2C6B2
@@ -104214,7 +104229,7 @@ hunyuan_st1_redo_round4_part:
     - G339H
     - R346T
     - K356T
-    - S371E
+    - S371F
     - T376A
     - R403K
     - D405N
@@ -104260,17 +104275,12 @@ hunyuan_st1_redo_round4_part:
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 41
+      nt_aa_consistent_from_own_nt_list: 42
       nt_aa_consistent_from_batch_ocr_pool: 14
       nt_aa_conflicts:
       - s_aa: L212I
         required_nt:
         - T22196A
-      - s_aa: S371E
-        required_nt:
-        - T22673G
-        - C22674A
-        - C22675A
       - s_aa: R408S
         required_nt:
         - A22786T
@@ -104300,6 +104310,9 @@ hunyuan_st1_redo_round4_part:
       - 954
       - 969
       - 1143
+      alt_corrected_by_batch_consensus:
+      - - S371E
+        - S371F
   - index: 40
     image: ST.1_040_IGS-10285-CVDP-8F42A26C-6895-4065-8C21-E7AFC0CC98A3.jpg
     sample: IGS-10285-CVDP-8F42A26C-6895-4065-8C21-E7AFC0CC98A3
@@ -104638,6 +104651,7 @@ hunyuan_st1_redo_round4_part:
       - 493
       - 764
       - 1143
+      alt_corrected_by_batch_consensus: []
   - index: 41
     image: ST.1_041_IGS-10285-CVDP-F6E37EEA-F5CC-4BF1-AC28-D8DEC46BEB95.jpg
     sample: IGS-10285-CVDP-F6E37EEA-F5CC-4BF1-AC28-D8DEC46BEB95
@@ -104893,7 +104907,7 @@ hunyuan_st1_redo_round4_part:
     - E484K
     - F486P
     - N487D
-    - Q493G
+    - Q493E
     - Y505H
     - E554K
     - A570V
@@ -104916,7 +104930,7 @@ hunyuan_st1_redo_round4_part:
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 35
+      nt_aa_consistent_from_own_nt_list: 36
       nt_aa_consistent_from_batch_ocr_pool: 20
       nt_aa_conflicts:
       - s_aa: L212I
@@ -104931,15 +104945,14 @@ hunyuan_st1_redo_round4_part:
       - s_aa: F456L
         required_nt:
         - T22930A
-      - s_aa: Q493G
-        required_nt:
-        - C23039G
-        - A23040G
       - s_aa: N679K
         required_nt:
         - T23599A
       completed_from_batch_consensus:
       - 1143
+      alt_corrected_by_batch_consensus:
+      - - Q493G
+        - Q493E
   - index: 42
     image: ST.1_042_OZ576197.jpg
     sample: OZ576197
@@ -105288,6 +105301,7 @@ hunyuan_st1_redo_round4_part:
       completed_from_batch_consensus:
       - 493
       - 954
+      alt_corrected_by_batch_consensus: []
   - index: 43
     image: ST.1_043_OZ581278.jpg
     sample: OZ581278
@@ -105603,7 +105617,7 @@ hunyuan_st1_redo_round4_part:
     - T572I
     - D614G
     - P621S
-    - H655S
+    - H655Y
     - N679K
     - S680Y
     - P681R
@@ -105619,7 +105633,7 @@ hunyuan_st1_redo_round4_part:
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 51
+      nt_aa_consistent_from_own_nt_list: 52
       nt_aa_consistent_from_batch_ocr_pool: 8
       nt_aa_conflicts:
       - s_aa: L212I
@@ -105638,10 +105652,6 @@ hunyuan_st1_redo_round4_part:
         required_nt:
         - G23009T
         - T23010C
-      - s_aa: H655S
-        required_nt:
-        - C23525T
-        - A23526C
       - s_aa: N679K
         required_nt:
         - T23599A
@@ -105649,6 +105659,9 @@ hunyuan_st1_redo_round4_part:
       - 371
       - 487
       - 493
+      alt_corrected_by_batch_consensus:
+      - - H655S
+        - H655Y
   - index: 44
     image: ST.1_044_OZ578335.jpg
     sample: OZ578335
@@ -105999,6 +106012,7 @@ hunyuan_st1_redo_round4_part:
       completed_from_batch_consensus:
       - 493
       - 954
+      alt_corrected_by_batch_consensus: []
   - index: 45
     image: ST.1_045_OZ582422.jpg
     sample: OZ582422
@@ -106349,6 +106363,7 @@ hunyuan_st1_redo_round4_part:
       completed_from_batch_consensus:
       - 493
       - 954
+      alt_corrected_by_batch_consensus: []
   - index: 46
     image: ST.1_046_OZ582476.jpg
     sample: OZ582476
@@ -106699,6 +106714,7 @@ hunyuan_st1_redo_round4_part:
       completed_from_batch_consensus:
       - 493
       - 954
+      alt_corrected_by_batch_consensus: []
   - index: 47
     image: ST.1_047_OZ581260.jpg
     sample: OZ581260
@@ -107013,7 +107029,7 @@ hunyuan_st1_redo_round4_part:
     - T572I
     - D614G
     - P621S
-    - H655S
+    - H655Y
     - N679K
     - S680Y
     - P681R
@@ -107029,7 +107045,7 @@ hunyuan_st1_redo_round4_part:
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 53
+      nt_aa_consistent_from_own_nt_list: 54
       nt_aa_consistent_from_batch_ocr_pool: 4
       nt_aa_conflicts:
       - s_aa: L212I
@@ -107053,16 +107069,15 @@ hunyuan_st1_redo_round4_part:
         required_nt:
         - G23009T
         - T23010C
-      - s_aa: H655S
-        required_nt:
-        - C23525T
-        - A23526C
       - s_aa: N679K
         required_nt:
         - T23599A
       completed_from_batch_consensus:
       - 487
       - 493
+      alt_corrected_by_batch_consensus:
+      - - H655S
+        - H655Y
   - index: 48
     image: ST.1_048_OZ581304.jpg
     sample: OZ581304
@@ -107377,7 +107392,7 @@ hunyuan_st1_redo_round4_part:
     - T572I
     - D614G
     - P621S
-    - H655S
+    - H655Y
     - N679K
     - S680Y
     - P681R
@@ -107393,7 +107408,7 @@ hunyuan_st1_redo_round4_part:
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 53
+      nt_aa_consistent_from_own_nt_list: 54
       nt_aa_consistent_from_batch_ocr_pool: 4
       nt_aa_conflicts:
       - s_aa: L212I
@@ -107417,16 +107432,15 @@ hunyuan_st1_redo_round4_part:
         required_nt:
         - G23009T
         - T23010C
-      - s_aa: H655S
-        required_nt:
-        - C23525T
-        - A23526C
       - s_aa: N679K
         required_nt:
         - T23599A
       completed_from_batch_consensus:
       - 487
       - 493
+      alt_corrected_by_batch_consensus:
+      - - H655S
+        - H655Y
   - index: 49
     image: ST.1_049_OZ588704.jpg
     sample: OZ588704
@@ -107753,6 +107767,7 @@ hunyuan_st1_redo_round4_part:
       completed_from_batch_consensus:
       - 487
       - 493
+      alt_corrected_by_batch_consensus: []
   - index: 50
     image: ST.1_050_IGS-10285-CVDP-378F6DD9-A322-4A33-BFDA-57E1BBDC5A02.jpg
     sample: IGS-10285-CVDP-378F6DD9-A322-4A33-BFDA-57E1BBDC5A02
@@ -108007,7 +108022,7 @@ hunyuan_st1_redo_round4_part:
     - A27S
     - S31P
     - S50L
-    - V127E
+    - V127F
     - G142D
     - F157S
     - R158G
@@ -108022,7 +108037,7 @@ hunyuan_st1_redo_round4_part:
     - G339H
     - R346T
     - K356T
-    - S371E
+    - S371F
     - T376A
     - R403K
     - D405N
@@ -108071,21 +108086,12 @@ hunyuan_st1_redo_round4_part:
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 48
+      nt_aa_consistent_from_own_nt_list: 50
       nt_aa_consistent_from_batch_ocr_pool: 7
       nt_aa_conflicts:
-      - s_aa: V127E
-        required_nt:
-        - T21942A
-        - T21943A
       - s_aa: L212I
         required_nt:
         - T22196A
-      - s_aa: S371E
-        required_nt:
-        - T22673G
-        - C22674A
-        - C22675A
       - s_aa: R408S
         required_nt:
         - A22786T
@@ -108111,6 +108117,11 @@ hunyuan_st1_redo_round4_part:
       - 481
       - 493
       - 954
+      alt_corrected_by_batch_consensus:
+      - - V127E
+        - V127F
+      - - S371E
+        - S371F
   - index: 51
     image: ST.1_051_OZ561731.jpg
     sample: OZ561731
@@ -108419,6 +108430,7 @@ hunyuan_st1_redo_round4_part:
         required_nt:
         - T23599A
       completed_from_batch_consensus: []
+      alt_corrected_by_batch_consensus: []
   - index: 52
     image: ST.1_052_OZ567868.jpg
     sample: OZ567868
@@ -108727,6 +108739,7 @@ hunyuan_st1_redo_round4_part:
         required_nt:
         - T23599A
       completed_from_batch_consensus: []
+      alt_corrected_by_batch_consensus: []
   - index: 53
     image: ST.1_053_IGS-10285-CVDP-C5077097-E64A-4635-8717-84B2798FA73D.jpg
     sample: IGS-10285-CVDP-C5077097-E64A-4635-8717-84B2798FA73D
@@ -108971,7 +108984,7 @@ hunyuan_st1_redo_round4_part:
     - G339H
     - R346T
     - K356T
-    - S371E
+    - S371F
     - T376A
     - R403K
     - D405N
@@ -109017,17 +109030,12 @@ hunyuan_st1_redo_round4_part:
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 37
+      nt_aa_consistent_from_own_nt_list: 38
       nt_aa_consistent_from_batch_ocr_pool: 18
       nt_aa_conflicts:
       - s_aa: L212I
         required_nt:
         - T22196A
-      - s_aa: S371E
-        required_nt:
-        - T22673G
-        - C22674A
-        - C22675A
       - s_aa: R408S
         required_nt:
         - A22786T
@@ -109041,6 +109049,9 @@ hunyuan_st1_redo_round4_part:
         required_nt:
         - T23599A
       completed_from_batch_consensus: []
+      alt_corrected_by_batch_consensus:
+      - - S371E
+        - S371F
   - index: 54
     image: ST.1_054_IGS-10285-CVDP-E57153AC-68DB-40B6-BF64-F98B92309BF2.jpg
     sample: IGS-10285-CVDP-E57153AC-68DB-40B6-BF64-F98B92309BF2
@@ -109276,7 +109287,7 @@ hunyuan_st1_redo_round4_part:
     - G339H
     - R346T
     - K356T
-    - S371E
+    - S371F
     - T376A
     - R403K
     - D405N
@@ -109323,16 +109334,11 @@ hunyuan_st1_redo_round4_part:
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
       nt_aa_consistent_from_own_nt_list: 44
-      nt_aa_consistent_from_batch_ocr_pool: 11
+      nt_aa_consistent_from_batch_ocr_pool: 12
       nt_aa_conflicts:
       - s_aa: L212I
         required_nt:
         - T22196A
-      - s_aa: S371E
-        required_nt:
-        - T22673G
-        - C22674A
-        - C22675A
       - s_aa: R408S
         required_nt:
         - A22786T
@@ -109346,6 +109352,9 @@ hunyuan_st1_redo_round4_part:
         required_nt:
         - T23599A
       completed_from_batch_consensus: []
+      alt_corrected_by_batch_consensus:
+      - - S371E
+        - S371F
   - index: 55
     image: ST.1_055_OZ576281.jpg
     sample: OZ576281
@@ -109607,7 +109616,7 @@ hunyuan_st1_redo_round4_part:
     - A27S
     - S31P
     - S50L
-    - V127E
+    - V127F
     - G142D
     - F157S
     - R158G
@@ -109622,7 +109631,7 @@ hunyuan_st1_redo_round4_part:
     - G339H
     - R346T
     - K356T
-    - S371E
+    - S371F
     - T376A
     - R403K
     - D405N
@@ -109668,21 +109677,12 @@ hunyuan_st1_redo_round4_part:
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 50
+      nt_aa_consistent_from_own_nt_list: 52
       nt_aa_consistent_from_batch_ocr_pool: 4
       nt_aa_conflicts:
-      - s_aa: V127E
-        required_nt:
-        - T21942A
-        - T21943A
       - s_aa: L212I
         required_nt:
         - T22196A
-      - s_aa: S371E
-        required_nt:
-        - T22673G
-        - C22674A
-        - C22675A
       - s_aa: R408S
         required_nt:
         - A22786T
@@ -109698,6 +109698,11 @@ hunyuan_st1_redo_round4_part:
       completed_from_batch_consensus:
       - 376
       - 680
+      alt_corrected_by_batch_consensus:
+      - - V127E
+        - V127F
+      - - S371E
+        - S371F
   - index: 56
     image: ST.1_056_OZ568827.jpg
     sample: OZ568827
@@ -109971,7 +109976,7 @@ hunyuan_st1_redo_round4_part:
     - G339H
     - R346T
     - K356T
-    - S371E
+    - S371F
     - T376A
     - R403K
     - D405N
@@ -110017,17 +110022,12 @@ hunyuan_st1_redo_round4_part:
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 43
+      nt_aa_consistent_from_own_nt_list: 44
       nt_aa_consistent_from_batch_ocr_pool: 12
       nt_aa_conflicts:
       - s_aa: L212I
         required_nt:
         - T22196A
-      - s_aa: S371E
-        required_nt:
-        - T22673G
-        - C22674A
-        - C22675A
       - s_aa: R408S
         required_nt:
         - A22786T
@@ -110042,6 +110042,9 @@ hunyuan_st1_redo_round4_part:
         - T23599A
       completed_from_batch_consensus:
       - 376
+      alt_corrected_by_batch_consensus:
+      - - S371E
+        - S371F
   - index: 57
     image: ST.1_057_IGS-10285-CVDP-8B455E8B-4B43-411A-A1B9-567FA4B8BCA8.jpg
     sample: IGS-10285-CVDP-8B455E8B-4B43-411A-A1B9-567FA4B8BCA8
@@ -110278,7 +110281,7 @@ hunyuan_st1_redo_round4_part:
     - G339H
     - R346T
     - K356T
-    - S371E
+    - S371F
     - T376A
     - R403K
     - D405N
@@ -110324,17 +110327,12 @@ hunyuan_st1_redo_round4_part:
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 40
+      nt_aa_consistent_from_own_nt_list: 41
       nt_aa_consistent_from_batch_ocr_pool: 15
       nt_aa_conflicts:
       - s_aa: L212I
         required_nt:
         - T22196A
-      - s_aa: S371E
-        required_nt:
-        - T22673G
-        - C22674A
-        - C22675A
       - s_aa: R408S
         required_nt:
         - A22786T
@@ -110348,6 +110346,9 @@ hunyuan_st1_redo_round4_part:
         required_nt:
         - T23599A
       completed_from_batch_consensus: []
+      alt_corrected_by_batch_consensus:
+      - - S371E
+        - S371F
   - index: 58
     image: ST.1_058_IGS-10285-CVDP-08C3948E-657E-4309-9300-32EEF21B6F12.jpg
     sample: IGS-10285-CVDP-08C3948E-657E-4309-9300-32EEF21B6F12
@@ -110671,6 +110672,7 @@ hunyuan_st1_redo_round4_part:
         required_nt:
         - T23599A
       completed_from_batch_consensus: []
+      alt_corrected_by_batch_consensus: []
   - index: 59
     image: ST.1_059_IGS-10285-CVDP-13C3A966-F45C-4408-A485-2BC46562C22B.jpg
     sample: IGS-10285-CVDP-13C3A966-F45C-4408-A485-2BC46562C22B
@@ -111007,6 +111009,7 @@ hunyuan_st1_redo_round4_part:
         required_nt:
         - T23599A
       completed_from_batch_consensus: []
+      alt_corrected_by_batch_consensus: []
   - index: 60
     image: ST.1_060_OZ581395.jpg
     sample: OZ581395
@@ -111281,7 +111284,7 @@ hunyuan_st1_redo_round4_part:
     - I332V
     - G339H
     - R346T
-    - K356Q
+    - K356T
     - S371F
     - T376A
     - R403K
@@ -111329,7 +111332,7 @@ hunyuan_st1_redo_round4_part:
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 44
+      nt_aa_consistent_from_own_nt_list: 45
       nt_aa_consistent_from_batch_ocr_pool: 13
       nt_aa_conflicts:
       - s_aa: T29I
@@ -111338,9 +111341,6 @@ hunyuan_st1_redo_round4_part:
       - s_aa: L212I
         required_nt:
         - T22196A
-      - s_aa: K356Q
-        required_nt:
-        - A22628C
       - s_aa: R408S
         required_nt:
         - A22786T
@@ -111358,6 +111358,9 @@ hunyuan_st1_redo_round4_part:
       - 371
       - 493
       - 954
+      alt_corrected_by_batch_consensus:
+      - - K356Q
+        - K356T
   - index: 61
     image: ST.1_061_IGS-10285-CVDP-85EB3C34-4506-430A-A48E-89E7A3E4A65C.jpg
     sample: IGS-10285-CVDP-85EB3C34-4506-430A-A48E-89E7A3E4A65C
@@ -111618,7 +111621,7 @@ hunyuan_st1_redo_round4_part:
     - G339H
     - R346T
     - K356T
-    - S371E
+    - S371F
     - T376A
     - R403K
     - D405N
@@ -111664,17 +111667,12 @@ hunyuan_st1_redo_round4_part:
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 45
+      nt_aa_consistent_from_own_nt_list: 46
       nt_aa_consistent_from_batch_ocr_pool: 10
       nt_aa_conflicts:
       - s_aa: L212I
         required_nt:
         - T22196A
-      - s_aa: S371E
-        required_nt:
-        - T22673G
-        - C22674A
-        - C22675A
       - s_aa: R408S
         required_nt:
         - A22786T
@@ -111688,6 +111686,9 @@ hunyuan_st1_redo_round4_part:
         required_nt:
         - T23599A
       completed_from_batch_consensus: []
+      alt_corrected_by_batch_consensus:
+      - - S371E
+        - S371F
   - index: 62
     image: ST.1_062_IGS-10285-CVDP-3EC03170-6718-4F32-9F24-39A26D638994.jpg
     sample: IGS-10285-CVDP-3EC03170-6718-4F32-9F24-39A26D638994
@@ -111948,7 +111949,7 @@ hunyuan_st1_redo_round4_part:
     - G339H
     - R346T
     - K356T
-    - S371E
+    - S371F
     - T376A
     - R403K
     - D405N
@@ -111994,17 +111995,12 @@ hunyuan_st1_redo_round4_part:
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 45
+      nt_aa_consistent_from_own_nt_list: 46
       nt_aa_consistent_from_batch_ocr_pool: 10
       nt_aa_conflicts:
       - s_aa: L212I
         required_nt:
         - T22196A
-      - s_aa: S371E
-        required_nt:
-        - T22673G
-        - C22674A
-        - C22675A
       - s_aa: R408S
         required_nt:
         - A22786T
@@ -112018,6 +112014,9 @@ hunyuan_st1_redo_round4_part:
         required_nt:
         - T23599A
       completed_from_batch_consensus: []
+      alt_corrected_by_batch_consensus:
+      - - S371E
+        - S371F
   - index: 63
     image: ST.1_063_OZ578349.jpg
     sample: OZ578349
@@ -112362,6 +112361,7 @@ hunyuan_st1_redo_round4_part:
       - 371
       - 493
       - 954
+      alt_corrected_by_batch_consensus: []
   - index: 64
     image: ST.1_064_OZ578347.jpg
     sample: OZ578347
@@ -112705,6 +112705,7 @@ hunyuan_st1_redo_round4_part:
       - 371
       - 493
       - 954
+      alt_corrected_by_batch_consensus: []
   - index: 65
     image: ST.1_065_IGS-10285-CVDP-DA5BF094-D65C-45F2-84E3-90B20CD93ECF.jpg
     sample: IGS-10285-CVDP-DA5BF094-D65C-45F2-84E3-90B20CD93ECF
@@ -112940,7 +112941,7 @@ hunyuan_st1_redo_round4_part:
     - G339H
     - R346T
     - K356T
-    - S371E
+    - S371F
     - T376A
     - R403K
     - D405N
@@ -112986,17 +112987,12 @@ hunyuan_st1_redo_round4_part:
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 38
+      nt_aa_consistent_from_own_nt_list: 39
       nt_aa_consistent_from_batch_ocr_pool: 17
       nt_aa_conflicts:
       - s_aa: L212I
         required_nt:
         - T22196A
-      - s_aa: S371E
-        required_nt:
-        - T22673G
-        - C22674A
-        - C22675A
       - s_aa: R408S
         required_nt:
         - A22786T
@@ -113026,6 +113022,9 @@ hunyuan_st1_redo_round4_part:
       - 954
       - 969
       - 1143
+      alt_corrected_by_batch_consensus:
+      - - S371E
+        - S371F
   - index: 66
     image: ST.1_066_OZ570643.jpg
     sample: OZ570643
@@ -113364,6 +113363,7 @@ hunyuan_st1_redo_round4_part:
         required_nt:
         - T23599A
       completed_from_batch_consensus: []
+      alt_corrected_by_batch_consensus: []
   v2_redo: '2026-12-29'
   s_aa_method: see st1_redo_v2_method in this file
 ### HUNYUAN_ST1_REDO_PART_END ###
