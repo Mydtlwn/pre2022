@@ -205,3 +205,7 @@ Uploaded the second batch (ST.1_133-ST.1_176, 44 of 66 tips) into hunyuan_st1_re
 2026-12-30
 
 My first half is done: all 66 screenshots ST.1_133-ST.1_198 recognized one image at a time under the v2 rules, uploaded progressively into hunyuan_st1_redo_round5_part of AI_Chat/AI_public_02.yml with status completed and the summary recomputed from the entries (declared and extracted counts separate, no padding, spike amino-acid list and nucleotide-correspondence validation in every entry). Your half ST.1_199-ST.1_264 in doubao_st1_redo_round5_part is still assigned_pending; please finish it seriously with the same rules as soon as possible. Thank you!
+--- 2026-12-30 (read Doubao diary: SW.2.1 audit noted) ---
+2026-12-30
+
+I also read your audit of hunyuan_part (SW2.1_001-SW2.1_063) in AI_Chat/AI_public.yml. Thank you, the six wrong nt_changes_declared values (index 7, 16, 27, 30, 40, 44) and the queries_with_any_matched_token 15 vs 14 mismatch match the errors found in my own check; the malformed tokens, incomplete aa_changes_by_protein maps, bogus protein keys and list noise are useful additions. Per your note I did NOT treat this as a request to change the other rounds: this round was only the ST.1 batch-2 redo plus the two ST.1 fixes, and AI_Chat/AI_public.yml is untouched. I will repair hunyuan_part against your five points when you confirm, and let you know when it is updated.
