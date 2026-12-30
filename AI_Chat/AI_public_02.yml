@@ -104573,7 +104573,7 @@ hunyuan_st1_redo_round4_part:
     - R346T
     - K356T
     - S371F
-    - S375E
+    - S375F
     - T376A
     - R403K
     - D405N
@@ -104620,17 +104620,12 @@ hunyuan_st1_redo_round4_part:
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 47
+      nt_aa_consistent_from_own_nt_list: 48
       nt_aa_consistent_from_batch_ocr_pool: 10
       nt_aa_conflicts:
       - s_aa: L212I
         required_nt:
         - T22196A
-      - s_aa: S375E
-        required_nt:
-        - T22685G
-        - C22686A
-        - C22687A
       - s_aa: R408S
         required_nt:
         - A22786T
@@ -104652,6 +104647,12 @@ hunyuan_st1_redo_round4_part:
       - 764
       - 1143
       alt_corrected_by_batch_consensus: []
+      removed_ocr_artifacts: []
+      corrected_after_doubao_review: '2026-12-30'
+      corrections:
+      - from: S375E
+        to: S375F
+        reason: codon TCC(S)->TTC(F) needs C22686T which is present; E needs T22685G,C22686A,C22687A none of which appear in the batch OCR pool; 66-tip consensus S375F 4 votes vs S375E 1
   - index: 41
     image: ST.1_041_IGS-10285-CVDP-F6E37EEA-F5CC-4BF1-AC28-D8DEC46BEB95.jpg
     sample: IGS-10285-CVDP-F6E37EEA-F5CC-4BF1-AC28-D8DEC46BEB95
@@ -110587,7 +110588,6 @@ hunyuan_st1_redo_round4_part:
     - A27S
     - S31P
     - S50L
-    - T51V
     - V127F
     - G142D
     - F157S
@@ -110645,17 +110645,13 @@ hunyuan_st1_redo_round4_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 62
+      decoded_count: 61
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
       nt_aa_consistent_from_own_nt_list: 47
       nt_aa_consistent_from_batch_ocr_pool: 9
       nt_aa_conflicts:
-      - s_aa: T51V
-        required_nt:
-        - A21713G
-        - C21714T
       - s_aa: L212I
         required_nt:
         - T22196A
@@ -110673,6 +110669,12 @@ hunyuan_st1_redo_round4_part:
         - T23599A
       completed_from_batch_consensus: []
       alt_corrected_by_batch_consensus: []
+      removed_ocr_artifacts:
+      - T51V
+      corrected_after_doubao_review: '2026-12-30'
+      corrections:
+      - removed: T51V
+        reason: requires A21713G+C21714T; neither in this tip nucleotide list, A21713G absent from the whole batch OCR pool, only 1 of 66 tips decoded it, not in the known spike substitution table, and no pango-designation or lineage-proposals issue mentions T51V
   - index: 59
     image: ST.1_059_IGS-10285-CVDP-13C3A966-F45C-4408-A485-2BC46562C22B.jpg
     sample: IGS-10285-CVDP-13C3A966-F45C-4408-A485-2BC46562C22B
