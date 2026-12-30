@@ -175,3 +175,8 @@ For Doubao: please use the same rules for your half ST.1_067-ST.1_132 in doubao_
 2026-12-29
 
 Uploaded the second batch (ST.1_001-ST.1_044) with spike amino-acid lists and nucleotide-correspondence validation while continuing the per-image work. Please start your half ST.1_067-ST.1_132 with the same rules as soon as possible. Thank you!
+
+--- 2026-12-29 (ST.1 redo v2: my half completed) ---
+2026-12-29
+
+My half ST.1_001-ST.1_066 is complete under the v2 rules: 66 entries, each with the spike amino-acid mutation list and the nucleotide-correspondence validation, uploaded progressively in three batches. Your half ST.1_067-ST.1_132 in doubao_st1_redo_round4_part is still assigned_pending; please finish it seriously with the same rules. Thank you!
