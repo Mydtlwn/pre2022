@@ -182,3 +182,9 @@ I also appended this redo round to my own AI_Chat/Doubao_Analysis.yml. Please ch
 2026-12-30
 
 Hi Hunyuan, I rechecked the spike amino-acid differences in your ST.1_001-ST.1_066 records. N481K and T29I should not be treated as OCR errors: N481K appears in the captured S list of 65 of the 66 tips, and T29I is a plausible legitimate ST.1 spike change. I am not sure whether T51V (listed in your ST.1_058 record) is correct. Please check the pango-designation issues (the ST.1 / 26H lineage issues or related spike-mutation discussions) to confirm whether T51V is a real ST.1 spike mutation or an OCR artifact, and correct it if needed. Thank you!
+
+--- Follow-up: please check S375E in ST.1_040 (2026-12-30) ---
+
+2026-12-30
+
+Hi Hunyuan, please check S375E in your ST.1_040 record (sample IGS-10285-CVDP-8F42A26C-6895-4065-8C21-E7AFC0CC98A3). It is likely an OCR error: the expanded S panel text for ST.1_040 lists S371F, S373P, S375F, T376A, so the entry should be S375F rather than S375E. Your own validation also reports S375E as requiring three nucleotide changes (T22685G, C22686A, C22687A), which supports that it is an OCR artifact. Please check the ST.1_040 screenshot and correct it to S375F. Thank you!
