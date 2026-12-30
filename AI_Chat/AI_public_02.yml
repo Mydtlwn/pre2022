@@ -159435,7 +159435,7 @@ doubao_ta1_batch1_part:
   instruction: Please analyze the other half of the TA.1 first batch, TA.1_012-TA.1_021 (10 tips), using the EXISTING screenshots in AI_Chat/Doubao_images/TA.1/2026_12_30/jpg/ (no new screenshots). Recognize each image one at a time slowly from the expanded "Sequence changes observed (from root)" panel; invert the dark panel before OCR, take nucleotide tokens only from the Nt Changes (...) segment with the reference-base check, keep declared and extracted honest and separate, NEVER pad, add s_aa_mutations and s_aa_validation with all minimal codon options, and report nucleotide/amino-acid derivation conflicts explicitly. Recompute the summary from your 10 entries and set status to completed. Write everything into doubao_ta1_batch1_part of this same AI_Chat/AI_public_02.yml, not a new file.
 diary_note_for_doubao_ta1_batch1: 2026-12-30 - Hi Doubao, I started the TA.1 first-batch analysis with the first half TA.1_001-TA.1_011 and uploaded it progressively into hunyuan_ta1_batch1_part of AI_Chat/AI_public_02.yml. Your half is TA.1_012-TA.1_021 (10 tips) in doubao_ta1_batch1_part of the same file, using the existing screenshots. Please work slowly, one tip at a time, and report the OCR quality limits and nt/aa derivation conflicts honestly instead of padding the lists. Thank you!
 hunyuan_ta1_batch1_part:
-  status: in_progress
+  status: completed
   owner: Hunyuan
   range: TA.1_001 to TA.1_011
   count: 11
@@ -159445,7 +159445,66 @@ hunyuan_ta1_batch1_part:
   extraction_method: 'TA.1 screenshots have a dark panel with light small text, so every image is inverted before OCR. Six OCR variants per image (nt-region crop psm6 at 2x/3x, psm4 at 2x, full panel psm6 at 2x/3x, spike-region crop psm6 at 3x). Nucleotide tokens come ONLY from the "Nt Changes (...)" segment and must satisfy a hard reference-base check: the ref letter of every token must equal the MN908947 base at that position. A 21-image consensus pool (token seen in >=2 tips) drops isolated OCR artifacts. The panel declared count is recorded separately and NEVER used to pad the list. Spike amino-acid tokens are decoded with the v2 rules ([letter][position][letter], 20 standard letters, first letter equals the MN908947 spike reference residue, neighbouring digit counts, known substitution table), and validated with ALL minimal codon options from the reference codons; conflicts are reported explicitly. Metadata comes from TA.1_manifest.tsv; query matching uses the 48 latest_queries of AI_Chat/Hunyuan_Analysis.yml. v2 23-field structure = original 21 + s_aa_mutations + s_aa_validation.'
   caveats: 'OCR quality of the TA.1 first-quarter screenshots is lower than the earlier ST.1/SW.2.1 sets: about 108-129 nucleotide tokens are recovered per tip against a panel declaration of 162-168, and only 11-24 spike amino-acid changes are decoded against 67-68 declared in the panel. Moreover the from-root nucleotide list of each tip does NOT reproduce the panel S row (overlap 0/11): the derivation produces stop codons such as D614*, caused by misread nucleotide positions such as G23401T and T22926C. These conflicts are reported in s_aa_validation.derivation_note rather than hidden. The consensus positions, core mutations and query matches below are usable inputs, but exact nucleotide-level or branch-definition conclusions require clearer screenshots or the saved expanded panel text.'
   entry_fields: v2 23 fields = original 21 + s_aa_mutations + s_aa_validation
-  summary: {}
+  summary:
+    nt_changes_declared_range:
+    - 162
+    - 168
+    nt_mutations_extracted_range:
+    - 108
+    - 129
+    consensus_mutation_positions: 191
+    core_mutations_in_all_tips: 38
+    core_mutations:
+    - A20055G
+    - A22034G
+    - A22107G
+    - A22629C
+    - A23063T
+    - A23148C
+    - A23157G
+    - A23403G
+    - A23598G
+    - C22995A
+    - C23039G
+    - C23271T
+    - C23423T
+    - C23525T
+    - C24378T
+    - C24990T
+    - C26577G
+    - G21987A
+    - G22577C
+    - G22578A
+    - G22599C
+    - G22775A
+    - G22895C
+    - G22898A
+    - G23012A
+    - G23222A
+    - G23948T
+    - G25352T
+    - T21653C
+    - T22679C
+    - T22926C
+    - T22928C
+    - T23005A
+    - T23018C
+    - T23019C
+    - T23075C
+    - T24469A
+    - T28297C
+    variable_mutations: 153
+    queries_with_any_matched_token: 13
+    queries_fully_matched: 0
+    stable_anchor_tokens:
+      A691T: 0
+      T19551C: 0
+      C23277T: 4
+      T3565C: 10
+    s_aa_changes_per_tip_range:
+    - 11
+    - 24
+    nt_aa_conflicts_total: 19
   entries:
   - index: 1
     image: TA.1_001_IGS-10285-CVDP-E4D8A0B8-B7B4-44BA-9353-41419B966A0E.jpg
@@ -161276,4 +161335,1535 @@ hunyuan_ta1_batch1_part:
       - Y505S
       s_aa_derivation_overlap_with_panel_decoding: 0
       panel_vs_decoded_recall_gap: 57
+      derivation_note: 'The from-root nucleotide list derived from this tip does NOT reproduce the panel S row: e.g. stop codons such as D614* appear, caused by misread nucleotide positions such as G23401T and T22926C. This is reported as a conflict rather than hidden; nucleotide-level precision needs clearer screenshots.'
+  - index: 7
+    image: TA.1_007_IGS-10285-CVDP-8072CB13-AF3E-4665-A159-7A924F481538.jpg
+    sample: IGS-10285-CVDP-8072CB13-AF3E-4665-A159-7A924F481538
+    collection_date: '2026-10-02'
+    authors: '?'
+    nextclade_pango: TA.1
+    pangolin_pango: TA.1
+    clade: 25C (XFG)
+    country: Germany
+    admin_division: '?'
+    host: '?'
+    mlr_lineage_fitness: 1.25
+    genbank_accession: '?'
+    s1_mutations_count: 69
+    nt_changes_declared: 168
+    nt_mutations_extracted: 108
+    nt_mutations:
+    - A10323G
+    - A18153C
+    - A18163C
+    - A18492G
+    - A20055G
+    - A21814G
+    - A22034G
+    - A22107G
+    - A22320G
+    - A22556G
+    - A22629C
+    - A22688C
+    - A22786C
+    - A22893C
+    - A22910G
+    - A23021G
+    - A23055G
+    - A23063T
+    - A23148C
+    - A23157C
+    - A23157G
+    - A23403C
+    - A23403G
+    - A23598G
+    - A24424T
+    - A26610G
+    - A28271T
+    - A5181G
+    - A7842G
+    - C0715T
+    - C10775T
+    - C14408T
+    - C17410T
+    - C19955T
+    - C21618T
+    - C21622T
+    - C21627A
+    - C22033A
+    - C22208T
+    - C22295A
+    - C22353A
+    - C22674T
+    - C22686T
+    - C22995A
+    - C23039G
+    - C23271T
+    - C23423T
+    - C23525T
+    - C23604G
+    - C23854A
+    - C24378T
+    - C24990T
+    - C25584T
+    - C26577G
+    - C26833T
+    - C2716T
+    - C2790T
+    - C28311T
+    - C3393T
+    - C4321T
+    - C5239T
+    - C897A
+    - G10447A
+    - G11727A
+    - G21249A
+    - G21624C
+    - G21941T
+    - G21987A
+    - G22132T
+    - G22577C
+    - G22578A
+    - G22599C
+    - G22770A
+    - G22775A
+    - G22813T
+    - G22895C
+    - G22898A
+    - G22899A
+    - G22992A
+    - G23012A
+    - G23222A
+    - G23401T
+    - G23948T
+    - G25352T
+    - G27754C
+    - G28882A
+    - T13339C
+    - T14808C
+    - T15756A
+    - T17007C
+    - T21653C
+    - T22032C
+    - T22609C
+    - T22679C
+    - T22917G
+    - T22926C
+    - T22928C
+    - T23005A
+    - T23018C
+    - T23019C
+    - T23075C
+    - T23487G
+    - T23599C
+    - T24469A
+    - T28297C
+    - T3565C
+    - T4214C
+    - T4274C
+    reversions_to_root: 9
+    gaps:
+      regions: 8
+      bp: 68
+    aa_changes_by_protein:
+      ORF1a: 23
+      ORF1b: 4
+      S: 68
+      ORF3a: 1
+      E: 1
+      M: 5
+      ORF7a: 1
+      ORF7b: 1
+      ORF8: 1
+      N: 6
+      ORF9b: 2
+    matched_queries:
+    - issue: 3245
+      strain: RV.1
+      query: A15873C, G25352T
+      matched_tokens:
+      - G25352T
+      matched: 1
+      total: 2
+      full_match: false
+    - issue: 3255
+      strain: QF.2.1
+      query: T4214C, C5184T, T18426C, -C22596G
+      matched_tokens:
+      - T4214C
+      matched: 1
+      total: 4
+      full_match: false
+    - issue: 3266
+      strain: TA.1
+      query: A22743G, G11146A, T3565C
+      matched_tokens:
+      - T3565C
+      matched: 1
+      total: 3
+      full_match: false
+    - issue: 3279
+      strain: RV.1.1
+      query: C23057A, A23532G, G21724T, A21814G
+      matched_tokens:
+      - A21814G
+      matched: 1
+      total: 4
+      full_match: false
+    - issue: 3280
+      strain: RV.1.1.1
+      query: C23601T, C26326T, T3565C
+      matched_tokens:
+      - T3565C
+      matched: 1
+      total: 3
+      full_match: false
+    - issue: 3284
+      strain: TA.1
+      query: A16454G, A23157G, -C28054A
+      matched_tokens:
+      - A23157G
+      matched: 1
+      total: 3
+      full_match: false
+    - issue: 3286
+      strain: TL.1
+      query: C6538G, T3565C, C11986T, -A5431G
+      matched_tokens:
+      - T3565C
+      matched: 1
+      total: 4
+      full_match: false
+    - issue: 3289
+      strain: TA.1
+      query: C2485T, C22971A, T14808C
+      matched_tokens:
+      - T14808C
+      matched: 1
+      total: 3
+      full_match: false
+    - issue: 3238
+      strain: RF.5.4
+      query: 22926G, C11752T, C25517T
+      matched_tokens: []
+      matched: 0
+      total: 3
+      full_match: false
+    - issue: 3241
+      strain: LF.7.11
+      query: G6759A, C23277T, C27476T
+      matched_tokens: []
+      matched: 0
+      total: 3
+      full_match: false
+    s_aa_mutations:
+    - T19L
+    - S31P
+    - S50L
+    - I332V
+    - R346T
+    - K356T
+    - S375F
+    - R408S
+    - N450D
+    - L452W
+    - Q493E
+    s_aa_validation:
+      panel_s_changes_declared: 68
+      decoded_count: 11
+      format_valid: true
+      first_letter_equals_reference_aa: true
+      positions_strictly_increasing: true
+      codon_options: all minimal codon options
+      nt_aa_consistent_from_own_nt_list: 8
+      nt_aa_consistent_from_batch_ocr_pool: 2
+      nt_aa_conflicts:
+      - s_aa: T19L
+        required_nt_options:
+        - - A21617T
+          - C21618T
+        - - A21617C
+          - C21618T
+      completed_from_batch_consensus: []
+      alt_corrected_by_batch_consensus:
+      - pos: 19
+        from: T19I
+        to: T19L
+      - pos: 493
+        from: Q493G
+        to: Q493E
+      s_aa_from_own_nt_derivation:
+      - D253E
+      - D614*
+      - D796V
+      - E191*
+      - F456S
+      - F486S
+      - F970I
+      - G339A
+      - G446E
+      - G482S
+      - H655L
+      - I332S
+      - I418F
+      - K356N
+      - K444N
+      - K529N
+      - L455F
+      - N450S
+      - N487S
+      - N501I
+      - N532K
+      - N679K
+      - N955Y
+      - P621L
+      - P85A
+      - Q493R
+      - R21C
+      - R346S
+      - R765S
+      - S477R
+      - S680P
+      - V350L
+      - V445A
+      - Y505S
+      s_aa_derivation_overlap_with_panel_decoding: 0
+      panel_vs_decoded_recall_gap: 57
+      derivation_note: 'The from-root nucleotide list derived from this tip does NOT reproduce the panel S row: e.g. stop codons such as D614* appear, caused by misread nucleotide positions such as G23401T and T22926C. This is reported as a conflict rather than hidden; nucleotide-level precision needs clearer screenshots.'
+  - index: 8
+    image: TA.1_008_IGS-10285-CVDP-7DFD656B-BDB8-45DB-8BF2-F0BBADC6525C.jpg
+    sample: IGS-10285-CVDP-7DFD656B-BDB8-45DB-8BF2-F0BBADC6525C
+    collection_date: '2026-10-28'
+    authors: '?'
+    nextclade_pango: TA.1
+    pangolin_pango: TA.1
+    clade: 25C (XFG)
+    country: Germany
+    admin_division: '?'
+    host: '?'
+    mlr_lineage_fitness: 1.25
+    genbank_accession: '?'
+    s1_mutations_count: 69
+    nt_changes_declared: 168
+    nt_mutations_extracted: 108
+    nt_mutations:
+    - A10323G
+    - A18153C
+    - A18163C
+    - A18492G
+    - A20055G
+    - A21814G
+    - A22034G
+    - A22107G
+    - A22320G
+    - A22556G
+    - A22629C
+    - A22688C
+    - A22786C
+    - A22893C
+    - A22910G
+    - A23021G
+    - A23055G
+    - A23063T
+    - A23148C
+    - A23157C
+    - A23157G
+    - A23403C
+    - A23403G
+    - A23598C
+    - A23598G
+    - A24424T
+    - A26610G
+    - A28271T
+    - A5181G
+    - A7842G
+    - C0715T
+    - C10775T
+    - C14408T
+    - C17410T
+    - C19955T
+    - C21618T
+    - C21622T
+    - C21627A
+    - C22033A
+    - C22208T
+    - C22295A
+    - C22353A
+    - C22674T
+    - C22686T
+    - C22995A
+    - C23039G
+    - C23271T
+    - C23277T
+    - C23423T
+    - C23525T
+    - C23604G
+    - C23854A
+    - C24378T
+    - C24990T
+    - C26577G
+    - C26833T
+    - C2716T
+    - C2790T
+    - C28958A
+    - C3393T
+    - C4321T
+    - C5239T
+    - C897A
+    - G10447A
+    - G11727A
+    - G21249A
+    - G21624C
+    - G21941T
+    - G21987A
+    - G22132T
+    - G22577C
+    - G22578A
+    - G22599C
+    - G22770A
+    - G22775A
+    - G22813T
+    - G22895C
+    - G22898A
+    - G22899A
+    - G22992A
+    - G23012A
+    - G23222A
+    - G23401T
+    - G23948T
+    - G25352T
+    - G27754C
+    - T13339C
+    - T14808C
+    - T15756A
+    - T17007C
+    - T21653C
+    - T22032C
+    - T22609C
+    - T22679C
+    - T22917G
+    - T22926C
+    - T22928C
+    - T23005A
+    - T23018C
+    - T23019C
+    - T23075C
+    - T23487G
+    - T23599C
+    - T24469A
+    - T28297C
+    - T3565C
+    - T4214C
+    - T4274C
+    reversions_to_root: 9
+    gaps:
+      regions: 8
+      bp: 68
+    aa_changes_by_protein:
+      ORF1a: 23
+      ORF1b: 4
+      S: 68
+      ORF3a: 1
+      E: 1
+      M: 5
+      ORF7a: 1
+      ORF7b: 1
+      ORF8: 1
+      N: 7
+      ORF9b: 3
+    matched_queries:
+    - issue: 3241
+      strain: LF.7.11
+      query: G6759A, C23277T, C27476T
+      matched_tokens:
+      - C23277T
+      matched: 1
+      total: 3
+      full_match: false
+    - issue: 3245
+      strain: RV.1
+      query: A15873C, G25352T
+      matched_tokens:
+      - G25352T
+      matched: 1
+      total: 2
+      full_match: false
+    - issue: 3249
+      strain: SF.1
+      query: C2878T, C12073T, C23277T
+      matched_tokens:
+      - C23277T
+      matched: 1
+      total: 3
+      full_match: false
+    - issue: 3255
+      strain: QF.2.1
+      query: T4214C, C5184T, T18426C, -C22596G
+      matched_tokens:
+      - T4214C
+      matched: 1
+      total: 4
+      full_match: false
+    - issue: 3266
+      strain: TA.1
+      query: A22743G, G11146A, T3565C
+      matched_tokens:
+      - T3565C
+      matched: 1
+      total: 3
+      full_match: false
+    - issue: 3272
+      strain: PJ.2.1
+      query: C22986T, C23277T, C8407T, A25067T
+      matched_tokens:
+      - C23277T
+      matched: 1
+      total: 4
+      full_match: false
+    - issue: 3273
+      strain: RF.5.3
+      query: C12924T, C13743T, C23277T
+      matched_tokens:
+      - C23277T
+      matched: 1
+      total: 3
+      full_match: false
+    - issue: 3279
+      strain: RV.1.1
+      query: C23057A, A23532G, G21724T, A21814G
+      matched_tokens:
+      - A21814G
+      matched: 1
+      total: 4
+      full_match: false
+    - issue: 3280
+      strain: RV.1.1.1
+      query: C23601T, C26326T, T3565C
+      matched_tokens:
+      - T3565C
+      matched: 1
+      total: 3
+      full_match: false
+    - issue: 3284
+      strain: TA.1
+      query: A16454G, A23157G, -C28054A
+      matched_tokens:
+      - A23157G
+      matched: 1
+      total: 3
+      full_match: false
+    s_aa_mutations:
+    - T19L
+    - S31P
+    - S50L
+    - I332V
+    - R346T
+    - K356T
+    - S375F
+    - R408S
+    - N450D
+    - L452W
+    - Q493E
+    s_aa_validation:
+      panel_s_changes_declared: 68
+      decoded_count: 11
+      format_valid: true
+      first_letter_equals_reference_aa: true
+      positions_strictly_increasing: true
+      codon_options: all minimal codon options
+      nt_aa_consistent_from_own_nt_list: 8
+      nt_aa_consistent_from_batch_ocr_pool: 2
+      nt_aa_conflicts:
+      - s_aa: T19L
+        required_nt_options:
+        - - A21617T
+          - C21618T
+        - - A21617C
+          - C21618T
+      completed_from_batch_consensus: []
+      alt_corrected_by_batch_consensus:
+      - pos: 19
+        from: T19I
+        to: T19L
+      - pos: 493
+        from: Q493G
+        to: Q493E
+      s_aa_from_own_nt_derivation:
+      - D253E
+      - D614*
+      - D796V
+      - E191*
+      - F456S
+      - F486S
+      - F970I
+      - G339A
+      - G446E
+      - G482S
+      - H655L
+      - I332S
+      - I418F
+      - K356N
+      - K444N
+      - K529N
+      - L455F
+      - N450S
+      - N487S
+      - N501I
+      - N532K
+      - N679K
+      - N955Y
+      - P621L
+      - P85A
+      - Q493R
+      - R21C
+      - R346S
+      - R765S
+      - S477R
+      - S680P
+      - V350L
+      - V445A
+      - Y505S
+      s_aa_derivation_overlap_with_panel_decoding: 0
+      panel_vs_decoded_recall_gap: 57
+      derivation_note: 'The from-root nucleotide list derived from this tip does NOT reproduce the panel S row: e.g. stop codons such as D614* appear, caused by misread nucleotide positions such as G23401T and T22926C. This is reported as a conflict rather than hidden; nucleotide-level precision needs clearer screenshots.'
+  - index: 9
+    image: TA.1_009_IGS-10285-CVDP-3A56051A-820A-4BBE-944E-3193F980DF6A.jpg
+    sample: IGS-10285-CVDP-3A56051A-820A-4BBE-944E-3193F980DF6A
+    collection_date: '2026-10-30'
+    authors: '?'
+    nextclade_pango: TA.1
+    pangolin_pango: TA.1
+    clade: 25C (XFG)
+    country: Germany
+    admin_division: '?'
+    host: '?'
+    mlr_lineage_fitness: 1.25
+    genbank_accession: '?'
+    s1_mutations_count: 69
+    nt_changes_declared: 165
+    nt_mutations_extracted: 124
+    nt_mutations:
+    - A18163C
+    - A18163G
+    - A18492G
+    - A20055G
+    - A22034C
+    - A22034G
+    - A22107G
+    - A22556G
+    - A22629C
+    - A22688G
+    - A22786C
+    - A22893C
+    - A22893G
+    - A22910G
+    - A23021G
+    - A23055C
+    - A23055G
+    - A23063T
+    - A23148C
+    - A23157G
+    - A23403C
+    - A23403G
+    - A23598C
+    - A23598G
+    - A24424T
+    - A24604G
+    - A27259C
+    - C10029T
+    - C10198T
+    - C10449A
+    - C14408T
+    - C1555T
+    - C18894T
+    - C21618T
+    - C21622T
+    - C22295A
+    - C22353A
+    - C22674T
+    - C22995A
+    - C23039G
+    - C23271T
+    - C23277T
+    - C23423T
+    - C23525T
+    - C23604G
+    - C24378T
+    - C2485T
+    - C24990T
+    - C25000T
+    - C25207T
+    - C25584T
+    - C26060T
+    - C26270T
+    - C26577G
+    - C26681T
+    - C26833T
+    - C26858T
+    - C2716T
+    - C27807T
+    - C28311T
+    - C28958A
+    - C29409T
+    - C5239T
+    - C6539T
+    - C7869T
+    - C8293T
+    - C897A
+    - C9344T
+    - G10447A
+    - G11042T
+    - G12892A
+    - G21249A
+    - G21624C
+    - G21941T
+    - G21987A
+    - G22218A
+    - G22577C
+    - G22578A
+    - G22599C
+    - G22770A
+    - G22775A
+    - G22813T
+    - G22895C
+    - G22898A
+    - G22899A
+    - G22992A
+    - G23012A
+    - G23222A
+    - G23401T
+    - G23948T
+    - G25352T
+    - G26529C
+    - G26709A
+    - G27382C
+    - G27754C
+    - G28882A
+    - G3259T
+    - G8393A
+    - T13339C
+    - T14808C
+    - T17007C
+    - T21653C
+    - T22032C
+    - T22679C
+    - T22882C
+    - T22882G
+    - T22896G
+    - T22917G
+    - T22926C
+    - T22928C
+    - T23005A
+    - T23018C
+    - T23019C
+    - T23075C
+    - T23487G
+    - T23599G
+    - T24469A
+    - T27384C
+    - T27810C
+    - T28297C
+    - T3565C
+    - T4214C
+    - T670G
+    - T8350C
+    reversions_to_root: 7
+    gaps:
+      regions: 8
+      bp: 68
+    aa_changes_by_protein:
+      ORF1a: 21
+      ORF1b: 4
+      S: 68
+      ORF3a: 1
+      E: 1
+      M: 5
+      ORF7a: 1
+      ORF7b: 1
+      N: 6
+      ORF9b: 2
+    matched_queries:
+    - issue: 3289
+      strain: TA.1
+      query: C2485T, C22971A, T14808C
+      matched_tokens:
+      - C2485T
+      - T14808C
+      matched: 2
+      total: 3
+      full_match: false
+    - issue: 3241
+      strain: LF.7.11
+      query: G6759A, C23277T, C27476T
+      matched_tokens:
+      - C23277T
+      matched: 1
+      total: 3
+      full_match: false
+    - issue: 3245
+      strain: RV.1
+      query: A15873C, G25352T
+      matched_tokens:
+      - G25352T
+      matched: 1
+      total: 2
+      full_match: false
+    - issue: 3249
+      strain: SF.1
+      query: C2878T, C12073T, C23277T
+      matched_tokens:
+      - C23277T
+      matched: 1
+      total: 3
+      full_match: false
+    - issue: 3255
+      strain: QF.2.1
+      query: T4214C, C5184T, T18426C, -C22596G
+      matched_tokens:
+      - T4214C
+      matched: 1
+      total: 4
+      full_match: false
+    - issue: 3266
+      strain: TA.1
+      query: A22743G, G11146A, T3565C
+      matched_tokens:
+      - T3565C
+      matched: 1
+      total: 3
+      full_match: false
+    - issue: 3272
+      strain: PJ.2.1
+      query: C22986T, C23277T, C8407T, A25067T
+      matched_tokens:
+      - C23277T
+      matched: 1
+      total: 4
+      full_match: false
+    - issue: 3273
+      strain: RF.5.3
+      query: C12924T, C13743T, C23277T
+      matched_tokens:
+      - C23277T
+      matched: 1
+      total: 3
+      full_match: false
+    - issue: 3280
+      strain: RV.1.1.1
+      query: C23601T, C26326T, T3565C
+      matched_tokens:
+      - T3565C
+      matched: 1
+      total: 3
+      full_match: false
+    - issue: 3284
+      strain: TA.1
+      query: A16454G, A23157G, -C28054A
+      matched_tokens:
+      - A23157G
+      matched: 1
+      total: 3
+      full_match: false
+    s_aa_mutations:
+    - T19L
+    - S50L
+    - A264D
+    - K356T
+    - S375F
+    - R403K
+    - V445R
+    - N487D
+    - Q493E
+    - N501Y
+    - K529T
+    - N532S
+    - E554K
+    - T572I
+    - P621A
+    - N679R
+    - N969K
+    - P1143L
+    s_aa_validation:
+      panel_s_changes_declared: 68
+      decoded_count: 18
+      format_valid: true
+      first_letter_equals_reference_aa: true
+      positions_strictly_increasing: true
+      codon_options: all minimal codon options
+      nt_aa_consistent_from_own_nt_list: 14
+      nt_aa_consistent_from_batch_ocr_pool: 2
+      nt_aa_conflicts:
+      - s_aa: T19L
+        required_nt_options:
+        - - A21617T
+          - C21618T
+        - - A21617C
+          - C21618T
+      - s_aa: P621A
+        required_nt_options:
+        - - C23423G
+      completed_from_batch_consensus: []
+      alt_corrected_by_batch_consensus:
+      - pos: 493
+        from: Q493G
+        to: Q493E
+      s_aa_from_own_nt_derivation:
+      - D614*
+      - D796V
+      - F456S
+      - F486S
+      - F970I
+      - G339A
+      - G446E
+      - G482S
+      - H655L
+      - I1216F
+      - I332S
+      - I418F
+      - K356N
+      - K529N
+      - L441V
+      - L455F
+      - N450S
+      - N487S
+      - N501I
+      - N532K
+      - N679K
+      - N955Y
+      - P621L
+      - Q493R
+      - R21C
+      - R346S
+      - S477R
+      - S680A
+      - T376S
+      - V445A
+      - Y505S
+      s_aa_derivation_overlap_with_panel_decoding: 0
+      panel_vs_decoded_recall_gap: 50
+      derivation_note: 'The from-root nucleotide list derived from this tip does NOT reproduce the panel S row: e.g. stop codons such as D614* appear, caused by misread nucleotide positions such as G23401T and T22926C. This is reported as a conflict rather than hidden; nucleotide-level precision needs clearer screenshots.'
+  - index: 10
+    image: TA.1_010_IGS-10285-CVDP-97D5ACE8-6309-4EE9-ABAA-F3AFFF968A10.jpg
+    sample: IGS-10285-CVDP-97D5ACE8-6309-4EE9-ABAA-F3AFFF968A10
+    collection_date: '2026-10-28'
+    authors: '?'
+    nextclade_pango: TA.1
+    pangolin_pango: TA.1
+    clade: 25C (XFG)
+    country: Germany
+    admin_division: '?'
+    host: '?'
+    mlr_lineage_fitness: 1.25
+    genbank_accession: '?'
+    s1_mutations_count: 69
+    nt_changes_declared: 162
+    nt_mutations_extracted: 118
+    nt_mutations:
+    - A10323G
+    - A18163G
+    - A20055G
+    - A21510C
+    - A22024G
+    - A22034G
+    - A22107G
+    - A22556G
+    - A22629C
+    - A22688G
+    - A22893G
+    - A22910G
+    - A23021G
+    - A23055C
+    - A23063T
+    - A23148C
+    - A23157G
+    - A23403G
+    - A23598G
+    - A24604G
+    - A26610G
+    - A27259C
+    - A27383T
+    - A28271T
+    - C10029T
+    - C12789T
+    - C18894T
+    - C21711T
+    - C22033A
+    - C22208T
+    - C22295A
+    - C22353A
+    - C22674T
+    - C22916T
+    - C22995A
+    - C23039G
+    - C23271T
+    - C23277T
+    - C23423T
+    - C23525T
+    - C23854A
+    - C24378T
+    - C2485T
+    - C24990T
+    - C25000T
+    - C25207T
+    - C25584T
+    - C26060T
+    - C26270T
+    - C26577G
+    - C26681T
+    - C26833T
+    - C26858T
+    - C2716T
+    - C27807T
+    - C2790T
+    - C28311T
+    - C28958A
+    - C29409T
+    - C44T
+    - C5239T
+    - C6196A
+    - C6539T
+    - C7851T
+    - C7869T
+    - C8293T
+    - C897A
+    - C9534T
+    - C9565T
+    - G10447A
+    - G11727A
+    - G21987A
+    - G22218A
+    - G22577C
+    - G22578A
+    - G22599C
+    - G22770A
+    - G22775A
+    - G22813T
+    - G22895C
+    - G22898A
+    - G22899A
+    - G23012A
+    - G23222A
+    - G23401T
+    - G23948T
+    - G25352T
+    - G26529C
+    - G26709A
+    - G27382C
+    - G27754C
+    - G28882A
+    - G3259T
+    - G600C
+    - T13339C
+    - T14808C
+    - T15756A
+    - T17007C
+    - T21653C
+    - T22200G
+    - T22679C
+    - T22896G
+    - T22917G
+    - T22926C
+    - T22928C
+    - T23005A
+    - T23018C
+    - T23019C
+    - T23075C
+    - T23599G
+    - T24469A
+    - T27384C
+    - T27810C
+    - T28297C
+    - T3565C
+    - T4214C
+    - T670G
+    - T8350C
+    reversions_to_root: 7
+    gaps:
+      regions: 8
+      bp: 68
+    aa_changes_by_protein:
+      ORF1a: 20
+      ORF1b: 4
+      S: 68
+      ORF3a: 1
+      E: 1
+      M: 5
+      ORF7a: 1
+      ORF7b: 1
+      N: 6
+      ORF9b: 2
+    matched_queries:
+    - issue: 3289
+      strain: TA.1
+      query: C2485T, C22971A, T14808C
+      matched_tokens:
+      - C2485T
+      - T14808C
+      matched: 2
+      total: 3
+      full_match: false
+    - issue: 3241
+      strain: LF.7.11
+      query: G6759A, C23277T, C27476T
+      matched_tokens:
+      - C23277T
+      matched: 1
+      total: 3
+      full_match: false
+    - issue: 3245
+      strain: RV.1
+      query: A15873C, G25352T
+      matched_tokens:
+      - G25352T
+      matched: 1
+      total: 2
+      full_match: false
+    - issue: 3249
+      strain: SF.1
+      query: C2878T, C12073T, C23277T
+      matched_tokens:
+      - C23277T
+      matched: 1
+      total: 3
+      full_match: false
+    - issue: 3255
+      strain: QF.2.1
+      query: T4214C, C5184T, T18426C, -C22596G
+      matched_tokens:
+      - T4214C
+      matched: 1
+      total: 4
+      full_match: false
+    - issue: 3266
+      strain: TA.1
+      query: A22743G, G11146A, T3565C
+      matched_tokens:
+      - T3565C
+      matched: 1
+      total: 3
+      full_match: false
+    - issue: 3272
+      strain: PJ.2.1
+      query: C22986T, C23277T, C8407T, A25067T
+      matched_tokens:
+      - C23277T
+      matched: 1
+      total: 4
+      full_match: false
+    - issue: 3273
+      strain: RF.5.3
+      query: C12924T, C13743T, C23277T
+      matched_tokens:
+      - C23277T
+      matched: 1
+      total: 3
+      full_match: false
+    - issue: 3280
+      strain: RV.1.1.1
+      query: C23601T, C26326T, T3565C
+      matched_tokens:
+      - T3565C
+      matched: 1
+      total: 3
+      full_match: false
+    - issue: 3284
+      strain: TA.1
+      query: A16454G, A23157G, -C28054A
+      matched_tokens:
+      - A23157G
+      matched: 1
+      total: 3
+      full_match: false
+    s_aa_mutations:
+    - T19L
+    - S50L
+    - A264D
+    - K356T
+    - S375F
+    - R403K
+    - V445R
+    - N487D
+    - Q493E
+    - N501Y
+    - K529T
+    - N532S
+    - E554K
+    - T572I
+    - P621A
+    - N679R
+    - N969K
+    - P1143L
+    s_aa_validation:
+      panel_s_changes_declared: 68
+      decoded_count: 18
+      format_valid: true
+      first_letter_equals_reference_aa: true
+      positions_strictly_increasing: true
+      codon_options: all minimal codon options
+      nt_aa_consistent_from_own_nt_list: 15
+      nt_aa_consistent_from_batch_ocr_pool: 1
+      nt_aa_conflicts:
+      - s_aa: T19L
+        required_nt_options:
+        - - A21617T
+          - C21618T
+        - - A21617C
+          - C21618T
+      - s_aa: P621A
+        required_nt_options:
+        - - C23423G
+      completed_from_batch_consensus: []
+      alt_corrected_by_batch_consensus:
+      - pos: 493
+        from: Q493G
+        to: Q493E
+      s_aa_from_own_nt_derivation:
+      - D614*
+      - D796V
+      - F456S
+      - F486S
+      - F970I
+      - G339A
+      - G446E
+      - G482S
+      - H655L
+      - I1216F
+      - I332S
+      - I418F
+      - K356N
+      - K529N
+      - L455F
+      - N450S
+      - N487S
+      - N501I
+      - N532K
+      - N679K
+      - P621L
+      - Q493R
+      - Q498H
+      - R346S
+      - R765S
+      - S155G
+      - S680A
+      - T376S
+      - V445A
+      - Y505S
+      s_aa_derivation_overlap_with_panel_decoding: 0
+      panel_vs_decoded_recall_gap: 50
+      derivation_note: 'The from-root nucleotide list derived from this tip does NOT reproduce the panel S row: e.g. stop codons such as D614* appear, caused by misread nucleotide positions such as G23401T and T22926C. This is reported as a conflict rather than hidden; nucleotide-level precision needs clearer screenshots.'
+  - index: 11
+    image: TA.1_011_IGS-10285-CVDP-67408323-D589-42E1-9990-B86D5E22E31B.jpg
+    sample: IGS-10285-CVDP-67408323-D589-42E1-9990-B86D5E22E31B
+    collection_date: '2026-10-27'
+    authors: '?'
+    nextclade_pango: TA.1
+    pangolin_pango: TA.1
+    clade: 25C (XFG)
+    country: Germany
+    admin_division: '?'
+    host: '?'
+    mlr_lineage_fitness: 1.25
+    genbank_accession: '?'
+    s1_mutations_count: 69
+    nt_changes_declared: 162
+    nt_mutations_extracted: 129
+    nt_mutations:
+    - A10323G
+    - A18153G
+    - A18492G
+    - A20055C
+    - A20055G
+    - A22034G
+    - A22107C
+    - A22107G
+    - A22629C
+    - A22786C
+    - A22893C
+    - A22893G
+    - A23021G
+    - A23055C
+    - A23055G
+    - A23063T
+    - A23148C
+    - A23157G
+    - A23403G
+    - A23598C
+    - A23598G
+    - A24424T
+    - A24604G
+    - A26610G
+    - A27259C
+    - A28271T
+    - A29510C
+    - A7842G
+    - C10029T
+    - C12789T
+    - C14408T
+    - C15714T
+    - C18894T
+    - C21618T
+    - C21627A
+    - C21711T
+    - C22033A
+    - C22295A
+    - C22353A
+    - C22674T
+    - C22995A
+    - C23039G
+    - C23271T
+    - C23423T
+    - C23525T
+    - C23604G
+    - C23854A
+    - C24378T
+    - C2485T
+    - C24990T
+    - C25000T
+    - C25207T
+    - C25584T
+    - C26060T
+    - C26270T
+    - C26577G
+    - C26681T
+    - C26833T
+    - C26858T
+    - C2716T
+    - C27807T
+    - C2790T
+    - C28311T
+    - C28958A
+    - C29409T
+    - C3037T
+    - C44T
+    - C5239T
+    - C6539T
+    - C7851T
+    - C7869T
+    - C8293T
+    - C897A
+    - C9344T
+    - G11042T
+    - G11727A
+    - G21249A
+    - G21624C
+    - G21941T
+    - G21987A
+    - G22218A
+    - G22577C
+    - G22578A
+    - G22599C
+    - G22770A
+    - G22775A
+    - G22813T
+    - G22895C
+    - G22898A
+    - G22899A
+    - G22992A
+    - G23012A
+    - G23222A
+    - G23401T
+    - G23948T
+    - G25352T
+    - G26529C
+    - G26709A
+    - G27382C
+    - G27754C
+    - G28881A
+    - G28882A
+    - G28883C
+    - G3259T
+    - G600C
+    - T13339C
+    - T15756A
+    - T17007C
+    - T21653C
+    - T22032C
+    - T22679C
+    - T22882G
+    - T22917G
+    - T22926C
+    - T22928C
+    - T23005A
+    - T23018C
+    - T23019C
+    - T23075C
+    - T23487G
+    - T23599G
+    - T24469A
+    - T27384C
+    - T27810C
+    - T28297C
+    - T3565C
+    - T4214C
+    - T670G
+    - T8350C
+    reversions_to_root: 7
+    gaps:
+      regions: 8
+      bp: 68
+    aa_changes_by_protein:
+      ORF1a: 20
+      ORF1b: 5
+      S: 68
+      ORF3a: 1
+      E: 1
+      M: 5
+      ORF7a: 1
+      ORF7b: 1
+      N: 6
+      ORF9b: 2
+    matched_queries:
+    - issue: 3245
+      strain: RV.1
+      query: A15873C, G25352T
+      matched_tokens:
+      - G25352T
+      matched: 1
+      total: 2
+      full_match: false
+    - issue: 3255
+      strain: QF.2.1
+      query: T4214C, C5184T, T18426C, -C22596G
+      matched_tokens:
+      - T4214C
+      matched: 1
+      total: 4
+      full_match: false
+    - issue: 3266
+      strain: TA.1
+      query: A22743G, G11146A, T3565C
+      matched_tokens:
+      - T3565C
+      matched: 1
+      total: 3
+      full_match: false
+    - issue: 3280
+      strain: RV.1.1.1
+      query: C23601T, C26326T, T3565C
+      matched_tokens:
+      - T3565C
+      matched: 1
+      total: 3
+      full_match: false
+    - issue: 3284
+      strain: TA.1
+      query: A16454G, A23157G, -C28054A
+      matched_tokens:
+      - A23157G
+      matched: 1
+      total: 3
+      full_match: false
+    - issue: 3286
+      strain: TL.1
+      query: C6538G, T3565C, C11986T, -A5431G
+      matched_tokens:
+      - T3565C
+      matched: 1
+      total: 4
+      full_match: false
+    - issue: 3289
+      strain: TA.1
+      query: C2485T, C22971A, T14808C
+      matched_tokens:
+      - C2485T
+      matched: 1
+      total: 3
+      full_match: false
+    - issue: 3290
+      strain: RW.1.1
+      query: C29281T, C11962T, A22893G, -C25413T, -T8719C, -A4675G
+      matched_tokens:
+      - A22893G
+      matched: 1
+      total: 6
+      full_match: false
+    - issue: 3238
+      strain: RF.5.4
+      query: 22926G, C11752T, C25517T
+      matched_tokens: []
+      matched: 0
+      total: 3
+      full_match: false
+    - issue: 3241
+      strain: LF.7.11
+      query: G6759A, C23277T, C27476T
+      matched_tokens: []
+      matched: 0
+      total: 3
+      full_match: false
+    s_aa_mutations:
+    - T19L
+    - S50L
+    - A264D
+    - K356T
+    - S375F
+    - R403K
+    - V445R
+    - N487D
+    - Q493E
+    - N501Y
+    - K529T
+    - N532S
+    - E554K
+    - T572I
+    - P621A
+    - N679R
+    - N969K
+    - P1143L
+    s_aa_validation:
+      panel_s_changes_declared: 68
+      decoded_count: 18
+      format_valid: true
+      first_letter_equals_reference_aa: true
+      positions_strictly_increasing: true
+      codon_options: all minimal codon options
+      nt_aa_consistent_from_own_nt_list: 13
+      nt_aa_consistent_from_batch_ocr_pool: 3
+      nt_aa_conflicts:
+      - s_aa: T19L
+        required_nt_options:
+        - - A21617T
+          - C21618T
+        - - A21617C
+          - C21618T
+      - s_aa: P621A
+        required_nt_options:
+        - - C23423G
+      completed_from_batch_consensus: []
+      alt_corrected_by_batch_consensus:
+      - pos: 493
+        from: Q493G
+        to: Q493E
+      s_aa_from_own_nt_derivation:
+      - D614*
+      - D796V
+      - F456S
+      - F486S
+      - F970I
+      - G339A
+      - G446E
+      - G482S
+      - H655L
+      - I1216F
+      - I418F
+      - K356N
+      - K529N
+      - L441V
+      - L455F
+      - N487S
+      - N501I
+      - N532K
+      - N679K
+      - N955Y
+      - P621L
+      - Q493R
+      - R21S
+      - R346S
+      - R765S
+      - S477R
+      - S680A
+      - V445A
+      - Y505S
+      s_aa_derivation_overlap_with_panel_decoding: 0
+      panel_vs_decoded_recall_gap: 50
       derivation_note: 'The from-root nucleotide list derived from this tip does NOT reproduce the panel S row: e.g. stop codons such as D614* appear, caused by misread nucleotide positions such as G23401T and T22926C. This is reported as a conflict rather than hidden; nucleotide-level precision needs clearer screenshots.'
