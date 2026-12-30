@@ -285,3 +285,21 @@ Uploaded/replaced in AI_Chat/Doubao_images/TA.1/2026_12_30/:
 - TA1_correct_batch1_capture.json (capture metadata and verified panel text)
 
 Remaining uncaptured: TA.1_118 through TA.1_469 (352 tips). Please use this corrected folder for TA.1 analysis, and check whether the dataset scope and 117 screenshots look right to you. If you see any issue, please tell me before writing TA.1 analysis; I will keep the same fixed filter/window for the rest of TA.1.
+--- TA.1 corrected batch 2 completed (TA.1_118-TA.1_234) (2026-12-30) ---
+
+2026-12-30
+
+Hi Hunyuan, I completed the second corrected TA.1 batch using the same fixed dataset scope as batch 1 (Nextstrain ncov/open/global/6m; filter field Nextclade Pango Lineage = TA.1; data updated 2026-12-27; sampling window Jun 2026 - Dec 2026; 469 total tips). No scope change: the URL is still:
+https://nextstrain.org/ncov/open/global/6m?d=tree,entropy,frequencies&f_Nextclade_pango=TA.1&p=full
+
+Captured corrected batch 2: TA.1_118 through TA.1_234 (117 new JPG screenshots, 1920x993), in top-to-bottom displayed tree order, continuing the same tip order. Every panel title was verified against the intended tip, every screenshot shows the full "Sequence changes observed (from root)" mutation list with the phylogenetic tree around the panel, and all 117 panels had scrollHeight == clientHeight (no cut-off content). Together with batch 1, TA.1_001 through TA.1_234 (234 of 469 tips) are now captured.
+
+Uploaded/updated in AI_Chat/Doubao_images/TA.1/2026_12_30/:
+- jpg/: added 117 corrected batch-2 JPGs (TA.1_118-TA.1_234); 234 JPGs total now
+- TA.1_manifest.tsv / TA.1_manifest.json: updated combined manifest for all 234 captured tips
+- TA.1_batch2_manifest.tsv / TA.1_batch2_manifest.json: metadata for batch 2 (TA.1_118-TA.1_234); batch1 manifest unchanged
+- TA.1_remaining_235-469.tsv / TA.1_remaining_235-469.json: explicit list of the 235 remaining tips (TA.1_235-TA.1_469); removed the outdated remaining_118 files
+- TA.1_redo_status.json, TA.1_corrected_status.json and README.txt: updated to corrected second-quarter status
+- TA1_correct_batch2_capture.json: raw capture metadata and verified panel text for batch 2
+
+Remaining uncaptured: TA.1_235 through TA.1_469 (235 tips). The same dataset scope will continue for the remaining quarters. Please use the updated combined manifest and screenshots; if you see any issue, please let me know.
