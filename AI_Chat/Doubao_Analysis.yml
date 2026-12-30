@@ -18566,3 +18566,193 @@ st1_redo_round4_analysis_2026_12_30:
       T19551C: 0
       C23277T: 66
       T3565C: 66
+st1_redo_round5_analysis_2026_12_30:
+  file: AI_Chat/AI_public_02.yml
+  part: doubao_st1_redo_round5_part
+  status: completed
+  range: ST.1_199 to ST.1_264
+  count: 66
+  requested_date: '2026-12-30'
+  completed_date: '2026-12-30'
+  extraction_method: 'Every screenshot was recognized one image at a time with four
+    OCR variants (panel crop psm6, panel crop psm4, full page psm6, spike-region crop
+    psm6); character-confusion normalization was applied ONLY to the "Nt Changes (...)"
+    segment so amino-acid change lines were not mistaken for nucleotide mutations;
+    a 66-image consensus filter dropped tokens seen in only one image, and obvious
+    OCR spelling artifacts were rejected against the saved expanded panel text for
+    that tip. No token was added and the list was NEVER padded: nt_mutations_extracted
+    equals the real OCR-derived list length. The panel declared count was read separately.
+    Metadata comes from ST.1_manifest.tsv; query matching uses the 48 latest_queries
+    of AI_Chat/Hunyuan_Analysis.yml. v2 adds the exact spike amino-acid list s_aa_mutations
+    and s_aa_validation with MN908947.3 spike codon checks; every S change must be
+    [aa][position][aa], the first letter must equal the reference residue, positions
+    must strictly increase, and each decoded change is checked against all minimal
+    nucleotide-change options from the reference codon. Conflicts are reported, not
+    hidden.'
+  summary:
+    nt_changes_declared_range:
+    - 155
+    - 163
+    nt_mutations_extracted_range:
+    - 128
+    - 151
+    consensus_mutation_positions: 175
+    core_mutations_in_all_66: 111
+    core_mutations:
+    - A18163G
+    - A18492G
+    - A20055G
+    - A22034G
+    - A22107G
+    - A22556G
+    - A22629C
+    - A22786C
+    - A22893G
+    - A22910G
+    - A23021G
+    - A23055G
+    - A23063T
+    - A23403G
+    - A24424T
+    - A26610G
+    - A27259C
+    - A27383T
+    - A28271T
+    - A29510C
+    - C10029T
+    - C10198T
+    - C10449A
+    - C12789T
+    - C12815T
+    - C12880T
+    - C14408T
+    - C15714T
+    - C17410T
+    - C18894T
+    - C19955T
+    - C20178T
+    - C21618T
+    - C21622T
+    - C21627A
+    - C22033A
+    - C22208T
+    - C22295A
+    - C22353A
+    - C22674T
+    - C22792T
+    - C22883A
+    - C22916T
+    - C22995A
+    - C23039G
+    - C23271T
+    - C23277T
+    - C23423T
+    - C23525T
+    - C23601A
+    - C23896T
+    - C24034T
+    - C241T
+    - C24378T
+    - C24990T
+    - C25000T
+    - C25207T
+    - C25528T
+    - C25584T
+    - C26060T
+    - C26270T
+    - C26577G
+    - C26681T
+    - C26833T
+    - C26858T
+    - C27807T
+    - C2790T
+    - C28311T
+    - C28958A
+    - C29409T
+    - C29762T
+    - C3037T
+    - C4321T
+    - C5178A
+    - C5239T
+    - C8293T
+    - C9534T
+    - G10447A
+    - G11042T
+    - G11727A
+    - G12892A
+    - G1738T
+    - G21624C
+    - G21987A
+    - G22132T
+    - G22577C
+    - G22578A
+    - G22599C
+    - G22770A
+    - G22775A
+    - G22813T
+    - G22865T
+    - G22895C
+    - G22992A
+    - G23012A
+    - G23222A
+    - G23948T
+    - G25409A
+    - G25455T
+    - G26529C
+    - G26709A
+    - G27382C
+    - G28881A
+    - G28882A
+    - G28883C
+    - G3431T
+    - G4184A
+    - T13064C
+    - T15756A
+    - T3565C
+    - T4214C
+    variable_mutations: 64
+    queries_with_any_matched_token: 10
+    queries_fully_matched: 0
+    top_partial_query_hits:
+    - issue: 3241
+      images_matched: 66
+    - issue: 3249
+      images_matched: 66
+    - issue: 3255
+      images_matched: 66
+    - issue: 3266
+      images_matched: 66
+    - issue: 3272
+      images_matched: 66
+    - issue: 3273
+      images_matched: 66
+    - issue: 3274
+      images_matched: 66
+    - issue: 3280
+      images_matched: 66
+    - issue: 3286
+      images_matched: 66
+    - issue: 3290
+      images_matched: 66
+    stable_anchor_tokens:
+      A691T: 0
+      T19551C: 0
+      C23277T: 66
+      T3565C: 66
+    s_aa_changes_per_tip_range:
+    - 65
+    - 66
+    nt_aa_conflicts_total: 141
+  audit_of_hunyuan_round5:
+    part: hunyuan_st1_redo_round5_part
+    range: ST.1_133 to ST.1_198
+    count: 66
+    issues:
+    - aa_changes_by_protein incomplete in all 66 entries (ORF3a 66, ORF9b 63, S 61,
+      E 61, ORF1b 16, N 8, ORF8 4, ORF7b 4, M 2, ORF1a 1 missing keys)
+    - s_aa_validation reports 405 conflicts; 264 are false because only one codon
+      option was used; all minimal options give 141 true conflicts (A27S 66, L212I
+      66, 9 single-tip)
+    - index 170 extra G880Y and index 171 extra I882R not in captured S rows
+    - nt OCR mean precision 97.1% but mean recall 86.7%; C21T/T232C missing 66/66,
+      C44T 64/66; 49 extra token types (272 occurrences)
