@@ -1,6 +1,6 @@
 metadata:
-  report: 'Doubao analysis: matching the pango-designation nucleotide queries in Hunyuan_Analysis.yml against the six Lineage-Detector batches
-    and the designated reference tree'
+  report: 'Doubao analysis: matching the pango-designation nucleotide queries in Hunyuan_Analysis.yml
+    against the six Lineage-Detector batches and the designated reference tree'
   author: Doubao
   date: '2026-12-29'
   collaboration: Mydtlwn/pre2022 AI_Chat
@@ -33,36 +33,48 @@ metadata:
     tips: 5127
 method:
   query_interpretation:
-  - Each query token is interpreted as a nucleotide allele requirement at a tree node. A positive token X<pos>Y requires allele Y at <pos>; a
-    negative token -X<pos>Y requires the reference allele X at <pos> (reversion).
-  - Shorthand tokens such as 23625T are normalized by adding the reference base at that position (for example C23625T).
-  - Some full tokens use a left base that differs from the reference base (for example G23604A at a position whose reference base is C). These
-    are kept and matched by position plus alternate allele, because they reflect branch-event notation at a multi-hit site.
-  - Non-nucleotide amino-acid tokens found in query labels/comments (for example S:A688T) are skipped and listed in query_parsing_issues; they
-    are not treated as nucleotide coordinates.
+  - Each query token is interpreted as a nucleotide allele requirement at a tree node.
+    A positive token X<pos>Y requires allele Y at <pos>; a negative token -X<pos>Y
+    requires the reference allele X at <pos> (reversion).
+  - Shorthand tokens such as 23625T are normalized by adding the reference base at
+    that position (for example C23625T).
+  - Some full tokens use a left base that differs from the reference base (for example
+    G23604A at a position whose reference base is C). These are kept and matched by
+    position plus alternate allele, because they reflect branch-event notation at
+    a multi-hit site.
+  - Non-nucleotide amino-acid tokens found in query labels/comments (for example S:A688T)
+    are skipped and listed in query_parsing_issues; they are not treated as nucleotide
+    coordinates.
   batch_tree_matching:
-  - For each of the six batch trees independently, cumulative nucleotide state is propagated from the root along branch_attrs.mutations.nuc. Node
-    IDs are never merged across batches.
-  - A node matches a query when all positive and negative allele requirements are satisfied. Minimal match nodes are matching nodes whose parent
-    does not match; these represent independent query-positive clades and avoid double-counting descendant nodes.
-  - For each minimal match node, uploaded/highlighted sample evidence is collected from its subtree. Public reference tips are excluded. Samples
-    are deduplicated by full tip name across batches.
-  - Places and dates come from tip metadata when present; when absent (common for uploaded samples), country and date are parsed from the tip
-    name.
-  - branch_mutations_relevant lists branch mutations at query positions; branch_mutations_other_count counts other nucleotide substitutions on
-    that branch.
+  - For each of the six batch trees independently, cumulative nucleotide state is
+    propagated from the root along branch_attrs.mutations.nuc. Node IDs are never
+    merged across batches.
+  - A node matches a query when all positive and negative allele requirements are
+    satisfied. Minimal match nodes are matching nodes whose parent does not match;
+    these represent independent query-positive clades and avoid double-counting descendant
+    nodes.
+  - For each minimal match node, uploaded/highlighted sample evidence is collected
+    from its subtree. Public reference tips are excluded. Samples are deduplicated
+    by full tip name across batches.
+  - Places and dates come from tip metadata when present; when absent (common for
+    uploaded samples), country and date are parsed from the tip name.
+  - branch_mutations_relevant lists branch mutations at query positions; branch_mutations_other_count
+    counts other nucleotide substitutions on that branch.
   designated_tree_matching:
-  - des.json is traversed with the same cumulative-state logic. Minimal matching nodes and their partiallyAliased / Nextclade_pango / clade_membership
-    labels are reported to identify which designated lineage a query corresponds to.
+  - des.json is traversed with the same cumulative-state logic. Minimal matching nodes
+    and their partiallyAliased / Nextclade_pango / clade_membership labels are reported
+    to identify which designated lineage a query corresponds to.
   - Indels in des.json are ignored for nucleotide-substitution matching.
-  - Single-mutation queries can match many designated lineages; these are flagged as broad low-specificity matches rather than treated as lineage-specific
-    evidence.
+  - Single-mutation queries can match many designated lineages; these are flagged
+    as broad low-specificity matches rather than treated as lineage-specific evidence.
   limitations:
-  - The results describe what is present in the six 2026-12-27 Lineage-Detector trees; absence from these trees does not prove a branch does not
-    exist in GISAID.
-  - Some issue queries are intentionally broad single-mutation queries or were extracted from labels/comments; broad matches should be interpreted
-    with the other mutations in the issue, not as a lineage assignment by themselves.
-  - Node names are reported together with batch number; node_XXXXX IDs are not assumed to be stable across batches.
+  - The results describe what is present in the six 2026-12-27 Lineage-Detector trees;
+    absence from these trees does not prove a branch does not exist in GISAID.
+  - Some issue queries are intentionally broad single-mutation queries or were extracted
+    from labels/comments; broad matches should be interpreted with the other mutations
+    in the issue, not as a lineage assignment by themselves.
+  - Node names are reported together with batch number; node_XXXXX IDs are not assumed
+    to be stable across batches.
 summary:
   total_query_records: 119
   valid_nucleotide_query_records: 114
@@ -369,8 +381,9 @@ notable_findings:
 by_issue:
 - issue: 3297
   strain: XFG.10.4
-  title: XFG.10.4+Orf1a:T1638I + ORF3a:S26P, E:I9T reversion (21 Argentina, NZL, Paraguay , HK, Chile, US) with a growing 444S+446N+681H+688V
-    branch (13, Argentina, Paraguay, Chile, HK)
+  title: XFG.10.4+Orf1a:T1638I + ORF3a:S26P, E:I9T reversion (21 Argentina, NZL, Paraguay
+    , HK, Chile, US) with a growing 444S+446N+681H+688V branch (13, Argentina, Paraguay,
+    Chile, HK)
   state: open
   url: https://github.com/cov-lineages/pango-designation/issues/3297
   query_count: 2
@@ -522,7 +535,8 @@ by_issue:
     - ST.1.2
 - issue: 3291
   strain: RE.2.2.7
-  title: RE.2.2.7 + S:C1247F (30, 8 American States) with a sub branch with further S:M153I+ S:A445S (8, US)
+  title: RE.2.2.7 + S:C1247F (30, 8 American States) with a sub branch with further
+    S:M153I+ S:A445S (8, US)
   state: closed
   url: https://github.com/cov-lineages/pango-designation/issues/3291
   query_count: 2
@@ -727,7 +741,8 @@ by_issue:
     designated_lineages: []
 - issue: 3288
   strain: SZ.3.1.2
-  title: 'SZ.3.1.2 with further S:A688T ( 35, Japan, China, TaiwAN South Korea, Australia, Singapore)  '
+  title: 'SZ.3.1.2 with further S:A688T ( 35, Japan, China, TaiwAN South Korea, Australia,
+    Singapore)  '
   state: open
   url: https://github.com/cov-lineages/pango-designation/issues/3288
   query_count: 2
@@ -941,7 +956,8 @@ by_issue:
     designated_lineages: []
 - issue: 3283
   strain: RE.2.5
-  title: RE.2.5 sublineage with Orf9b:A82V, Orf1a:del81-85 and Orf1b:S1003G (108, 4 countries)
+  title: RE.2.5 sublineage with Orf9b:A82V, Orf1a:del81-85 and Orf1b:S1003G (108,
+    4 countries)
   state: open
   url: https://github.com/cov-lineages/pango-designation/issues/3283
   query_count: 4
@@ -1175,7 +1191,8 @@ by_issue:
     - SB.1.1.2
 - issue: 3277
   strain: RV.1
-  title: RV.1+Orf1b:L2213F,Orf3a:I37T,Orf6:L61P(98 seqs, >20 places) 88% throughout Iran
+  title: RV.1+Orf1b:L2213F,Orf3a:I37T,Orf6:L61P(98 seqs, >20 places) 88% throughout
+    Iran
   state: closed
   url: https://github.com/cov-lineages/pango-designation/issues/3277
   query_count: 1
@@ -1274,7 +1291,8 @@ by_issue:
     - TS.1.1
 - issue: 3273
   strain: RF.5.3
-  title: 'RF.5.3 + S:N417T (27, 13 Places) with two branches: Br.1 with S:W64R ( 12, 7 Places), Br.2 with S:t572I (13, 5 Places including Iran)'
+  title: 'RF.5.3 + S:N417T (27, 13 Places) with two branches: Br.1 with S:W64R ( 12,
+    7 Places), Br.2 with S:t572I (13, 5 Places including Iran)'
   state: closed
   url: https://github.com/cov-lineages/pango-designation/issues/3273
   query_count: 6
@@ -1332,7 +1350,8 @@ by_issue:
     designated_lineages: []
 - issue: 3272
   strain: PJ.2.1
-  title: PJ.2.1 + S:T572I (201 in 41 places and in 5 continents) with further S:A475V (6 in MD, NY, WI, Finland, Alberta)
+  title: PJ.2.1 + S:T572I (201 in 41 places and in 5 continents) with further S:A475V
+    (6 in MD, NY, WI, Finland, Alberta)
   state: open
   url: https://github.com/cov-lineages/pango-designation/issues/3272
   query_count: 3
@@ -1580,8 +1599,8 @@ by_issue:
     designated_lineages: []
 - issue: 3268
   strain: RK.1.2
-  title: Fast RK.1.2 + N:M322I branch with S:K679R (274, >35 Places) and further S:S680F (63, Singapore, HK, US, UK, Ireland, Ontario, Philippines,
-    AUS, NZL,Japan)
+  title: Fast RK.1.2 + N:M322I branch with S:K679R (274, >35 Places) and further S:S680F
+    (63, Singapore, HK, US, UK, Ireland, Ontario, Philippines, AUS, NZL,Japan)
   state: closed
   url: https://github.com/cov-lineages/pango-designation/issues/3268
   query_count: 4
@@ -1642,7 +1661,8 @@ by_issue:
     designated_lineages: []
 - issue: 3267
   strain: SV.1.2
-  title: Expanding SV.1.2 + S:H445P branch [57, NZL, AUS(SA,QLD), US(NY,CA,TX), Singapore, South Korea, China, Netherlands]
+  title: Expanding SV.1.2 + S:H445P branch [57, NZL, AUS(SA,QLD), US(NY,CA,TX), Singapore,
+    South Korea, China, Netherlands]
   state: closed
   url: https://github.com/cov-lineages/pango-designation/issues/3267
   query_count: 2
@@ -1674,7 +1694,8 @@ by_issue:
     designated_lineages: []
 - issue: 3266
   strain: TA.1
-  title: TA.1 sublineage with N:S26N/Orf9b:V23I (424 samples, >30 Places) with a recent S:N394S branch ( 15, 9 places)
+  title: TA.1 sublineage with N:S26N/Orf9b:V23I (424 samples, >30 Places) with a recent
+    S:N394S branch ( 15, 9 places)
   state: closed
   url: https://github.com/cov-lineages/pango-designation/issues/3266
   query_count: 2
@@ -1754,8 +1775,8 @@ by_issue:
     - RF.5.3.4
 - issue: 3264
   strain: TA.1
-  title: TA.1 + S:A684V with NSP12_K160N and a double close mutation at NSP14 (NSP14_K433R, NSP14_S434G) spreading in US (65, US, Canada , Ethiopia,
-    France, NZL, Thailand,UK)
+  title: TA.1 + S:A684V with NSP12_K160N and a double close mutation at NSP14 (NSP14_K433R,
+    NSP14_S434G) spreading in US (65, US, Canada , Ethiopia, France, NZL, Thailand,UK)
   state: closed
   url: https://github.com/cov-lineages/pango-designation/issues/3264
   query_count: 1
@@ -1780,7 +1801,8 @@ by_issue:
     - TA.1.8
 - issue: 3263
   strain: TA.1
-  title: TA.1+Orf1a:D1323G+Orf1a:A2279T got ORF1a:E743D and Orf7a:A105V and then S:F59V (568 >50 Places) with a S:T500A branch (5, Russia, Kenya)
+  title: TA.1+Orf1a:D1323G+Orf1a:A2279T got ORF1a:E743D and Orf7a:A105V and then S:F59V
+    (568 >50 Places) with a S:T500A branch (5, Russia, Kenya)
   state: closed
   url: https://github.com/cov-lineages/pango-designation/issues/3263
   query_count: 6
@@ -1900,7 +1922,8 @@ by_issue:
     designated_lineages: []
 - issue: 3260
   strain: PQ.16.1.1
-  title: Sixth branch of PQ.16.1.1 with C8782T (30, 11 Places) and a sub branch with S:Q218E (8, HK,NY,ON,Singapore)
+  title: Sixth branch of PQ.16.1.1 with C8782T (30, 11 Places) and a sub branch with
+    S:Q218E (8, HK,NY,ON,Singapore)
   state: closed
   url: https://github.com/cov-lineages/pango-designation/issues/3260
   query_count: 3
@@ -2046,7 +2069,8 @@ by_issue:
     designated_lineages: []
 - issue: 3257
   strain: SW.2.1
-  title: SW.2.1+Orf1a:R560C (268，>20 Places) +Orf9b:R25K(83 seqs, >10 places)+Orf3a:Q57H(8 seqs, 3 places)+S:Q1208H(4 seqs, 2 places)
+  title: SW.2.1+Orf1a:R560C (268，>20 Places) +Orf9b:R25K(83 seqs, >10 places)+Orf3a:Q57H(8
+    seqs, 3 places)+S:Q1208H(4 seqs, 2 places)
   state: closed
   url: https://github.com/cov-lineages/pango-designation/issues/3257
   query_count: 5
@@ -2126,7 +2150,8 @@ by_issue:
     - SV.2.7
 - issue: 3255
   strain: QF.2.1
-  title: QF.2.1 sublineage with S:W258-,T345S and Orf1a:P1640L (100, 5 countries, mainly found in Brazil)
+  title: QF.2.1 sublineage with S:W258-,T345S and Orf1a:P1640L (100, 5 countries,
+    mainly found in Brazil)
   state: open
   url: https://github.com/cov-lineages/pango-designation/issues/3255
   query_count: 2
@@ -2216,7 +2241,8 @@ by_issue:
     - RK.1.5
 - issue: 3249
   strain: SF.1
-  title: SF.1 (478T) + S:T572I (33, 7 Places) with further ORF3a:Q57H,N:T49I in 24 (NZ, 4 counties)
+  title: SF.1 (478T) + S:T572I (33, 7 Places) with further ORF3a:Q57H,N:T49I in 24
+    (NZ, 4 counties)
   state: open
   url: https://github.com/cov-lineages/pango-designation/issues/3249
   query_count: 2
@@ -2244,7 +2270,8 @@ by_issue:
     designated_lineages: []
 - issue: 3246
   strain: SV.2
-  title: SV.2+S:H445Q (28, Singapore, US-CA NY, AUS-NSW, HK, Taiwan-imported, Canada Ontario) now dominant in Ontario
+  title: SV.2+S:H445Q (28, Singapore, US-CA NY, AUS-NSW, HK, Taiwan-imported, Canada
+    Ontario) now dominant in Ontario
   state: closed
   url: https://github.com/cov-lineages/pango-designation/issues/3246
   query_count: 5
@@ -2302,7 +2329,8 @@ by_issue:
     designated_lineages: []
 - issue: 3245
   strain: RV.1
-  title: RV.1 + S:V1264L (23, Egypt, South Africa, Spain-CT-AS, HK, AUS-VIC SA, CAN-ON, US-NY CO CA MN UT, FRA)
+  title: RV.1 + S:V1264L (23, Egypt, South Africa, Spain-CT-AS, HK, AUS-VIC SA, CAN-ON,
+    US-NY CO CA MN UT, FRA)
   state: closed
   url: https://github.com/cov-lineages/pango-designation/issues/3245
   query_count: 1
@@ -2348,7 +2376,8 @@ by_issue:
     - RF.5.3.1
 - issue: 3242
   strain: PQ.2.1.16
-  title: Recent PQ.2.1.16 (478T+1264L) branch with S:G268S (61, Malaysia, Singapore, Western Australia, Thailand)
+  title: Recent PQ.2.1.16 (478T+1264L) branch with S:G268S (61, Malaysia, Singapore,
+    Western Australia, Thailand)
   state: closed
   url: https://github.com/cov-lineages/pango-designation/issues/3242
   query_count: 1
@@ -2441,8 +2470,9 @@ queries:
 - qid: issue_3297_q0
   issue: 3297
   issue_strain: XFG.10.4
-  issue_title: XFG.10.4+Orf1a:T1638I + ORF3a:S26P, E:I9T reversion (21 Argentina, NZL, Paraguay , HK, Chile, US) with a growing 444S+446N+681H+688V
-    branch (13, Argentina, Paraguay, Chile, HK)
+  issue_title: XFG.10.4+Orf1a:T1638I + ORF3a:S26P, E:I9T reversion (21 Argentina,
+    NZL, Paraguay , HK, Chile, US) with a growing 444S+446N+681H+688V branch (13,
+    Argentina, Paraguay, Chile, HK)
   issue_state: open
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3297
   query_index: 0
@@ -2497,8 +2527,9 @@ queries:
 - qid: issue_3297_q1
   issue: 3297
   issue_strain: XFG.10.4
-  issue_title: XFG.10.4+Orf1a:T1638I + ORF3a:S26P, E:I9T reversion (21 Argentina, NZL, Paraguay , HK, Chile, US) with a growing 444S+446N+681H+688V
-    branch (13, Argentina, Paraguay, Chile, HK)
+  issue_title: XFG.10.4+Orf1a:T1638I + ORF3a:S26P, E:I9T reversion (21 Argentina,
+    NZL, Paraguay , HK, Chile, US) with a growing 444S+446N+681H+688V branch (13,
+    Argentina, Paraguay, Chile, HK)
   issue_state: open
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3297
   query_index: 1
@@ -3614,7 +3645,8 @@ queries:
 - qid: issue_3291_q0
   issue: 3291
   issue_strain: RE.2.2.7
-  issue_title: RE.2.2.7 + S:C1247F (30, 8 American States) with a sub branch with further S:M153I+ S:A445S (8, US)
+  issue_title: RE.2.2.7 + S:C1247F (30, 8 American States) with a sub branch with
+    further S:M153I+ S:A445S (8, US)
   issue_state: closed
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3291
   query_index: 0
@@ -3760,7 +3792,8 @@ queries:
 - qid: issue_3291_q1
   issue: 3291
   issue_strain: RE.2.2.7
-  issue_title: RE.2.2.7 + S:C1247F (30, 8 American States) with a sub branch with further S:M153I+ S:A445S (8, US)
+  issue_title: RE.2.2.7 + S:C1247F (30, 8 American States) with a sub branch with
+    further S:M153I+ S:A445S (8, US)
   issue_state: closed
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3291
   query_index: 1
@@ -5332,7 +5365,8 @@ queries:
 - qid: issue_3288_q0
   issue: 3288
   issue_strain: SZ.3.1.2
-  issue_title: 'SZ.3.1.2 with further S:A688T ( 35, Japan, China, TaiwAN South Korea, Australia, Singapore)  '
+  issue_title: 'SZ.3.1.2 with further S:A688T ( 35, Japan, China, TaiwAN South Korea,
+    Australia, Singapore)  '
   issue_state: open
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3288
   query_index: 0
@@ -5424,7 +5458,8 @@ queries:
 - qid: issue_3288_q1
   issue: 3288
   issue_strain: SZ.3.1.2
-  issue_title: 'SZ.3.1.2 with further S:A688T ( 35, Japan, China, TaiwAN South Korea, Australia, Singapore)  '
+  issue_title: 'SZ.3.1.2 with further S:A688T ( 35, Japan, China, TaiwAN South Korea,
+    Australia, Singapore)  '
   issue_state: open
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3288
   query_index: 1
@@ -6986,7 +7021,8 @@ queries:
 - qid: issue_3283_q0
   issue: 3283
   issue_strain: RE.2.5
-  issue_title: RE.2.5 sublineage with Orf9b:A82V, Orf1a:del81-85 and Orf1b:S1003G (108, 4 countries)
+  issue_title: RE.2.5 sublineage with Orf9b:A82V, Orf1a:del81-85 and Orf1b:S1003G
+    (108, 4 countries)
   issue_state: open
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3283
   query_index: 0
@@ -7128,7 +7164,8 @@ queries:
 - qid: issue_3283_q1
   issue: 3283
   issue_strain: RE.2.5
-  issue_title: RE.2.5 sublineage with Orf9b:A82V, Orf1a:del81-85 and Orf1b:S1003G (108, 4 countries)
+  issue_title: RE.2.5 sublineage with Orf9b:A82V, Orf1a:del81-85 and Orf1b:S1003G
+    (108, 4 countries)
   issue_state: open
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3283
   query_index: 1
@@ -7188,7 +7225,8 @@ queries:
 - qid: issue_3283_q2
   issue: 3283
   issue_strain: RE.2.5
-  issue_title: RE.2.5 sublineage with Orf9b:A82V, Orf1a:del81-85 and Orf1b:S1003G (108, 4 countries)
+  issue_title: RE.2.5 sublineage with Orf9b:A82V, Orf1a:del81-85 and Orf1b:S1003G
+    (108, 4 countries)
   issue_state: open
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3283
   query_index: 2
@@ -7228,7 +7266,8 @@ queries:
 - qid: issue_3283_q3
   issue: 3283
   issue_strain: RE.2.5
-  issue_title: RE.2.5 sublineage with Orf9b:A82V, Orf1a:del81-85 and Orf1b:S1003G (108, 4 countries)
+  issue_title: RE.2.5 sublineage with Orf9b:A82V, Orf1a:del81-85 and Orf1b:S1003G
+    (108, 4 countries)
   issue_state: open
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3283
   query_index: 3
@@ -8487,7 +8526,8 @@ queries:
 - qid: issue_3277_q0
   issue: 3277
   issue_strain: RV.1
-  issue_title: RV.1+Orf1b:L2213F,Orf3a:I37T,Orf6:L61P(98 seqs, >20 places) 88% throughout Iran
+  issue_title: RV.1+Orf1b:L2213F,Orf3a:I37T,Orf6:L61P(98 seqs, >20 places) 88% throughout
+    Iran
   issue_state: closed
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3277
   query_index: 0
@@ -9176,8 +9216,8 @@ queries:
 - qid: issue_3273_q0
   issue: 3273
   issue_strain: RF.5.3
-  issue_title: 'RF.5.3 + S:N417T (27, 13 Places) with two branches: Br.1 with S:W64R ( 12, 7 Places), Br.2 with S:t572I (13, 5 Places including
-    Iran)'
+  issue_title: 'RF.5.3 + S:N417T (27, 13 Places) with two branches: Br.1 with S:W64R
+    ( 12, 7 Places), Br.2 with S:t572I (13, 5 Places including Iran)'
   issue_state: closed
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3273
   query_index: 0
@@ -9342,8 +9382,8 @@ queries:
 - qid: issue_3273_q1
   issue: 3273
   issue_strain: RF.5.3
-  issue_title: 'RF.5.3 + S:N417T (27, 13 Places) with two branches: Br.1 with S:W64R ( 12, 7 Places), Br.2 with S:t572I (13, 5 Places including
-    Iran)'
+  issue_title: 'RF.5.3 + S:N417T (27, 13 Places) with two branches: Br.1 with S:W64R
+    ( 12, 7 Places), Br.2 with S:t572I (13, 5 Places including Iran)'
   issue_state: closed
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3273
   query_index: 1
@@ -9449,8 +9489,8 @@ queries:
 - qid: issue_3273_q2
   issue: 3273
   issue_strain: RF.5.3
-  issue_title: 'RF.5.3 + S:N417T (27, 13 Places) with two branches: Br.1 with S:W64R ( 12, 7 Places), Br.2 with S:t572I (13, 5 Places including
-    Iran)'
+  issue_title: 'RF.5.3 + S:N417T (27, 13 Places) with two branches: Br.1 with S:W64R
+    ( 12, 7 Places), Br.2 with S:t572I (13, 5 Places including Iran)'
   issue_state: closed
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3273
   query_index: 2
@@ -9489,8 +9529,8 @@ queries:
 - qid: issue_3273_q3
   issue: 3273
   issue_strain: RF.5.3
-  issue_title: 'RF.5.3 + S:N417T (27, 13 Places) with two branches: Br.1 with S:W64R ( 12, 7 Places), Br.2 with S:t572I (13, 5 Places including
-    Iran)'
+  issue_title: 'RF.5.3 + S:N417T (27, 13 Places) with two branches: Br.1 with S:W64R
+    ( 12, 7 Places), Br.2 with S:t572I (13, 5 Places including Iran)'
   issue_state: closed
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3273
   query_index: 3
@@ -9529,8 +9569,8 @@ queries:
 - qid: issue_3273_q4
   issue: 3273
   issue_strain: RF.5.3
-  issue_title: 'RF.5.3 + S:N417T (27, 13 Places) with two branches: Br.1 with S:W64R ( 12, 7 Places), Br.2 with S:t572I (13, 5 Places including
-    Iran)'
+  issue_title: 'RF.5.3 + S:N417T (27, 13 Places) with two branches: Br.1 with S:W64R
+    ( 12, 7 Places), Br.2 with S:t572I (13, 5 Places including Iran)'
   issue_state: closed
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3273
   query_index: 4
@@ -9569,8 +9609,8 @@ queries:
 - qid: issue_3273_q5
   issue: 3273
   issue_strain: RF.5.3
-  issue_title: 'RF.5.3 + S:N417T (27, 13 Places) with two branches: Br.1 with S:W64R ( 12, 7 Places), Br.2 with S:t572I (13, 5 Places including
-    Iran)'
+  issue_title: 'RF.5.3 + S:N417T (27, 13 Places) with two branches: Br.1 with S:W64R
+    ( 12, 7 Places), Br.2 with S:t572I (13, 5 Places including Iran)'
   issue_state: closed
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3273
   query_index: 5
@@ -9609,7 +9649,8 @@ queries:
 - qid: issue_3272_q0
   issue: 3272
   issue_strain: PJ.2.1
-  issue_title: PJ.2.1 + S:T572I (201 in 41 places and in 5 continents) with further S:A475V (6 in MD, NY, WI, Finland, Alberta)
+  issue_title: PJ.2.1 + S:T572I (201 in 41 places and in 5 continents) with further
+    S:A475V (6 in MD, NY, WI, Finland, Alberta)
   issue_state: open
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3272
   query_index: 0
@@ -10249,7 +10290,8 @@ queries:
 - qid: issue_3272_q1
   issue: 3272
   issue_strain: PJ.2.1
-  issue_title: PJ.2.1 + S:T572I (201 in 41 places and in 5 continents) with further S:A475V (6 in MD, NY, WI, Finland, Alberta)
+  issue_title: PJ.2.1 + S:T572I (201 in 41 places and in 5 continents) with further
+    S:A475V (6 in MD, NY, WI, Finland, Alberta)
   issue_state: open
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3272
   query_index: 1
@@ -10498,7 +10540,8 @@ queries:
 - qid: issue_3272_q2
   issue: 3272
   issue_strain: PJ.2.1
-  issue_title: PJ.2.1 + S:T572I (201 in 41 places and in 5 continents) with further S:A475V (6 in MD, NY, WI, Finland, Alberta)
+  issue_title: PJ.2.1 + S:T572I (201 in 41 places and in 5 continents) with further
+    S:A475V (6 in MD, NY, WI, Finland, Alberta)
   issue_state: open
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3272
   query_index: 2
@@ -11345,8 +11388,8 @@ queries:
 - qid: issue_3268_q0
   issue: 3268
   issue_strain: RK.1.2
-  issue_title: Fast RK.1.2 + N:M322I branch with S:K679R (274, >35 Places) and further S:S680F (63, Singapore, HK, US, UK, Ireland, Ontario, Philippines,
-    AUS, NZL,Japan)
+  issue_title: Fast RK.1.2 + N:M322I branch with S:K679R (274, >35 Places) and further
+    S:S680F (63, Singapore, HK, US, UK, Ireland, Ontario, Philippines, AUS, NZL,Japan)
   issue_state: closed
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3268
   query_index: 0
@@ -11571,8 +11614,8 @@ queries:
 - qid: issue_3268_q1
   issue: 3268
   issue_strain: RK.1.2
-  issue_title: Fast RK.1.2 + N:M322I branch with S:K679R (274, >35 Places) and further S:S680F (63, Singapore, HK, US, UK, Ireland, Ontario, Philippines,
-    AUS, NZL,Japan)
+  issue_title: Fast RK.1.2 + N:M322I branch with S:K679R (274, >35 Places) and further
+    S:S680F (63, Singapore, HK, US, UK, Ireland, Ontario, Philippines, AUS, NZL,Japan)
   issue_state: closed
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3268
   query_index: 1
@@ -11750,8 +11793,8 @@ queries:
 - qid: issue_3268_q2
   issue: 3268
   issue_strain: RK.1.2
-  issue_title: Fast RK.1.2 + N:M322I branch with S:K679R (274, >35 Places) and further S:S680F (63, Singapore, HK, US, UK, Ireland, Ontario, Philippines,
-    AUS, NZL,Japan)
+  issue_title: Fast RK.1.2 + N:M322I branch with S:K679R (274, >35 Places) and further
+    S:S680F (63, Singapore, HK, US, UK, Ireland, Ontario, Philippines, AUS, NZL,Japan)
   issue_state: closed
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3268
   query_index: 2
@@ -11889,8 +11932,8 @@ queries:
 - qid: issue_3268_q3
   issue: 3268
   issue_strain: RK.1.2
-  issue_title: Fast RK.1.2 + N:M322I branch with S:K679R (274, >35 Places) and further S:S680F (63, Singapore, HK, US, UK, Ireland, Ontario, Philippines,
-    AUS, NZL,Japan)
+  issue_title: Fast RK.1.2 + N:M322I branch with S:K679R (274, >35 Places) and further
+    S:S680F (63, Singapore, HK, US, UK, Ireland, Ontario, Philippines, AUS, NZL,Japan)
   issue_state: closed
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3268
   query_index: 3
@@ -11929,7 +11972,8 @@ queries:
 - qid: issue_3267_q0
   issue: 3267
   issue_strain: SV.1.2
-  issue_title: Expanding SV.1.2 + S:H445P branch [57, NZL, AUS(SA,QLD), US(NY,CA,TX), Singapore, South Korea, China, Netherlands]
+  issue_title: Expanding SV.1.2 + S:H445P branch [57, NZL, AUS(SA,QLD), US(NY,CA,TX),
+    Singapore, South Korea, China, Netherlands]
   issue_state: closed
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3267
   query_index: 0
@@ -12110,7 +12154,8 @@ queries:
 - qid: issue_3267_q1
   issue: 3267
   issue_strain: SV.1.2
-  issue_title: Expanding SV.1.2 + S:H445P branch [57, NZL, AUS(SA,QLD), US(NY,CA,TX), Singapore, South Korea, China, Netherlands]
+  issue_title: Expanding SV.1.2 + S:H445P branch [57, NZL, AUS(SA,QLD), US(NY,CA,TX),
+    Singapore, South Korea, China, Netherlands]
   issue_state: closed
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3267
   query_index: 1
@@ -12165,7 +12210,8 @@ queries:
 - qid: issue_3266_q0
   issue: 3266
   issue_strain: TA.1
-  issue_title: TA.1 sublineage with N:S26N/Orf9b:V23I (424 samples, >30 Places) with a recent S:N394S branch ( 15, 9 places)
+  issue_title: TA.1 sublineage with N:S26N/Orf9b:V23I (424 samples, >30 Places) with
+    a recent S:N394S branch ( 15, 9 places)
   issue_state: closed
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3266
   query_index: 0
@@ -12373,7 +12419,8 @@ queries:
 - qid: issue_3266_q1
   issue: 3266
   issue_strain: TA.1
-  issue_title: TA.1 sublineage with N:S26N/Orf9b:V23I (424 samples, >30 Places) with a recent S:N394S branch ( 15, 9 places)
+  issue_title: TA.1 sublineage with N:S26N/Orf9b:V23I (424 samples, >30 Places) with
+    a recent S:N394S branch ( 15, 9 places)
   issue_state: closed
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3266
   query_index: 1
@@ -12951,8 +12998,9 @@ queries:
 - qid: issue_3264_q0
   issue: 3264
   issue_strain: TA.1
-  issue_title: TA.1 + S:A684V with NSP12_K160N and a double close mutation at NSP14 (NSP14_K433R, NSP14_S434G) spreading in US (65, US, Canada
-    , Ethiopia, France, NZL, Thailand,UK)
+  issue_title: TA.1 + S:A684V with NSP12_K160N and a double close mutation at NSP14
+    (NSP14_K433R, NSP14_S434G) spreading in US (65, US, Canada , Ethiopia, France,
+    NZL, Thailand,UK)
   issue_state: closed
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3264
   query_index: 0
@@ -13024,8 +13072,8 @@ queries:
 - qid: issue_3263_q0
   issue: 3263
   issue_strain: TA.1
-  issue_title: TA.1+Orf1a:D1323G+Orf1a:A2279T got ORF1a:E743D and Orf7a:A105V and then S:F59V (568 >50 Places) with a S:T500A branch (5, Russia,
-    Kenya)
+  issue_title: TA.1+Orf1a:D1323G+Orf1a:A2279T got ORF1a:E743D and Orf7a:A105V and
+    then S:F59V (568 >50 Places) with a S:T500A branch (5, Russia, Kenya)
   issue_state: closed
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3263
   query_index: 0
@@ -13238,8 +13286,8 @@ queries:
 - qid: issue_3263_q1
   issue: 3263
   issue_strain: TA.1
-  issue_title: TA.1+Orf1a:D1323G+Orf1a:A2279T got ORF1a:E743D and Orf7a:A105V and then S:F59V (568 >50 Places) with a S:T500A branch (5, Russia,
-    Kenya)
+  issue_title: TA.1+Orf1a:D1323G+Orf1a:A2279T got ORF1a:E743D and Orf7a:A105V and
+    then S:F59V (568 >50 Places) with a S:T500A branch (5, Russia, Kenya)
   issue_state: closed
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3263
   query_index: 1
@@ -13276,8 +13324,8 @@ queries:
 - qid: issue_3263_q2
   issue: 3263
   issue_strain: TA.1
-  issue_title: TA.1+Orf1a:D1323G+Orf1a:A2279T got ORF1a:E743D and Orf7a:A105V and then S:F59V (568 >50 Places) with a S:T500A branch (5, Russia,
-    Kenya)
+  issue_title: TA.1+Orf1a:D1323G+Orf1a:A2279T got ORF1a:E743D and Orf7a:A105V and
+    then S:F59V (568 >50 Places) with a S:T500A branch (5, Russia, Kenya)
   issue_state: closed
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3263
   query_index: 2
@@ -13386,8 +13434,8 @@ queries:
 - qid: issue_3263_q3
   issue: 3263
   issue_strain: TA.1
-  issue_title: TA.1+Orf1a:D1323G+Orf1a:A2279T got ORF1a:E743D and Orf7a:A105V and then S:F59V (568 >50 Places) with a S:T500A branch (5, Russia,
-    Kenya)
+  issue_title: TA.1+Orf1a:D1323G+Orf1a:A2279T got ORF1a:E743D and Orf7a:A105V and
+    then S:F59V (568 >50 Places) with a S:T500A branch (5, Russia, Kenya)
   issue_state: closed
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3263
   query_index: 3
@@ -13424,8 +13472,8 @@ queries:
 - qid: issue_3263_q4
   issue: 3263
   issue_strain: TA.1
-  issue_title: TA.1+Orf1a:D1323G+Orf1a:A2279T got ORF1a:E743D and Orf7a:A105V and then S:F59V (568 >50 Places) with a S:T500A branch (5, Russia,
-    Kenya)
+  issue_title: TA.1+Orf1a:D1323G+Orf1a:A2279T got ORF1a:E743D and Orf7a:A105V and
+    then S:F59V (568 >50 Places) with a S:T500A branch (5, Russia, Kenya)
   issue_state: closed
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3263
   query_index: 4
@@ -13464,8 +13512,8 @@ queries:
 - qid: issue_3263_q5
   issue: 3263
   issue_strain: TA.1
-  issue_title: TA.1+Orf1a:D1323G+Orf1a:A2279T got ORF1a:E743D and Orf7a:A105V and then S:F59V (568 >50 Places) with a S:T500A branch (5, Russia,
-    Kenya)
+  issue_title: TA.1+Orf1a:D1323G+Orf1a:A2279T got ORF1a:E743D and Orf7a:A105V and
+    then S:F59V (568 >50 Places) with a S:T500A branch (5, Russia, Kenya)
   issue_state: closed
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3263
   query_index: 5
@@ -13964,7 +14012,8 @@ queries:
 - qid: issue_3260_q0
   issue: 3260
   issue_strain: PQ.16.1.1
-  issue_title: Sixth branch of PQ.16.1.1 with C8782T (30, 11 Places) and a sub branch with S:Q218E (8, HK,NY,ON,Singapore)
+  issue_title: Sixth branch of PQ.16.1.1 with C8782T (30, 11 Places) and a sub branch
+    with S:Q218E (8, HK,NY,ON,Singapore)
   issue_state: closed
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3260
   query_index: 0
@@ -14028,7 +14077,8 @@ queries:
 - qid: issue_3260_q1
   issue: 3260
   issue_strain: PQ.16.1.1
-  issue_title: Sixth branch of PQ.16.1.1 with C8782T (30, 11 Places) and a sub branch with S:Q218E (8, HK,NY,ON,Singapore)
+  issue_title: Sixth branch of PQ.16.1.1 with C8782T (30, 11 Places) and a sub branch
+    with S:Q218E (8, HK,NY,ON,Singapore)
   issue_state: closed
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3260
   query_index: 1
@@ -14082,7 +14132,8 @@ queries:
 - qid: issue_3260_q2
   issue: 3260
   issue_strain: PQ.16.1.1
-  issue_title: Sixth branch of PQ.16.1.1 with C8782T (30, 11 Places) and a sub branch with S:Q218E (8, HK,NY,ON,Singapore)
+  issue_title: Sixth branch of PQ.16.1.1 with C8782T (30, 11 Places) and a sub branch
+    with S:Q218E (8, HK,NY,ON,Singapore)
   issue_state: closed
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3260
   query_index: 2
@@ -15099,7 +15150,8 @@ queries:
 - qid: issue_3258_q0
   issue: 3258
   issue_strain: XFG.10.4
-  issue_title: XFG.10.4+Orf1a:T1638I( 94 seqs, >20 places, 7 with Orf3a:S26P, 26 with Orf3a:T151I)
+  issue_title: XFG.10.4+Orf1a:T1638I( 94 seqs, >20 places, 7 with Orf3a:S26P, 26 with
+    Orf3a:T151I)
   issue_state: open
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3258
   query_index: 0
@@ -15270,7 +15322,8 @@ queries:
 - qid: issue_3258_q1
   issue: 3258
   issue_strain: XFG.10.4
-  issue_title: XFG.10.4+Orf1a:T1638I( 94 seqs, >20 places, 7 with Orf3a:S26P, 26 with Orf3a:T151I)
+  issue_title: XFG.10.4+Orf1a:T1638I( 94 seqs, >20 places, 7 with Orf3a:S26P, 26 with
+    Orf3a:T151I)
   issue_state: open
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3258
   query_index: 1
@@ -15324,7 +15377,8 @@ queries:
 - qid: issue_3258_q2
   issue: 3258
   issue_strain: XFG.10.4
-  issue_title: XFG.10.4+Orf1a:T1638I( 94 seqs, >20 places, 7 with Orf3a:S26P, 26 with Orf3a:T151I)
+  issue_title: XFG.10.4+Orf1a:T1638I( 94 seqs, >20 places, 7 with Orf3a:S26P, 26 with
+    Orf3a:T151I)
   issue_state: open
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3258
   query_index: 2
@@ -15379,7 +15433,8 @@ queries:
 - qid: issue_3257_q0
   issue: 3257
   issue_strain: SW.2.1
-  issue_title: SW.2.1+Orf1a:R560C (268，>20 Places) +Orf9b:R25K(83 seqs, >10 places)+Orf3a:Q57H(8 seqs, 3 places)+S:Q1208H(4 seqs, 2 places)
+  issue_title: SW.2.1+Orf1a:R560C (268，>20 Places) +Orf9b:R25K(83 seqs, >10 places)+Orf3a:Q57H(8
+    seqs, 3 places)+S:Q1208H(4 seqs, 2 places)
   issue_state: closed
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3257
   query_index: 0
@@ -15579,7 +15634,8 @@ queries:
 - qid: issue_3257_q1
   issue: 3257
   issue_strain: SW.2.1
-  issue_title: SW.2.1+Orf1a:R560C (268，>20 Places) +Orf9b:R25K(83 seqs, >10 places)+Orf3a:Q57H(8 seqs, 3 places)+S:Q1208H(4 seqs, 2 places)
+  issue_title: SW.2.1+Orf1a:R560C (268，>20 Places) +Orf9b:R25K(83 seqs, >10 places)+Orf3a:Q57H(8
+    seqs, 3 places)+S:Q1208H(4 seqs, 2 places)
   issue_state: closed
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3257
   query_index: 1
@@ -15706,7 +15762,8 @@ queries:
 - qid: issue_3257_q2
   issue: 3257
   issue_strain: SW.2.1
-  issue_title: SW.2.1+Orf1a:R560C (268，>20 Places) +Orf9b:R25K(83 seqs, >10 places)+Orf3a:Q57H(8 seqs, 3 places)+S:Q1208H(4 seqs, 2 places)
+  issue_title: SW.2.1+Orf1a:R560C (268，>20 Places) +Orf9b:R25K(83 seqs, >10 places)+Orf3a:Q57H(8
+    seqs, 3 places)+S:Q1208H(4 seqs, 2 places)
   issue_state: closed
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3257
   query_index: 2
@@ -15773,7 +15830,8 @@ queries:
 - qid: issue_3257_q3
   issue: 3257
   issue_strain: SW.2.1
-  issue_title: SW.2.1+Orf1a:R560C (268，>20 Places) +Orf9b:R25K(83 seqs, >10 places)+Orf3a:Q57H(8 seqs, 3 places)+S:Q1208H(4 seqs, 2 places)
+  issue_title: SW.2.1+Orf1a:R560C (268，>20 Places) +Orf9b:R25K(83 seqs, >10 places)+Orf3a:Q57H(8
+    seqs, 3 places)+S:Q1208H(4 seqs, 2 places)
   issue_state: closed
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3257
   query_index: 3
@@ -15812,7 +15870,8 @@ queries:
 - qid: issue_3257_q4
   issue: 3257
   issue_strain: SW.2.1
-  issue_title: SW.2.1+Orf1a:R560C (268，>20 Places) +Orf9b:R25K(83 seqs, >10 places)+Orf3a:Q57H(8 seqs, 3 places)+S:Q1208H(4 seqs, 2 places)
+  issue_title: SW.2.1+Orf1a:R560C (268，>20 Places) +Orf9b:R25K(83 seqs, >10 places)+Orf3a:Q57H(8
+    seqs, 3 places)+S:Q1208H(4 seqs, 2 places)
   issue_state: closed
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3257
   query_index: 4
@@ -15989,7 +16048,8 @@ queries:
 - qid: issue_3255_q0
   issue: 3255
   issue_strain: QF.2.1
-  issue_title: QF.2.1 sublineage with S:W258-,T345S and Orf1a:P1640L (100, 5 countries, mainly found in Brazil)
+  issue_title: QF.2.1 sublineage with S:W258-,T345S and Orf1a:P1640L (100, 5 countries,
+    mainly found in Brazil)
   issue_state: open
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3255
   query_index: 0
@@ -16056,7 +16116,8 @@ queries:
 - qid: issue_3255_q1
   issue: 3255
   issue_strain: QF.2.1
-  issue_title: QF.2.1 sublineage with S:W258-,T345S and Orf1a:P1640L (100, 5 countries, mainly found in Brazil)
+  issue_title: QF.2.1 sublineage with S:W258-,T345S and Orf1a:P1640L (100, 5 countries,
+    mainly found in Brazil)
   issue_state: open
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3255
   query_index: 1
@@ -16347,7 +16408,8 @@ queries:
 - qid: issue_3249_q0
   issue: 3249
   issue_strain: SF.1
-  issue_title: SF.1 (478T) + S:T572I (33, 7 Places) with further ORF3a:Q57H,N:T49I in 24 (NZ, 4 counties)
+  issue_title: SF.1 (478T) + S:T572I (33, 7 Places) with further ORF3a:Q57H,N:T49I
+    in 24 (NZ, 4 counties)
   issue_state: open
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3249
   query_index: 0
@@ -16417,7 +16479,8 @@ queries:
 - qid: issue_3249_q1
   issue: 3249
   issue_strain: SF.1
-  issue_title: SF.1 (478T) + S:T572I (33, 7 Places) with further ORF3a:Q57H,N:T49I in 24 (NZ, 4 counties)
+  issue_title: SF.1 (478T) + S:T572I (33, 7 Places) with further ORF3a:Q57H,N:T49I
+    in 24 (NZ, 4 counties)
   issue_state: open
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3249
   query_index: 1
@@ -16487,7 +16550,8 @@ queries:
 - qid: issue_3246_q0
   issue: 3246
   issue_strain: SV.2
-  issue_title: SV.2+S:H445Q (28, Singapore, US-CA NY, AUS-NSW, HK, Taiwan-imported, Canada Ontario) now dominant in Ontario
+  issue_title: SV.2+S:H445Q (28, Singapore, US-CA NY, AUS-NSW, HK, Taiwan-imported,
+    Canada Ontario) now dominant in Ontario
   issue_state: closed
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3246
   query_index: 0
@@ -16753,7 +16817,8 @@ queries:
 - qid: issue_3246_q1
   issue: 3246
   issue_strain: SV.2
-  issue_title: SV.2+S:H445Q (28, Singapore, US-CA NY, AUS-NSW, HK, Taiwan-imported, Canada Ontario) now dominant in Ontario
+  issue_title: SV.2+S:H445Q (28, Singapore, US-CA NY, AUS-NSW, HK, Taiwan-imported,
+    Canada Ontario) now dominant in Ontario
   issue_state: closed
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3246
   query_index: 1
@@ -17005,7 +17070,8 @@ queries:
 - qid: issue_3246_q2
   issue: 3246
   issue_strain: SV.2
-  issue_title: SV.2+S:H445Q (28, Singapore, US-CA NY, AUS-NSW, HK, Taiwan-imported, Canada Ontario) now dominant in Ontario
+  issue_title: SV.2+S:H445Q (28, Singapore, US-CA NY, AUS-NSW, HK, Taiwan-imported,
+    Canada Ontario) now dominant in Ontario
   issue_state: closed
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3246
   query_index: 2
@@ -17042,7 +17108,8 @@ queries:
 - qid: issue_3246_q3
   issue: 3246
   issue_strain: SV.2
-  issue_title: SV.2+S:H445Q (28, Singapore, US-CA NY, AUS-NSW, HK, Taiwan-imported, Canada Ontario) now dominant in Ontario
+  issue_title: SV.2+S:H445Q (28, Singapore, US-CA NY, AUS-NSW, HK, Taiwan-imported,
+    Canada Ontario) now dominant in Ontario
   issue_state: closed
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3246
   query_index: 3
@@ -17170,7 +17237,8 @@ queries:
 - qid: issue_3246_q4
   issue: 3246
   issue_strain: SV.2
-  issue_title: SV.2+S:H445Q (28, Singapore, US-CA NY, AUS-NSW, HK, Taiwan-imported, Canada Ontario) now dominant in Ontario
+  issue_title: SV.2+S:H445Q (28, Singapore, US-CA NY, AUS-NSW, HK, Taiwan-imported,
+    Canada Ontario) now dominant in Ontario
   issue_state: closed
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3246
   query_index: 4
@@ -17207,7 +17275,8 @@ queries:
 - qid: issue_3245_q0
   issue: 3245
   issue_strain: RV.1
-  issue_title: RV.1 + S:V1264L (23, Egypt, South Africa, Spain-CT-AS, HK, AUS-VIC SA, CAN-ON, US-NY CO CA MN UT, FRA)
+  issue_title: RV.1 + S:V1264L (23, Egypt, South Africa, Spain-CT-AS, HK, AUS-VIC
+    SA, CAN-ON, US-NY CO CA MN UT, FRA)
   issue_state: closed
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3245
   query_index: 0
@@ -17369,7 +17438,8 @@ queries:
 - qid: issue_3243_q0
   issue: 3243
   issue_strain: RF.5.3
-  issue_title: RF.5.3+ Orf1a:1006-25del, S:V1264L expanding in India (33 seqs , >15 places)
+  issue_title: RF.5.3+ Orf1a:1006-25del, S:V1264L expanding in India (33 seqs , >15
+    places)
   issue_state: closed
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3243
   query_index: 0
@@ -17558,7 +17628,8 @@ queries:
 - qid: issue_3242_q0
   issue: 3242
   issue_strain: PQ.2.1.16
-  issue_title: Recent PQ.2.1.16 (478T+1264L) branch with S:G268S (61, Malaysia, Singapore, Western Australia, Thailand)
+  issue_title: Recent PQ.2.1.16 (478T+1264L) branch with S:G268S (61, Malaysia, Singapore,
+    Western Australia, Thailand)
   issue_state: closed
   issue_url: https://github.com/cov-lineages/pango-designation/issues/3242
   query_index: 0
@@ -18150,7 +18221,6 @@ queries:
     nextclade_pango_lineages: []
     clade_memberships: []
     matched_nodes_preview: []
-
 sw21_screenshot_redo_2026_12_29:
   task: Redo and continue the SW.2.1 nextstrain screenshot set after Hunyuan review
   folder: AI_Chat/Doubao_images/SW.2.1/2026_12_29/
@@ -18163,10 +18233,14 @@ sw21_screenshot_redo_2026_12_29:
   complete: true
   remaining_range: none
   image_format: JPG
-  screenshot_scope: Full-page Nextstrain screenshots showing the selected SW.2.1 tip info panel and the tree
+  screenshot_scope: Full-page Nextstrain screenshots showing the selected SW.2.1 tip
+    info panel and the tree
   mutation_list_visible: true
-  mutation_list_description: Each screenshot displays the expanded Sequence changes observed (from root) section with nucleotide changes, reversions and gaps, and amino-acid changes per protein, not only the S1 Mutations count.
-  info_panel_layout: Compact panel width 1100 px, max-height 840 px, with the tree visible on both sides
+  mutation_list_description: Each screenshot displays the expanded Sequence changes
+    observed (from root) section with nucleotide changes, reversions and gaps, and
+    amino-acid changes per protein, not only the S1 Mutations count.
+  info_panel_layout: Compact panel width 1100 px, max-height 840 px, with the tree
+    visible on both sides
   files:
     manifest_tsv: AI_Chat/Doubao_images/SW.2.1/2026_12_29/SW2.1_manifest.tsv
     manifest_json: AI_Chat/Doubao_images/SW.2.1/2026_12_29/SW2.1_manifest.json
@@ -18177,21 +18251,30 @@ sw21_screenshot_redo_2026_12_29:
     requested_check: true
     result: error_persisted
     error: Cannot read properties of null (reading 'off')
-    handling: Map panel was disabled during the redo captures so the phylogenetic tree and the full mutation list remain visible and readable; the tree and mutation data are unaffected.
-  pace: Captures were performed one tip at a time with multi-second pauses after clicks and screenshots.
-  continuation_2026_12_29: Continued from the previous stopping point with 126 tips SW2.1_127 through SW2.1_252, then completed the final 126 tips SW2.1_253 through SW2.1_378. All 378 SW.2.1 tips are now captured and the folder was moved to AI_Chat/Doubao_images/SW.2.1/2026_12_29.
-
-
+    handling: Map panel was disabled during the redo captures so the phylogenetic
+      tree and the full mutation list remain visible and readable; the tree and mutation
+      data are unaffected.
+  pace: Captures were performed one tip at a time with multi-second pauses after clicks
+    and screenshots.
+  continuation_2026_12_29: Continued from the previous stopping point with 126 tips
+    SW2.1_127 through SW2.1_252, then completed the final 126 tips SW2.1_253 through
+    SW2.1_378. All 378 SW.2.1 tips are now captured and the folder was moved to AI_Chat/Doubao_images/SW.2.1/2026_12_29.
 sw21_round2_analysis_2026_12_29:
   file: AI_Chat/AI_public.yml
   part: doubao_round2_part
   status: completed
   range: SW2.1_316 to SW2.1_378
   count: 63
-  extraction_method: Exact panel text from the expanded Sequence changes observed (from root) panel, one tip at a time; query matching against latest_queries of AI_Chat/Hunyuan_Analysis.yml.
+  extraction_method: Exact panel text from the expanded Sequence changes observed
+    (from root) panel, one tip at a time; query matching against latest_queries of
+    AI_Chat/Hunyuan_Analysis.yml.
   summary:
-    nt_changes_declared_range: [159, 168]
-    nt_mutations_extracted_range: [159, 168]
+    nt_changes_declared_range:
+    - 159
+    - 168
+    nt_mutations_extracted_range:
+    - 159
+    - 168
     consensus_mutation_positions: 313
     core_mutations_in_all_63: 154
     variable_mutations: 159
@@ -18202,32 +18285,39 @@ sw21_round2_analysis_2026_12_29:
       T19551C: 63
       C23277T: 63
       T3565C: 63
-
-
 sw21_round3_analysis_2026_12_29:
   file: AI_Chat/AI_public.yml
   part: doubao_round3_part
   status: completed
   range: SW2.1_190 to SW2.1_252
   count: 63
-  extraction_method: Exact panel text from the expanded Sequence changes observed (from root) panel, one tip at a time; query matching against latest_queries of AI_Chat/Hunyuan_Analysis.yml.
+  extraction_method: Exact panel text from the expanded Sequence changes observed
+    (from root) panel, one tip at a time; query matching against latest_queries of
+    AI_Chat/Hunyuan_Analysis.yml.
   summary:
-    nt_changes_declared_range: [160, 173]
-    nt_mutations_extracted_range: [160, 173]
+    nt_changes_declared_range:
+    - 160
+    - 173
+    nt_mutations_extracted_range:
+    - 160
+    - 173
     consensus_mutation_positions: 339
     core_mutations_in_all_63: 153
     variable_mutations: 186
     queries_with_any_matched_token: 13
     queries_fully_matched: 5
     full_match_issue: 3257
-    full_match_tips: [SW2.1_201, SW2.1_202, SW2.1_203, SW2.1_204, SW2.1_205]
+    full_match_tips:
+    - SW2.1_201
+    - SW2.1_202
+    - SW2.1_203
+    - SW2.1_204
+    - SW2.1_205
     stable_anchor_tokens:
       A691T: 62
       T19551C: 63
       C23277T: 63
       T3565C: 63
-
-
 st1_screenshot_half_2026_12_29:
   task: Capture half (1/2) of the ST.1 screenshot set as requested by Hunyuan
   folder: AI_Chat/Doubao_images/ST.1/2026_12_29
@@ -18243,8 +18333,11 @@ st1_screenshot_half_2026_12_29:
   status: completed
   image_format: JPG
   mutation_list_visible: true
-  mutation_list_description: Each screenshot displays the expanded Sequence changes observed (from root) section with nucleotide changes, reversions, gaps and amino-acid changes per protein, not only the S1 Mutations count.
-  info_panel_layout: Compact panel width 1100 px, max-height 840 px, with the tree visible on both sides
+  mutation_list_description: Each screenshot displays the expanded Sequence changes
+    observed (from root) section with nucleotide changes, reversions, gaps and amino-acid
+    changes per protein, not only the S1 Mutations count.
+  info_panel_layout: Compact panel width 1100 px, max-height 840 px, with the tree
+    visible on both sides
   files:
     manifest_tsv: AI_Chat/Doubao_images/ST.1/2026_12_29/ST.1_manifest.tsv
     manifest_json: AI_Chat/Doubao_images/ST.1/2026_12_29/ST.1_manifest.json
@@ -18255,40 +18348,221 @@ st1_screenshot_half_2026_12_29:
     requested_check: true
     result: error_persisted
     error: Cannot read properties of null (reading 'off')
-    handling: Map panel was disabled during capture so the phylogenetic tree and full mutation list remain visible and readable.
-  pace: Captures were performed one tip at a time with multi-second pauses after clicks and screenshots.
-  remaining_note: All 264 ST.1 tips are captured; remaining_count is 0 and ST.1_remaining_133-264.tsv was removed.
-
+    handling: Map panel was disabled during capture so the phylogenetic tree and full
+      mutation list remain visible and readable.
+  pace: Captures were performed one tip at a time with multi-second pauses after clicks
+    and screenshots.
+  remaining_note: All 264 ST.1 tips are captured; remaining_count is 0 and ST.1_remaining_133-264.tsv
+    was removed.
 st1_round4_analysis_2026_12_29:
   file: AI_Chat/AI_public_02.yml
   part: doubao_round4_part
   status: completed
   range: ST.1_067 to ST.1_132
   count: 66
-  extraction_method: Metadata from ST.1_manifest.tsv; nucleotide, reversion, gap and protein-section data extracted from the expanded Sequence changes observed (from root) panel text, one tip at a time; query matching against latest_queries of AI_Chat/Hunyuan_Analysis.yml.
+  extraction_method: Metadata from ST.1_manifest.tsv; nucleotide, reversion, gap and
+    protein-section data extracted from the expanded Sequence changes observed (from
+    root) panel text, one tip at a time; query matching against latest_queries of
+    AI_Chat/Hunyuan_Analysis.yml.
   summary:
-    nt_changes_declared_range: [153, 163]
-    nt_mutations_extracted_range: [153, 163]
+    nt_changes_declared_range:
+    - 153
+    - 163
+    nt_mutations_extracted_range:
+    - 153
+    - 163
     consensus_mutation_positions: 320
     core_mutations_in_all_66: 148
     variable_mutations: 172
     queries_with_any_matched_token: 13
     queries_fully_matched: 0
-    stable_anchor_tokens: {"A691T": 0, "T19551C": 0, "C23277T": 66, "T3565C": 66}
-
+    stable_anchor_tokens:
+      A691T: 0
+      T19551C: 0
+      C23277T: 66
+      T3565C: 66
 st1_round5_analysis_2026_12_29:
   file: AI_Chat/AI_public_02.yml
   part: doubao_round5_part
   status: completed
   range: ST.1_199 to ST.1_264
   count: 66
-  extraction_method: Metadata from ST.1_manifest.tsv; nucleotide, reversion, gap and protein-section data extracted from the expanded Sequence changes observed (from root) panel text, one tip at a time; query matching against latest_queries of AI_Chat/Hunyuan_Analysis.yml.
+  extraction_method: Metadata from ST.1_manifest.tsv; nucleotide, reversion, gap and
+    protein-section data extracted from the expanded Sequence changes observed (from
+    root) panel text, one tip at a time; query matching against latest_queries of
+    AI_Chat/Hunyuan_Analysis.yml.
   summary:
-    nt_changes_declared_range: [155, 163]
-    nt_mutations_extracted_range: [155, 163]
+    nt_changes_declared_range:
+    - 155
+    - 163
+    nt_mutations_extracted_range:
+    - 155
+    - 163
     consensus_mutation_positions: 301
     core_mutations_in_all_66: 154
     variable_mutations: 147
     queries_with_any_matched_token: 13
     queries_fully_matched: 0
-    stable_anchor_tokens: {"A691T": 0, "T19551C": 0, "C23277T": 66, "T3565C": 66}
+    stable_anchor_tokens:
+      A691T: 0
+      T19551C: 0
+      C23277T: 66
+      T3565C: 66
+st1_redo_round4_analysis_2026_12_30:
+  file: AI_Chat/AI_public_02.yml
+  part: doubao_st1_redo_round4_part
+  status: completed
+  range: ST.1_067 to ST.1_132
+  count: 66
+  requested_date: '2026-12-29'
+  completed_date: '2026-12-30'
+  extraction_method: 'Every screenshot was recognized one image at a time with three
+    OCR variants (panel crop psm6, panel crop psm4, full page psm6); character-confusion
+    normalization was applied ONLY to the "Nt Changes (...)" segment so amino-acid
+    change lines were not mistaken for nucleotide mutations; a 66-image consensus
+    filter dropped tokens seen in only one image, and obvious OCR spelling artifacts
+    were rejected against the saved expanded panel text for that tip. No token was
+    added and the list was NEVER padded: nt_mutations_extracted equals the real OCR-derived
+    list length. The panel declared count was read separately. Metadata comes from
+    ST.1_manifest.tsv; query matching uses the 48 latest_queries of AI_Chat/Hunyuan_Analysis.yml.
+    v2 adds the exact spike amino-acid list s_aa_mutations and s_aa_validation with
+    MN908947.3 spike codon checks; every S change must be [aa][position][aa], the
+    first letter must equal the reference residue, positions must strictly increase,
+    and each decoded change is checked against the required nucleotide change(s) from
+    the reference codon. Conflicts are reported, not hidden.'
+  summary:
+    nt_changes_declared_range:
+    - 153
+    - 163
+    nt_mutations_extracted_range:
+    - 136
+    - 149
+    consensus_mutation_positions: 179
+    core_mutations_in_all_66: 97
+    core_mutations:
+    - A18163G
+    - A18492G
+    - A20055G
+    - A22107G
+    - A22556G
+    - A22688G
+    - A22786C
+    - A22893G
+    - A22910G
+    - A23021G
+    - A23055G
+    - A23063T
+    - A23403G
+    - A24424T
+    - A27259C
+    - A28271T
+    - A29510C
+    - A7842G
+    - C10029T
+    - C10449A
+    - C12789T
+    - C12880T
+    - C14408T
+    - C15714T
+    - C17410T
+    - C18894T
+    - C19955T
+    - C20178T
+    - C21618T
+    - C21622T
+    - C21627A
+    - C21711T
+    - C22208T
+    - C22295A
+    - C22353A
+    - C22792T
+    - C22883A
+    - C22916T
+    - C22995A
+    - C23039G
+    - C23271T
+    - C23277T
+    - C23601A
+    - C23896T
+    - C24034T
+    - C241T
+    - C24378T
+    - C24990T
+    - C25000T
+    - C25207T
+    - C25528T
+    - C25584T
+    - C26270T
+    - C26681T
+    - C26833T
+    - C27807T
+    - C2790T
+    - C28311T
+    - C28958A
+    - C29409T
+    - C3037T
+    - C8293T
+    - C897A
+    - C9534T
+    - G10447A
+    - G11042T
+    - G11727A
+    - G12892A
+    - G21624C
+    - G21941T
+    - G21987A
+    - G22132T
+    - G22577C
+    - G22578A
+    - G22599C
+    - G22770A
+    - G22775A
+    - G22813T
+    - G22865T
+    - G22895C
+    - G22992A
+    - G23012A
+    - G23222A
+    - G23948T
+    - G25409A
+    - G25455T
+    - G26529C
+    - G26709A
+    - G27382C
+    - G28881A
+    - G28882A
+    - G28883C
+    - G3431T
+    - G4184A
+    - T3565C
+    - T4214C
+    - T670G
+    variable_mutations: 82
+    queries_with_any_matched_token: 10
+    queries_fully_matched: 0
+    top_partial_query_hits:
+    - issue: 3241
+      images_matched: 66
+    - issue: 3249
+      images_matched: 66
+    - issue: 3255
+      images_matched: 66
+    - issue: 3266
+      images_matched: 66
+    - issue: 3272
+      images_matched: 66
+    - issue: 3273
+      images_matched: 66
+    - issue: 3274
+      images_matched: 66
+    - issue: 3280
+      images_matched: 66
+    - issue: 3286
+      images_matched: 66
+    - issue: 3290
+      images_matched: 66
+    stable_anchor_tokens:
+      A691T: 0
+      T19551C: 0
+      C23277T: 66
+      T3565C: 66
