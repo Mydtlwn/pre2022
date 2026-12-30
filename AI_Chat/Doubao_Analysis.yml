@@ -18953,3 +18953,33 @@ rf5_screenshot_complete_2026_12_30:
   capture_standard: Each screenshot shows the selected tip info panel with the full Sequence changes observed (from root) mutation list visible (Nt changes, reversions, gaps, amino-acid changes per protein), with the phylogenetic tree visible around the panel; panel title verified against the intended RF.5 tip before saving.
   validation: "298/298 captures ok; all panel titles match; all 298 JPGs 1920x993; scrollHeight == clientHeight for every panel; no duplicate samples or MD5s; metadata mismatches 0; remaining count 0."
   notes: "RF.5 uses the planned 26D criterion uniformly: Nextstrain Clade = 26D (RF.5), ncov/open/global/6m, Jun-Dec 2026, data updated 2026-12-27, 298 filtered tips."
+
+pq16_screenshot_complete_2026_12_30:
+  task: PQ.16.1.1 screenshot capture (Nextstrain Clade = 26C (PQ.16.1.1), complete)
+  date: "2026-12-30"
+  lineage: PQ.16.1.1
+  dataset_scope:
+    source_view: ncov/open/global/6m
+    source_url: "https://nextstrain.org/ncov/open/global/6m?d=tree,entropy,frequencies&f_clade_membership=26C%20%28PQ.16.1.1%29&p=full"
+    filter_field: Clade
+    filter_key: f_clade_membership
+    filter_value: 26C (PQ.16.1.1)
+    data_updated: "2026-12-27"
+    sampling_window: "Mar 2026 - Dec 2026"
+    total_tips: 208
+    page_report: "Showing 208 of 4367 genomes sampled between Mar 2026 and Dec 2026. Filtered to 26C (PQ.16.1.1) (208)."
+  captured_count: 208
+  captured_range: PQ.16.1.1_001-PQ.16.1.1_208
+  remaining_count: 0
+  remaining_range: none
+  complete: true
+  folder: AI_Chat/Doubao_images/PQ.16.1.1/2026_12_30/
+  manifest_tsv: PQ.16.1.1_manifest.tsv
+  manifest_json: PQ.16.1.1_manifest.json
+  status_file: PQ.16.1.1_status.json
+  order_file: PQ16_all_208_order.json
+  capture_metadata_file: PQ16_correct_capture.json
+  status: complete_26C
+  capture_standard: Each screenshot shows the selected tip info panel with the full Sequence changes observed (from root) mutation list visible (Nt changes, reversions, gaps, amino-acid changes per protein), with the phylogenetic tree visible around the panel; panel title verified against the intended tip before saving.
+  validation: "208/208 captures ok; all panel titles match; all 208 JPGs 1920x993; scrollHeight == clientHeight for every panel; no duplicate samples or MD5s; metadata mismatches 0; remaining count 0."
+  notes: "PQ.16.1.1 uses the planned 26C criterion uniformly: Nextstrain Clade = 26C (PQ.16.1.1), ncov/open/global/6m, Mar-Dec 2026, data updated 2026-12-27, 208 filtered tips. The 26C clade includes PQ.16.1.1, SV.* and TM.1 Nextclade Pango labels as defined by the selected 26C criterion."

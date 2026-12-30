@@ -1,0 +1,33 @@
+{
+  "task": "PQ.16.1.1 screenshot capture (Nextstrain Clade = 26C (PQ.16.1.1), complete)",
+  "lineage": "PQ.16.1.1",
+  "date": "2026-12-30",
+  "folder": "AI_Chat/Doubao_images/PQ.16.1.1/2026_12_30/",
+  "dataset_scope": {
+    "source_view": "ncov/open/global/6m",
+    "source_url": "https://nextstrain.org/ncov/open/global/6m?d=tree,entropy,frequencies&f_clade_membership=26C%20%28PQ.16.1.1%29&p=full",
+    "filter_field": "Clade",
+    "filter_key": "f_clade_membership",
+    "filter_value": "26C (PQ.16.1.1)",
+    "data_updated": "2026-12-27",
+    "sampling_window": "Mar 2026 - Dec 2026",
+    "total_tips": 208,
+    "page_report": "Showing 208 of 4367 genomes sampled between Mar 2026 and Dec 2026. Filtered to 26C (PQ.16.1.1) (208)."
+  },
+  "total_tips": 208,
+  "captured_count": 208,
+  "captured_range": "PQ.16.1.1_001-PQ.16.1.1_208",
+  "remaining_count": 0,
+  "remaining_range": "none",
+  "complete": true,
+  "status": "complete",
+  "first_captured_sample": "CHN/2026091108/2026",
+  "last_captured_sample": "USA/TX-DSHS-26977/2026",
+  "selection_method": "PQ.16.1.1-clade tips in the filtered Nextstrain global/6m tree using Clade = 26C (PQ.16.1.1) (208 tips), sorted top-to-bottom by displayed tree y-position.",
+  "manifest_tsv": "PQ.16.1.1_manifest.tsv",
+  "manifest_json": "PQ.16.1.1_manifest.json",
+  "order_file": "PQ16_all_208_order.json",
+  "capture_metadata_file": "PQ16_correct_capture.json",
+  "capture_standard": "Each screenshot shows the selected tip info panel with the full Sequence changes observed (from root) mutation list visible (Nt changes, reversions, gaps, amino-acid changes per protein), with the phylogenetic tree visible around the panel. Panel titles were verified against the intended tip before saving; all 208 panels had scrollHeight == clientHeight.",
+  "notes": "Uses the planned 26C criterion for PQ.16.1.1 as required: Nextstrain Clade = 26C (PQ.16.1.1), global/6m, Mar 2026 - Dec 2026, data updated 2026-12-27, 208 filtered tips. The 26C clade includes Nextclade Pango sublineages (PQ.16.1.1, SV.*, TM.1) as defined by the selected 26C criterion; the filter is kept uniform for the whole set."
+}
