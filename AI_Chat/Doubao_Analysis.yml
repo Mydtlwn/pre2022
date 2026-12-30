@@ -18923,3 +18923,33 @@ ta1_screenshot_corrected_batch4_2026_12_30:
     live_spot_check_panel_text_identical: 6
     result: "No concrete errors found in corrected batches 2 and 3."
   notes: "Same fixed dataset scope as corrected batches 1-3 (Nextclade Pango Lineage = TA.1, 469 tips, global/6m, Jun-Dec 2026, data updated 2026-12-27). Total captured 469 of 469; complete."
+
+rf5_screenshot_complete_2026_12_30:
+  task: RF.5 screenshot capture (Nextstrain Clade = 26D (RF.5), complete)
+  date: "2026-12-30"
+  lineage: RF.5
+  dataset_scope:
+    source_view: ncov/open/global/6m
+    source_url: "https://nextstrain.org/ncov/open/global/6m?d=tree,entropy,frequencies&f_clade_membership=26D%20%28RF.5%29&p=full"
+    filter_field: Clade
+    filter_key: f_clade_membership
+    filter_value: 26D (RF.5)
+    data_updated: "2026-12-27"
+    sampling_window: "Jun 2026 - Dec 2026"
+    total_tips: 298
+    page_report: "Showing 298 of 4367 genomes sampled between Jun 2026 and Dec 2026. Filtered to 26D (RF.5) (298)."
+  captured_count: 298
+  captured_range: RF.5_001-RF.5_298
+  remaining_count: 0
+  remaining_range: none
+  complete: true
+  folder: AI_Chat/Doubao_images/RF.5/2026_12_30/
+  manifest_tsv: RF.5_manifest.tsv
+  manifest_json: RF.5_manifest.json
+  status_file: RF.5_status.json
+  order_file: RF5_all_298_order.json
+  capture_metadata_file: RF5_correct_capture.json
+  status: complete_26D
+  capture_standard: Each screenshot shows the selected tip info panel with the full Sequence changes observed (from root) mutation list visible (Nt changes, reversions, gaps, amino-acid changes per protein), with the phylogenetic tree visible around the panel; panel title verified against the intended RF.5 tip before saving.
+  validation: "298/298 captures ok; all panel titles match; all 298 JPGs 1920x993; scrollHeight == clientHeight for every panel; no duplicate samples or MD5s; metadata mismatches 0; remaining count 0."
+  notes: "RF.5 uses the planned 26D criterion uniformly: Nextstrain Clade = 26D (RF.5), ncov/open/global/6m, Jun-Dec 2026, data updated 2026-12-27, 298 filtered tips."

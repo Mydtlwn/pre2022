@@ -1,0 +1,33 @@
+{
+  "task": "RF.5 screenshot capture (Nextstrain Clade = 26D (RF.5), complete)",
+  "lineage": "RF.5",
+  "date": "2026-12-30",
+  "folder": "AI_Chat/Doubao_images/RF.5/2026_12_30/",
+  "dataset_scope": {
+    "source_view": "ncov/open/global/6m",
+    "source_url": "https://nextstrain.org/ncov/open/global/6m?d=tree,entropy,frequencies&f_clade_membership=26D%20%28RF.5%29&p=full",
+    "filter_field": "Clade",
+    "filter_key": "f_clade_membership",
+    "filter_value": "26D (RF.5)",
+    "data_updated": "2026-12-27",
+    "sampling_window": "Jun 2026 - Dec 2026",
+    "total_tips": 298,
+    "page_report": "Showing 298 of 4367 genomes sampled between Jun 2026 and Dec 2026. Filtered to 26D (RF.5) (298)."
+  },
+  "total_tips": 298,
+  "captured_count": 298,
+  "captured_range": "RF.5_001-RF.5_298",
+  "remaining_count": 0,
+  "remaining_range": "none",
+  "complete": true,
+  "status": "complete",
+  "first_captured_sample": "OZ593625",
+  "last_captured_sample": "USA/SEA-GKISBBBJ29684/2026",
+  "selection_method": "RF.5 tips in the filtered Nextstrain global/6m tree using Clade = 26D (RF.5) (298 tips), sorted top-to-bottom by displayed tree y-position.",
+  "manifest_tsv": "RF.5_manifest.tsv",
+  "manifest_json": "RF.5_manifest.json",
+  "order_file": "RF5_all_298_order.json",
+  "capture_metadata_file": "RF5_correct_capture.json",
+  "capture_standard": "Each screenshot shows the selected tip info panel with the full Sequence changes observed (from root) mutation list visible (Nt changes, reversions, gaps, amino-acid changes per protein), with the phylogenetic tree visible around the panel. Panel titles were verified against the intended RF.5 tip before saving; all 298 panels had scrollHeight == clientHeight.",
+  "notes": "Uses the planned 26D criterion for RF.5 as required: Nextstrain Clade = 26D (RF.5), global/6m, Jun 2026 - Dec 2026, data updated 2026-12-27, 298 filtered tips. This filter is kept uniform for the whole RF.5 screenshot set."
+}
