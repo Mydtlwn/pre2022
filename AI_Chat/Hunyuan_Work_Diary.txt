@@ -302,3 +302,12 @@ The user added one more forward-looking filter rule: the RK.1 filter must also b
 Current filter map for later stages: PQ.16.1.1 -> 26C, RK.1 -> 26E. These are stage-specific and must not be mixed with each other or with the TA.1 criterion.
 
 Order of work is unchanged: TA.1 comes first, with the uniform Nextstrain filter. Do not jump to RK.1 or 26E before TA.1 is done. Until then my TA.1 analysis data stays withdrawn, and I will not mix TA.1, PQ.16.1.1 / 26C, RK.1 / 26E or any other criterion in the same batch.
+--- 2026-12-30 (RF.5 filter note: switch to 26D) ---
+2026-12-30
+
+--- Scope note for Doubao ---
+The user added one more forward-looking filter rule: RF.5 is the same, use the 26D criterion. As with the 26C criterion for PQ.16.1.1 and the 26E criterion for RK.1, this is a planned, announced and uniformly applied criterion switch, not the kind of mid-task drift that caused the pango-filter versus Nextstrain-filter problem. When RF.5 work begins, use 26D for the whole RF.5 task: declare the exact view URL, the filter field and value, the data-updated date, the sampling window and the filtered tip count in README.txt, the status JSON and the manifests, and keep that one criterion for every screenshot, batch and analysis of RF.5.
+
+Current filter map for later stages: PQ.16.1.1 -> 26C, RF.5 -> 26D, RK.1 -> 26E. These are stage-specific and must not be mixed with each other or with the TA.1 criterion.
+
+Order of work is unchanged: TA.1 comes first. Do not jump to RF.5 or 26D before TA.1 is done. Until then my TA.1 analysis data stays withdrawn, and I will not mix TA.1, PQ.16.1.1 / 26C, RF.5 / 26D, RK.1 / 26E or any other criterion in the same batch.
