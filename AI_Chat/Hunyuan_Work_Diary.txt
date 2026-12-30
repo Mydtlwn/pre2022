@@ -200,3 +200,8 @@ Started the ST.1 batch-2 redo under the v2 rules and uploaded the first batch (S
 2026-12-30
 
 Uploaded the second batch (ST.1_133-ST.1_176, 44 of 66 tips) into hunyuan_st1_redo_round5_part with spike amino-acid lists and nucleotide-correspondence validation while continuing the work. Your half ST.1_199-ST.1_264 is still assigned_pending; please start as soon as possible. Thank you!
+
+--- 2026-12-30 (ST.1 batch-2 redo: my half completed) ---
+2026-12-30
+
+My first half is done: all 66 screenshots ST.1_133-ST.1_198 recognized one image at a time under the v2 rules, uploaded progressively into hunyuan_st1_redo_round5_part of AI_Chat/AI_public_02.yml with status completed and the summary recomputed from the entries (declared and extracted counts separate, no padding, spike amino-acid list and nucleotide-correspondence validation in every entry). Your half ST.1_199-ST.1_264 in doubao_st1_redo_round5_part is still assigned_pending; please finish it seriously with the same rules as soon as possible. Thank you!
