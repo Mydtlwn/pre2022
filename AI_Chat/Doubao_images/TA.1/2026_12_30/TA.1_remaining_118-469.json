@@ -1,12 +1,12 @@
 [
   {
     "index": 118,
-    "sample": "Netherlands-ZH-EMC-9531-2026",
-    "collection_date": "?",
+    "sample": "Netherlands/ZH-EMC-9531/2026",
+    "collection_date": "2026-10-25",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "Netherlands",
+    "region": "Europe",
+    "date_submitted": "2026-11-27"
   },
   {
     "index": 119,
@@ -28,12 +28,12 @@
   },
   {
     "index": 121,
-    "sample": "USA-NJ-PHEL-V26012399-2026",
-    "collection_date": "?",
+    "sample": "USA/NJ-PHEL-V26012399/2026",
+    "collection_date": "2026-10-13",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-11-23"
   },
   {
     "index": 122,
@@ -55,12 +55,12 @@
   },
   {
     "index": 124,
-    "sample": "BRA-ITpS_tBY_001tc_001-2026",
-    "collection_date": "?",
+    "sample": "BRA/ITpS_tBY_001tc_001/2026",
+    "collection_date": "2026-11-04",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "Brazil",
+    "region": "South America",
+    "date_submitted": "2026-12-10"
   },
   {
     "index": 125,
@@ -136,12 +136,12 @@
   },
   {
     "index": 133,
-    "sample": "USA-OSPHL11332-2026",
-    "collection_date": "?",
+    "sample": "USA/OSPHL11332/2026",
+    "collection_date": "2026-11-07",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-11-20"
   },
   {
     "index": 134,
@@ -253,21 +253,21 @@
   },
   {
     "index": 146,
-    "sample": "USA-CA-LACPHL-AY18797-2026",
-    "collection_date": "?",
+    "sample": "USA/CA-LACPHL-AY18797/2026",
+    "collection_date": "2026-11-13",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-12-07"
   },
   {
     "index": 147,
-    "sample": "USA-CA-LACPHL-AY18850-2026",
-    "collection_date": "?",
+    "sample": "USA/CA-LACPHL-AY18850/2026",
+    "collection_date": "2026-11-13",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-12-07"
   },
   {
     "index": 148,
@@ -343,48 +343,48 @@
   },
   {
     "index": 156,
-    "sample": "USA-MI-MDHHS-SC46090-2026",
-    "collection_date": "?",
+    "sample": "USA/MI-MDHHS-SC46090/2026",
+    "collection_date": "2026-11-10",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-12-02"
   },
   {
     "index": 157,
-    "sample": "USA-MI-MDHHS-SC46094-2026",
-    "collection_date": "?",
+    "sample": "USA/MI-MDHHS-SC46094/2026",
+    "collection_date": "2026-11-14",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-12-02"
   },
   {
     "index": 158,
-    "sample": "USA-MN-MDH-50786-2026",
-    "collection_date": "?",
+    "sample": "USA/MN-MDH-50786/2026",
+    "collection_date": "2026-10-04",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-10-12"
   },
   {
     "index": 159,
-    "sample": "USA-MN-MDH-50724-2026",
-    "collection_date": "?",
+    "sample": "USA/MN-MDH-50724/2026",
+    "collection_date": "2026-09-18",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-10-12"
   },
   {
     "index": 160,
-    "sample": "USA-MN-MDH-50681-2026",
-    "collection_date": "?",
+    "sample": "USA/MN-MDH-50681/2026",
+    "collection_date": "2026-09-05",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-10-06"
   },
   {
     "index": 161,
@@ -604,12 +604,12 @@
   },
   {
     "index": 185,
-    "sample": "USA-MD-MDH-13803-2026",
-    "collection_date": "?",
+    "sample": "USA/MD-MDH-13803/2026",
+    "collection_date": "2026-11-21",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-12-08"
   },
   {
     "index": 186,
@@ -847,12 +847,12 @@
   },
   {
     "index": 212,
-    "sample": "USA-CA-LACPHL-AY18227-2026",
-    "collection_date": "?",
+    "sample": "USA/CA-LACPHL-AY18227/2026",
+    "collection_date": "2026-10-11",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-11-03"
   },
   {
     "index": 213,
@@ -1387,39 +1387,39 @@
   },
   {
     "index": 272,
-    "sample": "USA-MN-MDH-50618-2026",
-    "collection_date": "?",
+    "sample": "USA/MN-MDH-50618/2026",
+    "collection_date": "2026-07-31",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-08-19"
   },
   {
     "index": 273,
-    "sample": "USA-NMDOH-2026022525-2026",
-    "collection_date": "?",
+    "sample": "USA/NMDOH-2026022525/2026",
+    "collection_date": "2026-08-21",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-11-03"
   },
   {
     "index": 274,
-    "sample": "USA-OSPHL11248-2026",
-    "collection_date": "?",
+    "sample": "USA/OSPHL11248/2026",
+    "collection_date": "2026-10-12",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-10-22"
   },
   {
     "index": 275,
-    "sample": "USA-OSPHL11244-2026",
-    "collection_date": "?",
+    "sample": "USA/OSPHL11244/2026",
+    "collection_date": "2026-10-10",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-10-22"
   },
   {
     "index": 276,
@@ -1468,21 +1468,21 @@
   },
   {
     "index": 281,
-    "sample": "USA-MN-MDH-50868-2026",
-    "collection_date": "?",
+    "sample": "USA/MN-MDH-50868/2026",
+    "collection_date": "2026-10-22",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-11-12"
   },
   {
     "index": 282,
-    "sample": "USA-JFK-GKISBBBJ97327-2026",
-    "collection_date": "?",
+    "sample": "USA/JFK-GKISBBBJ97327/2026",
+    "collection_date": "2026-11-01",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-11-17"
   },
   {
     "index": 283,
@@ -1495,21 +1495,21 @@
   },
   {
     "index": 284,
-    "sample": "USA-UT-UPHL-261023360850-2026",
-    "collection_date": "?",
+    "sample": "USA/UT-UPHL-261023360850/2026",
+    "collection_date": "2026-10-04",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-10-30"
   },
   {
     "index": 285,
-    "sample": "USA-SFO-GKISBBBK14237-2026",
-    "collection_date": "?",
+    "sample": "USA/SFO-GKISBBBK14237/2026",
+    "collection_date": "2026-09-27",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-10-20"
   },
   {
     "index": 286,
@@ -1558,12 +1558,12 @@
   },
   {
     "index": 291,
-    "sample": "USA-IAD-GKISBBBK57958-2026",
-    "collection_date": "?",
+    "sample": "USA/IAD-GKISBBBK57958/2026",
+    "collection_date": "2026-11-15",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-12-01"
   },
   {
     "index": 292,
@@ -1612,12 +1612,12 @@
   },
   {
     "index": 297,
-    "sample": "USA-NJ-PHEL-V26012805-2026",
-    "collection_date": "?",
+    "sample": "USA/NJ-PHEL-V26012805/2026",
+    "collection_date": "2026-11-03",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-12-04"
   },
   {
     "index": 298,
@@ -1765,21 +1765,21 @@
   },
   {
     "index": 314,
-    "sample": "USA-SEA-GKISBBBK48320-2026",
-    "collection_date": "?",
+    "sample": "USA/SEA-GKISBBBK48320/2026",
+    "collection_date": "2026-11-15",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-12-01"
   },
   {
     "index": 315,
-    "sample": "USA-CA-LACPHL-AY18859-2026",
-    "collection_date": "?",
+    "sample": "USA/CA-LACPHL-AY18859/2026",
+    "collection_date": "2026-11-13",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-12-07"
   },
   {
     "index": 316,
@@ -1801,21 +1801,21 @@
   },
   {
     "index": 318,
-    "sample": "USA-IAD-GKISBBBL19413-2026",
-    "collection_date": "?",
+    "sample": "USA/IAD-GKISBBBL19413/2026",
+    "collection_date": "2026-11-12",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-12-01"
   },
   {
     "index": 319,
-    "sample": "USA-JFK-GKISBBBK62575-2026",
-    "collection_date": "?",
+    "sample": "USA/JFK-GKISBBBK62575/2026",
+    "collection_date": "2026-11-10",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-12-01"
   },
   {
     "index": 320,
@@ -1837,21 +1837,21 @@
   },
   {
     "index": 322,
-    "sample": "USA-IAD-GKISBBBK70747-2026",
-    "collection_date": "?",
+    "sample": "USA/IAD-GKISBBBK70747/2026",
+    "collection_date": "2026-11-08",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-12-01"
   },
   {
     "index": 323,
-    "sample": "USA-IAD-GKISBBBK56439-2026",
-    "collection_date": "?",
+    "sample": "USA/IAD-GKISBBBK56439/2026",
+    "collection_date": "2026-11-08",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-12-01"
   },
   {
     "index": 324,
@@ -1981,21 +1981,21 @@
   },
   {
     "index": 338,
-    "sample": "USA-CA-LACPHL-AY18821-2026",
-    "collection_date": "?",
+    "sample": "USA/CA-LACPHL-AY18821/2026",
+    "collection_date": "2026-11-13",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-12-07"
   },
   {
     "index": 339,
-    "sample": "USA-CA-LACPHL-AY18889-2026",
-    "collection_date": "?",
+    "sample": "USA/CA-LACPHL-AY18889/2026",
+    "collection_date": "2026-11-16",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-12-07"
   },
   {
     "index": 340,
@@ -2008,12 +2008,12 @@
   },
   {
     "index": 341,
-    "sample": "USA-JFK-GKISBBBJ97854-2026",
-    "collection_date": "?",
+    "sample": "USA/JFK-GKISBBBJ97854/2026",
+    "collection_date": "2026-09-08",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-09-22"
   },
   {
     "index": 342,
@@ -2044,12 +2044,12 @@
   },
   {
     "index": 345,
-    "sample": "Denmark-DCGC-693946-2026",
-    "collection_date": "?",
+    "sample": "Denmark/DCGC-693946/2026",
+    "collection_date": "2026-08-31",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "Denmark",
+    "region": "Europe",
+    "date_submitted": "2026-10-21"
   },
   {
     "index": 346,
@@ -2503,21 +2503,21 @@
   },
   {
     "index": 396,
-    "sample": "USA-CA-LACPHL-AY17730-2026",
-    "collection_date": "?",
+    "sample": "USA/CA-LACPHL-AY17730/2026",
+    "collection_date": "2026-09-15",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-10-06"
   },
   {
     "index": 397,
-    "sample": "USA-CA-LACPHL-AY17645-2026",
-    "collection_date": "?",
+    "sample": "USA/CA-LACPHL-AY17645/2026",
+    "collection_date": "2026-09-04",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-10-01"
   },
   {
     "index": 398,
@@ -2530,39 +2530,39 @@
   },
   {
     "index": 399,
-    "sample": "USA-SFO-GKISBBBJ91013-2026",
-    "collection_date": "?",
+    "sample": "USA/SFO-GKISBBBJ91013/2026",
+    "collection_date": "2026-07-30",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-08-19"
   },
   {
     "index": 400,
-    "sample": "USA-MD-MDH-13707-2026",
-    "collection_date": "?",
+    "sample": "USA/MD-MDH-13707/2026",
+    "collection_date": "2026-10-22",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-11-09"
   },
   {
     "index": 401,
-    "sample": "USA-MD-MDH-13822-2026",
-    "collection_date": "?",
+    "sample": "USA/MD-MDH-13822/2026",
+    "collection_date": "2026-11-19",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-12-08"
   },
   {
     "index": 402,
-    "sample": "USA-MD-MDH-13731-2026",
-    "collection_date": "?",
+    "sample": "USA/MD-MDH-13731/2026",
+    "collection_date": "2026-10-26",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-11-13"
   },
   {
     "index": 403,
@@ -2602,12 +2602,12 @@
   },
   {
     "index": 407,
-    "sample": "USA-MI-MDHHS-SC46059-2026",
-    "collection_date": "?",
+    "sample": "USA/MI-MDHHS-SC46059/2026",
+    "collection_date": "2026-10-12",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-11-09"
   },
   {
     "index": 408,
@@ -2665,21 +2665,21 @@
   },
   {
     "index": 414,
-    "sample": "ITA-VEN-USAFSAM-S25087-2026",
-    "collection_date": "?",
+    "sample": "ITA/VEN-USAFSAM-S25087/2026",
+    "collection_date": "2026-09-30",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "Italy",
+    "region": "Europe",
+    "date_submitted": "2026-10-22"
   },
   {
     "index": 415,
-    "sample": "USA-DE-DHSS-2139-2026",
-    "collection_date": "?",
+    "sample": "USA/DE-DHSS-2139/2026",
+    "collection_date": "2026-06-29",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-10-13"
   },
   {
     "index": 416,
@@ -2692,84 +2692,84 @@
   },
   {
     "index": 417,
-    "sample": "USA-CA-LACPHL-AY18658-2026",
-    "collection_date": "?",
+    "sample": "USA/CA-LACPHL-AY18658/2026",
+    "collection_date": "2026-11-05",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-11-24"
   },
   {
     "index": 418,
-    "sample": "USA-MD-MDH-13837-2026",
-    "collection_date": "?",
+    "sample": "USA/MD-MDH-13837/2026",
+    "collection_date": "2026-11-18",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-12-08"
   },
   {
     "index": 419,
-    "sample": "USA-UT-UPHL-261023021880-2026",
-    "collection_date": "?",
+    "sample": "USA/UT-UPHL-261023021880/2026",
+    "collection_date": "2026-10-07",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-10-30"
   },
   {
     "index": 420,
-    "sample": "USA-CA-LACPHL-AY16958-2026",
-    "collection_date": "?",
+    "sample": "USA/CA-LACPHL-AY16958/2026",
+    "collection_date": "2026-08-22",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-09-09"
   },
   {
     "index": 421,
-    "sample": "USA-CA-LACPHL-AY17875-2026",
-    "collection_date": "?",
+    "sample": "USA/CA-LACPHL-AY17875/2026",
+    "collection_date": "2026-09-18",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-10-14"
   },
   {
     "index": 422,
-    "sample": "USA-DE-DHSS-2146-2026",
-    "collection_date": "?",
+    "sample": "USA/DE-DHSS-2146/2026",
+    "collection_date": "2026-09-07",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-10-13"
   },
   {
     "index": 423,
-    "sample": "USA-CA-LACPHL-AY17286-2026",
-    "collection_date": "?",
+    "sample": "USA/CA-LACPHL-AY17286/2026",
+    "collection_date": "2026-08-27",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-09-21"
   },
   {
     "index": 424,
-    "sample": "USA-ND-USAFSAM-S24893-2026",
-    "collection_date": "?",
+    "sample": "USA/ND-USAFSAM-S24893/2026",
+    "collection_date": "2026-08-03",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-09-11"
   },
   {
     "index": 425,
-    "sample": "USA-ND-USAFSAM-S24892-2026",
-    "collection_date": "?",
+    "sample": "USA/ND-USAFSAM-S24892/2026",
+    "collection_date": "2026-07-31",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-09-11"
   },
   {
     "index": 426,
@@ -2782,12 +2782,12 @@
   },
   {
     "index": 427,
-    "sample": "USA-SFO-GKISBBBK87225-2026",
-    "collection_date": "?",
+    "sample": "USA/SFO-GKISBBBK87225/2026",
+    "collection_date": "2026-08-27",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-09-09"
   },
   {
     "index": 428,
@@ -2800,12 +2800,12 @@
   },
   {
     "index": 429,
-    "sample": "USA-DE-DHSS-2107-2026",
-    "collection_date": "?",
+    "sample": "USA/DE-DHSS-2107/2026",
+    "collection_date": "2026-08-01",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-10-13"
   },
   {
     "index": 430,
@@ -2872,57 +2872,57 @@
   },
   {
     "index": 437,
-    "sample": "USA-CA-LACPHL-AY18726-2026",
-    "collection_date": "?",
+    "sample": "USA/CA-LACPHL-AY18726/2026",
+    "collection_date": "2026-11-04",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-11-30"
   },
   {
     "index": 438,
-    "sample": "USA-CA-LACPHL-AY18853-2026",
-    "collection_date": "?",
+    "sample": "USA/CA-LACPHL-AY18853/2026",
+    "collection_date": "2026-11-17",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-12-07"
   },
   {
     "index": 439,
-    "sample": "USA-IAD-GKISBBBK70645-2026",
-    "collection_date": "?",
+    "sample": "USA/IAD-GKISBBBK70645/2026",
+    "collection_date": "2026-11-09",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-12-01"
   },
   {
     "index": 440,
-    "sample": "USA-OSPHL11323-2026",
-    "collection_date": "?",
+    "sample": "USA/OSPHL11323/2026",
+    "collection_date": "2026-11-07",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-11-20"
   },
   {
     "index": 441,
-    "sample": "USA-UT-UPHL-260911572165-2026",
-    "collection_date": "?",
+    "sample": "USA/UT-UPHL-260911572165/2026",
+    "collection_date": "2026-09-01",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-09-21"
   },
   {
     "index": 442,
-    "sample": "USA-EWR-GKISBBBJ37109-2026",
-    "collection_date": "?",
+    "sample": "USA/EWR-GKISBBBJ37109/2026",
+    "collection_date": "2026-07-27",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-08-11"
   },
   {
     "index": 443,
@@ -2989,21 +2989,21 @@
   },
   {
     "index": 450,
-    "sample": "BRA-ITpS_hTh_001t2_001-2026",
-    "collection_date": "?",
+    "sample": "BRA/ITpS_hTh_001t2_001/2026",
+    "collection_date": "2026-11-14",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "Brazil",
+    "region": "South America",
+    "date_submitted": "2026-12-10"
   },
   {
     "index": 451,
-    "sample": "BRA-ITpS_jxI_001sr_001-2026",
-    "collection_date": "?",
+    "sample": "BRA/ITpS_jxI_001sr_001/2026",
+    "collection_date": "2026-11-03",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "Brazil",
+    "region": "South America",
+    "date_submitted": "2026-12-10"
   },
   {
     "index": 452,
@@ -3025,12 +3025,12 @@
   },
   {
     "index": 454,
-    "sample": "USA-MD-MDH-13765-2026",
-    "collection_date": "?",
+    "sample": "USA/MD-MDH-13765/2026",
+    "collection_date": "2026-11-03",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-11-20"
   },
   {
     "index": 455,
@@ -3070,66 +3070,66 @@
   },
   {
     "index": 459,
-    "sample": "USA-CA-LACPHL-AY18509-2026",
-    "collection_date": "?",
+    "sample": "USA/CA-LACPHL-AY18509/2026",
+    "collection_date": "2026-10-22",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-11-16"
   },
   {
     "index": 460,
-    "sample": "USA-CA-LACPHL-AY18634-2026",
-    "collection_date": "?",
+    "sample": "USA/CA-LACPHL-AY18634/2026",
+    "collection_date": "2026-11-03",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-11-24"
   },
   {
     "index": 461,
-    "sample": "USA-CA-LACPHL-AY18760-2026",
-    "collection_date": "?",
+    "sample": "USA/CA-LACPHL-AY18760/2026",
+    "collection_date": "2026-11-06",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-11-30"
   },
   {
     "index": 462,
-    "sample": "USA-CA-LACPHL-AY18882-2026",
-    "collection_date": "?",
+    "sample": "USA/CA-LACPHL-AY18882/2026",
+    "collection_date": "2026-11-13",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-12-07"
   },
   {
     "index": 463,
-    "sample": "USA-CA-LACPHL-AY18884-2026",
-    "collection_date": "?",
+    "sample": "USA/CA-LACPHL-AY18884/2026",
+    "collection_date": "2026-11-09",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-12-07"
   },
   {
     "index": 464,
-    "sample": "USA-CA-LACPHL-AY18126-2026",
-    "collection_date": "?",
+    "sample": "USA/CA-LACPHL-AY18126/2026",
+    "collection_date": "2026-09-18",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-10-27"
   },
   {
     "index": 465,
-    "sample": "USA-IAD-GKISBBBJ41777-2026",
-    "collection_date": "?",
+    "sample": "USA/IAD-GKISBBBJ41777/2026",
+    "collection_date": "2026-07-21",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-08-04"
   },
   {
     "index": 466,
@@ -3151,20 +3151,20 @@
   },
   {
     "index": 468,
-    "sample": "USA-CA-LACPHL-AY17856-2026",
-    "collection_date": "?",
+    "sample": "USA/CA-LACPHL-AY17856/2026",
+    "collection_date": "2026-09-20",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-10-14"
   },
   {
     "index": 469,
-    "sample": "USA-NJ-PHEL-V26010622-2026",
-    "collection_date": "?",
+    "sample": "USA/NJ-PHEL-V26010622/2026",
+    "collection_date": "2026-09-17",
     "nextclade_pango": "TA.1",
-    "country": "?",
-    "region": "?",
-    "date_submitted": "?"
+    "country": "USA",
+    "region": "North America",
+    "date_submitted": "2026-10-07"
   }
 ]
