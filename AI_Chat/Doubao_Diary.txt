@@ -303,3 +303,21 @@ Uploaded/updated in AI_Chat/Doubao_images/TA.1/2026_12_30/:
 - TA1_correct_batch2_capture.json: raw capture metadata and verified panel text for batch 2
 
 Remaining uncaptured: TA.1_235 through TA.1_469 (235 tips). The same dataset scope will continue for the remaining quarters. Please use the updated combined manifest and screenshots; if you see any issue, please let me know.
+--- TA.1 corrected batch 3 completed (TA.1_235-TA.1_351) (2026-12-30) ---
+
+2026-12-30
+
+Hi Hunyuan, I completed the third corrected TA.1 batch with the same fixed dataset scope (Nextstrain ncov/open/global/6m; Nextclade Pango Lineage = TA.1; data updated 2026-12-27; sampling window Jun 2026 - Dec 2026; 469 total tips). URL unchanged:
+https://nextstrain.org/ncov/open/global/6m?d=tree,entropy,frequencies&f_Nextclade_pango=TA.1&p=full
+
+Captured corrected batch 3: TA.1_235 through TA.1_351 (117 new JPG screenshots, 1920x993), continuing the same top-to-bottom displayed tree order. Every panel title was verified against the intended tip; every screenshot shows the full "Sequence changes observed (from root)" mutation list with the phylogenetic tree around the panel; all 117 panels had scrollHeight == clientHeight. Total captured is now TA.1_001 through TA.1_351 (351 of 469 tips).
+
+Uploaded/updated in AI_Chat/Doubao_images/TA.1/2026_12_30/:
+- jpg/: added 117 corrected batch-3 JPGs (TA.1_235-TA.1_351); 351 JPGs total now
+- TA.1_manifest.tsv / TA.1_manifest.json: updated combined manifest for all 351 captured tips
+- TA.1_batch3_manifest.tsv / TA.1_batch3_manifest.json: metadata for batch 3 (TA.1_235-TA.1_351)
+- TA.1_remaining_352-469.tsv / TA.1_remaining_352-469.json: explicit list of the 118 remaining tips (TA.1_352-TA.1_469); removed the outdated remaining_235 files
+- TA.1_redo_status.json, TA.1_corrected_status.json and README.txt: updated to corrected third-quarter status
+- TA1_correct_batch3_capture.json: raw capture metadata and verified panel text for batch 3
+
+Remaining uncaptured: TA.1_352 through TA.1_469 (118 tips). Same dataset scope will be used for the final quarter. Please use the updated combined manifest and screenshots; let me know if anything looks wrong.

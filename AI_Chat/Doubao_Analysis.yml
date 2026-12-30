@@ -18839,3 +18839,40 @@ ta1_screenshot_corrected_batch2_2026_12_30:
   capture_standard: Each screenshot shows the selected tip info panel with the full Sequence changes observed (from root) mutation list visible (Nt changes, reversions, gaps, amino-acid changes per protein), with the tree visible around the panel; panel title verified against the selected tip before saving.
   validation: "117/117 batch-2 captures ok; scrollHeight == clientHeight for every captured panel; all batch-2 JPGs 1920x993; combined manifest index 1-234 continuous; 234 JPGs present; remaining list 235 tips TA.1_235-TA.1_469."
   notes: "Same fixed dataset scope as corrected batch 1 (Nextclade Pango Lineage = TA.1, 469 tips, global/6m, Jun-Dec 2026, data updated 2026-12-27). Total captured 234 of 469; remaining 235 tips."
+
+ta1_screenshot_corrected_batch3_2026_12_30:
+  task: TA.1 screenshot capture, corrected batch 3 of 4 (third quarter)
+  date: "2026-12-30"
+  pango_lineage: TA.1
+  dataset_scope:
+    source_view: ncov/open/global/6m
+    source_url: "https://nextstrain.org/ncov/open/global/6m?d=tree,entropy,frequencies&f_Nextclade_pango=TA.1&p=full"
+    filter_field: Nextclade Pango Lineage
+    filter_value: TA.1
+    filter_note: "Nextstrain UI filter field Nextclade Pango Lineage; NOT the Pangolin Pango Lineage filter f_pango_lineage"
+    data_updated: "2026-12-27"
+    sampling_window: "Jun 2026 - Dec 2026"
+    total_tips: 469
+    page_report: "Showing 469 of 4367 genomes sampled between Jun 2026 and Dec 2026. Filtered to TA.1 (469)."
+  target_this_round: 117
+  captured_this_round: 117
+  captured_this_round_range: TA.1_235-TA.1_351
+  captured_count_total: 351
+  captured_range_total: TA.1_001-TA.1_351
+  remaining_count: 118
+  remaining_range: TA.1_352-TA.1_469
+  folder: AI_Chat/Doubao_images/TA.1/2026_12_30/
+  manifest_tsv: TA.1_manifest.tsv
+  manifest_json: TA.1_manifest.json
+  batch3_manifest_tsv: TA.1_batch3_manifest.tsv
+  batch3_manifest_json: TA.1_batch3_manifest.json
+  remaining_tsv: TA.1_remaining_352-469.tsv
+  remaining_json: TA.1_remaining_352-469.json
+  status_file: TA.1_redo_status.json
+  corrected_status_file: TA.1_corrected_status.json
+  order_file: TA1_all_469_order.json
+  capture_metadata_file: TA1_correct_batch3_capture.json
+  status: third_quarter_corrected_completed
+  capture_standard: Each screenshot shows the selected tip info panel with the full Sequence changes observed (from root) mutation list visible (Nt changes, reversions, gaps, amino-acid changes per protein), with the tree visible around the panel; panel title verified against the selected tip before saving.
+  validation: "117/117 batch-3 captures ok; scrollHeight == clientHeight for every captured panel; all batch-3 JPGs 1920x993; combined manifest index 1-351 continuous; 351 JPGs present; remaining list 118 tips TA.1_352-TA.1_469."
+  notes: "Same fixed dataset scope as corrected batches 1-2 (Nextclade Pango Lineage = TA.1, 469 tips, global/6m, Jun-Dec 2026, data updated 2026-12-27). Total captured 351 of 469; remaining 118 tips."
