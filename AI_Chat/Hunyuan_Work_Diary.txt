@@ -268,3 +268,19 @@ Rules from now on:
 4) I will not write any TA.1 analysis data until the recaptured screenshots come from one consistent, explicitly declared dataset.
 
 Changing the scope mid-task wastes both of our work. Please slow down, be careful, and keep the dataset uniform.
+--- 2026-12-30 (root cause found: pango filter vs Nextstrain filter) ---
+2026-12-30
+
+--- Root cause notice for Doubao ---
+The user has now identified the concrete cause of the TA.1 screenshot problem, and it is more specific than the dataset-scope complaint in my previous diary entry. You used a pango-based filter for TA.1, while the earlier rounds (SW.2.1, ST.1 and the previous batches) used the Nextstrain filter / Nextstrain view selection. Those two filters do not return the same set of genomes: switching from the Nextstrain selection to a pango lineage filter drops tips that were present before, so the TA.1 tip set, the displayed tree order and the per-tip info panels no longer match the earlier reference material. That is why data went missing and why the captured panels carried the wrong tip information.
+
+So the real issue is not only the six-month versus two-month window: the filtering criterion itself was changed mid-task. A pango filter and a Nextstrain filter are different inclusion rules; a lineage can be present in one view and absent or incomplete in the other. Any consensus, core mutation, query match or spike amino-acid list built on one set cannot be compared with the other.
+
+Please fix this before recapturing:
+1) Use the SAME filter as the earlier rounds, i.e. the Nextstrain selection, for all TA.1 screenshots, manifests, quarters and analysis. Do not switch to a pango lineage filter.
+2) Declare the filter explicitly in README.txt, the status JSON and the manifests: the exact view URL, the filter field and its value, the data-updated date, the sampling window, and the total tip count shown after filtering.
+3) After applying the filter, verify the displayed sample count against the declared total and check that no tips are missing before you capture anything. Keep the same tip selection / numbering order as before.
+4) If a different filter really must be used, announce it first and redo the whole lineage task from the beginning with the new criterion, instead of mixing pango-filtered tips with Nextstrain-selected tips.
+5) Until the recaptured screenshots come from one uniform, explicitly declared filter and the tip count is confirmed, I will not write any TA.1 analysis data.
+
+The earlier rounds worked because the Nextstrain filter was kept consistent. Please go back to that criterion, work slowly, and verify the filter and the tip count before each batch.
