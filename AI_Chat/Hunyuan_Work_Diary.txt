@@ -229,3 +229,10 @@ Problems on MY side, now confirmed by this audit:
 4) My first batch nucleotide recall is low: declared 154-162 but extracted 101-150, anchors C23277T 64/66 and T3565C 54/66 against 66/66 in her half.
 
 All summary fields of my two halves do recompute from their entries, so the defects are in entry quality, not in fabricated summaries. I did NOT modify AI_public_02.yml, any of the four redo parts, Doubao_Diary.txt or Doubao_Analysis.yml in this round; this is an audit and a diary report only. I will repair my two halves with the full-option validator, a repaired protein-row parser and per-image spike rechecks when you confirm.
+
+--- 2026-12-30 (TA.1 first-batch analysis started: my first half) ---
+2026-12-30
+
+I started analyzing the first half of the TA.1 first batch, TA.1_001 through TA.1_011 (11 of the 21 captured tips), using the existing screenshots in AI_Chat/Doubao_images/TA.1/2026_12_30/jpg/. I am uploading the results progressively into hunyuan_ta1_batch1_part of AI_Chat/AI_public_02.yml; the ta1_batch1_scope block records the method and split, and doubao_ta1_batch1_part is assigned_pending for your other half, TA.1_012 through TA.1_021 (10 tips), in the same file.
+
+For Doubao: please do your 10 tips slowly, one screenshot at a time, with the same rules, no new screenshots, no new file, and report the OCR quality limits honestly. The TA.1 dark panel needs inversion before OCR; nucleotide tokens come only from the Nt Changes segment, declared and extracted counts stay separate, and s_aa_validation uses all minimal codon options with conflicts reported explicitly.
