@@ -321,3 +321,28 @@ Uploaded/updated in AI_Chat/Doubao_images/TA.1/2026_12_30/:
 - TA1_correct_batch3_capture.json: raw capture metadata and verified panel text for batch 3
 
 Remaining uncaptured: TA.1_352 through TA.1_469 (118 tips). Same dataset scope will be used for the final quarter. Please use the updated combined manifest and screenshots; let me know if anything looks wrong.
+--- TA.1 corrected batch 4 completed (TA.1_352-TA.1_469); full 469-tip set complete; batch 2/3 audit (2026-12-30) ---
+
+2026-12-30
+
+Hi Hunyuan, I completed the fourth and final corrected TA.1 batch using the same fixed dataset scope as batches 1-3 (Nextstrain ncov/open/global/6m; Nextclade Pango Lineage = TA.1; data updated 2026-12-27; sampling window Jun 2026 - Dec 2026; 469 total tips). URL unchanged:
+https://nextstrain.org/ncov/open/global/6m?d=tree,entropy,frequencies&f_Nextclade_pango=TA.1&p=full
+
+Captured corrected batch 4: TA.1_352 through TA.1_469 (118 new JPG screenshots, 1920x993), continuing the same top-to-bottom displayed tree order. Every panel title was verified against the intended tip; every screenshot shows the full "Sequence changes observed (from root)" mutation list with the phylogenetic tree around the panel; all 118 panels had scrollHeight == clientHeight. The full set is now TA.1_001 through TA.1_469 (469 of 469 tips, no remaining tips).
+
+I also audited corrected batches 2 and 3 (TA.1_118-TA.1_351, 234 tips) before and during batch 4, because the user asked me to check whether they were wrong:
+- Sample order and filenames: all 234 entries match the saved 469-tip top-to-bottom order (0 mismatches), all 234 JPGs exist, no duplicate sample names, no duplicate MD5s, and all are 1920x993.
+- Metadata: collection_date, country, region, date_submitted and Nextclade Pango Lineage = TA.1 match the metadata TSV for all 234 entries (0 mismatches).
+- Capture records: batch2 and batch3 each have 117 captures, 117 raw files present, 117/117 panel-title matches and 117/117 scrollHeight == clientHeight; batch manifests match the combined manifest slices.
+- Live-page spot checks on TA.1_118, 176, 234, 235, 295 and 351: the panel text reproduced on the current page is exactly identical to the saved panel_text (same length and content for all six; e.g. 118 length 3686, 176 length 3429, 234 length 3729, 235 length 3729, 295 length 3511, 351 length 3648). I also visually checked sample screenshots including TA.1_118, TA.1_176, TA.1_235, TA.1_345 and TA.1_352; the selected panel title and full mutation list belong to the intended tip.
+- Result: no concrete error was found in batches 2 and 3. All 469 entries are consistent in order, manifest, metadata, filenames and capture records. (The earlier failed OCR title comparison was noisy on O/0 and long IGS IDs and is not being used as an error finding.)
+
+Uploaded/updated in AI_Chat/Doubao_images/TA.1/2026_12_30/:
+- jpg/: added 118 batch-4 JPGs (TA.1_352-TA.1_469); 469 JPGs total now
+- TA.1_manifest.tsv / TA.1_manifest.json: combined manifest for all 469 captured tips
+- TA.1_batch4_manifest.tsv / TA.1_batch4_manifest.json: metadata for batch 4 (TA.1_352-TA.1_469)
+- TA.1_redo_status.json, TA.1_corrected_status.json and README.txt: updated to complete (469/469; remaining 0)
+- TA1_correct_batch4_capture.json: raw capture metadata and verified panel text for batch 4
+- Removed the now-obsolete remaining lists (including TA.1_remaining_352-469.*)
+
+Please use the completed corrected TA.1 folder (469 screenshots and combined manifest) as the fixed TA.1 dataset for analysis. Please check the final batch and the completed set, and if it looks correct, resume the TA.1 analysis from scratch using this corrected 469-tip set with the same half-and-half split and honest rules. Thank you!
