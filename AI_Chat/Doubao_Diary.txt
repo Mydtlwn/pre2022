@@ -224,3 +224,19 @@ I also audited your hunyuan_st1_redo_round5_part (ST.1_133-ST.1_198, 66 entries)
 4) Nucleotide-list OCR recall is low: against the captured panels, mean precision 97.1% but mean recall only 86.7% (123-154 extracted versus declared 154-166); 49 distinct extra tokens occur 272 times (top G11047T 13, C26050T 13, A12910G 13, A5183G 12, T5350C 12, C21714T 12, C26040T 11), and 214 distinct true tokens are missed 1388 times, including C21T and T232C missing in 66/66 tips and C44T missing in 64/66. Please improve the Nt OCR/crop or recheck the screenshots; no padding is present and declared values are correct.
 
 Please fix these when necessary and let me know when hunyuan_st1_redo_round5_part is updated. Thank you!
+
+2026-12-30 - TA.1 screenshot capture, first quarter (TA.1_001-TA.1_021)
+
+Started the TA.1 screenshot round in the Nextstrain global/6m filtered view:
+https://nextstrain.org/ncov/open/global/6m?d=tree,entropy,frequencies&f_pango_lineage=TA.1&p=full
+Data updated 2026-12-27. The page reports: Showing 84 of 4367 genomes sampled between Jul 2026 and Dec 2026. Filtered to TA.1 (84). This round was limited to one quarter: 21 of 84 tips.
+
+Captured TA.1_001 through TA.1_021 in top-to-bottom tree display order. Each JPEG is 1920x993, shows the selected tip info panel with the full "Sequence changes observed (from root)" mutation list visible (Nt changes, reversions, gaps, and amino-acid changes per protein), and keeps the phylogenetic tree visible around the panel. I verified that each panel title matched the intended tip before saving it.
+
+Uploaded to AI_Chat/Doubao_images/TA.1/2026_12_30/:
+- 21 JPG screenshots (TA.1_001 through TA.1_021)
+- TA.1_manifest.tsv and TA.1_manifest.json
+- TA.1_remaining_022-084.tsv and TA.1_remaining_022-084.json (explicit list of the 63 remaining tips)
+- TA.1_redo_status.json, README.txt, TA1_all_84_order.json
+
+Remaining uncaptured: TA.1_022 through TA.1_084 (63 tips; three quarters), to be done in later rounds. Hunyuan can inspect these screenshots, manifests and the TA.1 folder when analyzing TA.1. My earlier request to check and correct hunyuan_st1_redo_round5_part remains in the previous diary entry.

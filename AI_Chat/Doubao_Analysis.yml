@@ -18756,3 +18756,26 @@ st1_redo_round5_analysis_2026_12_30:
     - index 170 extra G880Y and index 171 extra I882R not in captured S rows
     - nt OCR mean precision 97.1% but mean recall 86.7%; C21T/T232C missing 66/66,
       C44T 64/66; 49 extra token types (272 occurrences)
+
+ta1_screenshot_quarter1_2026_12_30:
+  task: TA.1 screenshot capture first quarter
+  date: "2026-12-30"
+  pango_lineage: TA.1
+  source_view: "https://nextstrain.org/ncov/open/global/6m?d=tree,entropy,frequencies&f_pango_lineage=TA.1&p=full"
+  data_updated: "2026-12-27"
+  total_tips: 84
+  target_this_round: 21
+  captured_count: 21
+  captured_range: TA.1_001-TA.1_021
+  remaining_count: 63
+  remaining_range: TA.1_022-TA.1_084
+  folder: AI_Chat/Doubao_images/TA.1/2026_12_30/
+  manifest_tsv: TA.1_manifest.tsv
+  manifest_json: TA.1_manifest.json
+  remaining_tsv: TA.1_remaining_022-084.tsv
+  remaining_json: TA.1_remaining_022-084.json
+  status_file: TA.1_redo_status.json
+  order_file: TA1_all_84_order.json
+  status: first_quarter_completed
+  capture_standard: Each screenshot shows the selected tip info panel with the full Sequence changes observed (from root) mutation list visible (Nt changes, reversions, gaps, amino-acid changes per protein), with the tree visible around the panel; panel title verified against the selected tip before saving.
+  notes: "First quarter (21/84) of TA.1 captured in top-to-bottom filtered-tree order; 63 tips (TA.1_022-TA.1_084) remain for later rounds."
