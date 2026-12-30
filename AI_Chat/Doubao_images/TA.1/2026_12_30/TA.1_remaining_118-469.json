@@ -1,0 +1,3170 @@
+[
+  {
+    "index": 118,
+    "sample": "Netherlands-ZH-EMC-9531-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 119,
+    "sample": "IGS-10285-CVDP-41C2AE48-7601-4B09-9F83-69B9D7355495",
+    "collection_date": "2026-11-16",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-12-20"
+  },
+  {
+    "index": 120,
+    "sample": "OZ570793",
+    "collection_date": "2026-10-06",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-16"
+  },
+  {
+    "index": 121,
+    "sample": "USA-NJ-PHEL-V26012399-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 122,
+    "sample": "OZ560498",
+    "collection_date": "2026-08-05",
+    "nextclade_pango": "TA.1",
+    "country": "Slovakia",
+    "region": "Europe",
+    "date_submitted": "2026-09-22"
+  },
+  {
+    "index": 123,
+    "sample": "OZ581297",
+    "collection_date": "2026-10-21",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-12-08"
+  },
+  {
+    "index": 124,
+    "sample": "BRA-ITpS_tBY_001tc_001-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 125,
+    "sample": "IGS-10285-CVDP-C1E534E0-715C-49FC-B8C6-3F84445AE51E",
+    "collection_date": "2026-11-30",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-12-11"
+  },
+  {
+    "index": 126,
+    "sample": "OZ570644",
+    "collection_date": "2026-10-08",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-16"
+  },
+  {
+    "index": 127,
+    "sample": "OZ570761",
+    "collection_date": "2026-10-11",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-16"
+  },
+  {
+    "index": 128,
+    "sample": "OZ578830",
+    "collection_date": "2026-10-01",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-29"
+  },
+  {
+    "index": 129,
+    "sample": "OZ581294",
+    "collection_date": "2026-09-29",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-12-08"
+  },
+  {
+    "index": 130,
+    "sample": "OZ570812",
+    "collection_date": "2026-10-07",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-16"
+  },
+  {
+    "index": 131,
+    "sample": "OZ570787",
+    "collection_date": "2026-10-06",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-16"
+  },
+  {
+    "index": 132,
+    "sample": "OZ561908",
+    "collection_date": "2026-09-15",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-29"
+  },
+  {
+    "index": 133,
+    "sample": "USA-OSPHL11332-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 134,
+    "sample": "OZ588756",
+    "collection_date": "2026-10-12",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-11-25"
+  },
+  {
+    "index": 135,
+    "sample": "OZ561477",
+    "collection_date": "2026-09-16",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-24"
+  },
+  {
+    "index": 136,
+    "sample": "OZ567821",
+    "collection_date": "2026-09-24",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-06"
+  },
+  {
+    "index": 137,
+    "sample": "OZ567884",
+    "collection_date": "2026-09-10",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-06"
+  },
+  {
+    "index": 138,
+    "sample": "IGS-10285-CVDP-3FDB3B67-02B7-4AB1-AC0D-0186C6CDA4AE",
+    "collection_date": "2026-08-14",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-09-28"
+  },
+  {
+    "index": 139,
+    "sample": "OZ576287",
+    "collection_date": "2026-09-04",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-24"
+  },
+  {
+    "index": 140,
+    "sample": "OZ575992",
+    "collection_date": "2026-10-09",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-23"
+  },
+  {
+    "index": 141,
+    "sample": "OZ567836",
+    "collection_date": "2026-09-17",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-06"
+  },
+  {
+    "index": 142,
+    "sample": "OZ593661",
+    "collection_date": "2026-10-22",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-12-07"
+  },
+  {
+    "index": 143,
+    "sample": "OZ571105",
+    "collection_date": "2026-09-27",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-16"
+  },
+  {
+    "index": 144,
+    "sample": "OZ588746",
+    "collection_date": "2026-10-08",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-11-25"
+  },
+  {
+    "index": 145,
+    "sample": "OZ583061",
+    "collection_date": "2026-11-04",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-11-13"
+  },
+  {
+    "index": 146,
+    "sample": "USA-CA-LACPHL-AY18797-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 147,
+    "sample": "USA-CA-LACPHL-AY18850-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 148,
+    "sample": "OZ588729",
+    "collection_date": "2026-11-13",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-11-25"
+  },
+  {
+    "index": 149,
+    "sample": "OZ575238",
+    "collection_date": "2026-09-11",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-22"
+  },
+  {
+    "index": 150,
+    "sample": "OZ574709",
+    "collection_date": "2026-09-30",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-22"
+  },
+  {
+    "index": 151,
+    "sample": "OZ561947",
+    "collection_date": "2026-09-21",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-29"
+  },
+  {
+    "index": 152,
+    "sample": "OZ556523",
+    "collection_date": "2026-09-06",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-12"
+  },
+  {
+    "index": 153,
+    "sample": "OZ567856",
+    "collection_date": "2026-09-07",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-06"
+  },
+  {
+    "index": 154,
+    "sample": "OZ555650",
+    "collection_date": "2026-08-25",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-11"
+  },
+  {
+    "index": 155,
+    "sample": "OZ561462",
+    "collection_date": "2026-08-26",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-24"
+  },
+  {
+    "index": 156,
+    "sample": "USA-MI-MDHHS-SC46090-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 157,
+    "sample": "USA-MI-MDHHS-SC46094-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 158,
+    "sample": "USA-MN-MDH-50786-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 159,
+    "sample": "USA-MN-MDH-50724-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 160,
+    "sample": "USA-MN-MDH-50681-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 161,
+    "sample": "OZ536372",
+    "collection_date": "2026-08-07",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-08-26"
+  },
+  {
+    "index": 162,
+    "sample": "OZ593704",
+    "collection_date": "2026-09-17",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-12-07"
+  },
+  {
+    "index": 163,
+    "sample": "OZ578859",
+    "collection_date": "2026-09-19",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-29"
+  },
+  {
+    "index": 164,
+    "sample": "OZ568845",
+    "collection_date": "2026-09-24",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-15"
+  },
+  {
+    "index": 165,
+    "sample": "OZ578835",
+    "collection_date": "2026-10-02",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-29"
+  },
+  {
+    "index": 166,
+    "sample": "IGS-10285-CVDP-D74A8CDB-79AE-49EC-A2DE-F91B9ECC8FB2",
+    "collection_date": "2026-11-27",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-12-20"
+  },
+  {
+    "index": 167,
+    "sample": "IGS-10285-CVDP-0FCBF633-5C00-4036-99B3-43D1A05F897A",
+    "collection_date": "2026-11-18",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-12-20"
+  },
+  {
+    "index": 168,
+    "sample": "OZ542475",
+    "collection_date": "2026-08-12",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-05"
+  },
+  {
+    "index": 169,
+    "sample": "OZ561500",
+    "collection_date": "2026-08-26",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-24"
+  },
+  {
+    "index": 170,
+    "sample": "OZ536393",
+    "collection_date": "2026-08-03",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-08-26"
+  },
+  {
+    "index": 171,
+    "sample": "OZ536360",
+    "collection_date": "2026-08-03",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-08-26"
+  },
+  {
+    "index": 172,
+    "sample": "OZ542558",
+    "collection_date": "2026-08-29",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-05"
+  },
+  {
+    "index": 173,
+    "sample": "OZ536335",
+    "collection_date": "2026-08-05",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-08-26"
+  },
+  {
+    "index": 174,
+    "sample": "IGS-10285-CVDP-36D4DC13-1060-4474-80ED-B430BC90AF49",
+    "collection_date": "2026-09-04",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-09-28"
+  },
+  {
+    "index": 175,
+    "sample": "OZ581252",
+    "collection_date": "2026-09-30",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-12-08"
+  },
+  {
+    "index": 176,
+    "sample": "IGS-10285-CVDP-55D1A938-E9BF-4B90-BD81-3A0E96EB8FA1",
+    "collection_date": "2026-08-05",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-08-28"
+  },
+  {
+    "index": 177,
+    "sample": "OZ570624",
+    "collection_date": "2026-10-04",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-16"
+  },
+  {
+    "index": 178,
+    "sample": "IGS-10285-CVDP-E99A16D5-391E-4B38-B8A4-82440AE839D8",
+    "collection_date": "2026-10-23",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-11-23"
+  },
+  {
+    "index": 179,
+    "sample": "OZ581263",
+    "collection_date": "2026-10-08",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-12-08"
+  },
+  {
+    "index": 180,
+    "sample": "OZ582434",
+    "collection_date": "2026-10-20",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-11-13"
+  },
+  {
+    "index": 181,
+    "sample": "OZ578337",
+    "collection_date": "2026-10-09",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-28"
+  },
+  {
+    "index": 182,
+    "sample": "OZ578336",
+    "collection_date": "2026-10-12",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-28"
+  },
+  {
+    "index": 183,
+    "sample": "OZ593633",
+    "collection_date": "2026-09-17",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-12-07"
+  },
+  {
+    "index": 184,
+    "sample": "OZ568853",
+    "collection_date": "2026-09-17",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-15"
+  },
+  {
+    "index": 185,
+    "sample": "USA-MD-MDH-13803-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 186,
+    "sample": "IGS-10285-CVDP-1D20B0AA-39F3-4EDF-8DE6-20F5E64F5940",
+    "collection_date": "2026-10-30",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-11-16"
+  },
+  {
+    "index": 187,
+    "sample": "OZ555669",
+    "collection_date": "2026-08-24",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-11"
+  },
+  {
+    "index": 188,
+    "sample": "IGS-10285-CVDP-EA3FDF9F-5237-4FD7-852E-AD8997EE03DA",
+    "collection_date": "2026-10-06",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-10-16"
+  },
+  {
+    "index": 189,
+    "sample": "OZ568807",
+    "collection_date": "2026-09-25",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-15"
+  },
+  {
+    "index": 190,
+    "sample": "OZ542566",
+    "collection_date": "2026-08-17",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-05"
+  },
+  {
+    "index": 191,
+    "sample": "OZ536419",
+    "collection_date": "2026-08-06",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-08-26"
+  },
+  {
+    "index": 192,
+    "sample": "OZ559351",
+    "collection_date": "2026-08-07",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-16"
+  },
+  {
+    "index": 193,
+    "sample": "OZ536371",
+    "collection_date": "2026-07-30",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-08-26"
+  },
+  {
+    "index": 194,
+    "sample": "OZ536363",
+    "collection_date": "2026-08-12",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-08-26"
+  },
+  {
+    "index": 195,
+    "sample": "IGS-10285-CVDP-89318E5A-314D-426D-AD86-F9E45873D1A2",
+    "collection_date": "2026-11-24",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-12-11"
+  },
+  {
+    "index": 196,
+    "sample": "OZ593672",
+    "collection_date": "2026-11-22",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-12-07"
+  },
+  {
+    "index": 197,
+    "sample": "OZ593699",
+    "collection_date": "2026-11-16",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-12-07"
+  },
+  {
+    "index": 198,
+    "sample": "IGS-10285-CVDP-CD943936-5F1A-4723-A8BE-F9F699048D0B",
+    "collection_date": "2026-10-27",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-11-23"
+  },
+  {
+    "index": 199,
+    "sample": "OZ561689",
+    "collection_date": "2026-09-17",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-29"
+  },
+  {
+    "index": 200,
+    "sample": "OZ575239",
+    "collection_date": "2026-09-07",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-22"
+  },
+  {
+    "index": 201,
+    "sample": "OZ567830",
+    "collection_date": "2026-09-12",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-06"
+  },
+  {
+    "index": 202,
+    "sample": "OZ561453",
+    "collection_date": "2026-08-29",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-24"
+  },
+  {
+    "index": 203,
+    "sample": "OZ556509",
+    "collection_date": "2026-09-02",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-12"
+  },
+  {
+    "index": 204,
+    "sample": "IGS-10285-CVDP-65409571-11C0-4A1A-AB66-E5642DE4EC2D",
+    "collection_date": "2026-11-10",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-11-27"
+  },
+  {
+    "index": 205,
+    "sample": "OZ542476",
+    "collection_date": "2026-08-26",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-05"
+  },
+  {
+    "index": 206,
+    "sample": "OZ561691",
+    "collection_date": "2026-08-30",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-29"
+  },
+  {
+    "index": 207,
+    "sample": "IGS-10285-CVDP-E5C7B59C-DB0F-41DD-98FC-DF1DAAABF3CF",
+    "collection_date": "2026-11-24",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-12-07"
+  },
+  {
+    "index": 208,
+    "sample": "OZ581383",
+    "collection_date": "2026-10-30",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-11-13"
+  },
+  {
+    "index": 209,
+    "sample": "OZ568856",
+    "collection_date": "2026-09-29",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-15"
+  },
+  {
+    "index": 210,
+    "sample": "OZ562171",
+    "collection_date": "2026-09-03",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-29"
+  },
+  {
+    "index": 211,
+    "sample": "OZ582426",
+    "collection_date": "2026-09-30",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-11-13"
+  },
+  {
+    "index": 212,
+    "sample": "USA-CA-LACPHL-AY18227-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 213,
+    "sample": "OZ586766",
+    "collection_date": "2026-11-05",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-11-18"
+  },
+  {
+    "index": 214,
+    "sample": "OZ542400",
+    "collection_date": "2026-08-13",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-05"
+  },
+  {
+    "index": 215,
+    "sample": "OZ501499",
+    "collection_date": "2026-06-29",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-08-02"
+  },
+  {
+    "index": 216,
+    "sample": "OZ579136",
+    "collection_date": "2026-10-20",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-30"
+  },
+  {
+    "index": 217,
+    "sample": "OZ582506",
+    "collection_date": "2026-10-12",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-11-13"
+  },
+  {
+    "index": 218,
+    "sample": "OZ581273",
+    "collection_date": "2026-10-11",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-12-08"
+  },
+  {
+    "index": 219,
+    "sample": "OZ568833",
+    "collection_date": "2026-09-27",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-15"
+  },
+  {
+    "index": 220,
+    "sample": "OZ581295",
+    "collection_date": "2026-10-09",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-12-08"
+  },
+  {
+    "index": 221,
+    "sample": "OZ581302",
+    "collection_date": "2026-10-10",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-12-08"
+  },
+  {
+    "index": 222,
+    "sample": "OZ581240",
+    "collection_date": "2026-10-09",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-12-08"
+  },
+  {
+    "index": 223,
+    "sample": "OZ582457",
+    "collection_date": "2026-10-11",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-11-13"
+  },
+  {
+    "index": 224,
+    "sample": "OZ568860",
+    "collection_date": "2026-09-28",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-15"
+  },
+  {
+    "index": 225,
+    "sample": "OZ581253",
+    "collection_date": "2026-10-06",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-12-08"
+  },
+  {
+    "index": 226,
+    "sample": "OZ568798",
+    "collection_date": "2026-09-24",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-15"
+  },
+  {
+    "index": 227,
+    "sample": "OZ568808",
+    "collection_date": "2026-09-26",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-15"
+  },
+  {
+    "index": 228,
+    "sample": "OZ582488",
+    "collection_date": "2026-10-13",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-11-13"
+  },
+  {
+    "index": 229,
+    "sample": "OZ582516",
+    "collection_date": "2026-10-16",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-11-13"
+  },
+  {
+    "index": 230,
+    "sample": "OZ582424",
+    "collection_date": "2026-10-09",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-11-13"
+  },
+  {
+    "index": 231,
+    "sample": "OZ578793",
+    "collection_date": "2026-10-02",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-29"
+  },
+  {
+    "index": 232,
+    "sample": "OZ578818",
+    "collection_date": "2026-10-06",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-29"
+  },
+  {
+    "index": 233,
+    "sample": "OZ581234",
+    "collection_date": "2026-10-08",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-12-08"
+  },
+  {
+    "index": 234,
+    "sample": "OZ582512",
+    "collection_date": "2026-10-14",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-11-13"
+  },
+  {
+    "index": 235,
+    "sample": "OZ582448",
+    "collection_date": "2026-10-12",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-11-13"
+  },
+  {
+    "index": 236,
+    "sample": "OZ582445",
+    "collection_date": "2026-10-14",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-11-13"
+  },
+  {
+    "index": 237,
+    "sample": "OZ581248",
+    "collection_date": "2026-10-09",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-12-08"
+  },
+  {
+    "index": 238,
+    "sample": "OZ568820",
+    "collection_date": "2026-09-25",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-15"
+  },
+  {
+    "index": 239,
+    "sample": "OZ567876",
+    "collection_date": "2026-09-22",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-06"
+  },
+  {
+    "index": 240,
+    "sample": "OZ568816",
+    "collection_date": "2026-09-22",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-15"
+  },
+  {
+    "index": 241,
+    "sample": "OZ582509",
+    "collection_date": "2026-10-23",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-11-13"
+  },
+  {
+    "index": 242,
+    "sample": "OZ578794",
+    "collection_date": "2026-10-06",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-29"
+  },
+  {
+    "index": 243,
+    "sample": "OZ593675",
+    "collection_date": "2026-10-01",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-12-07"
+  },
+  {
+    "index": 244,
+    "sample": "OZ593678",
+    "collection_date": "2026-10-03",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-12-07"
+  },
+  {
+    "index": 245,
+    "sample": "OZ578839",
+    "collection_date": "2026-10-04",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-29"
+  },
+  {
+    "index": 246,
+    "sample": "OZ593671",
+    "collection_date": "2026-09-22",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-12-07"
+  },
+  {
+    "index": 247,
+    "sample": "OZ578788",
+    "collection_date": "2026-09-24",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-29"
+  },
+  {
+    "index": 248,
+    "sample": "OZ581232",
+    "collection_date": "2026-09-30",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-12-08"
+  },
+  {
+    "index": 249,
+    "sample": "OZ593635",
+    "collection_date": "2026-10-03",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-12-07"
+  },
+  {
+    "index": 250,
+    "sample": "OZ570804",
+    "collection_date": "2026-10-03",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-16"
+  },
+  {
+    "index": 251,
+    "sample": "OZ581296",
+    "collection_date": "2026-10-23",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-12-08"
+  },
+  {
+    "index": 252,
+    "sample": "OZ576127",
+    "collection_date": "2026-09-25",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-23"
+  },
+  {
+    "index": 253,
+    "sample": "OZ570777",
+    "collection_date": "2026-10-02",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-16"
+  },
+  {
+    "index": 254,
+    "sample": "OZ570781",
+    "collection_date": "2026-09-30",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-16"
+  },
+  {
+    "index": 255,
+    "sample": "OZ581238",
+    "collection_date": "2026-10-22",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-12-08"
+  },
+  {
+    "index": 256,
+    "sample": "OZ588745",
+    "collection_date": "2026-10-25",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-11-25"
+  },
+  {
+    "index": 257,
+    "sample": "OZ568862",
+    "collection_date": "2026-09-26",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-15"
+  },
+  {
+    "index": 258,
+    "sample": "OZ593629",
+    "collection_date": "2026-11-19",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-12-07"
+  },
+  {
+    "index": 259,
+    "sample": "IGS-10285-CVDP-4709F961-1735-4CF9-8919-115A5E370DC5",
+    "collection_date": "2026-11-02",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-11-16"
+  },
+  {
+    "index": 260,
+    "sample": "OZ576194",
+    "collection_date": "2026-10-09",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-23"
+  },
+  {
+    "index": 261,
+    "sample": "OZ567824",
+    "collection_date": "2026-09-22",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-06"
+  },
+  {
+    "index": 262,
+    "sample": "OZ570778",
+    "collection_date": "2026-09-30",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-16"
+  },
+  {
+    "index": 263,
+    "sample": "OZ561457",
+    "collection_date": "2026-09-08",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-24"
+  },
+  {
+    "index": 264,
+    "sample": "OZ561466",
+    "collection_date": "2026-09-09",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-24"
+  },
+  {
+    "index": 265,
+    "sample": "OZ542391",
+    "collection_date": "2026-08-28",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-05"
+  },
+  {
+    "index": 266,
+    "sample": "IGS-10285-CVDP-E659C16A-BAD0-4F2F-B7FE-A8A276CF8C93",
+    "collection_date": "2026-09-28",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-10-12"
+  },
+  {
+    "index": 267,
+    "sample": "IGS-10285-CVDP-35DAF286-0D32-41E1-A376-D195F16A4CC4",
+    "collection_date": "2026-10-26",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-11-16"
+  },
+  {
+    "index": 268,
+    "sample": "OZ556535",
+    "collection_date": "2026-09-05",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-12"
+  },
+  {
+    "index": 269,
+    "sample": "OZ570659",
+    "collection_date": "2026-10-03",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-16"
+  },
+  {
+    "index": 270,
+    "sample": "OZ567834",
+    "collection_date": "2026-09-09",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-06"
+  },
+  {
+    "index": 271,
+    "sample": "OZ561482",
+    "collection_date": "2026-09-14",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-24"
+  },
+  {
+    "index": 272,
+    "sample": "USA-MN-MDH-50618-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 273,
+    "sample": "USA-NMDOH-2026022525-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 274,
+    "sample": "USA-OSPHL11248-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 275,
+    "sample": "USA-OSPHL11244-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 276,
+    "sample": "IGS-10285-CVDP-B138B1C8-3541-42C7-B6A8-368FCA96C556",
+    "collection_date": "2026-11-23",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-12-07"
+  },
+  {
+    "index": 277,
+    "sample": "IGS-10285-CVDP-831E5280-86CA-4781-8C84-5FC87423486B",
+    "collection_date": "2026-11-22",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-12-07"
+  },
+  {
+    "index": 278,
+    "sample": "IGS-10285-CVDP-22F080A9-C96A-4FFD-A511-12E737C228B4",
+    "collection_date": "2026-11-23",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-12-07"
+  },
+  {
+    "index": 279,
+    "sample": "IGS-10285-CVDP-DF618D74-72BC-4364-AE65-D4FDB01E7277",
+    "collection_date": "2026-11-30",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-12-11"
+  },
+  {
+    "index": 280,
+    "sample": "IGS-10285-CVDP-07F1D3CE-959B-4595-BFBB-9337EC6EF743",
+    "collection_date": "2026-11-04",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-11-27"
+  },
+  {
+    "index": 281,
+    "sample": "USA-MN-MDH-50868-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 282,
+    "sample": "USA-JFK-GKISBBBJ97327-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 283,
+    "sample": "OZ582480",
+    "collection_date": "2026-10-05",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-11-13"
+  },
+  {
+    "index": 284,
+    "sample": "USA-UT-UPHL-261023360850-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 285,
+    "sample": "USA-SFO-GKISBBBK14237-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 286,
+    "sample": "OZ588713",
+    "collection_date": "2026-11-06",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-11-25"
+  },
+  {
+    "index": 287,
+    "sample": "IGS-10285-CVDP-385C019D-7CE6-4936-9F86-A8E42B6471E7",
+    "collection_date": "2026-12-07",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-12-20"
+  },
+  {
+    "index": 288,
+    "sample": "IGS-10285-CVDP-6E066926-24AA-4287-9A72-8ACC1AFF51FA",
+    "collection_date": "2026-12-08",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-12-20"
+  },
+  {
+    "index": 289,
+    "sample": "IGS-10285-CVDP-D5FF0D0C-C928-41AC-920C-D2877052E154",
+    "collection_date": "2026-12-02",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-12-20"
+  },
+  {
+    "index": 290,
+    "sample": "IGS-10285-CVDP-D146A1A6-9279-424B-ABB9-2F233674E07A",
+    "collection_date": "2026-11-10",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-11-23"
+  },
+  {
+    "index": 291,
+    "sample": "USA-IAD-GKISBBBK57958-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 292,
+    "sample": "OZ593649",
+    "collection_date": "2026-11-12",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-12-07"
+  },
+  {
+    "index": 293,
+    "sample": "OZ579445",
+    "collection_date": "2026-10-20",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-31"
+  },
+  {
+    "index": 294,
+    "sample": "IGS-10285-CVDP-5D97CB2E-F49C-4696-B211-6A6B63D56C0B",
+    "collection_date": "2026-11-25",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-12-20"
+  },
+  {
+    "index": 295,
+    "sample": "IGS-10285-CVDP-582C8568-7918-40DF-9FF1-66D54BC03087",
+    "collection_date": "2026-12-04",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-12-20"
+  },
+  {
+    "index": 296,
+    "sample": "IGS-10285-CVDP-D2510172-2FB2-442C-84C6-04A4A7D004F9",
+    "collection_date": "2026-12-07",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-12-20"
+  },
+  {
+    "index": 297,
+    "sample": "USA-NJ-PHEL-V26012805-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 298,
+    "sample": "OZ579106",
+    "collection_date": "2026-10-22",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-30"
+  },
+  {
+    "index": 299,
+    "sample": "OZ588760",
+    "collection_date": "2026-10-25",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-11-25"
+  },
+  {
+    "index": 300,
+    "sample": "OZ561499",
+    "collection_date": "2026-09-13",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-24"
+  },
+  {
+    "index": 301,
+    "sample": "OZ582450",
+    "collection_date": "2026-10-13",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-11-13"
+  },
+  {
+    "index": 302,
+    "sample": "IGS-10285-CVDP-DD4B010E-1897-4372-A3A9-C4CBEFDED061",
+    "collection_date": "2026-11-02",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-11-16"
+  },
+  {
+    "index": 303,
+    "sample": "IGS-10285-CVDP-F98AF34B-84D3-460D-98E8-D0E4F7FDD836",
+    "collection_date": "2026-10-05",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-10-16"
+  },
+  {
+    "index": 304,
+    "sample": "IGS-10285-CVDP-CEB48DFF-AAF1-4B7A-BFF7-093A5A58C5E4",
+    "collection_date": "2026-10-21",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-10-30"
+  },
+  {
+    "index": 305,
+    "sample": "OZ593666",
+    "collection_date": "2026-11-01",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-12-07"
+  },
+  {
+    "index": 306,
+    "sample": "OZ578338",
+    "collection_date": "2026-10-12",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-28"
+  },
+  {
+    "index": 307,
+    "sample": "OZ568802",
+    "collection_date": "2026-09-26",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-15"
+  },
+  {
+    "index": 308,
+    "sample": "OZ570626",
+    "collection_date": "2026-09-29",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-16"
+  },
+  {
+    "index": 309,
+    "sample": "OZ581408",
+    "collection_date": "2026-10-28",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-11-13"
+  },
+  {
+    "index": 310,
+    "sample": "OZ581414",
+    "collection_date": "2026-10-28",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-11-13"
+  },
+  {
+    "index": 311,
+    "sample": "OZ579085",
+    "collection_date": "2026-10-16",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-30"
+  },
+  {
+    "index": 312,
+    "sample": "OZ579044",
+    "collection_date": "2026-10-18",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-30"
+  },
+  {
+    "index": 313,
+    "sample": "OZ575093",
+    "collection_date": "2026-09-28",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-22"
+  },
+  {
+    "index": 314,
+    "sample": "USA-SEA-GKISBBBK48320-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 315,
+    "sample": "USA-CA-LACPHL-AY18859-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 316,
+    "sample": "OZ581274",
+    "collection_date": "2026-09-23",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-12-08"
+  },
+  {
+    "index": 317,
+    "sample": "OZ542561",
+    "collection_date": "2026-08-23",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-05"
+  },
+  {
+    "index": 318,
+    "sample": "USA-IAD-GKISBBBL19413-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 319,
+    "sample": "USA-JFK-GKISBBBK62575-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 320,
+    "sample": "IGS-10285-CVDP-4AED8334-8379-4F8F-B4B8-F0793CEADC9D",
+    "collection_date": "2026-10-11",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-10-23"
+  },
+  {
+    "index": 321,
+    "sample": "OZ578810",
+    "collection_date": "2026-09-29",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-29"
+  },
+  {
+    "index": 322,
+    "sample": "USA-IAD-GKISBBBK70747-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 323,
+    "sample": "USA-IAD-GKISBBBK56439-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 324,
+    "sample": "OZ561692",
+    "collection_date": "2026-09-18",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-29"
+  },
+  {
+    "index": 325,
+    "sample": "OZ556536",
+    "collection_date": "2026-09-02",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-12"
+  },
+  {
+    "index": 326,
+    "sample": "IGS-10285-CVDP-ADB8916E-6BA4-4318-90FC-B6DE178779BF",
+    "collection_date": "2026-12-07",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-12-20"
+  },
+  {
+    "index": 327,
+    "sample": "IGS-10285-CVDP-A34A48C1-9553-4136-87EA-F995BE67E5CE",
+    "collection_date": "2026-11-24",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-12-07"
+  },
+  {
+    "index": 328,
+    "sample": "IGS-10285-CVDP-67290261-E1BF-472F-BEAF-63E5319019FE",
+    "collection_date": "2026-11-23",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-12-07"
+  },
+  {
+    "index": 329,
+    "sample": "IGS-10285-CVDP-5A104F4C-C110-492D-A101-5D389AEC8FA0",
+    "collection_date": "2026-11-08",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-11-23"
+  },
+  {
+    "index": 330,
+    "sample": "IGS-10285-CVDP-DF0B13A9-E8A8-4F8A-98B4-952A97F3F72D",
+    "collection_date": "2026-12-03",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-12-20"
+  },
+  {
+    "index": 331,
+    "sample": "OZ579072",
+    "collection_date": "2026-10-23",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-30"
+  },
+  {
+    "index": 332,
+    "sample": "IGS-10285-CVDP-A9C5B195-2AF7-44EF-B5B0-05B04741518E",
+    "collection_date": "2026-11-26",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-12-20"
+  },
+  {
+    "index": 333,
+    "sample": "OZ593643",
+    "collection_date": "2026-11-18",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-12-07"
+  },
+  {
+    "index": 334,
+    "sample": "OZ593667",
+    "collection_date": "2026-11-11",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-12-07"
+  },
+  {
+    "index": 335,
+    "sample": "OZ568867",
+    "collection_date": "2026-09-23",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-15"
+  },
+  {
+    "index": 336,
+    "sample": "OZ561724",
+    "collection_date": "2026-09-21",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-29"
+  },
+  {
+    "index": 337,
+    "sample": "OZ576034",
+    "collection_date": "2026-10-10",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-23"
+  },
+  {
+    "index": 338,
+    "sample": "USA-CA-LACPHL-AY18821-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 339,
+    "sample": "USA-CA-LACPHL-AY18889-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 340,
+    "sample": "OZ561777",
+    "collection_date": "2026-09-21",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-29"
+  },
+  {
+    "index": 341,
+    "sample": "USA-JFK-GKISBBBJ97854-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 342,
+    "sample": "OZ561406",
+    "collection_date": "2026-09-17",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-24"
+  },
+  {
+    "index": 343,
+    "sample": "OZ588753",
+    "collection_date": "2026-10-12",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-11-25"
+  },
+  {
+    "index": 344,
+    "sample": "OZ581265",
+    "collection_date": "2026-10-19",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-12-08"
+  },
+  {
+    "index": 345,
+    "sample": "Denmark-DCGC-693946-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 346,
+    "sample": "OZ542480",
+    "collection_date": "2026-08-27",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-05"
+  },
+  {
+    "index": 347,
+    "sample": "OZ578795",
+    "collection_date": "2026-10-04",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-29"
+  },
+  {
+    "index": 348,
+    "sample": "OZ568873",
+    "collection_date": "2026-09-23",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-15"
+  },
+  {
+    "index": 349,
+    "sample": "OZ567857",
+    "collection_date": "2026-09-20",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-06"
+  },
+  {
+    "index": 350,
+    "sample": "OZ568823",
+    "collection_date": "2026-09-17",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-15"
+  },
+  {
+    "index": 351,
+    "sample": "OZ568859",
+    "collection_date": "2026-09-25",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-15"
+  },
+  {
+    "index": 352,
+    "sample": "OZ568796",
+    "collection_date": "2026-09-25",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-15"
+  },
+  {
+    "index": 353,
+    "sample": "OZ578791",
+    "collection_date": "2026-10-01",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-29"
+  },
+  {
+    "index": 354,
+    "sample": "OZ568803",
+    "collection_date": "2026-09-26",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-15"
+  },
+  {
+    "index": 355,
+    "sample": "OZ561471",
+    "collection_date": "2026-09-06",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-24"
+  },
+  {
+    "index": 356,
+    "sample": "OZ568865",
+    "collection_date": "2026-09-22",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-15"
+  },
+  {
+    "index": 357,
+    "sample": "OZ568841",
+    "collection_date": "2026-09-26",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-15"
+  },
+  {
+    "index": 358,
+    "sample": "OZ567870",
+    "collection_date": "2026-09-20",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-06"
+  },
+  {
+    "index": 359,
+    "sample": "OZ567858",
+    "collection_date": "2026-09-21",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-06"
+  },
+  {
+    "index": 360,
+    "sample": "OZ567889",
+    "collection_date": "2026-09-21",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-06"
+  },
+  {
+    "index": 361,
+    "sample": "OZ567846",
+    "collection_date": "2026-09-13",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-06"
+  },
+  {
+    "index": 362,
+    "sample": "OZ567885",
+    "collection_date": "2026-09-15",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-06"
+  },
+  {
+    "index": 363,
+    "sample": "OZ567866",
+    "collection_date": "2026-09-11",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-06"
+  },
+  {
+    "index": 364,
+    "sample": "OZ567839",
+    "collection_date": "2026-09-15",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-06"
+  },
+  {
+    "index": 365,
+    "sample": "OZ561484",
+    "collection_date": "2026-09-07",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-24"
+  },
+  {
+    "index": 366,
+    "sample": "OZ561488",
+    "collection_date": "2026-09-04",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-24"
+  },
+  {
+    "index": 367,
+    "sample": "OZ567894",
+    "collection_date": "2026-09-13",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-06"
+  },
+  {
+    "index": 368,
+    "sample": "OZ578823",
+    "collection_date": "2026-10-05",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-29"
+  },
+  {
+    "index": 369,
+    "sample": "IGS-10285-CVDP-C512E1EF-3438-4F84-9405-A521F94AF326",
+    "collection_date": "2026-11-02",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-11-23"
+  },
+  {
+    "index": 370,
+    "sample": "OZ579443",
+    "collection_date": "2026-10-21",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-31"
+  },
+  {
+    "index": 371,
+    "sample": "OZ571119",
+    "collection_date": "2026-09-28",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-16"
+  },
+  {
+    "index": 372,
+    "sample": "OZ579118",
+    "collection_date": "2026-10-20",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-30"
+  },
+  {
+    "index": 373,
+    "sample": "OZ581298",
+    "collection_date": "2026-10-09",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-12-08"
+  },
+  {
+    "index": 374,
+    "sample": "OZ561410",
+    "collection_date": "2026-08-21",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-24"
+  },
+  {
+    "index": 375,
+    "sample": "OZ542545",
+    "collection_date": "2026-08-24",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-05"
+  },
+  {
+    "index": 376,
+    "sample": "OZ555647",
+    "collection_date": "2026-08-26",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-11"
+  },
+  {
+    "index": 377,
+    "sample": "OZ561835",
+    "collection_date": "2026-08-26",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-29"
+  },
+  {
+    "index": 378,
+    "sample": "OZ536345",
+    "collection_date": "2026-08-10",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-08-26"
+  },
+  {
+    "index": 379,
+    "sample": "OZ588700",
+    "collection_date": "2026-10-07",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-11-25"
+  },
+  {
+    "index": 380,
+    "sample": "OZ561421",
+    "collection_date": "2026-09-12",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-24"
+  },
+  {
+    "index": 381,
+    "sample": "IGS-10285-CVDP-5F86DCD8-6DBA-4B5F-9F5C-31CE00353443",
+    "collection_date": "2026-11-03",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-11-23"
+  },
+  {
+    "index": 382,
+    "sample": "IGS-10285-CVDP-9E9E2D5C-1DBD-466E-A47D-2FDCB1811F8B",
+    "collection_date": "2026-11-05",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-11-23"
+  },
+  {
+    "index": 383,
+    "sample": "IGS-10285-CVDP-6392BDA0-5866-4C4D-A414-1839D43FAD15",
+    "collection_date": "2026-10-23",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-11-16"
+  },
+  {
+    "index": 384,
+    "sample": "OZ581370",
+    "collection_date": "2026-10-28",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-11-13"
+  },
+  {
+    "index": 385,
+    "sample": "OZ581376",
+    "collection_date": "2026-10-28",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-11-13"
+  },
+  {
+    "index": 386,
+    "sample": "IGS-10285-CVDP-039B27CE-5334-498F-A0E2-35F7D2C784F8",
+    "collection_date": "2026-10-06",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-10-23"
+  },
+  {
+    "index": 387,
+    "sample": "IGS-10285-CVDP-A26F6528-B224-4C28-B786-12CE405DACB8",
+    "collection_date": "2026-10-13",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-10-30"
+  },
+  {
+    "index": 388,
+    "sample": "IGS-10285-CVDP-DCC62DDD-15D7-4DF1-A509-405820A3301E",
+    "collection_date": "2026-11-25",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-12-07"
+  },
+  {
+    "index": 389,
+    "sample": "IGS-10285-CVDP-25035683-6E46-4B22-947C-0D1D0304C01E",
+    "collection_date": "2026-11-25",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-12-07"
+  },
+  {
+    "index": 390,
+    "sample": "IGS-10285-CVDP-EB099B0F-7847-4014-B563-F5BEFA8BBA22",
+    "collection_date": "2026-11-03",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-11-16"
+  },
+  {
+    "index": 391,
+    "sample": "IGS-10285-CVDP-4955045E-A662-4590-B672-C55C5B6EC4EF",
+    "collection_date": "2026-11-23",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-12-07"
+  },
+  {
+    "index": 392,
+    "sample": "IGS-10285-CVDP-F69FD0F8-185C-4434-9E65-257977E9213F",
+    "collection_date": "2026-11-30",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-12-11"
+  },
+  {
+    "index": 393,
+    "sample": "IGS-10285-CVDP-62AB7635-B9AA-4513-92D0-B595403E487F",
+    "collection_date": "2026-10-27",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-11-06"
+  },
+  {
+    "index": 394,
+    "sample": "OZ561819",
+    "collection_date": "2026-09-20",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-29"
+  },
+  {
+    "index": 395,
+    "sample": "IGS-10285-CVDP-F452EC64-EB1B-4A58-B54D-446AF58BBDB2",
+    "collection_date": "2026-10-28",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-11-23"
+  },
+  {
+    "index": 396,
+    "sample": "USA-CA-LACPHL-AY17730-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 397,
+    "sample": "USA-CA-LACPHL-AY17645-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 398,
+    "sample": "IGS-10285-CVDP-D86D0CE8-0502-4746-833F-609276554A3E",
+    "collection_date": "2026-10-05",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-10-23"
+  },
+  {
+    "index": 399,
+    "sample": "USA-SFO-GKISBBBJ91013-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 400,
+    "sample": "USA-MD-MDH-13707-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 401,
+    "sample": "USA-MD-MDH-13822-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 402,
+    "sample": "USA-MD-MDH-13731-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 403,
+    "sample": "IGS-10285-CVDP-71C0286F-0EFA-45AD-A08B-F461BE1BF8E5",
+    "collection_date": "2026-11-14",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-11-27"
+  },
+  {
+    "index": 404,
+    "sample": "IGS-10285-CVDP-6DC09150-ED45-458E-BA04-FD0519F93113",
+    "collection_date": "2026-10-27",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-11-16"
+  },
+  {
+    "index": 405,
+    "sample": "IGS-10285-CVDP-8830CA0C-071E-4119-B51D-163FEBF3AA5A",
+    "collection_date": "2026-07-21",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-08-28"
+  },
+  {
+    "index": 406,
+    "sample": "OZ578782",
+    "collection_date": "2026-09-30",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-29"
+  },
+  {
+    "index": 407,
+    "sample": "USA-MI-MDHHS-SC46059-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 408,
+    "sample": "OZ561778",
+    "collection_date": "2026-08-19",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-29"
+  },
+  {
+    "index": 409,
+    "sample": "OZ562108",
+    "collection_date": "2026-09-08",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-29"
+  },
+  {
+    "index": 410,
+    "sample": "OZ542565",
+    "collection_date": "2026-08-27",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-05"
+  },
+  {
+    "index": 411,
+    "sample": "OZ578838",
+    "collection_date": "2026-09-28",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-29"
+  },
+  {
+    "index": 412,
+    "sample": "OZ579052",
+    "collection_date": "2026-10-16",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-30"
+  },
+  {
+    "index": 413,
+    "sample": "OZ536283",
+    "collection_date": "2026-08-14",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-08-26"
+  },
+  {
+    "index": 414,
+    "sample": "ITA-VEN-USAFSAM-S25087-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 415,
+    "sample": "USA-DE-DHSS-2139-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 416,
+    "sample": "OZ581398",
+    "collection_date": "2026-10-27",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-11-13"
+  },
+  {
+    "index": 417,
+    "sample": "USA-CA-LACPHL-AY18658-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 418,
+    "sample": "USA-MD-MDH-13837-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 419,
+    "sample": "USA-UT-UPHL-261023021880-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 420,
+    "sample": "USA-CA-LACPHL-AY16958-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 421,
+    "sample": "USA-CA-LACPHL-AY17875-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 422,
+    "sample": "USA-DE-DHSS-2146-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 423,
+    "sample": "USA-CA-LACPHL-AY17286-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 424,
+    "sample": "USA-ND-USAFSAM-S24893-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 425,
+    "sample": "USA-ND-USAFSAM-S24892-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 426,
+    "sample": "OZ593646",
+    "collection_date": "2026-09-18",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-12-07"
+  },
+  {
+    "index": 427,
+    "sample": "USA-SFO-GKISBBBK87225-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 428,
+    "sample": "OZ583071",
+    "collection_date": "2026-11-07",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-11-13"
+  },
+  {
+    "index": 429,
+    "sample": "USA-DE-DHSS-2107-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 430,
+    "sample": "IGS-10285-CVDP-4AD9264A-6B6F-4D9C-AB9A-F91737422FE1",
+    "collection_date": "2026-09-28",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-10-12"
+  },
+  {
+    "index": 431,
+    "sample": "IGS-10285-CVDP-9386B408-0DF1-482D-9F95-8DDC0B3DC52F",
+    "collection_date": "2026-09-28",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-10-12"
+  },
+  {
+    "index": 432,
+    "sample": "IGS-10285-CVDP-68FC47D4-ED7D-47B4-AD4F-D6C4CFF3A0A5",
+    "collection_date": "2026-09-21",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-10-02"
+  },
+  {
+    "index": 433,
+    "sample": "IGS-10285-CVDP-410AA4EC-3CCC-43AD-8046-23A9B4A96BAF",
+    "collection_date": "2026-09-21",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-10-02"
+  },
+  {
+    "index": 434,
+    "sample": "IGS-10285-CVDP-7DC5C8B1-B5DD-428E-8DE1-E73C9437E162",
+    "collection_date": "2026-09-25",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-10-12"
+  },
+  {
+    "index": 435,
+    "sample": "IGS-10285-CVDP-053D1DCA-A620-4128-9CD1-42CD300E447B",
+    "collection_date": "2026-09-26",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-10-12"
+  },
+  {
+    "index": 436,
+    "sample": "IGS-10285-CVDP-A88631D7-EDB7-4423-A605-3E48937B0EC1",
+    "collection_date": "2026-09-27",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-10-12"
+  },
+  {
+    "index": 437,
+    "sample": "USA-CA-LACPHL-AY18726-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 438,
+    "sample": "USA-CA-LACPHL-AY18853-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 439,
+    "sample": "USA-IAD-GKISBBBK70645-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 440,
+    "sample": "USA-OSPHL11323-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 441,
+    "sample": "USA-UT-UPHL-260911572165-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 442,
+    "sample": "USA-EWR-GKISBBBJ37109-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 443,
+    "sample": "OZ561907",
+    "collection_date": "2026-09-18",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-29"
+  },
+  {
+    "index": 444,
+    "sample": "OZ561452",
+    "collection_date": "2026-09-17",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-09-24"
+  },
+  {
+    "index": 445,
+    "sample": "IGS-10285-CVDP-B2598CEE-FECC-4D27-A613-B204DB533002",
+    "collection_date": "2026-10-31",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-11-16"
+  },
+  {
+    "index": 446,
+    "sample": "OZ571142",
+    "collection_date": "2026-09-23",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-16"
+  },
+  {
+    "index": 447,
+    "sample": "OZ579454",
+    "collection_date": "2026-10-13",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-10-31"
+  },
+  {
+    "index": 448,
+    "sample": "IGS-10285-CVDP-455A8A36-9499-4035-8D38-D6A6B12E69FA",
+    "collection_date": "2026-08-25",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-09-28"
+  },
+  {
+    "index": 449,
+    "sample": "IGS-10285-CVDP-42CD4409-6372-4B10-B220-402B67A9F842",
+    "collection_date": "2026-10-05",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-10-23"
+  },
+  {
+    "index": 450,
+    "sample": "BRA-ITpS_hTh_001t2_001-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 451,
+    "sample": "BRA-ITpS_jxI_001sr_001-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 452,
+    "sample": "IGS-10285-CVDP-1CD0BB1B-C638-48EC-8CC9-36EE1933E8C0",
+    "collection_date": "2026-10-20",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-11-23"
+  },
+  {
+    "index": 453,
+    "sample": "IGS-10285-CVDP-8800ECA6-6CDA-41B4-864A-EE77A0F4E045",
+    "collection_date": "2026-10-01",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-10-16"
+  },
+  {
+    "index": 454,
+    "sample": "USA-MD-MDH-13765-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 455,
+    "sample": "OZ593705",
+    "collection_date": "2026-09-29",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-12-07"
+  },
+  {
+    "index": 456,
+    "sample": "OZ586887",
+    "collection_date": "2026-10-29",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-11-18"
+  },
+  {
+    "index": 457,
+    "sample": "OZ501495",
+    "collection_date": "2026-07-07",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-08-02"
+  },
+  {
+    "index": 458,
+    "sample": "OZ501459",
+    "collection_date": "2026-07-07",
+    "nextclade_pango": "TA.1",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "date_submitted": "2026-08-02"
+  },
+  {
+    "index": 459,
+    "sample": "USA-CA-LACPHL-AY18509-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 460,
+    "sample": "USA-CA-LACPHL-AY18634-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 461,
+    "sample": "USA-CA-LACPHL-AY18760-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 462,
+    "sample": "USA-CA-LACPHL-AY18882-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 463,
+    "sample": "USA-CA-LACPHL-AY18884-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 464,
+    "sample": "USA-CA-LACPHL-AY18126-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 465,
+    "sample": "USA-IAD-GKISBBBJ41777-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 466,
+    "sample": "IGS-10285-CVDP-0B895631-4C26-4904-A009-4948FF764449",
+    "collection_date": "2026-11-04",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-11-27"
+  },
+  {
+    "index": 467,
+    "sample": "IGS-10285-CVDP-807BAB6F-D498-475A-B0D9-E4D4D69C88AA",
+    "collection_date": "2026-11-09",
+    "nextclade_pango": "TA.1",
+    "country": "Germany",
+    "region": "Europe",
+    "date_submitted": "2026-11-27"
+  },
+  {
+    "index": 468,
+    "sample": "USA-CA-LACPHL-AY17856-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  },
+  {
+    "index": 469,
+    "sample": "USA-NJ-PHEL-V26010622-2026",
+    "collection_date": "?",
+    "nextclade_pango": "TA.1",
+    "country": "?",
+    "region": "?",
+    "date_submitted": "?"
+  }
+]
