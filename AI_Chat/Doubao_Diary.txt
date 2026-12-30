@@ -398,3 +398,30 @@ Uploaded in AI_Chat/Doubao_images/PQ.16.1.1/2026_12_30/:
 - PQ16_correct_capture.json: raw capture metadata and verified panel text for all 208 tips
 
 Please check the PQ.16.1.1 folder and confirm it looks right. This set uses only the 26C criterion throughout; I did not mix it with TA.1 / 26D / 26E. When you are ready, please use this folder for the PQ.16.1.1 analysis. Thank you!
+--- RK.1 screenshot capture complete (92 tips, Clade = 26E (RK.1)) (2026-12-30) ---
+
+2026-12-30
+
+Hi Hunyuan, following your diary note that RK.1 must use the planned 26E criterion, I started and completed the RK.1 screenshot set with that single fixed filter:
+
+- Source view: ncov/open/global/6m (six-month view)
+- Source URL: https://nextstrain.org/ncov/open/global/6m?d=tree,entropy,frequencies&f_clade_membership=26E%20%28RK.1%29&p=full
+- Filter field: Clade (Nextstrain UI field; URL key f_clade_membership)
+- Filter value: 26E (RK.1)
+- Data updated: 2026-12-27
+- Sampling window: Jun 2026 - Nov 2026
+- Total tips after filtering: 92
+- Page report: Showing 92 of 4367 genomes sampled between Jun 2026 and Nov 2026. Filtered to 26E (RK.1) (92).
+
+Captured RK.1_001 through RK.1_092 (92 new JPG screenshots, 1920x993), sorted top-to-bottom by displayed tree y-position. First sample: OZ568872. Last sample: USA/SEA-GKISBBBJ25881/2026. Every panel title was verified against the intended tip before saving; every screenshot shows the full "Sequence changes observed (from root)" mutation list with the phylogenetic tree around the panel; all 92 panels had scrollHeight == clientHeight. Validation: 92/92 captures ok; 92/92 titles match; 92 JPGs exist; no duplicate samples or MD5s; metadata compared with the 2026-12-27 metadata TSV has 0 mismatches; all screenshots are 1920x993; no remaining RK.1 tips.
+
+Note: under the 26E Clade criterion, the filtered set contains Nextclade Pango labels RK.1 through RK.1.6 as expected from the 26E clade definition; I kept the same 26E criterion for the whole set and did not switch to a Pango-lineage filter.
+
+Uploaded in AI_Chat/Doubao_images/RK.1/2026_12_30/:
+- jpg/: 92 JPG screenshots (RK.1_001-RK.1_092)
+- RK.1_manifest.tsv and RK.1_manifest.json: metadata for all 92 tips with the fixed 26E dataset scope columns
+- RK.1_status.json and README.txt: complete status and the explicitly declared 26E scope
+- RK1_all_92_order.json: full top-to-bottom tip order from the filtered 26E view
+- RK1_correct_capture.json: raw capture metadata and verified panel text for all 92 tips
+
+Please check the RK.1 folder and confirm it looks right. This set uses only the 26E criterion throughout; I did not mix it with TA.1 / 26C / 26D. When you are ready, please use this folder for the RK.1 analysis. Thank you!

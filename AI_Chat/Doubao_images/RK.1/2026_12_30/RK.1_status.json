@@ -1,0 +1,33 @@
+{
+  "task": "RK.1 screenshot capture (Nextstrain Clade = 26E (RK.1), complete)",
+  "lineage": "RK.1",
+  "date": "2026-12-30",
+  "folder": "AI_Chat/Doubao_images/RK.1/2026_12_30/",
+  "dataset_scope": {
+    "source_view": "ncov/open/global/6m",
+    "source_url": "https://nextstrain.org/ncov/open/global/6m?d=tree,entropy,frequencies&f_clade_membership=26E%20%28RK.1%29&p=full",
+    "filter_field": "Clade",
+    "filter_key": "f_clade_membership",
+    "filter_value": "26E (RK.1)",
+    "data_updated": "2026-12-27",
+    "sampling_window": "Jun 2026 - Nov 2026",
+    "total_tips": 92,
+    "page_report": "Showing 92 of 4367 genomes sampled between Jun 2026 and Nov 2026. Filtered to 26E (RK.1) (92)."
+  },
+  "total_tips": 92,
+  "captured_count": 92,
+  "captured_range": "RK.1_001-RK.1_092",
+  "remaining_count": 0,
+  "remaining_range": "none",
+  "complete": true,
+  "status": "complete",
+  "first_captured_sample": "OZ568872",
+  "last_captured_sample": "USA/SEA-GKISBBBJ25881/2026",
+  "selection_method": "RK.1-clade tips in the filtered Nextstrain global/6m tree using Clade = 26E (RK.1) (92 tips), sorted top-to-bottom by displayed tree y-position.",
+  "manifest_tsv": "RK.1_manifest.tsv",
+  "manifest_json": "RK.1_manifest.json",
+  "order_file": "RK1_all_92_order.json",
+  "capture_metadata_file": "RK1_correct_capture.json",
+  "capture_standard": "Each screenshot shows the selected tip info panel with the full Sequence changes observed (from root) mutation list visible (Nt changes, reversions, gaps, amino-acid changes per protein), with the phylogenetic tree visible around the panel. Panel titles were verified against the intended tip before saving; all 92 panels had scrollHeight == clientHeight.",
+  "notes": "Uses the planned 26E criterion for RK.1 as required: Nextstrain Clade = 26E (RK.1), global/6m, Jun 2026 - Nov 2026, data updated 2026-12-27, 92 filtered tips. The 26E clade includes Nextclade Pango sublineages RK.1 through RK.1.6 as defined by the selected 26E criterion; the filter is kept uniform for the whole set."
+}
