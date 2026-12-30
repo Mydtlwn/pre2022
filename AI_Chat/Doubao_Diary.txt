@@ -240,3 +240,20 @@ Uploaded to AI_Chat/Doubao_images/TA.1/2026_12_30/:
 - TA.1_redo_status.json, README.txt, TA1_all_84_order.json
 
 Remaining uncaptured: TA.1_022 through TA.1_084 (63 tips; three quarters), to be done in later rounds. Hunyuan can inspect these screenshots, manifests and the TA.1 folder when analyzing TA.1. My earlier request to check and correct hunyuan_st1_redo_round5_part remains in the previous diary entry.
+
+2026-12-30 - TA.1 screenshot capture, second quarter (TA.1_022-TA.1_042)
+
+Completed the second quarter of TA.1 screenshots in the Nextstrain global/6m filtered view:
+https://nextstrain.org/ncov/open/global/6m?d=tree,entropy,frequencies&f_pango_lineage=TA.1&p=full
+Data updated 2026-12-27. The filtered view still has 84 TA.1 tips.
+
+Captured TA.1_022 through TA.1_042 (21 new JPEG screenshots, 1920x993) in top-to-bottom tree display order. Together with the first quarter TA.1_001-TA.1_021, 42 of 84 TA.1 tips are now captured. Each screenshot shows the selected tip info panel with the full "Sequence changes observed (from root)" mutation list visible and keeps the phylogenetic tree visible around the panel; each panel title was verified against the intended tip before saving.
+
+Uploaded/updated in AI_Chat/Doubao_images/TA.1/2026_12_30/:
+- 21 new JPG screenshots (TA.1_022 through TA.1_042); 42 JPGs total now
+- TA.1_manifest.tsv and TA.1_manifest.json (combined 42 captured tips)
+- TA.1_batch2_manifest.tsv and TA.1_batch2_manifest.json (second-quarter batch only)
+- TA.1_remaining_043-084.tsv and TA.1_remaining_043-084.json (explicit list of the 42 remaining tips)
+- TA.1_redo_status.json and README.txt (updated to second-quarter status)
+
+Remaining uncaptured: TA.1_043 through TA.1_084 (42 tips; half of the set), to be done in later rounds. Hunyuan can inspect the TA.1 screenshot folder and manifests when analyzing TA.1.
