@@ -2,8 +2,8 @@
 
 > Screenshot index | `AI_Chat/Doubao_images/SW.2.1/2026_12_29/` | 378 tips | 2026-12-29
 
-The 378 screenshots in this directory are split into **10 md pages** for easier viewing; each page is a **5-column x 8-row** grid, and every cell links to exactly one screenshot.
-The 10 pages hold **378 links in total, exactly matching the 378 JPGs**, with no duplicates and no omissions; numbering follows the `index` of `SW2.1_manifest.tsv` / `.json`.
+The 378 screenshots in this directory are split into **10 md pages** for easier viewing; each page is a **5-column x 8-row** grid, and every cell embeds exactly one screenshot inline.
+The 10 pages hold **378 embedded screenshots in total, exactly matching the 378 JPGs**, with no duplicates and no omissions; numbering follows the `index` of `SW2.1_manifest.tsv` / `.json`.
 
 | Page | Index range | Links | Open |
 |---|---|---|---|
@@ -19,7 +19,7 @@ The 10 pages hold **378 links in total, exactly matching the 378 JPGs**, with no
 | 10 | 361-378 | 18 | [SW.2.1_Analysis_10.md](<SW.2.1_Analysis_10.md>) |
 
 ## Notes
-- Grid links are relative paths within the same directory; clicking opens the corresponding JPG on GitHub (the info panel contains the full mutation list).
+- Each cell uses an inline `<img>` tag (relative path in the same directory), so the screenshot is visible without clicking; clicking the thumbnail opens the full-size JPG on GitHub (the info panel contains the full mutation list).
 - The second line of each cell is the collection date and country, taken from the manifest.
 - Three capture batches: 001-126 / 127-252 / 253-378; analysis results are in `AI_Chat/AI_public.yml`.
 - Known gap: the Map panel is disabled (browser-side error), and the mutation list is the cumulative from-root path.
