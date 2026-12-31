@@ -10,8 +10,8 @@ XFC.2               [S:A475V]
 /* Family: XFC */
 C=[ORF1a:G963D]
 E=[ORF1a:C433Y]
-/* group: with S mutations */
+/* group: with S mutations (spike mutations only; core non-structural mutations as placeholder symbols) */
 XFC.1.2.2      [S:S446D]
 TU.1.1         [C，E，S:K478T]
-/* group: without S mutations (non-spike defining mutations retained) */
-TU.1           [T5707C，T18126G]
+/* group: without S mutations (no mutation tokens written; descriptions kept as comments) */
+/* TU.1: Alias of XFC.1.2.2.1, T5707C, T18126G */

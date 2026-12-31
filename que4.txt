@@ -65,8 +65,7 @@ XDV.1.10      [S:F456L，S:G181V]
 /* --- additions from the latest lineage_notes.txt (a6bd2888, 413033 B), 2026-12-31 --- */
 /* Family: XDV */
 C=[ORF1a:G963D]
-F=[ORF1a:P2046S]
-/* group: with S mutations */
+/* group: with S mutations (spike mutations only; core non-structural mutations as placeholder symbols) */
 TN.1           [S:I934V]
 RC.1.2         [S:A623S]
 RC.1.4         [S:D253G]
@@ -77,13 +76,13 @@ SV.2.7         [S:P793S]
 SV.5           [S:H445P]
 SV.5.1         [S:T478I]
 RK.1.2.1       [S:S446N]
-RK.1.2.4       [S:K679R，N:M322I]
+RK.1.2.4       [S:K679R]
 TQ.1           [S:S680F]
 RK.1.3.1       [S:A1174V]
-/* group: without S mutations (non-spike defining mutations retained) */
-SZ.3.1.2       [F，ORF1a:E444V]
-SV.2.6         [ORF1b:P2256S，ORF10:Q29*]
-RK.1.2.2       [C1909T，C4999T，C7006T，T15264C，C18804T]
-RK.1.2.3       [C5281T，C7006T，T15264C，C18804T]
-RK.1.5         [ORF3a:Q57H]
-RK.1.6         [N:R40C，ORF1a:G3578S，ORF1b:V1706I，ORF1b:T1896S]
+/* group: without S mutations (no mutation tokens written; descriptions kept as comments) */
+/* SZ.3.1.2: Alias of XDV.1.5.1.1.8.1.2.1.11.3.1.2, ORF1a:E444V, on ORF1a:P2046S branch, from sars-cov-2-variants/lineage-proposals#3548 */
+/* SV.2.6: Alias of XDV.1.5.1.1.8.1.16.1.1.2.6, ORF1b:P2256S, ORF10:Q29*, from sars-cov-2-variants/lineage-proposals#3386 */
+/* RK.1.2.2: Alias of XDV.1.5.1.1.8.1.17.7.2.1.2.2, C1909T, C4999T, on C7006T, T15264C, C18804T branch */
+/* RK.1.2.3: Alias of XDV.1.5.1.1.8.1.17.7.2.1.2.3, C5281T, on C7006T, T15264C, C18804T branch */
+/* RK.1.5: Alias of XDV.1.5.1.1.8.1.17.7.2.1.5, ORF3a:Q57H, from sars-cov-2-variants/lineage-proposals#3487 */
+/* RK.1.6: Alias of XDV.1.5.1.1.8.1.17.7.2.1.6, N:R40C, ORF1a:G3578S, ORF1b:V1706I, ORF1b:T1896S, from sars-cov-2-variants/lineage-proposals#3430 */

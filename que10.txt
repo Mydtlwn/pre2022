@@ -12,11 +12,11 @@ RS.1.5               [S:K356T，S:T19I，S:A575S]
 
 /* --- additions from the latest lineage_notes.txt (a6bd2888, 413033 B), 2026-12-31 --- */
 /* Family: BA.3.2 */
-/* group: with S mutations */
+/* group: with S mutations (spike mutations only; core non-structural mutations as placeholder symbols) */
 TP.1           [S:C1247F]
 TP.1.1         [S:M153I，S:A445S]
 RE.2.6         [S:T124I]
-/* group: without S mutations (non-spike defining mutations retained) */
-RE.2.5.1       [C4084T]
-RE.2.5.2       [C6730T]
-RE.2.7         [N:T296I，C2638T，A15942G，A24361G]
+/* group: without S mutations (no mutation tokens written; descriptions kept as comments) */
+/* RE.2.5.1: Alias of B.1.1.529.3.2.2.2.5.1, C4084T */
+/* RE.2.5.2: Alias of B.1.1.529.3.2.2.2.5.2, C6730T */
+/* RE.2.7: Alias of B.1.1.529.3.2.2.2.7, N:T296I, C2638T, A15942G, A24361G, Kenya and South Africa */

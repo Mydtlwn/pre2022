@@ -1,8 +1,8 @@
 /* --- additions from the latest lineage_notes.txt (a6bd2888, 413033 B), 2026-12-31 --- */
 /* Family: PJ.2.1 */
-/* group: with S mutations */
+/* group: with S mutations (spike mutations only; core non-structural mutations as placeholder symbols) */
 PJ.2           [S:T22N，S:N439K，S:H445P，S:Q675K，S:ins791P]
 PJ.2.1         [S:R190S，S:S446T，S:T547K，S:del622-623，S:N641del，S:V642I，S:ins643PMA，S:Q644E，S:D839K，S:A958S，S:D1146G，S:I1169F，S:R346T，S:W452K，S:V1264L]
-/* group: without S mutations (non-spike defining mutations retained) */
-PJ.2.1.1       [C2881A]
-PJ.2.1.2       [ORF1a:L766S]
+/* group: without S mutations (no mutation tokens written; descriptions kept as comments) */
+/* PJ.2.1.1: Alias of B.1.1.529.2.86.1.1.11.1.3.1.1.10.1.7.2.1.1, C2881A */
+/* PJ.2.1.2: Alias of B.1.1.529.2.86.1.1.11.1.3.1.1.10.1.7.2.1.2, ORF1a:L766S */

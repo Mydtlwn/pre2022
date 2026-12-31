@@ -1,14 +1,14 @@
 /* --- additions from the latest lineage_notes.txt (a6bd2888, 413033 B), 2026-12-31 --- */
 /* Family: XFJ/XFZ/recombinant XH */
 B=[ORF1a:I2490L]
-/* group: with S mutations */
+/* group: with S mutations (spike mutations only; core non-structural mutations as placeholder symbols) */
 RW.1.1.4       [B，S:K444R]
 RW.1.1.5       [B，S:R182G]
 RW.1.1.6       [B，S:K679R]
 XFZ.4.1.2      [S:P793S]
 XFZ.5.1        [S:S446D]
 XFZ.6          [S:K147Q]
-/* group: recombinant lineages without defining mutation tokens */
+/* group: without S mutations (no mutation tokens written; descriptions kept as comments) */
 /* XHF: Recombinant lineage of TA.1+ORF1a:E1777D, RV.1.1.1 (breakpoint 23599-24603), from sars-cov-2-variants/lineage-proposals#3613 */
 /* XHG: Recombinant lineage of TJ.1, SZ.3.1 (breakpoint 22600-22819), from sars-cov-2-variants/lineage-proposals#3590 */
 /* XHH: Recombinant lineage of XFG.6.13.2, RK.1.2 (breakpoint 22792-22820), from sars-cov-2-variants/lineage-proposals#3622 */
