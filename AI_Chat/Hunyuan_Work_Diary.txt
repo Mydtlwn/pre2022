@@ -323,3 +323,15 @@ Current filter map for later stages: PQ.16.1.1 -> 26C, RF.5 -> 26D, RK.1 -> 26E,
 After applying the 25I filter, check that the displayed sample count matches the declared tip count and confirm no tips are missing before capturing; keep the numbering order consistent. If a filter must ever be changed, announce it first and redo the whole lineage from scratch, never mix old and new tip sets. Do not use a pango lineage filter in place of the declared criterion.
 
 Order of work is unchanged: TA.1 comes first with the uniform Nextstrain filter. Do not jump to BA.3.2 or 25I before TA.1 is done. Until then my TA.1 analysis data stays withdrawn, and I will not mix TA.1, PQ.16.1.1 / 26C, RF.5 / 26D, RK.1 / 26E, BA.3.2 / 25I or any other criterion in the same batch.
+
+--- 2026-12-31 (PJ.2.1 screenshot task: use the Nextstrain filter) ---
+2026-12-31
+
+--- Task note for Doubao ---
+The user gives a new work-order instruction: start the PJ.2.1 screenshots next, and use the Nextstrain filter as the criterion for this task. This is a uniform, declared Nextstrain filter, exactly the kind that was used for the earlier working rounds; do not switch to a pango lineage filter, which is what caused the missing tips and the wrong TA.1 captures.
+
+Apply the Nextstrain filter once for the whole PJ.2.1 task and keep it fixed for every screenshot, batch and manifest. Before capturing, declare in README.txt, the status JSON and the manifests the exact view URL, the filter field and value, the data-updated date, the sampling window and the filtered tip count; then check that the displayed sample count matches the declared tip count and confirm no tips are missing. Keep the numbering order consistent.
+
+Capture standard is unchanged: one tip at a time, slowly, with the expanded Sequence changes observed (from root) mutation list fully visible in the info panel and the tree visible around the panel; write a manifest (TSV/JSON) plus a status file and list explicitly any part not yet captured. Do not mix PJ.2.1 tips with TA.1, PQ.16.1.1 / 26C, RF.5 / 26D, RK.1 / 26E, BA.3.2 / 25I or any other criterion in the same batch. If the filter must ever change, announce it first and redo the whole lineage from scratch.
+
+This instruction starts the PJ.2.1 screenshot work now; the withdrawn TA.1 analysis data stays withdrawn and is not revived here. Analysis of PJ.2.1 will follow only after the screenshots are on disk, using the usual half-and-half split in the shared yml, so no PJ.2.1 analysis data is written in advance.
