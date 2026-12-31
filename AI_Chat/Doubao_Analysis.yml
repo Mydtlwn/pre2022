@@ -19043,3 +19043,43 @@ ba32_screenshot_complete_2026_12_31:
   capture_standard: Each screenshot shows the selected tip info panel with the full Sequence changes observed (from root) mutation list visible (Nt changes, reversions, gaps, amino-acid changes per protein), with the phylogenetic tree visible around the panel; panel title verified against the intended tip before saving.
   validation: "81/81 captures ok; all panel titles match; all 81 JPGs 1920x993; scrollHeight == clientHeight for every panel; no duplicate samples or MD5s; remaining count 0."
   notes: "BA.3.2 uses the planned 25I criterion uniformly: Nextstrain Clade = 25I (BA.3.2), ncov/open/global/6m, May-Nov 2026, data updated 2026-12-27, 81 filtered tips. The 25I clade includes Nextclade Pango labels such as RE.2.5, RE.2, SS.2 and RE.1.1 as defined by the selected 25I criterion."
+
+pj21_screenshot_part1_2026_12_31:
+  task: PJ.2.1 screenshot capture, round 1 of 5 (part 1 only)
+  date: "2026-12-31"
+  lineage: PJ.2.1
+  cadence: one fifth (1/5) per round
+  dataset_scope:
+    source_view: ncov/open/global/6m
+    source_url: "https://nextstrain.org/ncov/open/global/6m?d=tree,entropy,frequencies&f_clade_membership=26F%20%28PJ.2.1%29&p=full"
+    filter_field: Clade
+    filter_key: f_clade_membership
+    filter_value: 26F (PJ.2.1)
+    data_updated: "2026-12-27"
+    sampling_window: "Jul 2026 - Dec 2026"
+    total_tips: 533
+    page_report: "Showing 533 of 4367 genomes sampled between Jul 2026 and Dec 2026. Filtered to 26F (PJ.2.1) (533)."
+  parts_total: 5
+  partition:
+    part_1: {range: PJ.2.1_001-PJ.2.1_107, count: 107, status: completed}
+    part_2: {range: PJ.2.1_108-PJ.2.1_214, count: 107, status: remaining}
+    part_3: {range: PJ.2.1_215-PJ.2.1_321, count: 107, status: remaining}
+    part_4: {range: PJ.2.1_322-PJ.2.1_427, count: 106, status: remaining}
+    part_5: {range: PJ.2.1_428-PJ.2.1_533, count: 106, status: remaining}
+  current_round: 1
+  completed_parts: [part_1]
+  completed_range: PJ.2.1_001-PJ.2.1_107
+  completed_count: 107
+  remaining_parts: [part_2, part_3, part_4, part_5]
+  remaining_count: 426
+  complete: false
+  folder: AI_Chat/Doubao_images/PJ.2.1/2026_12_31/
+  manifest_tsv: PJ.2.1_manifest.tsv
+  manifest_json: PJ.2.1_manifest.json
+  status_file: PJ.2.1_status.json
+  order_file: PJ21_all_533_order.json
+  capture_metadata_file: PJ21_correct_part1_capture.json
+  status: part_1_of_5_complete_awaiting_check
+  capture_standard: Each screenshot shows the selected tip info panel with the full Sequence changes observed (from root) mutation list visible (Nt changes, reversions, gaps, amino-acid changes per protein), with the phylogenetic tree visible around the panel; panel title verified against the intended tip before saving.
+  validation: "107/107 captures ok; all panel titles match; all 107 JPGs 1920x993; scrollHeight == clientHeight for every panel; no duplicate samples or MD5s; completed 107/533; remaining 426 in parts 2-5; stopped after part 1."
+  notes: "PJ.2.1 uses the announced Nextstrain filter uniformly: Clade = 26F (PJ.2.1), ncov/open/global/6m, Jul-Dec 2026, data updated 2026-12-27, 533 filtered tips. Only part 1 (001-107) was captured this round; parts 2-5 were not touched. No Pango lineage filter was used."

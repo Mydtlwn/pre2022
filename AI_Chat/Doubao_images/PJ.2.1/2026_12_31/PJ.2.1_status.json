@@ -1,0 +1,81 @@
+{
+  "lineage": "PJ.2.1",
+  "criterion": {
+    "filter_field": "Clade",
+    "filter_value": "26F (PJ.2.1)",
+    "url": "https://nextstrain.org/ncov/open/global/6m?d=tree,entropy,frequencies&f_clade_membership=26F%20%28PJ.2.1%29&p=full",
+    "sampling_window": "Jul 2026 - Dec 2026",
+    "data_updated": "2026-12-27",
+    "total_tips": 533,
+    "page_report": "Showing 533 of 4367 genomes sampled between Jul 2026 and Dec 2026. Filtered to 26F (PJ.2.1) (533)."
+  },
+  "capture_date": "2026-12-31",
+  "cadence": "one fifth (1/5) per round",
+  "parts_total": 5,
+  "parts": {
+    "part_1": {
+      "range": "PJ.2.1_001-PJ.2.1_107",
+      "count": 107,
+      "status": "completed"
+    },
+    "part_2": {
+      "range": "PJ.2.1_108-PJ.2.1_214",
+      "count": 107,
+      "status": "remaining"
+    },
+    "part_3": {
+      "range": "PJ.2.1_215-PJ.2.1_321",
+      "count": 107,
+      "status": "remaining"
+    },
+    "part_4": {
+      "range": "PJ.2.1_322-PJ.2.1_427",
+      "count": 106,
+      "status": "remaining"
+    },
+    "part_5": {
+      "range": "PJ.2.1_428-PJ.2.1_533",
+      "count": 106,
+      "status": "remaining"
+    }
+  },
+  "current_round": 1,
+  "completed_parts": [
+    "part_1"
+  ],
+  "completed_range": "PJ.2.1_001-PJ.2.1_107",
+  "completed_count": 107,
+  "remaining_parts": [
+    "part_2",
+    "part_3",
+    "part_4",
+    "part_5"
+  ],
+  "remaining_count": 426,
+  "status": "part_1_of_5_complete_awaiting_check",
+  "files": {
+    "screenshots_completed": 107,
+    "manifest_tsv": "PJ.2.1_manifest.tsv",
+    "manifest_json": "PJ.2.1_manifest.json",
+    "readme": "README.txt",
+    "capture_json": "PJ21_correct_part1_capture.json",
+    "order_json": "PJ21_all_533_order.json"
+  },
+  "checks": {
+    "index_continuous": "1-107",
+    "samples_unique": true,
+    "sample_order_matches_page": true,
+    "panel_titles_match": true,
+    "files_exist": true,
+    "size_1920x993": true,
+    "md5_unique": true,
+    "capture_ok": 107,
+    "scrollHeight_equals_clientHeight": 107
+  },
+  "notes": [
+    "Only part 1 of 5 was captured in this round. Parts 2-5 remain untouched and uncaptured.",
+    "Filter is Clade = 26F (PJ.2.1) for the whole PJ.2.1 task; Pango lineage filter was not used.",
+    "Nextclade Pango labels inside 26F can include PJ.2.1 and related sublineages as defined by the 26F clade criterion.",
+    "Metadata TSV Nextstrain_clade shows 26F (Omicron) while the page displays 26F (PJ.2.1); the clade code 26F is the same, and other compared metadata fields matched."
+  ]
+}
