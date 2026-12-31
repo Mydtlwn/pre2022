@@ -1,0 +1,46 @@
+name: prompt injection guard
+
+on:
+  push:
+    paths:
+      - 'AI_Chat/**'
+      - 'SKILL.md'
+      - 'skill.md'
+      - 'README.md'
+      - 'CMD.md'
+      - 'security/**'
+      - '.github/workflows/prompt_injection_guard.yml'
+  pull_request:
+    paths:
+      - 'AI_Chat/**'
+      - 'SKILL.md'
+      - 'skill.md'
+      - 'README.md'
+      - 'CMD.md'
+      - 'security/**'
+      - '.github/workflows/prompt_injection_guard.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run prompt-injection guard unit tests
+        run: python3 -m unittest discover -s security/tests -p 'test_*.py' -v
+
+      - name: Scan agent-facing repository text
+        run: >-
+          python3 security/prompt_injection_guard.py scan
+          --fail-on high
+          AI_Chat SKILL.md skill.md README.md CMD.md
