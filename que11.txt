@@ -1,10 +1,11 @@
 /* --- additions from the latest lineage_notes.txt (a6bd2888, 413033 B), 2026-12-31 --- */
 /* Family: PJ.2.1 */
 /* Family assignment note: PJ.2 and PJ.2.1 were assigned to this separate PJ.2.1 family file (que11.txt), so they are NOT part of the BA.2.86 family. When PJ.2.1 and its descendants are encountered, do not write them into the BA.2.86 family file (que2.txt). */
-/* Rule: a row is written only when spike mutations appear; rows of this family without spike mutations use null as a placeholder. */
+/* Relationship note: when a long P-lineage name such as PJ.2.1.1 carries no spike mutation but the later new alias (PJ.2.1) carries spike mutations, the former is not written as a row; a comment stating the relationship between the two is added instead. */
+/* Rule: a row is written only when spike mutations appear. The PJ.2.1 family object uses null as the placeholder in query_priority.json; rows of this family without spike mutations are not written. */
 /* group: with S mutations (spike mutations only; core non-structural mutations as placeholder symbols) */
 PJ.2           [S:T22N，S:N439K，S:H445P，S:Q675K，S:ins791P]
 PJ.2.1         [S:R190S，S:S446T，S:T547K，S:del622-623，S:N641del，S:V642I，S:ins643PMA，S:Q644E，S:D839K，S:A958S，S:D1146G，S:I1169F，S:R346T，S:W452K，S:V1264L]
-/* group: without S mutations (null placeholder for the PJ.2.1 family) */
-PJ.2.1.1       [null]
-PJ.2.1.2       [null]
+/* group: without S mutations (not written as rows; relationship comments only) */
+/* PJ.2.1.1: no spike mutation; sublineage of the PJ.2.1 alias, which carries the spike mutations above. */
+/* PJ.2.1.2: no spike mutation; sublineage of the PJ.2.1 alias, which carries the spike mutations above. */
