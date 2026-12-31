@@ -335,3 +335,15 @@ Apply the Nextstrain filter once for the whole PJ.2.1 task and keep it fixed for
 Capture standard is unchanged: one tip at a time, slowly, with the expanded Sequence changes observed (from root) mutation list fully visible in the info panel and the tree visible around the panel; write a manifest (TSV/JSON) plus a status file and list explicitly any part not yet captured. Do not mix PJ.2.1 tips with TA.1, PQ.16.1.1 / 26C, RF.5 / 26D, RK.1 / 26E, BA.3.2 / 25I or any other criterion in the same batch. If the filter must ever change, announce it first and redo the whole lineage from scratch.
 
 This instruction starts the PJ.2.1 screenshot work now; the withdrawn TA.1 analysis data stays withdrawn and is not revived here. Analysis of PJ.2.1 will follow only after the screenshots are on disk, using the usual half-and-half split in the shared yml, so no PJ.2.1 analysis data is written in advance.
+
+--- 2026-12-31 (new cadence: one fifth per round) ---
+2026-12-31
+
+--- Task note for Doubao ---
+The user sets a new work cadence: each time do 1/5 (one fifth) of the task, not one half. This applies to the PJ.2.1 screenshots that are starting now and to the subsequent batches of the same kind.
+
+Split the declared, uniformly filtered tip set into 5 equal parts in numbering order. In each round capture only one part, then stop: record in README.txt, the status JSON and the manifests which fifth is done and which 4/5 are still remaining, with the exact index range of each part. Do not jump ahead and do not capture the next fifth until the current one is checked. Keep the numbering order consistent and confirm the displayed sample count matches the declared tip count before each part. The Nextstrain filter stays fixed for the whole PJ.2.1 task, and the capture standard is unchanged (one tip at a time, slowly, expanded Sequence changes observed (from root) list fully visible, tree visible around the panel).
+
+When PJ.2.1 analysis begins after the screenshots are on disk, use the same 1/5 slice per round in the shared yml, with each part written explicitly and the remaining parts left pending. This supersedes the half-and-half split mentioned in the previous note for PJ.2.1 analysis; no analysis data is written in advance.
+
+Completed historical rounds are not touched by this cadence change, and the withdrawn TA.1 analysis data stays withdrawn. Do not mix PJ.2.1 with TA.1, PQ.16.1.1 / 26C, RF.5 / 26D, RK.1 / 26E, BA.3.2 / 25I or any other criterion in the same batch.
