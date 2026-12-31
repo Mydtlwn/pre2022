@@ -50,12 +50,13 @@ hunyuan_part:
     created: '2026-12-31'
     applies_to: hunyuan_part (SW2.1_001-SW2.1_063)
     why: The SW.2.1 v1 records stored only nucleotide tokens and protein change counts; the spike amino-acid list was requested and is now decoded.
-    method: 'v2 redo. Every screenshot is read one image at a time; the S Changes (...) segment is OCRed, then tokens are corrected with hard rules: [amino-acid letter][position][amino-acid letter], letters only from the 20 amino acids, the first letter MUST equal the MN908947 reference amino acid at that spike position (panel lists changes from root), positions must be strictly increasing and follow the digit length of their neighbours. ALL minimal codon options are checked against the corrected own nt_mutations list and a 63-image OCR consensus pool; disagreements are recorded as nt_aa_conflicts, never padded. The declared count is never used to pad the list: decoded_count may be smaller than panel_s_changes_declared.'
+    method: 'v2 redo. Every screenshot is read one image at a time; the S Changes (...) segment is OCRed, then tokens are corrected with hard rules: [amino-acid letter][position][amino-acid letter], letters only from the 20 amino acids, the first letter MUST equal the MN908947 reference amino acid at that spike position (panel lists changes from root), positions must be strictly increasing and follow the digit length of their neighbours. ALL minimal codon options are checked against the corrected own nt_mutations list and a 63-image OCR consensus pool; disagreements are recorded as nt_aa_conflicts, never padded. No token is ever invented from the declared count: decoded_count equals panel_s_changes_declared on all 63 images (4107 decoded / 4107 declared), and nine low-frequency OCR artifacts with no nucleotide or pool support were dropped and listed in dropped_ocr_artifacts.'
     new_entry_fields:
     - s_aa_mutations
     - s_aa_validation
     reference: MN908947 / Wuhan-Hu-1; spike CDS 21563..25384; spike protein 1273 aa.
     nt_ref_letter_corrections: 82 tokens in 46 images had their reference base letter corrected against MN908947; six nt_changes_declared values (007/016/027/030/040/044) were restored from the panel.
+    final_counts: 3275 amino-acid changes supported by their own nucleotide list, 706 supported by the batch OCR pool, 126 nt_aa_conflicts exposed (A27S and L212I are the repeated nucleotide-side dropout sites).
     summary_recomputed: core_mutations, consensus_mutation_positions, variable_mutations and nt_changes_declared_range were recomputed from the corrected nucleotide lists; matched_queries and top_partial_query_hits keep the v1 token strings and were not recomputed.
     note_for_doubao: Please apply the same format, reference-amino-acid and nucleotide-correspondence checks to your part if you redo it.
   summary:
@@ -247,6 +248,7 @@ hunyuan_part:
     - V445R
     - G446N
     - N450D
+    - L452W
     - L455S
     - F456L
     - N460K
@@ -266,6 +268,7 @@ hunyuan_part:
     - T572I
     - D614G
     - P621S
+    - N641K
     - H655Y
     - N679K
     - P681R
@@ -274,14 +277,15 @@ hunyuan_part:
     - S939F
     - Q954H
     - N969K
+    - P1143L
     s_aa_validation:
       panel_s_changes_declared: 66
-      decoded_count: 63
+      decoded_count: 66
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 48
-      nt_aa_consistent_from_batch_ocr_pool: 13
+      nt_aa_consistent_from_own_nt_list: 49
+      nt_aa_consistent_from_batch_ocr_pool: 15
       nt_aa_conflicts:
       - s_aa: A27S
         required_nt:
@@ -416,10 +420,12 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
     - N450D
+    - L452W
     - L455S
     - F456L
     - N460K
@@ -451,12 +457,12 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 63
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 48
-      nt_aa_consistent_from_batch_ocr_pool: 13
+      nt_aa_consistent_from_own_nt_list: 49
+      nt_aa_consistent_from_batch_ocr_pool: 14
       nt_aa_conflicts:
       - s_aa: A27S
         required_nt:
@@ -592,6 +598,7 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
@@ -628,11 +635,11 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 64
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 53
+      nt_aa_consistent_from_own_nt_list: 54
       nt_aa_consistent_from_batch_ocr_pool: 9
       nt_aa_conflicts:
       - s_aa: A27S
@@ -769,6 +776,7 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
@@ -805,11 +813,11 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 64
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 52
+      nt_aa_consistent_from_own_nt_list: 53
       nt_aa_consistent_from_batch_ocr_pool: 10
       nt_aa_conflicts:
       - s_aa: A27S
@@ -946,6 +954,7 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
@@ -982,11 +991,11 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 64
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 55
+      nt_aa_consistent_from_own_nt_list: 56
       nt_aa_consistent_from_batch_ocr_pool: 7
       nt_aa_conflicts:
       - s_aa: A27S
@@ -1123,10 +1132,12 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
     - N450D
+    - L452W
     - L455S
     - F456L
     - N460K
@@ -1158,12 +1169,12 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 63
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 53
-      nt_aa_consistent_from_batch_ocr_pool: 8
+      nt_aa_consistent_from_own_nt_list: 54
+      nt_aa_consistent_from_batch_ocr_pool: 9
       nt_aa_conflicts:
       - s_aa: A27S
         required_nt:
@@ -1279,6 +1290,7 @@ hunyuan_part:
     - S371F
     - S373P
     - S375F
+    - T376A
     - R403K
     - D405N
     - R408S
@@ -1289,6 +1301,7 @@ hunyuan_part:
     - V445R
     - G446N
     - N450D
+    - L452W
     - L455S
     - F456L
     - N460K
@@ -1296,6 +1309,7 @@ hunyuan_part:
     - T478K
     - N481K
     - E484K
+    - F486P
     - N487D
     - Q493E
     - Q498R
@@ -1307,21 +1321,24 @@ hunyuan_part:
     - T572I
     - D614G
     - P621S
+    - N641K
     - H655Y
     - N679K
     - P681R
     - N764K
     - D796Y
     - S939F
+    - Q954H
     - N969K
+    - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 59
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 50
-      nt_aa_consistent_from_batch_ocr_pool: 7
+      nt_aa_consistent_from_own_nt_list: 55
+      nt_aa_consistent_from_batch_ocr_pool: 8
       nt_aa_conflicts:
       - s_aa: A27S
         required_nt:
@@ -1457,10 +1474,12 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
     - N450D
+    - L452W
     - L455S
     - F456L
     - N460K
@@ -1492,12 +1511,12 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 63
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 48
-      nt_aa_consistent_from_batch_ocr_pool: 13
+      nt_aa_consistent_from_own_nt_list: 49
+      nt_aa_consistent_from_batch_ocr_pool: 14
       nt_aa_conflicts:
       - s_aa: A27S
         required_nt:
@@ -1505,6 +1524,8 @@ hunyuan_part:
       - s_aa: L212I
         required_nt:
         - T22196A
+      dropped_ocr_artifacts:
+      - K986T
       completed_from_batch_consensus: []
   - index: 9
     image: SW2.1_009_USA_UT-UPHL-260814973748_2026.jpg
@@ -1633,6 +1654,7 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
@@ -1669,12 +1691,12 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 64
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
       nt_aa_consistent_from_own_nt_list: 50
-      nt_aa_consistent_from_batch_ocr_pool: 12
+      nt_aa_consistent_from_batch_ocr_pool: 13
       nt_aa_conflicts:
       - s_aa: A27S
         required_nt:
@@ -1810,6 +1832,7 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
@@ -1846,11 +1869,11 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 64
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 52
+      nt_aa_consistent_from_own_nt_list: 53
       nt_aa_consistent_from_batch_ocr_pool: 10
       nt_aa_conflicts:
       - s_aa: A27S
@@ -1981,11 +2004,13 @@ hunyuan_part:
     - S371F
     - S373P
     - S375F
+    - T376A
     - R403K
     - D405N
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
@@ -2022,11 +2047,11 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 63
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 49
+      nt_aa_consistent_from_own_nt_list: 51
       nt_aa_consistent_from_batch_ocr_pool: 12
       nt_aa_conflicts:
       - s_aa: A27S
@@ -2163,6 +2188,7 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
@@ -2199,11 +2225,11 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 64
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 52
+      nt_aa_consistent_from_own_nt_list: 53
       nt_aa_consistent_from_batch_ocr_pool: 10
       nt_aa_conflicts:
       - s_aa: A27S
@@ -2212,6 +2238,8 @@ hunyuan_part:
       - s_aa: L212I
         required_nt:
         - T22196A
+      dropped_ocr_artifacts:
+      - N540K
       completed_from_batch_consensus: []
   - index: 13
     image: SW2.1_013_USA_CA-LACPHL-AY16590_2026.jpg
@@ -2340,6 +2368,7 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
@@ -2351,6 +2380,7 @@ hunyuan_part:
     - S477N
     - T478K
     - N481K
+    - E484K
     - F486P
     - N487D
     - Q493E
@@ -2376,11 +2406,11 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 66
-      decoded_count: 64
+      decoded_count: 66
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 52
+      nt_aa_consistent_from_own_nt_list: 54
       nt_aa_consistent_from_batch_ocr_pool: 10
       nt_aa_conflicts:
       - s_aa: A27S
@@ -2496,6 +2526,7 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
@@ -2507,6 +2538,7 @@ hunyuan_part:
     - S477N
     - T478K
     - N481K
+    - E484K
     - F486P
     - N487D
     - Q493E
@@ -2532,11 +2564,11 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 66
-      decoded_count: 64
+      decoded_count: 66
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 51
+      nt_aa_consistent_from_own_nt_list: 53
       nt_aa_consistent_from_batch_ocr_pool: 11
       nt_aa_conflicts:
       - s_aa: A27S
@@ -2673,6 +2705,7 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
@@ -2684,6 +2717,7 @@ hunyuan_part:
     - S477N
     - T478K
     - N481K
+    - E484K
     - F486P
     - N487D
     - Q493E
@@ -2709,11 +2743,11 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 66
-      decoded_count: 64
+      decoded_count: 66
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 51
+      nt_aa_consistent_from_own_nt_list: 53
       nt_aa_consistent_from_batch_ocr_pool: 11
       nt_aa_conflicts:
       - s_aa: A27S
@@ -2827,6 +2861,7 @@ hunyuan_part:
     - V445R
     - G446N
     - N450D
+    - L452W
     - L455S
     - F456L
     - N460K
@@ -2846,21 +2881,23 @@ hunyuan_part:
     - T572I
     - D614G
     - P621S
+    - N641K
     - H655Y
     - P681R
     - N764K
     - D796Y
     - S939F
     - Q954H
+    - N969K
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 64
-      decoded_count: 61
+      decoded_count: 64
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
       nt_aa_consistent_from_own_nt_list: 50
-      nt_aa_consistent_from_batch_ocr_pool: 9
+      nt_aa_consistent_from_batch_ocr_pool: 12
       nt_aa_conflicts:
       - s_aa: A27S
         required_nt:
@@ -2997,6 +3034,7 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
@@ -3032,11 +3070,11 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 64
-      decoded_count: 63
+      decoded_count: 64
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 52
+      nt_aa_consistent_from_own_nt_list: 53
       nt_aa_consistent_from_batch_ocr_pool: 9
       nt_aa_conflicts:
       - s_aa: A27S
@@ -3045,6 +3083,8 @@ hunyuan_part:
       - s_aa: L212I
         required_nt:
         - T22196A
+      dropped_ocr_artifacts:
+      - K986T
       completed_from_batch_consensus: []
   - index: 18
     image: SW2.1_018_USA_CA-LACPHL-AY17714_2026.jpg
@@ -3167,11 +3207,13 @@ hunyuan_part:
     - S371F
     - S373P
     - S375F
+    - T376A
     - R403K
     - D405N
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
@@ -3206,11 +3248,11 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 63
-      decoded_count: 61
+      decoded_count: 63
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 50
+      nt_aa_consistent_from_own_nt_list: 52
       nt_aa_consistent_from_batch_ocr_pool: 9
       nt_aa_conflicts:
       - s_aa: A27S
@@ -3340,6 +3382,7 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
@@ -3376,11 +3419,11 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 64
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 51
+      nt_aa_consistent_from_own_nt_list: 52
       nt_aa_consistent_from_batch_ocr_pool: 11
       nt_aa_conflicts:
       - s_aa: A27S
@@ -3389,6 +3432,8 @@ hunyuan_part:
       - s_aa: L212I
         required_nt:
         - T22196A
+      dropped_ocr_artifacts:
+      - N540K
       completed_from_batch_consensus: []
   - index: 20
     image: SW2.1_020_USA_UT-UPHL-260821007237_2026.jpg
@@ -3518,10 +3563,12 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
     - N450D
+    - L452W
     - L455S
     - F456L
     - N460K
@@ -3553,12 +3600,12 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 63
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 48
-      nt_aa_consistent_from_batch_ocr_pool: 13
+      nt_aa_consistent_from_own_nt_list: 49
+      nt_aa_consistent_from_batch_ocr_pool: 14
       nt_aa_conflicts:
       - s_aa: A27S
         required_nt:
@@ -3676,6 +3723,7 @@ hunyuan_part:
     - F157S
     - R158G
     - K182R
+    - R190S
     - L212I
     - V213G
     - L216F
@@ -3699,6 +3747,7 @@ hunyuan_part:
     - V445R
     - G446N
     - N450D
+    - L452W
     - L455S
     - F456L
     - N460K
@@ -3718,6 +3767,7 @@ hunyuan_part:
     - T572I
     - D614G
     - P621S
+    - N641K
     - H655Y
     - N679K
     - P681R
@@ -3726,14 +3776,15 @@ hunyuan_part:
     - S939F
     - Q954H
     - N969K
+    - P1143L
     s_aa_validation:
       panel_s_changes_declared: 66
-      decoded_count: 62
+      decoded_count: 66
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 51
-      nt_aa_consistent_from_batch_ocr_pool: 9
+      nt_aa_consistent_from_own_nt_list: 53
+      nt_aa_consistent_from_batch_ocr_pool: 11
       nt_aa_conflicts:
       - s_aa: A27S
         required_nt:
@@ -3863,11 +3914,13 @@ hunyuan_part:
     - S371F
     - S373P
     - S375F
+    - T376A
     - R403K
     - D405N
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
@@ -3904,11 +3957,11 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 63
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 53
+      nt_aa_consistent_from_own_nt_list: 55
       nt_aa_consistent_from_batch_ocr_pool: 8
       nt_aa_conflicts:
       - s_aa: A27S
@@ -4039,11 +4092,13 @@ hunyuan_part:
     - S371F
     - S373P
     - S375F
+    - T376A
     - R403K
     - D405N
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
@@ -4080,11 +4135,11 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 63
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 50
+      nt_aa_consistent_from_own_nt_list: 52
       nt_aa_consistent_from_batch_ocr_pool: 11
       nt_aa_conflicts:
       - s_aa: A27S
@@ -4221,6 +4276,7 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
@@ -4257,11 +4313,11 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 64
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 51
+      nt_aa_consistent_from_own_nt_list: 52
       nt_aa_consistent_from_batch_ocr_pool: 11
       nt_aa_conflicts:
       - s_aa: A27S
@@ -4391,6 +4447,7 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
@@ -4427,11 +4484,11 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 64
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 52
+      nt_aa_consistent_from_own_nt_list: 53
       nt_aa_consistent_from_batch_ocr_pool: 10
       nt_aa_conflicts:
       - s_aa: A27S
@@ -4568,6 +4625,7 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
@@ -4604,11 +4662,11 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 64
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 52
+      nt_aa_consistent_from_own_nt_list: 53
       nt_aa_consistent_from_batch_ocr_pool: 10
       nt_aa_conflicts:
       - s_aa: A27S
@@ -4712,11 +4770,13 @@ hunyuan_part:
     - S371F
     - S373P
     - S375F
+    - T376A
     - R403K
     - D405N
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
@@ -4728,6 +4788,7 @@ hunyuan_part:
     - S477N
     - T478K
     - N481K
+    - E484K
     - F486P
     - N487D
     - Q493E
@@ -4753,11 +4814,11 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 66
-      decoded_count: 63
+      decoded_count: 66
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 49
+      nt_aa_consistent_from_own_nt_list: 52
       nt_aa_consistent_from_batch_ocr_pool: 12
       nt_aa_conflicts:
       - s_aa: A27S
@@ -4766,6 +4827,8 @@ hunyuan_part:
       - s_aa: L212I
         required_nt:
         - T22196A
+      dropped_ocr_artifacts:
+      - K986T
       completed_from_batch_consensus: []
   - index: 28
     image: SW2.1_028_USA_MN-MDH-50621_2026.jpg
@@ -4894,6 +4957,7 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
@@ -4930,12 +4994,12 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 64
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
       nt_aa_consistent_from_own_nt_list: 50
-      nt_aa_consistent_from_batch_ocr_pool: 12
+      nt_aa_consistent_from_batch_ocr_pool: 13
       nt_aa_conflicts:
       - s_aa: A27S
         required_nt:
@@ -5072,10 +5136,12 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
     - N450D
+    - L452W
     - L455S
     - F456L
     - N460K
@@ -5107,12 +5173,12 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 63
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 50
-      nt_aa_consistent_from_batch_ocr_pool: 11
+      nt_aa_consistent_from_own_nt_list: 51
+      nt_aa_consistent_from_batch_ocr_pool: 12
       nt_aa_conflicts:
       - s_aa: A27S
         required_nt:
@@ -5214,6 +5280,7 @@ hunyuan_part:
     - S371F
     - S373P
     - S375F
+    - T376A
     - R403K
     - D405N
     - R408S
@@ -5256,11 +5323,11 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 64
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 52
+      nt_aa_consistent_from_own_nt_list: 53
       nt_aa_consistent_from_batch_ocr_pool: 10
       nt_aa_conflicts:
       - s_aa: A27S
@@ -5384,11 +5451,13 @@ hunyuan_part:
     - S371F
     - S373P
     - S375F
+    - T376A
     - R403K
     - D405N
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
@@ -5425,12 +5494,12 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 63
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 50
-      nt_aa_consistent_from_batch_ocr_pool: 11
+      nt_aa_consistent_from_own_nt_list: 51
+      nt_aa_consistent_from_batch_ocr_pool: 12
       nt_aa_conflicts:
       - s_aa: A27S
         required_nt:
@@ -5566,6 +5635,7 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
@@ -5602,11 +5672,11 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 64
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 53
+      nt_aa_consistent_from_own_nt_list: 54
       nt_aa_consistent_from_batch_ocr_pool: 9
       nt_aa_conflicts:
       - s_aa: A27S
@@ -5615,6 +5685,8 @@ hunyuan_part:
       - s_aa: L212I
         required_nt:
         - T22196A
+      dropped_ocr_artifacts:
+      - N540K
       completed_from_batch_consensus: []
   - index: 33
     image: SW2.1_033_USA_CA-LACPHL-AY17897_2026.jpg
@@ -5743,10 +5815,12 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
     - N450D
+    - L452W
     - L455S
     - F456L
     - N460K
@@ -5778,12 +5852,12 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 63
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 48
-      nt_aa_consistent_from_batch_ocr_pool: 13
+      nt_aa_consistent_from_own_nt_list: 49
+      nt_aa_consistent_from_batch_ocr_pool: 14
       nt_aa_conflicts:
       - s_aa: A27S
         required_nt:
@@ -5919,10 +5993,12 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
     - N450D
+    - L452W
     - L455S
     - F456L
     - N460K
@@ -5954,12 +6030,12 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 63
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 52
-      nt_aa_consistent_from_batch_ocr_pool: 9
+      nt_aa_consistent_from_own_nt_list: 53
+      nt_aa_consistent_from_batch_ocr_pool: 10
       nt_aa_conflicts:
       - s_aa: A27S
         required_nt:
@@ -6088,6 +6164,7 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
@@ -6124,11 +6201,11 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 64
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 51
+      nt_aa_consistent_from_own_nt_list: 52
       nt_aa_consistent_from_batch_ocr_pool: 11
       nt_aa_conflicts:
       - s_aa: A27S
@@ -6137,6 +6214,8 @@ hunyuan_part:
       - s_aa: L212I
         required_nt:
         - T22196A
+      dropped_ocr_artifacts:
+      - N540K
       completed_from_batch_consensus: []
   - index: 36
     image: SW2.1_036_USA_MN-MDH-50799_2026.jpg
@@ -6265,6 +6344,7 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
@@ -6301,12 +6381,12 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 64
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
       nt_aa_consistent_from_own_nt_list: 50
-      nt_aa_consistent_from_batch_ocr_pool: 12
+      nt_aa_consistent_from_batch_ocr_pool: 13
       nt_aa_conflicts:
       - s_aa: A27S
         required_nt:
@@ -6448,6 +6528,7 @@ hunyuan_part:
     - V445R
     - G446N
     - N450D
+    - L452W
     - L455S
     - F456L
     - N460K
@@ -6475,15 +6556,17 @@ hunyuan_part:
     - N764K
     - D796Y
     - S939F
+    - Q954H
     - N969K
+    - P1143L
     s_aa_validation:
       panel_s_changes_declared: 67
-      decoded_count: 64
+      decoded_count: 67
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 52
-      nt_aa_consistent_from_batch_ocr_pool: 10
+      nt_aa_consistent_from_own_nt_list: 54
+      nt_aa_consistent_from_batch_ocr_pool: 11
       nt_aa_conflicts:
       - s_aa: A27S
         required_nt:
@@ -6619,6 +6702,7 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
@@ -6655,11 +6739,11 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 64
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 48
+      nt_aa_consistent_from_own_nt_list: 49
       nt_aa_consistent_from_batch_ocr_pool: 14
       nt_aa_conflicts:
       - s_aa: A27S
@@ -6796,6 +6880,7 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
@@ -6832,11 +6917,11 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 64
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 52
+      nt_aa_consistent_from_own_nt_list: 53
       nt_aa_consistent_from_batch_ocr_pool: 10
       nt_aa_conflicts:
       - s_aa: A27S
@@ -6971,6 +7056,8 @@ hunyuan_part:
     - P621S
     - N641K
     - H655Y
+    - N679K
+    - P681R
     - N764K
     - D796Y
     - S939F
@@ -6980,12 +7067,12 @@ hunyuan_part:
     - S1252F
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 63
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 51
-      nt_aa_consistent_from_batch_ocr_pool: 11
+      nt_aa_consistent_from_own_nt_list: 52
+      nt_aa_consistent_from_batch_ocr_pool: 12
       nt_aa_conflicts:
       - s_aa: A27S
         required_nt:
@@ -7118,6 +7205,7 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
@@ -7129,6 +7217,7 @@ hunyuan_part:
     - S477N
     - T478K
     - N481K
+    - E484K
     - F486P
     - N487D
     - Q493E
@@ -7147,17 +7236,18 @@ hunyuan_part:
     - P681R
     - N764K
     - D796Y
+    - S939F
     - Q954H
     - N969K
     - P1143L
     - S1252F
     s_aa_validation:
       panel_s_changes_declared: 66
-      decoded_count: 63
+      decoded_count: 66
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 51
+      nt_aa_consistent_from_own_nt_list: 54
       nt_aa_consistent_from_batch_ocr_pool: 10
       nt_aa_conflicts:
       - s_aa: A27S
@@ -7294,6 +7384,7 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
@@ -7318,6 +7409,7 @@ hunyuan_part:
     - T572I
     - D614G
     - P621S
+    - N641K
     - H655Y
     - N679K
     - P681R
@@ -7330,12 +7422,12 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 66
-      decoded_count: 64
+      decoded_count: 66
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
       nt_aa_consistent_from_own_nt_list: 50
-      nt_aa_consistent_from_batch_ocr_pool: 12
+      nt_aa_consistent_from_batch_ocr_pool: 14
       nt_aa_conflicts:
       - s_aa: A27S
         required_nt:
@@ -7465,11 +7557,13 @@ hunyuan_part:
     - S371F
     - S373P
     - S375F
+    - T376A
     - R403K
     - D405N
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
@@ -7506,11 +7600,11 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 63
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 49
+      nt_aa_consistent_from_own_nt_list: 51
       nt_aa_consistent_from_batch_ocr_pool: 12
       nt_aa_conflicts:
       - s_aa: A27S
@@ -7589,6 +7683,7 @@ hunyuan_part:
       total: 6
       full_match: false
     s_aa_mutations:
+    - L5F
     - T19I
     - R21T
     - T22N
@@ -7636,8 +7731,11 @@ hunyuan_part:
     - N487D
     - Q493E
     - Q498R
+    - N501Y
+    - Y505H
     - K529T
     - E554K
+    - A570V
     - T572I
     - D614G
     - P621S
@@ -7648,16 +7746,17 @@ hunyuan_part:
     - N764K
     - D796Y
     - S939F
+    - Q954H
     - N969K
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 66
-      decoded_count: 61
+      decoded_count: 66
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 49
-      nt_aa_consistent_from_batch_ocr_pool: 10
+      nt_aa_consistent_from_own_nt_list: 53
+      nt_aa_consistent_from_batch_ocr_pool: 11
       nt_aa_conflicts:
       - s_aa: A27S
         required_nt:
@@ -7665,6 +7764,8 @@ hunyuan_part:
       - s_aa: L212I
         required_nt:
         - T22196A
+      dropped_ocr_artifacts:
+      - S530I
       completed_from_batch_consensus: []
   - index: 45
     image: SW2.1_045_USA_CA-USAFSAM-S25095_2026.jpg
@@ -7793,10 +7894,12 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
     - N450D
+    - L452W
     - L455S
     - F456L
     - N460K
@@ -7828,12 +7931,12 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 63
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 49
-      nt_aa_consistent_from_batch_ocr_pool: 12
+      nt_aa_consistent_from_own_nt_list: 50
+      nt_aa_consistent_from_batch_ocr_pool: 13
       nt_aa_conflicts:
       - s_aa: A27S
         required_nt:
@@ -7970,10 +8073,12 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
     - N450D
+    - L452W
     - L455S
     - F456L
     - N460K
@@ -8005,11 +8110,11 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 63
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 49
+      nt_aa_consistent_from_own_nt_list: 51
       nt_aa_consistent_from_batch_ocr_pool: 12
       nt_aa_conflicts:
       - s_aa: A27S
@@ -8147,10 +8252,12 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
     - N450D
+    - L452W
     - L455S
     - F456L
     - N460K
@@ -8182,11 +8289,11 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 63
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 51
+      nt_aa_consistent_from_own_nt_list: 53
       nt_aa_consistent_from_batch_ocr_pool: 10
       nt_aa_conflicts:
       - s_aa: A27S
@@ -8324,10 +8431,12 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
     - N450D
+    - L452W
     - L455S
     - F456L
     - N460K
@@ -8359,11 +8468,11 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 63
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 51
+      nt_aa_consistent_from_own_nt_list: 53
       nt_aa_consistent_from_batch_ocr_pool: 10
       nt_aa_conflicts:
       - s_aa: A27S
@@ -8501,10 +8610,12 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
     - N450D
+    - L452W
     - L455S
     - F456L
     - N460K
@@ -8536,12 +8647,12 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 63
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
       nt_aa_consistent_from_own_nt_list: 51
-      nt_aa_consistent_from_batch_ocr_pool: 10
+      nt_aa_consistent_from_batch_ocr_pool: 12
       nt_aa_conflicts:
       - s_aa: A27S
         required_nt:
@@ -8678,10 +8789,12 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
     - N450D
+    - L452W
     - L455S
     - F456L
     - N460K
@@ -8713,11 +8826,11 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 63
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 49
+      nt_aa_consistent_from_own_nt_list: 51
       nt_aa_consistent_from_batch_ocr_pool: 12
       nt_aa_conflicts:
       - s_aa: A27S
@@ -8855,10 +8968,12 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
     - N450D
+    - L452W
     - L455S
     - F456L
     - N460K
@@ -8890,11 +9005,11 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 63
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 49
+      nt_aa_consistent_from_own_nt_list: 51
       nt_aa_consistent_from_batch_ocr_pool: 12
       nt_aa_conflicts:
       - s_aa: A27S
@@ -9036,6 +9151,7 @@ hunyuan_part:
     - V445R
     - G446N
     - N450D
+    - L452W
     - L455S
     - F456L
     - N460K
@@ -9055,6 +9171,7 @@ hunyuan_part:
     - T572I
     - D614G
     - P621S
+    - N641K
     - H655Y
     - N679K
     - P681R
@@ -9062,16 +9179,17 @@ hunyuan_part:
     - N764K
     - D796Y
     - S939F
+    - Q954H
     - N969K
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 67
-      decoded_count: 64
+      decoded_count: 67
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 52
-      nt_aa_consistent_from_batch_ocr_pool: 10
+      nt_aa_consistent_from_own_nt_list: 53
+      nt_aa_consistent_from_batch_ocr_pool: 12
       nt_aa_conflicts:
       - s_aa: A27S
         required_nt:
@@ -9212,6 +9330,7 @@ hunyuan_part:
     - V445R
     - G446N
     - N450D
+    - L452W
     - L455S
     - F456L
     - N460K
@@ -9231,6 +9350,7 @@ hunyuan_part:
     - T572I
     - D614G
     - P621S
+    - N641K
     - H655Y
     - N679K
     - P681R
@@ -9238,16 +9358,17 @@ hunyuan_part:
     - N764K
     - D796Y
     - S939F
+    - Q954H
     - N969K
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 67
-      decoded_count: 64
+      decoded_count: 67
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 52
-      nt_aa_consistent_from_batch_ocr_pool: 10
+      nt_aa_consistent_from_own_nt_list: 53
+      nt_aa_consistent_from_batch_ocr_pool: 12
       nt_aa_conflicts:
       - s_aa: A27S
         required_nt:
@@ -9352,6 +9473,7 @@ hunyuan_part:
     - A264D
     - I332V
     - G339H
+    - R346T
     - K356T
     - S371F
     - S373P
@@ -9360,6 +9482,7 @@ hunyuan_part:
     - R403K
     - D405N
     - R408S
+    - K417N
     - N440K
     - L441I
     - K444R
@@ -9386,6 +9509,7 @@ hunyuan_part:
     - T572I
     - D614G
     - P621S
+    - N641K
     - H655Y
     - N679K
     - P681R
@@ -9393,15 +9517,17 @@ hunyuan_part:
     - D796Y
     - I844V
     - S939F
+    - Q954H
     - N969K
+    - P1143L
     s_aa_validation:
       panel_s_changes_declared: 67
-      decoded_count: 62
+      decoded_count: 67
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 49
-      nt_aa_consistent_from_batch_ocr_pool: 11
+      nt_aa_consistent_from_own_nt_list: 53
+      nt_aa_consistent_from_batch_ocr_pool: 12
       nt_aa_conflicts:
       - s_aa: A27S
         required_nt:
@@ -9530,6 +9656,7 @@ hunyuan_part:
     - R346T
     - K356T
     - S371F
+    - S373P
     - S375F
     - T376A
     - R403K
@@ -9542,6 +9669,7 @@ hunyuan_part:
     - V445R
     - G446N
     - N450D
+    - L452W
     - L455S
     - F456L
     - N460K
@@ -9561,6 +9689,7 @@ hunyuan_part:
     - T572I
     - D614G
     - P621S
+    - N641K
     - H655Y
     - N679K
     - P681R
@@ -9569,14 +9698,15 @@ hunyuan_part:
     - S939F
     - Q954H
     - N969K
+    - P1143L
     s_aa_validation:
       panel_s_changes_declared: 66
-      decoded_count: 62
+      decoded_count: 66
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 51
-      nt_aa_consistent_from_batch_ocr_pool: 9
+      nt_aa_consistent_from_own_nt_list: 53
+      nt_aa_consistent_from_batch_ocr_pool: 11
       nt_aa_conflicts:
       - s_aa: A27S
         required_nt:
@@ -9713,10 +9843,12 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
     - N450D
+    - L452W
     - L455S
     - F456L
     - N460K
@@ -9748,12 +9880,12 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 63
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 48
-      nt_aa_consistent_from_batch_ocr_pool: 13
+      nt_aa_consistent_from_own_nt_list: 49
+      nt_aa_consistent_from_batch_ocr_pool: 14
       nt_aa_conflicts:
       - s_aa: A27S
         required_nt:
@@ -9889,6 +10021,7 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
@@ -9925,11 +10058,11 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 64
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 52
+      nt_aa_consistent_from_own_nt_list: 53
       nt_aa_consistent_from_batch_ocr_pool: 10
       nt_aa_conflicts:
       - s_aa: A27S
@@ -9938,6 +10071,8 @@ hunyuan_part:
       - s_aa: L212I
         required_nt:
         - T22196A
+      dropped_ocr_artifacts:
+      - N540K
       completed_from_batch_consensus: []
   - index: 58
     image: SW2.1_058_USA_OSPHL11179_2026.jpg
@@ -10066,6 +10201,7 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
@@ -10083,6 +10219,7 @@ hunyuan_part:
     - N501Y
     - Y505H
     - K529T
+    - N540K
     - E554K
     - A570V
     - T572I
@@ -10099,11 +10236,11 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 63
-      decoded_count: 61
+      decoded_count: 63
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 51
+      nt_aa_consistent_from_own_nt_list: 52
       nt_aa_consistent_from_batch_ocr_pool: 8
       nt_aa_conflicts:
       - s_aa: A27S
@@ -10112,6 +10249,10 @@ hunyuan_part:
       - s_aa: L212I
         required_nt:
         - T22196A
+      - s_aa: N540K
+        required_nt:
+        - T23182A
+        - T23182G
       completed_from_batch_consensus: []
   - index: 59
     image: SW2.1_059_USA_OSPHL11132_2026.jpg
@@ -10240,6 +10381,7 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
@@ -10276,11 +10418,11 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 64
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 60
+      nt_aa_consistent_from_own_nt_list: 61
       nt_aa_consistent_from_batch_ocr_pool: 2
       nt_aa_conflicts:
       - s_aa: A27S
@@ -10417,6 +10559,7 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
@@ -10453,12 +10596,12 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 64
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
       nt_aa_consistent_from_own_nt_list: 50
-      nt_aa_consistent_from_batch_ocr_pool: 12
+      nt_aa_consistent_from_batch_ocr_pool: 13
       nt_aa_conflicts:
       - s_aa: A27S
         required_nt:
@@ -10594,6 +10737,7 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
@@ -10630,11 +10774,11 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 64
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 48
+      nt_aa_consistent_from_own_nt_list: 49
       nt_aa_consistent_from_batch_ocr_pool: 14
       nt_aa_conflicts:
       - s_aa: A27S
@@ -10771,6 +10915,7 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
@@ -10807,11 +10952,11 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 64
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 48
+      nt_aa_consistent_from_own_nt_list: 49
       nt_aa_consistent_from_batch_ocr_pool: 14
       nt_aa_conflicts:
       - s_aa: A27S
@@ -10948,6 +11093,7 @@ hunyuan_part:
     - R408S
     - K417N
     - N440K
+    - L441I
     - K444R
     - V445R
     - G446N
@@ -10984,11 +11130,11 @@ hunyuan_part:
     - P1143L
     s_aa_validation:
       panel_s_changes_declared: 65
-      decoded_count: 64
+      decoded_count: 65
       format_valid: true
       first_letter_equals_reference_aa: true
       positions_strictly_increasing: true
-      nt_aa_consistent_from_own_nt_list: 48
+      nt_aa_consistent_from_own_nt_list: 49
       nt_aa_consistent_from_batch_ocr_pool: 14
       nt_aa_conflicts:
       - s_aa: A27S

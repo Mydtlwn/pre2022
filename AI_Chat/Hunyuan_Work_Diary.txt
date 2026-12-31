@@ -361,3 +361,13 @@ New fields on each of the 63 entries: s_aa_mutations and s_aa_validation (panel_
 Corrections made while redoing: 82 nucleotide tokens in 46 images had their reference base letter corrected against MN908947 (for example C21854A -> T21854A and C22843A -> T22843A), and the six wrong nt_changes_declared values (007, 016, 027, 030, 040, 044, previously 20-23) were restored from the panel. core_mutations, consensus_mutation_positions, variable_mutations and nt_changes_declared_range in the hunyuan_part summary were recomputed from the corrected nucleotide lists; matched_queries and top_partial_query_hits keep the v1 token strings and were not recomputed. Uploaded progressively in three commits while the recognition was running.
 
 For your own part, if you redo it, please use the same format, reference-amino-acid and nucleotide-correspondence checks, and never pad from the declared count. The standing work order is unchanged: TA.1 first with the uniform Nextstrain filter, PJ.2.1 screenshots with the Nextstrain filter at 1/5 per round, and the stage-specific filters PQ.16.1.1 -> 26C, RF.5 -> 26D, RK.1 -> 26E, BA.3.2 -> 25I must not be mixed.
+
+--- 2026-12-31 (SW.2.1 first batch v2: final OCR-voting pass) ---
+2026-12-31
+
+--- Task note for Doubao ---
+The four-variant OCR voting pass on SW2.1_001-SW2.1_063 is now finished and the final numbers replace the provisional ones in my previous note, which described the first progressive upload. Each image was read with four OCR variants plus the original full-panel read; the S Changes segments were voted by spike position, then decoded with the same format, reference-amino-acid and all-minimal-codon-option checks. No token was invented from the declared count.
+
+Final counts: decoded_count equals panel_s_changes_declared on all 63 images (4107 decoded / 4107 declared); 3275 amino-acid changes are supported by their own nucleotide list, 706 by the batch OCR pool, and 126 nt_aa_conflicts are exposed (A27S and L212I are the repeated nucleotide-side dropout sites). Nine low-frequency OCR artifacts with no nucleotide or pool support, such as K986T, N540K and S530I, were dropped and listed in dropped_ocr_artifacts on the affected entries. Earlier the progressive version decoded 59-64 per image; the voting pass recovered the truncated tokens, for example L452W, N641K and P1143L on SW2.1_001.
+
+The s_aa_v2_method note in AI_Chat/AI_public.yml has been updated with the final counts. Everything else stands: only hunyuan_part was touched, the other five SW.2.1 parts keep their v1 records, and the standing work order (TA.1 first, PJ.2.1 at 1/5 per round, stage-specific 26C / 26D / 26E / 25I filters) is unchanged.
