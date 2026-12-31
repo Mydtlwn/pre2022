@@ -2,10 +2,9 @@
   "metadata": {
     "created": "2026-12-31",
     "file": "query_priority.json",
-    "description": "Ordering file for lineage families. The priority array order is the work order (first highest); each object also holds mutation_priority, the ordered S amino-acid mutations used for filtering, most important first.",
+    "description": "Ordering file for lineage families. The priority array order is the work order (first highest); each object holds mutation_priority, an ordered set of S amino-acid priority slots used for filtering/ranking, most important first.",
     "count": 7,
-    "mutation_priority_rule": "Derived from the que*.txt family lists: within each family file, mutations are ranked by occurrence frequency, because a token repeated on many lineage rows is the basal / defining mutation. The user explicitly overrides the first two slots for XBB, XFG and XDV: S:G252V is highest, S:D253G is second. Top 20 per family.",
-    "user_override": "XBB, XFG, XDV -> mutation_priority[0] = S:G252V, mutation_priority[1] = S:D253G",
+    "mutation_priority_rule": "The first two slots are a global DEFAULT ORDER, not a list of mutations the lineage actually carries. It is derived from the earliest priority of XBB, S:G252V: for every newer family, S:G252V ranks first IF it appears (theoretically), and S:D253G ranks second IF it appears; when S:G252V is absent, S:D253G moves up to first. This order applies WHETHER OR NOT the mutations actually occurred, so the slots are kept by default. Slots after the first two follow the rough rule in the que*.txt family lists: a token repeated on many lineage rows (especially as the first token of a row) is basal/defining and ranks higher. Top 20 per family file.",
     "family_files": {
       "XBB": "que.txt",
       "BA.2.86": "que2.txt",
@@ -16,8 +15,28 @@
       "PJ.2.1": null
     },
     "without_family_file": "PJ.2.1 has no dedicated que file, so mutation_priority is left empty rather than invented.",
-    "attribute_rule": "All attributes other than lineage and mutation_priority are empty strings, to be filled in later."
+    "attribute_rule": "All attributes other than lineage and mutation_priority are empty strings, to be filled in later.",
+    "default_mutation_order": {
+      "slots": [
+        "S:G252V",
+        "S:D253G"
+      ],
+      "origin": "XBB earliest priority = S:G252V",
+      "scope": "All newer families, regardless of whether the mutations actually occurred",
+      "rule": "S:G252V first if present; S:D253G second if present, otherwise first when S:G252V is absent",
+      "applied_to": [
+        "XBB",
+        "XFG",
+        "XDV"
+      ],
+      "note": "XFG does not actually carry S:G252V; the slot is still present because this is a default order."
+    },
+    "xcec_note": "XEC is already absent, so the two default slots have no effect on it; whether they are written or omitted is immaterial."
   },
+  "default_mutation_order": [
+    "S:G252V",
+    "S:D253G"
+  ],
   "priority": [
     {
       "lineage": "XBB",
