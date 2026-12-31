@@ -2,7 +2,7 @@
 
 > 5 列 × 8 行网格 · 截图 **041–080** · 共 40 个链接 · 日期 `2026-12-29`
 
-[← 返回总索引](<SW.2.1(Analysis).md>) · [上一页](<SW.2.1(Analysis)_01.md>)
+[← 返回总索引](<SW.2.1_Analysis.md>) · [上一页](<SW.2.1_Analysis_01.md>)
 
 | C1 | C2 | C3 | C4 | C5 |
 |---|---|---|---|---|
@@ -15,6 +15,6 @@
 | [071](SW2.1_071_USA_2026CV0425_2026.jpg)<br>10-16 · USA | [072](SW2.1_072_USA_CA-LACPHL-AY16969_2026.jpg)<br>08-11 · USA | [073](SW2.1_073_USA_CA-LACPHL-AY16831_2026.jpg)<br>08-08 · USA | [074](SW2.1_074_USA_CA-LACPHL-AY17894_2026.jpg)<br>09-17 · USA | [075](SW2.1_075_USA_CA-LACPHL-AY18712_2026.jpg)<br>11-04 · USA |
 | [076](SW2.1_076_USA_SC2-20261103-027_2026.jpg)<br>10-11 · USA | [077](SW2.1_077_OZ571093.jpg)<br>09-13 · United Kingdom | [078](SW2.1_078_USA_CO-CDPHE-48005196_2026.jpg)<br>09-14 · USA | [079](SW2.1_079_USA_CO-CDPHE-48005156_2026.jpg)<br>09-27 · USA | [080](SW2.1_080_USA_CA-CDPH-6000024044_2026.jpg)<br>10-03 · USA |
 
-[下一页 →](<SW.2.1(Analysis)_03.md>)
+[下一页 →](<SW.2.1_Analysis_03.md>)
 
 链接为同目录相对路径，点击直接打开对应 JPG；编号与 `SW2.1_manifest.tsv` 的 `index` 一致。
