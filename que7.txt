@@ -17,7 +17,7 @@ TU.1.1         [C，E，S:K478T]
 /* TU.1: Alias of XFC.1.2.2.1, T5707C, T18126G */
 
 /* --- supplement from the newest cov-lineages/pango-designation lineage_notes.txt (a6bd2888, 413033 B), 2026-12-31 --- */
-/* Scope: rows designated or revised after the older snapshot and still missing from this file; spike mutations only, core non-structural mutations as placeholder symbols. */
+/* Scope: rows designated or revised after the older snapshot and still missing from this file; spike mutations only. Only fixed, already-approved placeholder symbols (A-F) are allowed. Unapproved placeholders are not written: no symbol is defined or used in this supplement until the user approves it. */
 /* group: with S mutations */
 XFC.1.2.1        [S:R445P]
 XFC.1.3.1        [S:A435S，S:A475V]
