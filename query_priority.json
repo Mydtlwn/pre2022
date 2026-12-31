@@ -12,9 +12,8 @@
       "XEC": "que5.txt",
       "XFG": "que6.txt",
       "BA.3.2": "que10.txt",
-      "PJ.2.1": null
+      "PJ.2.1": "que11.txt"
     },
-    "without_family_file": "PJ.2.1 has no dedicated que file, so mutation_priority is left empty rather than invented.",
     "attribute_rule": "All attributes other than lineage and mutation_priority are empty strings, to be filled in later.",
     "default_mutation_order": {
       "slots": [
@@ -31,7 +30,8 @@
       ],
       "note": "XFG does not actually carry S:G252V; the slot is still present because this is a default order."
     },
-    "xcec_note": "XEC is already absent, so the two default slots have no effect on it; whether they are written or omitted is immaterial."
+    "xcec_note": "XEC is already absent, so the two default slots have no effect on it; whether they are written or omitted is immaterial.",
+    "pj21_note": "PJ.2 and PJ.2.1 were assigned to the separate PJ.2.1 family file que11.txt, not to the BA.2.86 family (que2.txt). The PJ.2.1 family uses null as the placeholder for mutation_priority."
   },
   "default_mutation_order": [
     "S:G252V",
@@ -213,7 +213,7 @@
     },
     {
       "lineage": "PJ.2.1",
-      "mutation_priority": [],
+      "mutation_priority": null,
       "query": "",
       "filter": "",
       "criterion": "",
