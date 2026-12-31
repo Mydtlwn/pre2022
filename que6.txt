@@ -35,6 +35,35 @@ XFG.23.1        [S:L335F]
 XFG.24          [S:G75V]
 XFG.25          [S:A262V]
 
-
-
-
+/* --- additions from the latest lineage_notes.txt (a6bd2888, 413033 B), 2026-12-31 --- */
+/* Family: XFG */
+D=[ORF3a:K21N]
+/* group: with S mutations */
+RP.3           [S:L1143F]
+TL.1           [S:L441R]
+QF.2.3.1       [S:N641K]
+QY.2.1.1       [S:Q677H，S:S704L]
+SB.1.1.1       [S:K679R]
+TR.1           [S:R679K，S:S680Y]
+SB.1.1.2       [S:R182I]
+SW.2.1.3       [S:A1174V]
+TT.1           [S:K679R]
+TH.1           [S:Q675H]
+TG.1           [S:K147E]
+TA.1.1         [S:F59V]
+TA.1.7         [S:G219D]
+TA.1.8         [S:A684V]
+RV.1.5         [S:V1264L]
+RV.2.1.1       [S:S446D]
+TK.1           [S:K679N]
+/* group: without S mutations (non-spike defining mutations retained) */
+SW.2.1.1       [ORF1a:R560C]
+SW.2.1.2       [ORF1b:A1231S]
+ST.1.1         [D，ORF3a:R6K]
+ST.1.2         [ORF8:I9N]
+TA.1.2         [N:S26N，ORF1a:A1670T]
+TA.1.3         [ORF8:S54*，ORF1a:H1160Y]
+TA.1.4         [ORF1b:A241V，C17745T]
+TA.1.5         [ORF1a:L2062F]
+TA.1.6         [ORF1a:E1777D，ORF1b:K2200R]
+RV.1.6         [ORF1b:L2213F，ORF3a:I37T，ORF6:L61P]
