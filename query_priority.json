@@ -31,7 +31,9 @@
       "note": "XFG does not actually carry S:G252V; the slot is still present because this is a default order."
     },
     "xcec_note": "XEC is already absent, so the two default slots have no effect on it; whether they are written or omitted is immaterial.",
-    "pj21_note": "PJ.2 and PJ.2.1 were assigned to the separate PJ.2.1 family file que11.txt, not to the BA.2.86 family (que2.txt). The PJ.2.1 family uses null as the placeholder for mutation_priority."
+    "pj21_note": "PJ.2 and PJ.2.1 were assigned to the separate PJ.2.1 family file que11.txt, not to the BA.2.86 family (que2.txt). The PJ.2.1 family uses null as the placeholder for mutation_priority.",
+    "file_organisation_rule": "Descendants of small recombinant lineages are kept together in one shared que file (currently que12.txt for XFJ, XFZ and recombinant XH lineages). When such a group grows to a sufficient level, a new dedicated que file is opened for it and its rows are moved there; the shared file is not a permanent home.",
+    "shared_recombinant_file": "que12.txt"
   },
   "default_mutation_order": [
     "S:G252V",

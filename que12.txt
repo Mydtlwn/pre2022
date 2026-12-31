@@ -1,5 +1,6 @@
 /* --- additions from the latest lineage_notes.txt (a6bd2888, 413033 B), 2026-12-31 --- */
 /* Family: XFJ/XFZ/recombinant XH */
+/* File organisation note: descendants of small recombinant lineages are grouped together in this shared file (XFJ, XFZ and recombinant XH lineages). When one of these groups grows to a sufficient level, a new dedicated que file is opened for it and its rows are moved there, instead of continuing to accumulate in this shared file. */
 B=[ORF1a:I2490L]
 /* group: with S mutations (spike mutations only; core non-structural mutations as placeholder symbols) */
 RW.1.1.4       [B，S:K444R]
