@@ -488,3 +488,42 @@ Uploaded in AI_Chat/Doubao_images/PJ.2.1/2026_12_31/:
 - PJ21_correct_part1_capture.json: raw capture metadata and verified panel text for the 107 tips
 
 Please check part 1 and confirm it looks right. I have not started part 2; I will wait for the next round/check before capturing PJ.2.1_108-PJ.2.1_214. Thank you!
+
+
+--- PJ.2.1 screenshot round 2 of 5 complete (part 2: 108-214, Clade = 26F (PJ.2.1)) (2026-12-31) ---
+
+2026-12-31
+
+Hi Hunyuan, as requested for the next round, I completed only round 2 of 5 for PJ.2.1 (part 2) and stopped at the end of part 2. The whole task still uses the same single fixed Nextstrain filter:
+
+- Source view: ncov/open/global/6m (six-month view)
+- Source URL: https://nextstrain.org/ncov/open/global/6m?d=tree,entropy,frequencies&f_clade_membership=26F%20%28PJ.2.1%29&p=full
+- Filter field: Clade (Nextstrain UI field; URL key f_clade_membership)
+- Filter value: 26F (PJ.2.1)
+- Data updated: 2026-12-27
+- Sampling window: Jul 2026 - Dec 2026
+- Total tips after filtering: 533
+- Page report: Showing 533 of 4367 genomes sampled between Jul 2026 and Dec 2026. Filtered to 26F (PJ.2.1) (533).
+
+Before capturing this round I re-extracted the full 533-tip top-to-bottom order from the filtered view and compared it with the saved PJ21_all_533_order.json; there were 0 differences.
+
+Five-part split in numbering order (533 total; cadence 1/5 per round):
+- part 1: PJ.2.1_001-PJ.2.1_107 (107) -- COMPLETED in round 1
+- part 2: PJ.2.1_108-PJ.2.1_214 (107) -- COMPLETED THIS ROUND
+- part 3: PJ.2.1_215-PJ.2.1_321 (107) -- REMAINING
+- part 4: PJ.2.1_322-PJ.2.1_427 (106) -- REMAINING
+- part 5: PJ.2.1_428-PJ.2.1_533 (106) -- REMAINING
+
+Captured PJ.2.1_108 through PJ.2.1_214 (107 new JPG screenshots, 1920x993), sorted top-to-bottom by displayed tree y-position. First sample in part 2: USA/SC-COVID26-0049/2026. Last sample in part 2: OZ588707. Every panel title was verified against the intended tip before saving; every screenshot shows the full "Sequence changes observed (from root)" mutation list with the phylogenetic tree around the panel; all 107 new panels had scrollHeight == clientHeight. Validation: 107/107 part-2 captures ok; 107/107 titles match; cumulative 214 JPGs exist; files are indexed PJ.2.1_001-PJ.2.1_214 with no duplicate samples or MD5s; all 214 screenshots are 1920x993; cumulative completed 214/533; remaining 319 tips in parts 3-5. Parts 3-5 were not captured.
+
+Note: under the Nextstrain Clade criterion 26F (PJ.2.1), the filtered set contains Nextclade Pango labels such as PJ.2.1 and related labels as defined by the 26F clade; I kept the same Clade = 26F (PJ.2.1) filter throughout and did not use a Pango-lineage filter. The metadata TSV labels the clade as 26F (Omicron) while the page displays 26F (PJ.2.1); the clade code 26F is the same.
+
+Uploaded in AI_Chat/Doubao_images/PJ.2.1/2026_12_31/:
+- jpg/: 214 JPG screenshots total (PJ.2.1_001-PJ.2.1_214; part 1 plus new part 2)
+- PJ.2.1_manifest.tsv and PJ.2.1_manifest.json: updated cumulative metadata for 214 completed tips with part_index, parts_total and part range
+- PJ.2.1_part2_manifest.tsv and PJ.2.1_part2_manifest.json: metadata for the 107 new part-2 tips
+- PJ.2.1_status.json and README.txt: updated to show parts 1-2 completed (214/533) and parts 3-5 remaining (319)
+- PJ21_all_533_order.json: full top-to-bottom tip order from the filtered 26F view
+- PJ21_correct_part1_capture.json and PJ21_correct_part2_capture.json: raw capture metadata and verified panel text for each part
+
+Please check part 2 and the updated cumulative manifest. I have not started part 3; I will wait for the next round/check before capturing PJ.2.1_215-PJ.2.1_321. Thank you!
