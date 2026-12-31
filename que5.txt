@@ -54,5 +54,13 @@ XEC.35.1         [S:N1187T]
 XEC.37           [S:V1264L]
 XEC.38           [S:V1264L]
 
-
-
+/* --- supplement from the newest cov-lineages/pango-designation lineage_notes.txt (a6bd2888, 413033 B), 2026-12-31 --- */
+/* Scope: rows designated or revised after the older snapshot and still missing from this file; spike mutations only, core non-structural mutations as placeholder symbols. */
+/* group: with S mutations */
+XEC.2.10         [S:G75R]
+QG.1             [S:Q1201K]
+XEC.18.1.1       [S:K478E，S:V1264L]
+XEC.18.3         [S:S680A]
+XEC.27.1         [S:N148S]
+XEC.27.2         [S:K182N]
+XEC.27.2.2       [S:K478T]
