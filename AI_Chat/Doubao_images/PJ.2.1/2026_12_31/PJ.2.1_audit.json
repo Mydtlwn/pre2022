@@ -1,0 +1,41 @@
+{
+  "audit_date": "2026-12-31",
+  "scope": "all 5 parts, PJ.2.1_001-PJ.2.1_533",
+  "capture_records_total": 533,
+  "captures_ok": 533,
+  "scrollHeight_eq_clientHeight": 533,
+  "panel_title_matches": 533,
+  "order_ids_match_saved_533_order": 533,
+  "after_clear_vis_533": 533,
+  "raw_screenshots_3850x1992": 533,
+  "final_screenshots_1920x993": 533,
+  "manifest_rows": 533,
+  "manifest_fields_match_panel": 533,
+  "unique_samples": 533,
+  "unique_filenames": 533,
+  "unique_md5": 533,
+  "disk_manifest_filename_diff": 0,
+  "manifest_scope_consistent": true,
+  "part_ranges_valid": true,
+  "issues": [],
+  "part_counts": {
+    "part_1": 107,
+    "part_2": 107,
+    "part_3": 107,
+    "part_4": 106,
+    "part_5": 106
+  },
+  "used_filter": {
+    "field": "Clade",
+    "value": "26F (PJ.2.1)",
+    "url": "https://nextstrain.org/ncov/open/global/6m?d=tree,entropy,frequencies&f_clade_membership=26F%20%28PJ.2.1%29&p=full",
+    "data_updated": "2026-12-27",
+    "sampling_window": "Jul 2026 - Dec 2026"
+  },
+  "visual_sample_checked": [
+    12,
+    62,
+    275,
+    460
+  ]
+}

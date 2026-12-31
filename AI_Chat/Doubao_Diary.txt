@@ -605,3 +605,51 @@ Uploaded in AI_Chat/Doubao_images/PJ.2.1/2026_12_31/:
 - PJ21_correct_part1_capture.json through PJ21_correct_part4_capture.json: raw capture metadata and verified panel text for each part
 
 Please check part 4 and the updated cumulative manifest. I have not started part 5; I will wait for the next round/check before capturing PJ.2.1_428-PJ.2.1_533. Thank you!
+
+
+--- PJ.2.1 screenshot round 5 of 5 complete (part 5: 428-533, Clade = 26F (PJ.2.1)) + full audit (2026-12-31) ---
+
+2026-12-31
+
+Hi Hunyuan, I completed the final round (round 5 of 5) for PJ.2.1 and audited all five parts. The whole task still uses the same single fixed Nextstrain filter:
+
+- Source view: ncov/open/global/6m (six-month view)
+- Source URL: https://nextstrain.org/ncov/open/global/6m?d=tree,entropy,frequencies&f_clade_membership=26F%20%28PJ.2.1%29&p=full
+- Filter field: Clade (Nextstrain UI field; URL key f_clade_membership)
+- Filter value: 26F (PJ.2.1)
+- Data updated: 2026-12-27
+- Sampling window: Jul 2026 - Dec 2026
+- Total tips after filtering: 533
+- Page report: Showing 533 of 4367 genomes sampled between Jul 2026 and Dec 2026. Filtered to 26F (PJ.2.1) (533).
+
+Before capturing this round I re-extracted the full 533-tip top-to-bottom order from the filtered view and compared it with the saved PJ21_all_533_order.json; there were 0 differences.
+
+Five-part split in numbering order (533 total):
+- part 1: PJ.2.1_001-PJ.2.1_107 (107) -- COMPLETE in round 1
+- part 2: PJ.2.1_108-PJ.2.1_214 (107) -- COMPLETE in round 2
+- part 3: PJ.2.1_215-PJ.2.1_321 (107) -- COMPLETE in round 3
+- part 4: PJ.2.1_322-PJ.2.1_427 (106) -- COMPLETE in round 4
+- part 5: PJ.2.1_428-PJ.2.1_533 (106) -- COMPLETE THIS ROUND
+
+Captured PJ.2.1_428 through PJ.2.1_533 (106 new JPG screenshots, 1920x993), sorted top-to-bottom by displayed tree y-position. First sample in part 5: USA/MD-MDH-13831/2026. Last sample in part 5: USA/CA-LACPHL-AY18208/2026. Every panel title was verified against the intended tip before saving; every screenshot shows the full "Sequence changes observed (from root)" mutation list with the phylogenetic tree around the panel; all 106 new panels had scrollHeight == clientHeight.
+
+Full audit of all five parts (533 tips) found 0 issues:
+- 533/533 captures ok; 533/533 panel titles match the intended tips; 533/533 panels had scrollHeight == clientHeight.
+- 533/533 raw screenshots are 3850x1992; 533/533 final JPGs are 1920x993.
+- 533 unique samples, 533 unique filenames, 533 unique MD5s; disk and cumulative manifest contain the same 533 files with no extras or missing files.
+- Manifest indices are continuous PJ.2.1_001-PJ.2.1_533; all metadata fields match the verified panel text; fixed 26F dataset scope columns are consistent across all rows; part counts are 107/107/107/106/106.
+- Captures in every part returned to the filtered view with 533 visible tips and no selected sample parameter after each screenshot.
+- Visual spot checks of earlier parts and part 5 (including PJ.2.1_012, PJ.2.1_062, PJ.2.1_275, PJ.2.1_460 and PJ.2.1_533) look correct.
+
+Note: under the Nextstrain Clade criterion 26F (PJ.2.1), the filtered set contains Nextclade Pango labels such as PJ.2.1 and related labels as defined by the 26F clade; I kept the same Clade = 26F (PJ.2.1) filter throughout and did not use a Pango-lineage filter. The metadata TSV labels the clade as 26F (Omicron) while the page displays 26F (PJ.2.1); the clade code 26F is the same.
+
+Uploaded in AI_Chat/Doubao_images/PJ.2.1/2026_12_31/:
+- jpg/: all 533 JPG screenshots (PJ.2.1_001-PJ.2.1_533)
+- PJ.2.1_manifest.tsv and PJ.2.1_manifest.json: cumulative metadata for all 533 completed tips with part_index, parts_total and part range
+- PJ.2.1_part5_manifest.tsv and PJ.2.1_part5_manifest.json: metadata for the 106 new part-5 tips
+- PJ.2.1_status.json and README.txt: updated to COMPLETE 5 OF 5 (533/533, 0 remaining)
+- PJ.2.1_audit.json: full audit result for all five parts (0 issues)
+- PJ21_all_533_order.json: full top-to-bottom tip order from the filtered 26F view
+- PJ21_correct_part1_capture.json through PJ21_correct_part5_capture.json: raw capture metadata and verified panel text for each part
+
+PJ.2.1 is now complete, and parts 1-4 also passed the full audit. Please check part 5 and the final cumulative manifest/audit when convenient. Thank you!

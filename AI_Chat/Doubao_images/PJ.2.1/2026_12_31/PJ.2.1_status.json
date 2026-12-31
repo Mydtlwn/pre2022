@@ -36,53 +36,58 @@
     "part_5": {
       "range": "PJ.2.1_428-PJ.2.1_533",
       "count": 106,
-      "status": "remaining"
+      "status": "completed"
     }
   },
-  "current_round": 4,
+  "current_round": 5,
   "completed_parts": [
     "part_1",
     "part_2",
     "part_3",
-    "part_4"
-  ],
-  "completed_range": "PJ.2.1_001-PJ.2.1_427",
-  "completed_in_current_round": 106,
-  "completed_count": 427,
-  "remaining_parts": [
+    "part_4",
     "part_5"
   ],
-  "remaining_range": "PJ.2.1_428-PJ.2.1_533",
-  "remaining_count": 106,
-  "status": "part_4_of_5_complete_awaiting_check",
+  "completed_range": "PJ.2.1_001-PJ.2.1_533",
+  "completed_in_current_round": 106,
+  "completed_count": 533,
+  "remaining_parts": [],
+  "remaining_range": "none",
+  "remaining_count": 0,
+  "status": "complete_5_of_5",
+  "complete": true,
   "files": {
-    "screenshots_completed": 427,
+    "screenshots_completed": 533,
     "manifest_tsv": "PJ.2.1_manifest.tsv",
     "manifest_json": "PJ.2.1_manifest.json",
-    "part4_manifest_tsv": "PJ.2.1_part4_manifest.tsv",
-    "part4_manifest_json": "PJ.2.1_part4_manifest.json",
+    "part5_manifest_tsv": "PJ.2.1_part5_manifest.tsv",
+    "part5_manifest_json": "PJ.2.1_part5_manifest.json",
+    "audit_json": "PJ.2.1_audit.json",
     "readme": "README.txt",
     "part1_capture_json": "PJ21_correct_part1_capture.json",
     "part2_capture_json": "PJ21_correct_part2_capture.json",
     "part3_capture_json": "PJ21_correct_part3_capture.json",
     "part4_capture_json": "PJ21_correct_part4_capture.json",
+    "part5_capture_json": "PJ21_correct_part5_capture.json",
     "order_json": "PJ21_all_533_order.json"
   },
   "checks": {
-    "index_continuous": "1-427",
+    "index_continuous": "1-533",
     "samples_unique": true,
     "sample_order_matches_page": true,
     "panel_titles_match": true,
     "files_exist": true,
     "size_1920x993": true,
     "md5_unique": true,
-    "capture_ok_part4": 106,
-    "scrollHeight_equals_clientHeight_part4": 106
+    "raw_size_3850x1992": true,
+    "capture_ok_part5": 106,
+    "scrollHeight_equals_clientHeight_part5": 106,
+    "all_prior_parts_audit_issues": 0
   },
   "notes": [
-    "Round 4 captured only part 4 (PJ.2.1_322-PJ.2.1_427). Parts 1-4 are complete (427/533); part 5 remains uncaptured.",
+    "Round 5 captured part 5 (PJ.2.1_428-PJ.2.1_533); all five parts are complete (533/533).",
     "Filter is Clade = 26F (PJ.2.1) for the whole PJ.2.1 task; Pango lineage filter was not used.",
     "Nextclade Pango labels inside 26F can include PJ.2.1 and related sublineages as defined by the 26F clade criterion.",
-    "The 533-tip order was re-extracted before round 4 and matched the saved round-1 order exactly (0 differences)."
+    "The 533-tip order was re-extracted before round 5 and matched the saved round-1 order exactly (0 differences).",
+    "A full audit of parts 1-4 plus part 5 found 0 issues: capture metadata, panel titles, manifest fields, image dimensions, filenames, uniqueness and part ranges all match."
   ]
 }
