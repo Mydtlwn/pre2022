@@ -34,7 +34,7 @@
     "pj21_note": "PJ.2 and PJ.2.1 were assigned to the separate PJ.2.1 family file que11.txt, not to the BA.2.86 family (que2.txt). The PJ.2.1 family uses null as the placeholder for mutation_priority.",
     "file_organisation_rule": "Descendants of small recombinant lineages are kept together in one shared que file (currently que12.txt for XFJ, XFZ and recombinant XH lineages). When such a group grows to a sufficient level, a new dedicated que file is opened for it and its rows are moved there; the shared file is not a permanent home.",
     "shared_recombinant_file": "que12.txt",
-    "no_spike_alias_relation_rule": "When a long lineage name such as PJ.2.1.1 carries no spike mutation but the later new alias (PJ.2.1) carries spike mutations, the former is not written as a row in the que file; instead a comment is added to state the relationship between the two. The PJ.2.1 family object uses null as the placeholder for mutation_priority."
+    "no_spike_alias_relation_rule": "A long lineage name without spike mutations is not written as a row in the que file. A relationship comment is added only when a later designated alias descends from it and carries spike mutations, stating the relation between the two (for example, X is Y alias). If no such descendant exists, nothing is written. The PJ.2.1 family has no such case, so PJ.2.1.1 and PJ.2.1.2 appear neither as rows nor as comments; the family object keeps null as the placeholder for mutation_priority."
   },
   "default_mutation_order": [
     "S:G252V",
