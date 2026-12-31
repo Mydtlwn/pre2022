@@ -19013,3 +19013,33 @@ rk1_screenshot_complete_2026_12_30:
   capture_standard: Each screenshot shows the selected tip info panel with the full Sequence changes observed (from root) mutation list visible (Nt changes, reversions, gaps, amino-acid changes per protein), with the phylogenetic tree visible around the panel; panel title verified against the intended tip before saving.
   validation: "92/92 captures ok; all panel titles match; all 92 JPGs 1920x993; scrollHeight == clientHeight for every panel; no duplicate samples or MD5s; metadata mismatches 0; remaining count 0."
   notes: "RK.1 uses the planned 26E criterion uniformly: Nextstrain Clade = 26E (RK.1), ncov/open/global/6m, Jun-Nov 2026, data updated 2026-12-27, 92 filtered tips. The 26E clade includes RK.1 through RK.1.6 Nextclade Pango labels as defined by the selected 26E criterion."
+
+ba32_screenshot_complete_2026_12_31:
+  task: BA.3.2 screenshot capture (Nextstrain Clade = 25I (BA.3.2), complete)
+  date: "2026-12-31"
+  lineage: BA.3.2
+  dataset_scope:
+    source_view: ncov/open/global/6m
+    source_url: "https://nextstrain.org/ncov/open/global/6m?d=tree,entropy,frequencies&f_clade_membership=25I%20%28BA.3.2%29&p=full"
+    filter_field: Clade
+    filter_key: f_clade_membership
+    filter_value: 25I (BA.3.2)
+    data_updated: "2026-12-27"
+    sampling_window: "May 2026 - Nov 2026"
+    total_tips: 81
+    page_report: "Showing 81 of 4367 genomes sampled between May 2026 and Nov 2026. Filtered to 25I (BA.3.2) (81)."
+  captured_count: 81
+  captured_range: BA.3.2_001-BA.3.2_081
+  remaining_count: 0
+  remaining_range: none
+  complete: true
+  folder: AI_Chat/Doubao_images/BA.3.2/2026_12_31/
+  manifest_tsv: BA.3.2_manifest.tsv
+  manifest_json: BA.3.2_manifest.json
+  status_file: BA.3.2_status.json
+  order_file: BA32_all_81_order.json
+  capture_metadata_file: BA32_correct_capture.json
+  status: complete_25I
+  capture_standard: Each screenshot shows the selected tip info panel with the full Sequence changes observed (from root) mutation list visible (Nt changes, reversions, gaps, amino-acid changes per protein), with the phylogenetic tree visible around the panel; panel title verified against the intended tip before saving.
+  validation: "81/81 captures ok; all panel titles match; all 81 JPGs 1920x993; scrollHeight == clientHeight for every panel; no duplicate samples or MD5s; remaining count 0."
+  notes: "BA.3.2 uses the planned 25I criterion uniformly: Nextstrain Clade = 25I (BA.3.2), ncov/open/global/6m, May-Nov 2026, data updated 2026-12-27, 81 filtered tips. The 25I clade includes Nextclade Pango labels such as RE.2.5, RE.2, SS.2 and RE.1.1 as defined by the selected 25I criterion."

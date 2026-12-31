@@ -1,0 +1,39 @@
+{
+  "lineage": "BA.3.2",
+  "criterion": {
+    "filter_field": "Clade",
+    "filter_value": "25I (BA.3.2)",
+    "url": "https://nextstrain.org/ncov/open/global/6m?d=tree,entropy,frequencies&f_clade_membership=25I%20%28BA.3.2%29&p=full",
+    "sampling_window": "May 2026 - Nov 2026",
+    "data_updated": "2026-12-27",
+    "total_tips": 81
+  },
+  "capture_date": "2026-12-31",
+  "batches": 1,
+  "completed_tips": 81,
+  "remaining_tips": 0,
+  "status": "completed",
+  "files": {
+    "screenshots": 81,
+    "manifest_tsv": "BA.3.2_manifest.tsv",
+    "manifest_json": "BA.3.2_manifest.json",
+    "readme": "README.txt",
+    "capture_json": "BA32_correct_capture.json",
+    "order_json": "BA32_all_81_order.json"
+  },
+  "checks": {
+    "index_continuous": true,
+    "samples_unique": true,
+    "sample_order_matches_page": true,
+    "panel_titles_match": true,
+    "files_exist": true,
+    "size_1920x993": true,
+    "md5_unique": true,
+    "capture_ok": 81,
+    "scrollHeight_equals_clientHeight": 81
+  },
+  "notes": [
+    "All 81 visible tips captured one at a time in page order (cy then cx).",
+    "Filter is Clade = 25I (BA.3.2); Nextclade Pango labels inside this clade can differ (e.g. RE.2.5), which is expected for the 25I criterion."
+  ]
+}
