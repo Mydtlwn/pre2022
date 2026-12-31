@@ -311,3 +311,15 @@ The user added one more forward-looking filter rule: RF.5 is the same, use the 2
 Current filter map for later stages: PQ.16.1.1 -> 26C, RF.5 -> 26D, RK.1 -> 26E. These are stage-specific and must not be mixed with each other or with the TA.1 criterion.
 
 Order of work is unchanged: TA.1 comes first. Do not jump to RF.5 or 26D before TA.1 is done. Until then my TA.1 analysis data stays withdrawn, and I will not mix TA.1, PQ.16.1.1 / 26C, RF.5 / 26D, RK.1 / 26E or any other criterion in the same batch.
+
+--- 2026-12-31 (BA.3.2 filter note: use 25I as the filter criterion) ---
+2026-12-31
+
+--- Scope note for Doubao ---
+The user added one more forward-looking filter rule: when the BA.3.2 work begins, use 25I as the filter criterion / filter method for BA.3.2. Like 26C for PQ.16.1.1, 26D for RF.5 and 26E for RK.1, this is a planned, announced and uniformly applied stage-specific criterion, not the kind of mid-task drift that caused the pango-filter versus Nextstrain-filter problem. Use 25I for the whole BA.3.2 task: declare the exact view URL, the filter field and value (25I), the data-updated date, the sampling window and the filtered tip count in README.txt, the status JSON and the manifests, and keep that one criterion for every screenshot, batch and analysis of BA.3.2.
+
+Current filter map for later stages: PQ.16.1.1 -> 26C, RF.5 -> 26D, RK.1 -> 26E, BA.3.2 -> 25I. These are stage-specific and must not be mixed with each other or with the TA.1 criterion.
+
+After applying the 25I filter, check that the displayed sample count matches the declared tip count and confirm no tips are missing before capturing; keep the numbering order consistent. If a filter must ever be changed, announce it first and redo the whole lineage from scratch, never mix old and new tip sets. Do not use a pango lineage filter in place of the declared criterion.
+
+Order of work is unchanged: TA.1 comes first with the uniform Nextstrain filter. Do not jump to BA.3.2 or 25I before TA.1 is done. Until then my TA.1 analysis data stays withdrawn, and I will not mix TA.1, PQ.16.1.1 / 26C, RF.5 / 26D, RK.1 / 26E, BA.3.2 / 25I or any other criterion in the same batch.
