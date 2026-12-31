@@ -2,502 +2,73 @@
   "metadata": {
     "created": "2026-12-31",
     "file": "query_priority.json",
-    "description": "Pango designation queries with their priority rank.",
-    "source": "AI_Chat/Hunyuan_Analysis.yml -> latest_queries (50 records)",
-    "priority_rule": "1 is highest. Ranked by query_at descending (newest query first); issue number descending as tie-break. Ranking reflects recency only, not epidemiological importance.",
-    "count": 50,
-    "with_query": 48,
-    "without_query": 2,
-    "without_query_note": "Issues 3282 and 3253 carry no query in the source yml (non-query issues); they are kept at the lowest priority (49, 50) with query: null."
+    "description": "Ordering file for lineage families. The array order is the priority order; the first object is highest.",
+    "count": 7,
+    "attribute_rule": "Each object holds only the lineage name. All other attributes are empty strings, to be filled in later."
   },
-  "work_order_priority": [
+  "priority": [
     {
-      "priority": 1,
-      "item": "TA.1",
-      "criterion": "uniform Nextstrain filter",
-      "note": "first task; earlier withdrawn analysis data stays withdrawn until the corrected screenshots are done"
+      "lineage": "XBB",
+      "query": "",
+      "filter": "",
+      "criterion": "",
+      "source": "",
+      "url": "",
+      "note": ""
     },
     {
-      "priority": 2,
-      "item": "PJ.2.1",
-      "criterion": "Nextstrain filter",
-      "note": "screenshots at 1/5 per round; analysis follows the same 1/5 slice"
+      "lineage": "BA.2.86",
+      "query": "",
+      "filter": "",
+      "criterion": "",
+      "source": "",
+      "url": "",
+      "note": ""
     },
     {
-      "priority": 3,
-      "item": "PQ.16.1.1",
-      "criterion": "26C",
-      "note": "stage-specific, switch when reaching 26C"
+      "lineage": "XDV",
+      "query": "",
+      "filter": "",
+      "criterion": "",
+      "source": "",
+      "url": "",
+      "note": ""
     },
     {
-      "priority": 4,
-      "item": "RF.5",
-      "criterion": "26D",
-      "note": "stage-specific"
+      "lineage": "XEC",
+      "query": "",
+      "filter": "",
+      "criterion": "",
+      "source": "",
+      "url": "",
+      "note": ""
     },
     {
-      "priority": 5,
-      "item": "RK.1",
-      "criterion": "26E",
-      "note": "stage-specific"
+      "lineage": "XFG",
+      "query": "",
+      "filter": "",
+      "criterion": "",
+      "source": "",
+      "url": "",
+      "note": ""
     },
     {
-      "priority": 6,
-      "item": "BA.3.2",
-      "criterion": "25I",
-      "note": "stage-specific; use 25I as the filter criterion"
-    }
-  ],
-  "queries": [
-    {
-      "priority": 1,
-      "strain": "SV.2.4",
-      "issue": 3262,
-      "state": "open",
-      "query": "G1397T, G25019C, A28553G",
-      "query_at": "2026-12-28T08:17:51Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3262"
+      "lineage": "BA.3.2",
+      "query": "",
+      "filter": "",
+      "criterion": "",
+      "source": "",
+      "url": "",
+      "note": ""
     },
     {
-      "priority": 2,
-      "strain": "RK.1.2",
-      "issue": 3268,
-      "state": "closed",
-      "query": "C14265T, C18131T, C22326T",
-      "query_at": "2026-12-13T22:52:02Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3268"
-    },
-    {
-      "priority": 3,
-      "strain": "XFG.10.4",
-      "issue": 3297,
-      "state": "open",
-      "query": "G1186T, T22306C, C4331T, C5812T, C20436T, 23625T, C26936T",
-      "query_at": "2026-12-12T08:50:11Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3297"
-    },
-    {
-      "priority": 4,
-      "strain": "ST.1",
-      "issue": 3259,
-      "state": "closed",
-      "query": "T10936C, A23592G",
-      "query_at": "2026-12-10T21:01:09Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3259"
-    },
-    {
-      "priority": 5,
-      "strain": "PJ.2.1",
-      "issue": 3296,
-      "state": "closed",
-      "query": "C25671T, G25793A, C14697T, C10416T",
-      "query_at": "2026-12-08T04:10:14Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3296"
-    },
-    {
-      "priority": 6,
-      "strain": "PJ.2.1",
-      "issue": 3295,
-      "state": "closed",
-      "query": "T2562C, G4255A, G23624T",
-      "query_at": "2026-12-05T20:40:26Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3295"
-    },
-    {
-      "priority": 7,
-      "strain": "RE.2.2.5",
-      "issue": 3293,
-      "state": "closed",
-      "query": "G373T, A5541T, T11713C",
-      "query_at": "2026-11-23T22:59:07Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3293"
-    },
-    {
-      "priority": 8,
-      "strain": "ST.1",
-      "issue": 3292,
-      "state": "closed",
-      "query": "T13737C, T27919A",
-      "query_at": "2026-11-12T10:34:05Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3292"
-    },
-    {
-      "priority": 9,
-      "strain": "RE.2.2.7",
-      "issue": 3291,
-      "state": "closed",
-      "query": "G22021T, G22895T, G25302T",
-      "query_at": "2026-11-12T10:02:37Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3291"
-    },
-    {
-      "priority": 10,
-      "strain": "RW.1.1",
-      "issue": 3290,
-      "state": "closed",
-      "query": "C29281T, C11962T, A22893G, -C25413T, -T8719C, -A4675G",
-      "query_at": "2026-11-11T11:13:54Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3290"
-    },
-    {
-      "priority": 11,
-      "strain": "TA.1",
-      "issue": 3289,
-      "state": "closed",
-      "query": "C2485T, C22971A, T14808C",
-      "query_at": "2026-11-11T11:08:34Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3289"
-    },
-    {
-      "priority": 12,
-      "strain": "SZ.3.1.2",
-      "issue": 3288,
-      "state": "open",
-      "query": "T3883C, G23621T, A1596T",
-      "query_at": "2026-11-11T11:00:28Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3288"
-    },
-    {
-      "priority": 13,
-      "strain": "SW.2.1",
-      "issue": 3287,
-      "state": "closed",
-      "query": "C25083T, C6354T, 23598G",
-      "query_at": "2026-11-11T10:56:11Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3287"
-    },
-    {
-      "priority": 14,
-      "strain": "TL.1",
-      "issue": 3286,
-      "state": "open",
-      "query": "C6538G, T3565C, C11986T, -A5431G",
-      "query_at": "2026-11-11T10:48:34Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3286"
-    },
-    {
-      "priority": 15,
-      "strain": "PJ.2.1",
-      "issue": 3285,
-      "state": "open",
-      "query": "A28715G, G4255A, C22986T, -A26197T, -T7265C, -C2881A, -C8407T",
-      "query_at": "2026-11-11T09:34:22Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3285"
-    },
-    {
-      "priority": 16,
-      "strain": "RV.1.1",
-      "issue": 3279,
-      "state": "closed",
-      "query": "C23057A, A23532G, G21724T, A21814G",
-      "query_at": "2026-10-30T15:45:03Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3279"
-    },
-    {
-      "priority": 17,
-      "strain": "TA.1",
-      "issue": 3284,
-      "state": "closed",
-      "query": "A16454G, A23157G, -C28054A",
-      "query_at": "2026-10-23T10:25:58Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3284"
-    },
-    {
-      "priority": 18,
-      "strain": "RE.2.5",
-      "issue": 3283,
-      "state": "open",
-      "query": "C4084T, C8290T, A16474G, -C28528T",
-      "query_at": "2026-10-23T03:08:07Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3283"
-    },
-    {
-      "priority": 19,
-      "strain": "TA.1",
-      "issue": 3263,
-      "state": "closed",
-      "query": "A435T, G6236A, C10263T, T10651C",
-      "query_at": "2026-10-21T21:44:56Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3263"
-    },
-    {
-      "priority": 20,
-      "strain": "RV.1.1.1",
-      "issue": 3280,
-      "state": "open",
-      "query": "C23601T, C26326T, T3565C",
-      "query_at": "2026-10-19T11:04:59Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3280"
-    },
-    {
-      "priority": 21,
-      "strain": "SB.1.1",
-      "issue": 3278,
-      "state": "closed",
-      "query": "C6016T, C25469T, 22107T",
-      "query_at": "2026-10-19T09:44:27Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3278"
-    },
-    {
-      "priority": 22,
-      "strain": "SV.2",
-      "issue": 3246,
-      "state": "closed",
-      "query": "G100C",
-      "query_at": "2026-10-16T14:00:56Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3246"
-    },
-    {
-      "priority": 23,
-      "strain": "RV.1",
-      "issue": 3277,
-      "state": "closed",
-      "query": "A27950G, T25502C",
-      "query_at": "2026-10-16T13:48:41Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3277"
-    },
-    {
-      "priority": 24,
-      "strain": "RV.1.5",
-      "issue": 3276,
-      "state": "open",
-      "query": "C17746T, G25922T, T11980C",
-      "query_at": "2026-10-16T11:56:04Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3276"
-    },
-    {
-      "priority": 25,
-      "strain": "SV.3",
-      "issue": 3275,
-      "state": "open",
-      "query": "G28077C, C29085T, 22896C",
-      "query_at": "2026-10-16T10:19:56Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3275"
-    },
-    {
-      "priority": 26,
-      "strain": "RF.5.4.1",
-      "issue": 3274,
-      "state": "closed",
-      "query": "T9412A, C18252T, G25455T",
-      "query_at": "2026-10-16T09:34:37Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3274"
-    },
-    {
-      "priority": 27,
-      "strain": "RF.5.3",
-      "issue": 3273,
-      "state": "closed",
-      "query": "C12924T, C13743T, C23277T",
-      "query_at": "2026-10-14T21:33:51Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3273"
-    },
-    {
-      "priority": 28,
-      "strain": "PJ.2.1",
-      "issue": 3272,
-      "state": "open",
-      "query": "C22986T, C23277T, C8407T, A25067T",
-      "query_at": "2026-10-14T20:49:49Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3272"
-    },
-    {
-      "priority": 29,
-      "strain": "SV.1.5",
-      "issue": 3271,
-      "state": "open",
-      "query": "A4870G, G25522A, G22604C",
-      "query_at": "2026-10-13T21:20:55Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3271"
-    },
-    {
-      "priority": 30,
-      "strain": "SW.2.1",
-      "issue": 3269,
-      "state": "closed",
-      "query": "A691T, T19551C, 23604A, -C1943T",
-      "query_at": "2026-10-06T06:48:05Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3269"
-    },
-    {
-      "priority": 31,
-      "strain": "SV.1.2",
-      "issue": 3267,
-      "state": "closed",
-      "query": "C22373G, C27673A, C664T",
-      "query_at": "2026-10-05T09:39:14Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3267"
-    },
-    {
-      "priority": 32,
-      "strain": "TA.1",
-      "issue": 3266,
-      "state": "closed",
-      "query": "A22743G, G11146A, T3565C",
-      "query_at": "2026-10-05T09:30:30Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3266"
-    },
-    {
-      "priority": 33,
-      "strain": "RF.5.3",
-      "issue": 3265,
-      "state": "closed",
-      "query": "C22313T, T16908C, -G922T, -G3509T, -C197T",
-      "query_at": "2026-10-05T09:22:08Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3265"
-    },
-    {
-      "priority": 34,
-      "strain": "TA.1",
-      "issue": 3264,
-      "state": "closed",
-      "query": "A19337G, A19339G, G13920T",
-      "query_at": "2026-10-05T09:18:10Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3264"
-    },
-    {
-      "priority": 35,
-      "strain": "XFG.14.1",
-      "issue": 3261,
-      "state": "closed",
-      "query": "C13680T, C13665T, 23598G",
-      "query_at": "2026-09-20T15:40:17Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3261"
-    },
-    {
-      "priority": 36,
-      "strain": "PQ.16.1.1",
-      "issue": 3260,
-      "state": "closed",
-      "query": "G22021T, C25669T, T22930A",
-      "query_at": "2026-09-19T15:43:01Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3260"
-    },
-    {
-      "priority": 37,
-      "strain": "RF.5.4",
-      "issue": 3238,
-      "state": "closed",
-      "query": "22926G, C11752T, C25517T",
-      "query_at": "2026-09-13T17:12:43Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3238"
-    },
-    {
-      "priority": 38,
-      "strain": "SW.2.1",
-      "issue": 3257,
-      "state": "closed",
-      "query": "C19011T, T23600C, C1943T",
-      "query_at": "2026-09-13T16:19:44Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3257"
-    },
-    {
-      "priority": 39,
-      "strain": "XFG.10.4",
-      "issue": 3258,
-      "state": "open",
-      "query": "T26394C, C5178T, G18462T, C25844T",
-      "query_at": "2026-09-04T08:39:15Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3258"
-    },
-    {
-      "priority": 40,
-      "strain": "SV.2",
-      "issue": 3256,
-      "state": "closed",
-      "query": "C26415T, G2324A, T22930A",
-      "query_at": "2026-08-25T08:38:45Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3256"
-    },
-    {
-      "priority": 41,
-      "strain": "QF.2.1",
-      "issue": 3255,
-      "state": "open",
-      "query": "T4214C, C5184T, T18426C, -C22596G",
-      "query_at": "2026-08-25T08:34:59Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3255"
-    },
-    {
-      "priority": 42,
-      "strain": "SF.1.1",
-      "issue": 3252,
-      "state": "closed",
-      "query": "G22199A, T6868C, T22930A",
-      "query_at": "2026-08-18T14:05:54Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3252"
-    },
-    {
-      "priority": 43,
-      "strain": "RK.1",
-      "issue": 3250,
-      "state": "closed",
-      "query": "A12088G, G25563C, C27143T",
-      "query_at": "2026-08-11T09:55:07Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3250"
-    },
-    {
-      "priority": 44,
-      "strain": "SF.1",
-      "issue": 3249,
-      "state": "open",
-      "query": "C2878T, C12073T, C23277T",
-      "query_at": "2026-08-10T21:40:00Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3249"
-    },
-    {
-      "priority": 45,
-      "strain": "RV.1",
-      "issue": 3245,
-      "state": "closed",
-      "query": "A15873C, G25352T",
-      "query_at": "2026-08-03T15:14:56Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3245"
-    },
-    {
-      "priority": 46,
-      "strain": "RF.5.3",
-      "issue": 3243,
-      "state": "closed",
-      "query": "G25352C, T16908C",
-      "query_at": "2026-07-28T02:58:01Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3243"
-    },
-    {
-      "priority": 47,
-      "strain": "PQ.2.1.16",
-      "issue": 3242,
-      "state": "closed",
-      "query": "C8326T, C13517T, T17505C, T24235C",
-      "query_at": "2026-07-23T09:42:36Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3242"
-    },
-    {
-      "priority": 48,
-      "strain": "LF.7.11",
-      "issue": 3241,
-      "state": "closed",
-      "query": "G6759A, C23277T, C27476T",
-      "query_at": "2026-07-21T16:30:04Z",
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3241"
-    },
-    {
-      "priority": 49,
-      "strain": null,
-      "issue": 3282,
-      "state": "closed",
-      "query": null,
-      "query_at": null,
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3282"
-    },
-    {
-      "priority": 50,
-      "strain": "HK.3.11",
-      "issue": 3253,
-      "state": "open",
-      "query": null,
-      "query_at": null,
-      "url": "https://github.com/cov-lineages/pango-designation/issues/3253"
+      "lineage": "PJ.2.1",
+      "query": "",
+      "filter": "",
+      "criterion": "",
+      "source": "",
+      "url": "",
+      "note": ""
     }
   ]
 }
