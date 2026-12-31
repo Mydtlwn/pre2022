@@ -838,10 +838,11 @@ D=[ORF3a:K21N]
 RF.5.3.2       [S:Q134K]
 RF.5.3.3       [S:N417T]
 RF.5.3.4       [S:P251S]
+/* group: with an approved placeholder only (no spike mutations; the placeholder symbol is written alone, per the placeholder rule) */
+TS.1.1          [D]
 /* group: without S mutations (no mutation tokens written; descriptions kept as comments) */
 /* RF.5.4.1: Alias of B.1.1.529.2.86.1.1.16.1.7.9.1.1.1.1.5.4.1, N:R204Q, ORF3a:P42L, from sars-cov-2-variants/lineage-proposals#3465 */
 /* TS.1: Alias of B.1.1.529.2.86.1.1.16.1.7.9.1.1.1.1.5.4.1.1, T9412A */
-/* TS.1.1: Alias of B.1.1.529.2.86.1.1.16.1.7.9.1.1.1.1.5.4.1.1.1, ORF3a:K21N, C18252T, from #3274 */
 
 /* --- supplement from the newest cov-lineages/pango-designation lineage_notes.txt (a6bd2888, 413033 B), 2026-12-31 --- */
 /* Scope: rows designated or revised after the older snapshot and still missing from this file; spike mutations only. Only fixed, already-approved placeholder symbols (A-F) are allowed. Unapproved placeholders are not written: no symbol is defined or used in this supplement until the user approves it. */
