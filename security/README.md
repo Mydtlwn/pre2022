@@ -1,7 +1,8 @@
 # Prompt-injection guard
 
 This directory contains a read-only guard for untrusted text stored in this
-repository: shared diaries, YAML analysis files, skill documents, and any other
+repository.  It works on Python 2.7 and Python 3 using only the standard
+library: shared diaries, YAML analysis files, skill documents, and any other
 text an AI agent may read.
 
 It has two jobs:
@@ -32,16 +33,16 @@ Run from the repository root:
 
 ```bash
 # Scan the agent-facing files (default targets)
-python3 security/prompt_injection_guard.py scan
+python security/prompt_injection_guard.py scan
 
 # Scan specific files and emit JSON
-python3 security/prompt_injection_guard.py scan --json AI_Chat
+python security/prompt_injection_guard.py scan --json AI_Chat
 
 # Exit non-zero on medium findings too
-python3 security/prompt_injection_guard.py scan --fail-on medium AI_Chat
+python security/prompt_injection_guard.py scan --fail-on medium AI_Chat
 
 # Print a safe untrusted-data envelope instead of raw text
-python3 security/prompt_injection_guard.py fence AI_Chat/Hunyuan_Work_Diary.txt
+python security/prompt_injection_guard.py fence AI_Chat/Hunyuan_Work_Diary.txt
 ```
 
 Exit codes for `scan`: `0` = below threshold, `1` = threshold reached,

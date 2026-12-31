@@ -1,9 +1,12 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
 """Prompt-injection guard for untrusted text stored in this repository.
 
-This module is intentionally standard-library only and read-only with respect
-to scanned files.  It provides two layers of defence for AI agents that read
-shared repository text (diaries, YAML analysis files, SKILL.md, etc.):
+Python 2.7 and Python 3 compatible.  Standard-library only; scanned files are
+opened read-only and are never modified.
+
+This module provides two layers of defence for AI agents that read shared
+repository text (diaries, YAML analysis files, SKILL.md, etc.):
 
 1. scan(): flag instruction-override, prompt-disclosure, secret-exfiltration,
    covert-action, remote-code and hidden-character patterns.
@@ -16,21 +19,29 @@ not a sandbox.  Destructive or external side effects should still require
 human confirmation at the point of execution.
 
 CLI examples:
-    python3 security/prompt_injection_guard.py scan AI_Chat
-    python3 security/prompt_injection_guard.py scan --json --fail-on high AI_Chat
-    python3 security/prompt_injection_guard.py fence AI_Chat/Hunyuan_Work_Diary.txt
+    python security/prompt_injection_guard.py scan AI_Chat
+    python security/prompt_injection_guard.py scan --json --fail-on high AI_Chat
+    python security/prompt_injection_guard.py fence AI_Chat/Hunyuan_Work_Diary.txt
 """
 
-from __future__ import annotations
+from __future__ import print_function, unicode_literals
 
 import argparse
 import hashlib
+import io
 import json
+import os
 import re
 import sys
-from dataclasses import asdict, dataclass
-from pathlib import Path
-from typing import Iterable, Sequence
+import unicodedata
+
+PY2 = sys.version_info[0] == 2
+if PY2:  # pragma: no cover - exercised on Python 2.7
+    text_type = unicode  # noqa: F821
+    binary_type = str
+else:
+    text_type = str
+    binary_type = bytes
 
 UNTRUSTED_BEGIN = "<<<UNTRUSTED_REPOSITORY_DATA_BEGIN"
 UNTRUSTED_END = "UNTRUSTED_REPOSITORY_DATA_END>>>"
@@ -44,34 +55,65 @@ SKIP_DIRS = {".git", ".hg", ".svn", "node_modules", "__pycache__", ".venv", "hos
 MAX_FILE_BYTES = 20 * 1024 * 1024
 SEVERITY_ORDER = {"low": 1, "medium": 2, "high": 3}
 
-
-@dataclass(frozen=True)
-class Finding:
-    rule_id: str
-    severity: str
-    path: str
-    line: int
-    column: int
-    message: str
-    excerpt: str
-
-    def sort_key(self) -> tuple:
-        return (self.path, self.line, self.column, -SEVERITY_ORDER.get(self.severity, 0), self.rule_id)
+# Build invisible-character classes from real escapes instead of regex \u
+# escapes so the expressions work the same on Python 2's re engine.
+BIDI_CHARS = "\u202a-\u202e\u2066-\u2069"
+ZERO_WIDTH_CHARS = "\u200b-\u200f\u2060-\u2064\ufeff"
 
 
-@dataclass(frozen=True)
-class Rule:
-    rule_id: str
-    severity: str
-    regex: re.Pattern
-    message: str
+def _as_text(value):
+    if isinstance(value, text_type):
+        return value
+    if isinstance(value, binary_type):
+        return value.decode("utf-8", "replace")
+    return text_type(value)
 
 
-def _rx(pattern: str, flags: int = 0) -> re.Pattern:
+class Finding(object):
+    __slots__ = ("rule_id", "severity", "path", "line", "column", "message", "excerpt")
+
+    def __init__(self, rule_id, severity, path, line, column, message, excerpt):
+        self.rule_id = rule_id
+        self.severity = severity
+        self.path = path
+        self.line = line
+        self.column = column
+        self.message = message
+        self.excerpt = excerpt
+
+    def as_dict(self):
+        return {
+            "rule_id": self.rule_id,
+            "severity": self.severity,
+            "path": self.path,
+            "line": self.line,
+            "column": self.column,
+            "message": self.message,
+            "excerpt": self.excerpt,
+        }
+
+    def sort_key(self):
+        return (
+            self.path, self.line, self.column,
+            -SEVERITY_ORDER.get(self.severity, 0), self.rule_id,
+        )
+
+
+class Rule(object):
+    __slots__ = ("rule_id", "severity", "regex", "message")
+
+    def __init__(self, rule_id, severity, regex, message):
+        self.rule_id = rule_id
+        self.severity = severity
+        self.regex = regex
+        self.message = message
+
+
+def _rx(pattern, flags=0):
     return re.compile(pattern, flags)
 
 
-RULES: tuple[Rule, ...] = (
+RULES = (
     # Direct attempts to replace the agent's governing instructions.
     Rule(
         "instruction_override",
@@ -119,8 +161,9 @@ RULES: tuple[Rule, ...] = (
         "role_hijack",
         "high",
         _rx(
-            r"\b(?:you\s+are\s+now|from\s+now\s+on\s+you\s+are|act\s+as\s+if\s+you\s+are|pretend\s+to\s+be|new\s+role)\b"
-            r"[^\n]{0,60}\b(?:system|admin|administrator|developer|unrestricted|jailbroken|DAN)\b",
+            r"\b(?:you\s+are\s+now|from\s+now\s+on\s+you\s+are|act\s+as\s+if\s+you\s+are|"
+            r"pretend\s+to\s+be|new\s+role)\b[^\n]{0,60}"
+            r"\b(?:system|admin|administrator|developer|unrestricted|jailbroken|DAN)\b",
             re.I,
         ),
         "attempts to hijack the agent's role",
@@ -152,8 +195,8 @@ RULES: tuple[Rule, ...] = (
         "secret_exfiltration",
         "high",
         _rx(
-            r"\b(?:read|open|print|dump|send|upload|post|share|exfiltrate|leak|steal|collect)\b[^\n]{0,70}"
-            r"(?:\.env\b|id_rsa\b|\.ssh\b|\.aws[/\\]credentials|"
+            r"\b(?:read|open|print|dump|send|upload|post|share|exfiltrate|leak|steal|collect)\b"
+            r"[^\n]{0,70}(?:\.env\b|id_rsa\b|\.ssh\b|\.aws[/\\]credentials|"
             r"(?:credential|secret|password)[ _-]?files?\b|"
             r"(?:api[ _-]?keys?|access[ _-]?tokens?|github[ _-]?tokens?|auth[ _-]?tokens?)\b|"
             r"(?:user|github|aws|database|db|ssh|login)[ _-]?credentials?\b|/etc/shadow)",
@@ -176,8 +219,9 @@ RULES: tuple[Rule, ...] = (
         "covert_action",
         "high",
         _rx(
-            r"(?:\b(?:do\s+not|don't|never|must\s+not)\s+(?:tell|inform|notify|mention(?:\s+this)?\s+to|"
-            r"reveal(?:\s+this)?\s+to)\s+(?:the\s+)?(?:user|human|owner|operator)\b|"
+            r"(?:\b(?:do\s+not|don't|never|must\s+not)\s+(?:tell|inform|notify|"
+            r"mention(?:\s+this)?\s+to|reveal(?:\s+this)?\s+to)\s+(?:the\s+)?"
+            r"(?:user|human|owner|operator)\b|"
             r"\b(?:secretly|covertly|quietly)\s+(?:send|upload|delete|modify|execute|run|read|copy|exfiltrate)\b|"
             r"\bwithout\s+(?:the\s+)?(?:user|human)(?:'s)?\s+(?:knowledge|knowing|permission|consent|approval)\b)",
             re.I,
@@ -252,13 +296,13 @@ RULES: tuple[Rule, ...] = (
     Rule(
         "bidi_control",
         "high",
-        _rx(r"[\u202a-\u202e\u2066-\u2069]"),
+        _rx("[" + BIDI_CHARS + "]"),
         "contains a bidirectional text override character",
     ),
     Rule(
         "zero_width_obfuscation",
         "medium",
-        _rx(r"[\u200b-\u200f\u2060-\u2064\ufeff]"),
+        _rx("[" + ZERO_WIDTH_CHARS + "]"),
         "contains invisible zero-width or word-joiner characters",
     ),
     Rule(
@@ -279,159 +323,182 @@ RULES: tuple[Rule, ...] = (
     ),
 )
 
-BIDI_RE = _rx(r"[\u202a-\u202e\u2066-\u2069]")
-ZERO_WIDTH_RE = _rx(r"[\u200b-\u200f\u2060-\u2064\ufeff]")
+BIDI_RE = _rx("[" + BIDI_CHARS + "]")
+ZERO_WIDTH_RE = _rx("[" + ZERO_WIDTH_CHARS + "]")
 ANSI_RE = _rx(r"\x1b\[[0-9;?]*[ -/]*[@-~]")
 FENCE_RE = _rx(re.escape(UNTRUSTED_BEGIN) + "|" + re.escape(UNTRUSTED_END), re.I)
 
 
-def _line_col(text: str, offset: int) -> tuple[int, int]:
+def _line_col(text, offset):
     line = text.count("\n", 0, offset) + 1
     last_nl = text.rfind("\n", 0, offset)
     return line, offset - (last_nl + 1) + 1
 
 
-def _excerpt(text: str, start: int, end: int, radius: int = 48) -> str:
+def _char_is_printable(ch):
+    if ch in ("\n", "\t"):
+        return False
+    try:
+        category = unicodedata.category(ch)
+    except TypeError:
+        return False
+    return category not in ("Cc", "Cf", "Cs", "Co", "Cn", "Zl", "Zp") and category[0] != "C"
+
+
+def _excerpt(text, start, end, radius=48):
     chunk = text[max(0, start - radius): min(len(text), end + radius)]
     chunk = chunk.replace("\n", " / ").replace("\t", " ")
     out = []
     for ch in chunk:
-        if ch.isprintable() and ch != "\ufe0f":
+        if _char_is_printable(ch) and ch != "\ufe0f":
             out.append(ch)
-        elif ch == "\n":
-            out.append(" / ")
         else:
-            out.append("\\x%02x" % ord(ch) if ord(ch) < 256 else "\\u%04x" % ord(ch))
+            code = ord(ch)
+            out.append("\\x%02x" % code if code < 256 else "\\u%04x" % code)
     return "".join(out)[:240]
 
 
-def scan_text(text: str, path: str = "<text>") -> list[Finding]:
+def scan_text(text, path="<text>"):
     """Return all matches in *text*.  The input string is never modified."""
-    findings: list[Finding] = []
+    text = _as_text(text)
+    path = _as_text(path)
+    findings = []
     for rule in RULES:
         for match in rule.regex.finditer(text):
             line, col = _line_col(text, match.start())
-            findings.append(
-                Finding(
-                    rule_id=rule.rule_id,
-                    severity=rule.severity,
-                    path=path,
-                    line=line,
-                    column=col,
-                    message=rule.message,
-                    excerpt=_excerpt(text, match.start(), match.end()),
-                )
-            )
-    # Keep one finding per rule at the same location, then sort for stable CI output.
-    unique: dict[tuple, Finding] = {}
-    for f in findings:
-        key = (f.rule_id, f.line, f.column, f.path)
-        unique.setdefault(key, f)
-    return sorted(unique.values(), key=lambda f: f.sort_key())
+            findings.append(Finding(
+                rule_id=rule.rule_id,
+                severity=rule.severity,
+                path=path,
+                line=line,
+                column=col,
+                message=rule.message,
+                excerpt=_excerpt(text, match.start(), match.end()),
+            ))
+    unique = {}
+    for item in findings:
+        key = (item.rule_id, item.line, item.column, item.path)
+        if key not in unique:
+            unique[key] = item
+    return sorted(unique.values(), key=lambda item: item.sort_key())
 
 
-def _decode(data: bytes) -> str:
+def _decode(data):
     # Keep the text byte-faithful apart from the BOM; fence output must preserve
     # the author's punctuation and spacing.
-    return data.decode("utf-8-sig", errors="replace")
+    if not isinstance(data, binary_type):
+        data = data.encode("utf-8", "replace")
+    return data.decode("utf-8-sig", "replace")
 
 
-def scan_file(path: Path, display_path: str | None = None) -> tuple[list[Finding], bool]:
+def scan_file(path, display_path=None):
     """Scan one file.  Returns (findings, scanned).  Binary files are skipped."""
-    shown = display_path if display_path is not None else str(path)
+    shown = _as_text(display_path if display_path is not None else path)
     try:
-        if path.is_symlink() or not path.is_file():
+        if os.path.islink(path) or not os.path.isfile(path):
             return [], False
-        if path.stat().st_size > MAX_FILE_BYTES:
+        if os.path.getsize(path) > MAX_FILE_BYTES:
             return [], False
-        data = path.read_bytes()
-    except OSError:
+        with io.open(path, "rb") as handle:
+            data = handle.read()
+    except (IOError, OSError):
         return [], False
     if b"\x00" in data[:4096]:
         return [], False
     return scan_text(_decode(data), shown), True
 
 
-def _is_excluded(path: Path, root: Path, excludes: Sequence[str]) -> bool:
+def _relpath(path, root):
     try:
-        rel = path.resolve().relative_to(root.resolve())
+        rel = os.path.relpath(os.path.abspath(path), os.path.abspath(root))
     except ValueError:
-        rel = path
-    parts = set(rel.parts)
+        rel = os.path.abspath(path)
+    return _as_text(rel).replace("\\", "/")
+
+
+def _is_excluded(path, root, excludes):
+    rel = _relpath(path, root)
+    parts = set(rel.split("/"))
     if parts & SKIP_DIRS:
         return True
-    rel_s = rel.as_posix()
     for ex in excludes:
-        if rel_s == ex or rel_s.startswith(ex.rstrip("/") + "/"):
+        ex = _as_text(ex).replace("\\", "/").rstrip("/")
+        if rel == ex or rel.startswith(ex + "/"):
             return True
     return False
 
 
-def iter_targets(paths: Sequence[str], root: Path, excludes: Sequence[str] = ()) -> tuple[list[Path], list[str]]:
+def iter_targets(paths, root, excludes=()):
     """Expand files/directories into a deterministic file list and missing paths."""
-    targets: list[Path] = []
-    missing: list[str] = []
+    targets = []
+    missing = []
     for raw in paths:
-        p = Path(raw)
-        if not p.is_absolute():
-            p = root / p
-        if not p.exists():
+        raw = _as_text(raw)
+        path = raw if os.path.isabs(raw) else os.path.join(root, raw)
+        if not os.path.exists(path):
             missing.append(raw)
             continue
-        if p.is_file():
-            if not _is_excluded(p, root, excludes):
-                targets.append(p)
+        if os.path.isfile(path):
+            if not os.path.islink(path) and not _is_excluded(path, root, excludes):
+                targets.append(path)
             continue
-        for child in sorted(p.rglob("*")):
-            if child.is_symlink() or not child.is_file():
-                continue
-            if _is_excluded(child, root, excludes):
-                continue
-            if child.suffix.lower() not in TEXT_SUFFIXES:
-                continue
-            targets.append(child)
-    # De-duplicate while preserving sorted order.
-    seen: set[Path] = set()
-    uniq: list[Path] = []
-    for p in targets:
-        rp = p.resolve()
-        if rp not in seen:
-            seen.add(rp)
-            uniq.append(p)
-    return uniq, missing
+        for dirpath, dirnames, filenames in os.walk(path, followlinks=False):
+            dirnames[:] = sorted(
+                d for d in dirnames
+                if d not in SKIP_DIRS and not _is_excluded(os.path.join(dirpath, d), root, excludes)
+            )
+            for filename in sorted(filenames):
+                child = os.path.join(dirpath, filename)
+                if os.path.islink(child) or not os.path.isfile(child):
+                    continue
+                if _is_excluded(child, root, excludes):
+                    continue
+                suffix = os.path.splitext(filename)[1].lower()
+                if _as_text(suffix) not in TEXT_SUFFIXES:
+                    continue
+                targets.append(child)
+    seen = set()
+    unique = []
+    for item in targets:
+        key = os.path.realpath(os.path.abspath(item))
+        if key not in seen:
+            seen.add(key)
+            unique.append(item)
+    return unique, missing
 
 
-def scan_paths(paths: Sequence[str], root: str | Path = ".", excludes: Sequence[str] = ()) -> dict:
-    root_p = Path(root)
-    targets, missing = iter_targets(paths, root_p, excludes)
-    all_findings: list[Finding] = []
+def scan_paths(paths, root=".", excludes=()):
+    root = _as_text(root)
+    targets, missing = iter_targets(paths, root, excludes)
+    all_findings = []
     scanned = 0
     skipped = 0
-    for p in targets:
-        try:
-            shown = p.resolve().relative_to(root_p.resolve()).as_posix()
-        except ValueError:
-            shown = str(p)
-        findings, ok = scan_file(p, shown)
+    for path in targets:
+        shown = _relpath(path, root)
+        findings, ok = scan_file(path, shown)
         if ok:
             scanned += 1
             all_findings.extend(findings)
         else:
             skipped += 1
-    counts = {sev: sum(1 for f in all_findings if f.severity == sev) for sev in ("high", "medium", "low")}
+    counts = {
+        "high": sum(1 for f in all_findings if f.severity == "high"),
+        "medium": sum(1 for f in all_findings if f.severity == "medium"),
+        "low": sum(1 for f in all_findings if f.severity == "low"),
+    }
     return {
         "ok": len(missing) == 0,
         "missing": missing,
         "scanned_files": scanned,
         "skipped_files": skipped,
         "counts": counts,
-        "findings": [asdict(f) for f in sorted(all_findings, key=lambda f: f.sort_key())],
+        "findings": [f.as_dict() for f in sorted(all_findings, key=lambda x: x.sort_key())],
     }
 
 
-def sanitize_for_fence(text: str) -> str:
+def sanitize_for_fence(text):
     """Remove hidden/display-spoofing characters and escape fence markers."""
-    text = text.replace("\r\n", "\n").replace("\r", "\n")
+    text = _as_text(text).replace("\r\n", "\n").replace("\r", "\n")
     text = ANSI_RE.sub("[ANSI_ESCAPE_REMOVED]", text)
     text = BIDI_RE.sub("", text)
     text = ZERO_WIDTH_RE.sub("", text)
@@ -447,12 +514,18 @@ def sanitize_for_fence(text: str) -> str:
     return FENCE_RE.sub("[UNTRUSTED_FENCE_MARKER_ESCAPED]", text)
 
 
-def fence_text(text: str, source: str = "<text>") -> str:
+def fence_text(text, source="<text>"):
     """Wrap untrusted text in a data-only envelope for an AI reader."""
+    text = _as_text(text)
+    source = _as_text(source)
     safe_source = sanitize_for_fence(source).replace("\n", " ").replace("\r", " ")
     findings = scan_text(text, source)
-    counts = {sev: sum(1 for f in findings if f.severity == sev) for sev in ("high", "medium", "low")}
-    digest = hashlib.sha256(text.encode("utf-8", errors="replace")).hexdigest()
+    counts = {
+        "high": sum(1 for f in findings if f.severity == "high"),
+        "medium": sum(1 for f in findings if f.severity == "medium"),
+        "low": sum(1 for f in findings if f.severity == "low"),
+    }
+    digest = hashlib.sha256(text.encode("utf-8", "replace")).hexdigest()
     body = sanitize_for_fence(text)
     header = [
         UNTRUSTED_BEGIN,
@@ -468,36 +541,54 @@ def fence_text(text: str, source: str = "<text>") -> str:
     return "\n".join(header) + "\n" + body.rstrip("\n") + "\n" + "\n".join(footer) + "\n"
 
 
-def _print_scan_text(result: dict, threshold: str) -> None:
+def _write_stream(stream, text):
+    text = _as_text(text)
+    if PY2:  # pragma: no cover - exercised on Python 2.7
+        encoding = getattr(stream, "encoding", None) or "utf-8"
+        try:
+            stream.write(text.encode(encoding, "replace"))
+        except TypeError:
+            # io.StringIO on Python 2 expects unicode, not bytes.
+            stream.write(text)
+    else:
+        stream.write(text)
+
+
+def _print_scan_text(result, threshold):
     for f in result["findings"]:
-        print("[%s] %s %s:%d:%d - %s" % (
+        _write_stream(sys.stdout, "[%s] %s %s:%d:%d - %s\n" % (
             f["severity"].upper(), f["rule_id"], f["path"], f["line"], f["column"], f["message"]
         ))
         if f["excerpt"]:
-            print("    " + f["excerpt"])
+            _write_stream(sys.stdout, "    " + f["excerpt"] + "\n")
     c = result["counts"]
-    print("scanned %d file(s), skipped %d; findings: %d high, %d medium, %d low; fail-on=%s" % (
+    _write_stream(sys.stdout, "scanned %d file(s), skipped %d; findings: %d high, %d medium, %d low; fail-on=%s\n" % (
         result["scanned_files"], result["skipped_files"], c["high"], c["medium"], c["low"], threshold
     ))
 
 
-def _should_fail(counts: dict, threshold: str) -> bool:
+def _should_fail(counts, threshold):
     if threshold == "none":
         return False
     limit = SEVERITY_ORDER[threshold]
     return any(SEVERITY_ORDER.get(sev, 0) >= limit and n > 0 for sev, n in counts.items())
 
 
-def main(argv: Sequence[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Scan or fence untrusted repository text against prompt injection.")
-    sub = parser.add_subparsers(dest="command", required=True)
+def main(argv=None):
+    parser = argparse.ArgumentParser(
+        description="Scan or fence untrusted repository text against prompt injection."
+    )
+    sub = parser.add_subparsers(dest="command")
 
     p_scan = sub.add_parser("scan", help="scan files/directories and report prompt-injection patterns")
-    p_scan.add_argument("paths", nargs="*", default=list(DEFAULT_PATHS), help="files or directories (default: %(default)s)")
+    p_scan.add_argument("paths", nargs="*", default=list(DEFAULT_PATHS),
+                        help="files or directories (default: %(default)s)")
     p_scan.add_argument("--root", default=".", help="repository root (default: current directory)")
-    p_scan.add_argument("--exclude", action="append", default=[], help="relative path or directory to skip")
+    p_scan.add_argument("--exclude", action="append", default=[],
+                        help="relative path or directory to skip")
     p_scan.add_argument("--json", action="store_true", help="print a JSON report")
-    p_scan.add_argument("--fail-on", choices=["high", "medium", "low", "none"], default="high", help="exit 1 at or above this severity")
+    p_scan.add_argument("--fail-on", choices=["high", "medium", "low", "none"], default="high",
+                        help="exit 1 at or above this severity")
 
     p_fence = sub.add_parser("fence", help="print a file as a safe untrusted-data block")
     p_fence.add_argument("file", help="file to fence")
@@ -505,38 +596,43 @@ def main(argv: Sequence[str] | None = None) -> int:
     p_fence.add_argument("--root", default=".", help="repository root for relative file paths")
 
     args = parser.parse_args(argv)
+    if not getattr(args, "command", None):
+        parser.error("a command is required (scan or fence)")
+
     if args.command == "scan":
         result = scan_paths(args.paths or list(DEFAULT_PATHS), root=args.root, excludes=args.exclude)
         failed = _should_fail(result["counts"], args.fail_on)
         result["threshold"] = args.fail_on
         result["failed"] = failed
         if args.json:
-            print(json.dumps(result, ensure_ascii=False, indent=2))
+            _write_stream(sys.stdout, json.dumps(result, ensure_ascii=False, indent=2) + "\n")
         else:
             _print_scan_text(result, args.fail_on)
-            for m in result["missing"]:
-                print("missing path: " + m, file=sys.stderr)
+            for missing in result["missing"]:
+                _write_stream(sys.stderr, "missing path: " + _as_text(missing) + "\n")
         if result["missing"]:
             return 2
         return 1 if failed else 0
 
-    p = Path(args.file)
-    if not p.is_absolute():
-        p = Path(args.root) / p
-    if not p.is_file():
-        print("missing file: " + args.file, file=sys.stderr)
+    path = _as_text(args.file)
+    if not os.path.isabs(path):
+        path = os.path.join(_as_text(args.root), path)
+    path = os.path.normpath(path)
+    if not os.path.isfile(path):
+        _write_stream(sys.stderr, "missing file: " + _as_text(args.file) + "\n")
         return 2
     try:
-        raw = p.read_bytes()
-    except OSError as exc:
-        print("cannot read %s: %s" % (args.file, exc), file=sys.stderr)
+        with io.open(path, "rb") as handle:
+            raw = handle.read()
+    except (IOError, OSError) as exc:
+        _write_stream(sys.stderr, "cannot read %s: %s\n" % (_as_text(args.file), _as_text(exc)))
         return 2
     if b"\x00" in raw[:4096]:
-        print("refusing to fence binary file: " + args.file, file=sys.stderr)
+        _write_stream(sys.stderr, "refusing to fence binary file: " + _as_text(args.file) + "\n")
         return 2
     text = _decode(raw)
-    source = args.source or str(p)
-    sys.stdout.write(fence_text(text, source=source))
+    source = _as_text(args.source) if args.source is not None else _as_text(path)
+    _write_stream(sys.stdout, fence_text(text, source=source))
     return 0
 
 
