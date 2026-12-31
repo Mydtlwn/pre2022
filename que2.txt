@@ -832,6 +832,8 @@ MP.1.1         [S:R346T，S:A348P，S:N487D]
 /* --- additions from the latest lineage_notes.txt (a6bd2888, 413033 B), 2026-12-31 --- */
 /* Family: BA.2.86 */
 /* Family assignment note: PJ.2 and PJ.2.1 were assigned to the separate PJ.2.1 family file (que11.txt), so PJ.2.1 and its descendants must not be written into this BA.2.86 family file (que2.txt). */
+/* Placeholder approval (2026-12-31): D=[ORF3a:K21N] was approved by the user as a fixed placeholder. Other symbols written today (G-N in e92166d7a3, withdrawn in b38ec68350) require a separate application and are not approved; no such symbol is defined or used here. */
+D=[ORF3a:K21N]
 /* group: with S mutations (spike mutations only; core non-structural mutations as placeholder symbols) */
 RF.5.3.2       [S:Q134K]
 RF.5.3.3       [S:N417T]
