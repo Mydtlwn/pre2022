@@ -1,3 +1,4 @@
+B=[ORF3a:K21N]
 
 
 
@@ -832,7 +833,6 @@ MP.1.1         [S:R346T，S:A348P，S:N487D]
 /* --- additions from the latest lineage_notes.txt (a6bd2888, 413033 B), 2026-12-31 --- */
 /* Family: BA.2.86 */
 /* Family assignment note: PJ.2 and PJ.2.1 were assigned to the separate PJ.2.1 family file (que11.txt), so PJ.2.1 and its descendants must not be written into this BA.2.86 family file (que2.txt). */
-B=[ORF3a:K21N]
 /* group: with S mutations (spike mutations only) */
 RF.5.3.2       [S:L455S，S:F456L，S:R346T，S:T22N，S:S31P，S:K182R，S:R190S，S:K444R，S:L441R，S:H445P，S:A475V，S:K679R，S:A435S，S:M153I，S:K478T，S:Q134K]
 RF.5.3.3       [S:L455S，S:F456L，S:R346T，S:T22N，S:S31P，S:K182R，S:R190S，S:K444R，S:L441R，S:H445P，S:A475V，S:K679R，S:A435S，S:M153I，S:K478T，S:N417T]
