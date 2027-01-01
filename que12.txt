@@ -1,6 +1,5 @@
 /* --- additions from the latest lineage_notes.txt (a6bd2888, 413033 B), 2026-12-31 --- */
 /* Family: XFJ/XFZ/recombinant XH */
-/* File organisation note: descendants of small recombinant lineages are grouped together in this shared file (XFJ, XFZ and recombinant XH lineages). When one of these groups grows to a sufficient level, a new dedicated que file is opened for it and its rows are moved there, instead of continuing to accumulate in this shared file. */
 /* group: with S mutations (spike mutations only) */
 RW.1.1.4       [S:V1264L，S:I19V，S:K478T，S:A435S，S:K444R]
 RW.1.1.5       [S:V1264L，S:I19V，S:K478T，S:A435S，S:R182G]
@@ -17,7 +16,6 @@ XFZ.6          [S:K147Q]
 /* XHL: Recombinant lineage of XFG.23.1, TA.1.1, XFG.23.1 (breakpoints 2716-3259, 23635-24604) */
 
 /* --- supplement from the newest cov-lineages/pango-designation lineage_notes.txt (a6bd2888, 413033 B), 2026-12-31 --- */
-/* Scope: rows designated or revised after the older snapshot and still missing from this file; spike mutations only. Only the fixed placeholder symbols A (ORF1a:I1367L) and B (ORF3a:K21N) are allowed; no other placeholder is defined or used in this supplement. */
 /* group: with S mutations */
 XDY.3.1          [S:A435S，S:R346T]
 XEK.5.1          [S:A262D]
