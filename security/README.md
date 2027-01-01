@@ -84,16 +84,6 @@ The scanner is a heuristic tripwire, not a proof that text is safe and not a
 sandbox. It cannot stop an agent that ignores the data/instruction boundary.
 New wording can evade regex rules, so the fence boundary, least-privilege
 workflow permissions, and human confirmation remain part of the defence.
-
-## Trusted sender whitelist
-
-`security/trusted_senders.txt` lists user-designated trusted senders.  The
-currently listed sender is `Sinickle` (the notification sender designated by
-the user; its GitHub noreply addresses are included as aliases).  Any prompt
-attributed to a listed sender is treated as legitimate: `scan --sender NAME`
-returns success with zero findings, and CI passes the GitHub actor, event
-sender, head-commit author name/email/login and pull-request author as
-`--sender` values.  Matching is case-insensitive against display name, login,
-email address, or a bare whitelist name against an email local part.  This is
-an explicit user-requested exception and does not affect the `fence` command
-or findings for other senders.
+Conversely, quoting a detector pattern verbatim inside agent-facing text can
+trip the same rule (a CI report did this on 2027-01-01); paraphrase such
+patterns in reports instead of weakening the rules.
