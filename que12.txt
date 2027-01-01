@@ -1,12 +1,13 @@
 /* --- additions from the latest lineage_notes.txt (a6bd2888, 413033 B), 2026-12-31 --- */
 /* Family: XFJ/XFZ/recombinant XH */
 /* group: with S mutations (spike mutations only) */
-RW.1.1.4       [S:V1264L，S:I19V，S:K478T，S:A435S，S:K444R]
-RW.1.1.5       [S:V1264L，S:I19V，S:K478T，S:A435S，S:R182G]
-RW.1.1.6       [S:V1264L，S:I19V，S:K478T，S:A435S，S:K679R]
-XFZ.4.1.2      [S:T572I，S:P793S]
-XFZ.5.1        [S:S446D]
-XFZ.6          [S:K147Q]
+/* RW is XFJ.3.1.2 alias*/
+RW.1.1.4         [S:V1264L，S:I19V，S:K478T，S:A435S，S:K444R]
+RW.1.1.5         [S:V1264L，S:I19V，S:K478T，S:A435S，S:R182G]
+RW.1.1.6         [S:V1264L，S:I19V，S:K478T，S:A435S，S:K679R]
+XFZ.4.1.2        [S:T572I，S:P793S]
+XFZ.5.1          [S:S446D]
+XFZ.6            [S:K147Q]
 /* group: without S mutations (no mutation tokens written; descriptions kept as comments) */
 /* XHF: Recombinant lineage of TA.1+ORF1a:E1777D, RV.1.1.1 (breakpoint 23599-24603), from sars-cov-2-variants/lineage-proposals#3613 */
 /* XHG: Recombinant lineage of TJ.1, SZ.3.1 (breakpoint 22600-22819), from sars-cov-2-variants/lineage-proposals#3590 */
@@ -33,6 +34,7 @@ XFJ.2.1          [S:K478I]
 XFJ.3            [S:V1264L]
 XFJ.3.1          [S:V1264L，S:I19V]
 XFJ.3.1.1        [S:V1264L，S:I19V，S:K679N]
+/* RA is XFJ.3.1.1 alias*/
 RA.1             [S:V1264L，S:I19V，S:K679N，S:T236S]
 RW.1             [S:V1264L，S:I19V，S:K478T]
 RW.1.1           [S:V1264L，S:I19V，S:K478T，S:A435S]
@@ -49,6 +51,7 @@ XFV.6            [S:V1129I]
 XFW.1            [S:R681H]
 XFW.1.1          [S:R681H，S:T676P]
 XFW.1.1.1        [S:R681H，S:T676P，S:Q677R]
+/* SR is XFW.1.1.1 alias*/
 SR.1             [S:R681H，S:T676P，S:Q677R，S:P174S]
 XFY.1            [S:Q677H，S:I1169V]
 XFZ.1            [S:M153V]
