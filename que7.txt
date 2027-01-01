@@ -2,15 +2,16 @@
 
 
 
-XFC.1.1.1           [S:K478E]
-XFC.1.2             [S:H207Y]
-XFC.2               [S:A475V]
+XFC.1.1.1        [S:K478E]
+XFC.1.2          [S:H207Y]
+XFC.2            [S:A475V]
 
 /* --- additions from the latest lineage_notes.txt (a6bd2888, 413033 B), 2026-12-31 --- */
 /* Family: XFC */
 /* group: with S mutations (spike mutations only) */
-XFC.1.2.2      [S:H207Y，S:S446D]
-TU.1.1         [S:H207Y，S:S446D，S:K478T]
+XFC.1.2.2        [S:H207Y，S:S446D]
+/* TU is XFC.1.2.2 alias*/
+TU.1.1           [S:H207Y，S:S446D，S:K478T]
 /* group: without S mutations (no mutation tokens written; descriptions kept as comments) */
 /* TU.1: Alias of XFC.1.2.2.1, T5707C, T18126G */
 
