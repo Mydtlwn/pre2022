@@ -5,4 +5,4 @@
 /* Rule: a row is written only when spike mutations appear. The PJ.2.1 family object uses null as the placeholder in query_priority.json; rows of this family without spike mutations are not written, and no relationship comment is added when no later alias with spike mutations exists. */
 /* group: with S mutations (spike mutations only) */
 PJ.2           [S:L455S，S:V1104L，S:F456L，S:Q493E，S:S31del，S:A435S，S:T22N，S:N439K，S:H445P，S:Q675K，S:ins791P]
-PJ.2.1         [S:L455S，S:V1104L，S:F456L，S:Q493E，S:S31del，S:A435S，S:T22N，S:N439K，S:H445P，S:Q675K，S:ins791P，S:R190S，S:S446T，S:T547K，S:del622-623，S:N641del，S:V642I，S:ins643PMA，S:Q644E，S:D839K，S:A958S，S:D1146G，S:I1169F，S:R346T，S:W452K，S:V1264L]
+PJ.2.1         [S:L455S，S:V1104L，S:F456L，S:Q493E，S:S31del，S:A435S，S:T22N，S:N439K，S:H445P，S:Q675K，S:R190S，S:S446T，S:T547K，S:del622-623，S:N641del，S:V642I，S:Q644E，S:D839K，S:A958S，S:D1146G，S:I1169F，S:R346T，S:W452K，S:V1264L，S:ins791P，S:ins643PMA]
