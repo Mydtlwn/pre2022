@@ -1,0 +1,84 @@
+# -*- coding: utf-8 -*-
+"""Recognizer orchestration: image -> Recognition with candidate sightings.
+
+The candidate-generation grammar lives in `core.grammar`; this module only
+wires it into the layered architecture and decides when the glued-token
+rescue is needed (a structural decision, not a biological one).
+"""
+from core import consensus, grammar, io_utils, layout
+
+from .base import Observation
+from .flow import FlowRecognizer
+from .variants import VariantRecognizer
+
+
+class RecognizerPipeline:
+    """Stage 1. Produces Recognitions; never judges biological plausibility."""
+
+    def __init__(self, genome, spike_ref, family="aa",
+                 backend="tesseract", box=None, whitelist=False,
+                 segment_fn=None, decoder="v2", position_prior=None,
+                 psms=(6, 4)):
+        self.genome = genome
+        self.spike_ref = spike_ref
+        self.family = family
+        self.segment_fn = segment_fn or (
+            io_utils.segment_s_changes if family == "aa"
+            else io_utils.segment_nt_changes)
+        self.variants = VariantRecognizer(box=box, psms=psms,
+                                         backend=backend,
+                                         whitelist=whitelist)
+        self.flow = (FlowRecognizer(spike_ref, self.segment_fn, position_prior)
+                     if family == "aa" and decoder == "v2" else None)
+        self.candidate_fn = (
+            lambda raw: grammar.aa_candidates(raw, spike_ref)
+            if family == "aa" else
+            lambda raw: grammar.nt_candidates(raw, genome))
+
+    def recognize_image(self, path):
+        from PIL import Image
+        import os
+        key = os.path.basename(path)
+        rec = self.variants.recognize(
+            Image.open(path), key=key, segment_fn=self.segment_fn)
+        rec.observations = self._candidates(rec)
+        return rec
+
+    def recognize_texts(self, key, texts, declared=None):
+        """Offline entry point used by benchmarks and unit tests."""
+        from .base import Recognition
+        rec = Recognition(key=key, texts=texts, declared=declared,
+                          variant_count=len(texts))
+        rec.observations = self._candidates(rec)
+        return rec
+
+    def _candidates(self, rec):
+        base, decl = consensus.candidates_from_variants(
+            rec.texts, self.candidate_fn, self.segment_fn,
+            declared=rec.declared, family=self.family,
+            genome=self.genome, spike_ref=self.spike_ref)
+        if decl is not None:
+            rec.declared = decl
+        obs = [Observation(token=t, weight=w, source="aggregate",
+                           kind="direct", family=self.family)
+               for t, w in base.items()]
+        rec.votes = dict(base)
+        # Adaptive glued-token rescue: only when the conventional reader
+        # finds far fewer directly legal tokens than the panel declares.
+        direct = sum(1 for _t, c in base.items() if c >= 2.0)
+        if (self.flow is not None and self.family == "aa"
+                and rec.declared and direct < 0.5 * rec.declared):
+            flow_votes, _ = consensus.candidates_from_variants(
+                rec.texts, self.candidate_fn, self.segment_fn,
+                declared=rec.declared, family=self.family,
+                genome=self.genome, spike_ref=self.spike_ref,
+                flow_fn=lambda text: layout.flow_candidates(
+                    text, self.spike_ref, segment_fn=self.segment_fn))
+            rec.votes = dict(flow_votes)
+            seen = {o.token for o in obs}
+            for t, w in flow_votes.items():
+                if t not in seen:
+                    obs.append(Observation(token=t, weight=w,
+                                           source="flow", kind="flow",
+                                           family="aa"))
+        return obs

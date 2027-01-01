@@ -1,0 +1,112 @@
+# -*- coding: utf-8 -*-
+"""Stage 3: layered voting / screening for the most probable token set.
+
+Pipeline
+--------
+1. HARD SCREEN: analyzer layers with ``hard_reject`` remove impossible
+   candidates (wrong reference base / residue, out-of-range site).
+2. EVIDENCE SCORE: each surviving candidate is scored by all analyzer layers
+   (site validity, residue transition, glycosylation, charge, properties).
+3. VOTE: cross-variant vote weight + batch consensus pool + optional layout
+   prior + own-nt codon support form the observational score; the analyzer
+   score is added with a tunable weight.
+4. SCREEN AGAIN: at most one alternate residue per site (the panel lists one
+   change per residue), then take at most the declared count.
+5. REPORT: the chosen tokens carry their full layered evidence, so the output
+   is explainable and never padded.
+"""
+from collections import Counter
+
+from analyzer import default_analyzers
+from analyzer.base import AnalysisContext
+from core.codons import minimal_nt_options
+from core.grammar import parse_position
+
+
+class LayeredVoter:
+    def __init__(self, genome="", spike_ref="", family="aa",
+                 analyzer=None, analysis_weight=0.5,
+                 consensus_weight=0.6, position_prior=None):
+        self.genome = genome
+        self.spike_ref = spike_ref
+        self.family = family
+        self.analyzer = analyzer or default_analyzers()
+        self.analysis_weight = analysis_weight
+        self.consensus_weight = consensus_weight
+        self.position_prior = position_prior or {}
+
+    def decode_batch(self, recognitions, own_nt_map=None, declared_map=None):
+        """recognitions: iterable of Recognition objects (stage-1 output)."""
+        recs = list(recognitions)
+        own_nt_map = own_nt_map or {}
+        declared_map = declared_map or {}
+        for r in recs:
+            if r.declared is None:
+                r.declared = declared_map.get(r.key)
+
+        pool = Counter()
+        for r in recs:
+            for t, c in r.votes.items():
+                if c >= 1.0:
+                    pool[(parse_position(t), t[-1])] += 1
+        self.pool = pool
+
+        out = {}
+        for r in recs:
+            own = own_nt_map.get(r.key, set())
+            reports, base_scores = {}, {}
+            ctx_common = dict(genome=self.genome, spike_ref=self.spike_ref,
+                              family=self.family, own_nt=own, pool=pool,
+                              position_prior=self.position_prior,
+                              declared=r.declared)
+            for t, c in r.votes.items():
+                ctx = AnalysisContext(**ctx_common, vote=c)
+                rep = self.analyzer.evaluate(t, ctx)
+                reports[t] = rep
+                s = (c * 10
+                     + self.consensus_weight * pool.get((parse_position(t), t[-1]), 0)
+                     + 12.0 * self.position_prior.get(parse_position(t), 0.0))
+                if self.family == "aa" and own and self.genome:
+                    opts, _ = minimal_nt_options(parse_position(t), t[0], t[-1],
+                                                 self.genome, self.spike_ref)
+                    if opts and any(all(x in own for x in o) for o in opts):
+                        s += 100
+                base_scores[t] = s
+
+            def total(item):
+                t, _c = item
+                return base_scores[t] + self.analysis_weight * reports[t].score
+
+            ranked = sorted(
+                [(t, c) for t, c in r.votes.items() if not reports[t].rejected],
+                key=total, reverse=True)
+            # one alternate per site
+            best = {}
+            for t, c in ranked:
+                p = parse_position(t)
+                if p not in best:
+                    best[p] = (t, c)
+            unique = sorted(best.values(), key=total, reverse=True)
+            cap = r.declared if r.declared is not None else len(unique)
+            chosen = [t for t, _ in unique[:cap]]
+            chosen.sort(key=parse_position)
+            out[r.key] = {
+                "tokens": chosen,
+                "decoded_count": len(chosen),
+                "declared_count": r.declared,
+                "padded": False,
+                "missing_count": max(0, (r.declared or 0) - len(chosen)),
+                "conflicts": [], "conflict_count": 0,
+                "candidate_count": len(r.votes),
+                "hard_rejected": sum(1 for x in reports.values() if x.rejected),
+                "suppressed_same_site_variants": len(r.votes) - len(best),
+                "vote_table": dict(r.votes),
+                "analysis": {t: reports[t].as_dict() for t in chosen},
+                "layers": self.analyzer.layers,
+            }
+        return out, {
+            "pool_size": len(pool),
+            "consensus_weight": self.consensus_weight,
+            "analysis_weight": self.analysis_weight,
+            "layers": self.analyzer.layers,
+        }

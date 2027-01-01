@@ -2,6 +2,15 @@
 # -*- coding: utf-8 -*-
 """CLI for domain-constrained OCR of Nextstrain mutation-panel screenshots.
 
+Architecture (1.2.0)
+---------------------
+  recognizer/ : image variants, OCR engines, glued-token flow; OBSERVES only
+  analyzer/   : nucleotide site, amino-acid site, native/altered residue
+                plausibility, glycosylation / deglycosylation, charge and
+                other physicochemical properties; ANSWERS QUESTIONS
+  voting/     : layered hard screen + evidence-weighted vote + one alternate
+                per site; SELECTS the most probable tokens and explains them
+
 Example
 -------
 python3 panel_ocr.py --images ./shots --reference ref.fasta \
@@ -20,31 +29,23 @@ from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+from analyzer import default_analyzers
 from core import __version__, codons, consensus, engines, grammar, io_utils, layout, preprocess
+from recognizer import RecognizerPipeline
+from voting import LayeredVoter
 
 
-def process_one(path, args, genome, spike_ref):
-    from PIL import Image
-    im = Image.open(path)
-    box = (tuple(int(x) for x in args.box.split(","))
-           if args.box and args.box.lower() != "none" else None)
-    variants = dict(preprocess.make_variants(im, box=box))
-    texts = {}
-    for psm in (6, 4):
-        names = list(variants)
-        outs = engines.run(args.backend, [variants[n] for n in names],
-                           psm=psm, workers=1, whitelist=args.whitelist)
-        for n, t in zip(names, outs):
-            texts[f"{n}_psm{psm}"] = t
+def process_one(path, args, genome, spike_ref, pipeline):
+    rec = pipeline.recognize_image(path)
     own_nt = set()
     if args.family == "aa" and args.use_nt_segment:
         d_nt, seg_nt = io_utils.segment_nt_changes(
-            max(texts.values(), key=len))
+            max(rec.texts.values(), key=len))
         cf_nt = functools.partial(grammar.nt_candidates, genome=genome)
         rec_nt = consensus.vote({"raw": seg_nt}, "nt", genome, spike_ref,
                                 cf_nt)
         own_nt = set(rec_nt["tokens"])
-    return os.path.basename(path), texts, own_nt
+    return rec, own_nt
 
 
 def main():
@@ -64,8 +65,14 @@ def main():
     p.add_argument("--use-nt-segment", action="store_true",
                    help="also decode the Nt Changes block for aa support")
     p.add_argument("--consensus-weight", type=float, default=0.6)
+    p.add_argument("--analysis-weight", type=float, default=1.0,
+                   help="weight of the analyzer evidence in the final vote")
     p.add_argument("--decoder", choices=("v1", "v2"), default="v2",
                    help="v2 adds the glued-token flow-scan decoder")
+    p.add_argument("--architecture", choices=("layered", "legacy"),
+                   default="layered",
+                   help="layered = recognizer/analyzer/voting; legacy = "
+                        "pre-1.2 monolithic consensus (for comparison)")
     p.add_argument("--position-prior",
                    help="JSON with a positions->count map learned from other "
                         "screenshots of the same panel layout")
@@ -83,40 +90,65 @@ def main():
         paths = paths[:a.limit]
     if not paths:
         p.error("no images found")
-    with ThreadPoolExecutor(a.workers) as ex:
-        triples = list(ex.map(functools.partial(process_one, args=a,
-                                                genome=genome,
-                                                spike_ref=spike_ref), paths))
     seg_fn = (io_utils.segment_s_changes if a.family == "aa"
               else io_utils.segment_nt_changes)
-    cf = (functools.partial(grammar.aa_candidates, spike_ref=spike_ref)
-          if a.family == "aa"
-          else functools.partial(grammar.nt_candidates, genome=genome))
+    box = (tuple(int(x) for x in a.box.split(","))
+           if a.box and a.box.lower() != "none" else None)
     prior = None
     if a.position_prior:
         pj = json.load(open(a.position_prior, encoding="utf-8"))
         mx = max(pj.get("positions", {}).values()) or 1
         prior = {int(k): v / mx for k, v in pj["positions"].items()
                  if v >= a.prior_min_count}
-    flow_fn = (functools.partial(layout.flow_candidates, spike_ref=spike_ref,
-                                 segment_fn=seg_fn, pos_prior=prior)
-               if a.family == "aa" and a.decoder == "v2" else None)
-    records, meta = consensus.decode_batch(
-        [(name, texts) for name, texts, _ in triples], a.family,
-        genome, spike_ref, cf, segment_fn=seg_fn,
-        own_nt_map={name: own for name, _, own in triples},
-        consensus_weight=a.consensus_weight, flow_fn=flow_fn,
-        position_prior=prior)
+
+    # ---- Stage 1: recognizer -------------------------------------------
+    pipeline = RecognizerPipeline(
+        genome=genome, spike_ref=spike_ref, family=a.family,
+        backend=a.backend, box=box, whitelist=a.whitelist,
+        segment_fn=seg_fn, decoder=a.decoder, position_prior=prior)
+    with ThreadPoolExecutor(a.workers) as ex:
+        pairs = list(ex.map(functools.partial(
+            process_one, args=a, genome=genome, spike_ref=spike_ref,
+            pipeline=pipeline), paths))
+    recs_in = [x[0] for x in pairs]
+    own_nt_map = {r.key: x[1] for r, x in zip(recs_in, pairs)}
+
+    # ---- Stage 2 + 3: analyzer layers and layered voting ---------------
+    if a.architecture == "layered":
+        voter = LayeredVoter(
+            genome=genome, spike_ref=spike_ref, family=a.family,
+            analyzer=default_analyzers(),
+            analysis_weight=a.analysis_weight,
+            consensus_weight=a.consensus_weight,
+            position_prior=prior)
+        records, meta = voter.decode_batch(recs_in, own_nt_map=own_nt_map)
+    else:
+        cf = (functools.partial(grammar.aa_candidates, spike_ref=spike_ref)
+              if a.family == "aa"
+              else functools.partial(grammar.nt_candidates, genome=genome))
+        flow_fn = (functools.partial(layout.flow_candidates,
+                                    spike_ref=spike_ref,
+                                    segment_fn=seg_fn, pos_prior=prior)
+                   if a.family == "aa" and a.decoder == "v2" else None)
+        records, meta = consensus.decode_batch(
+            [(r.key, r.texts) for r in recs_in], a.family,
+            genome, spike_ref, cf, segment_fn=seg_fn,
+            own_nt_map=own_nt_map, consensus_weight=a.consensus_weight,
+            flow_fn=flow_fn, position_prior=prior)
+
     recs = []
-    for name, _, _ in triples:
-        r = dict(records[name]); r["image"] = name
-        recs.append(r)
+    for r in recs_in:
+        d = dict(records[r.key]); d["image"] = r.key
+        recs.append(d)
     out = {
         "tool": "mutation_panel_ocr", "version": __version__,
+        "architecture": a.architecture,
         "family": a.family, "backend": a.backend, "decoder": a.decoder,
         "image_count": len(recs), "batch_pool_size": meta["pool_size"],
         "position_prior_size": len(prior) if prior else 0,
         "consensus_weight": meta["consensus_weight"],
+        "analysis_weight": meta.get("analysis_weight", 0.0),
+        "layers": meta.get("layers", []),
         "total_tokens": sum(len(r["tokens"]) for r in recs),
         "total_declared": sum(r["declared_count"] or 0 for r in recs),
         "total_conflicts": sum(r["conflict_count"] for r in recs),

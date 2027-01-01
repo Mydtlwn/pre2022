@@ -7,6 +7,8 @@ Gold standard: the 63 audited ``s_aa_mutations`` lists in
 ``S Changes (N)`` count).
 General-OCR baseline: raw tesseract text plus a plain regex, i.e. the kind of
 output a generic OCR service returns before any domain knowledge is applied.
+The main result is produced through the SAME three-stage path the CLI uses:
+recognizer -> analyzer layers -> layered voter.
 
 Run from the repository root:
     python3 mutation_panel_ocr/benchmarks/evaluate.py
@@ -22,7 +24,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PKG = os.path.dirname(HERE)
 ROOT = os.path.dirname(PKG)
 sys.path.insert(0, PKG)
+from analyzer import default_analyzers
 from core import codons, consensus, grammar, io_utils, layout
+from recognizer import RecognizerPipeline
+from voting import LayeredVoter
 
 AA_RE = re.compile(r"\b([ACDEFGHIKLMNPQRSTVWY])(\d{1,4})([ACDEFGHIKLMNPQRSTVWY*])\b")
 
@@ -53,6 +58,7 @@ def main():
     ap.add_argument("--gold", default=os.path.join(ROOT, "AI_Chat", "AI_public.yml"))
     ap.add_argument("--reference", default=os.path.join(ROOT, "ref.fasta"))
     ap.add_argument("--out", default=os.path.join(HERE, "BENCHMARK.json"))
+    ap.add_argument("--analysis-weight", type=float, default=1.0)
     a = ap.parse_args()
 
     import yaml
@@ -75,25 +81,41 @@ def main():
     b1 = [regex_tokens(texts[i].get("b_szone", "")) for i in ids]
     # Baseline 2: all generic OCR variants pooled + plain regex
     b2 = [set().union(*(regex_tokens(t) for t in texts[i].values())) for i in ids]
-    # This tool: grammar + reference constraint + confusion correction + voting
-    # + batch consensus, capped by the declared panel count (never padded).
+
+    # Three-stage path: recognizer -> analyzer -> layered voter
+    pipe = RecognizerPipeline(genome, sref, family="aa",
+                              segment_fn=io_utils.segment_s_changes,
+                              decoder="v2")
+    recs = [pipe.recognize_texts(str(i), texts[i],
+                                 declared=len(gold_rows[i])) for i in ids]
+    voter = LayeredVoter(genome, sref, "aa",
+                         analyzer=default_analyzers(),
+                         analysis_weight=a.analysis_weight)
+    records, meta = voter.decode_batch(recs)
+    ours = [set(records[str(i)]["tokens"]) for i in ids]
+
+    # Legacy monolithic consensus (1.1 path), kept as an internal control
     cf = functools.partial(grammar.aa_candidates, spike_ref=sref)
     flow_fn = functools.partial(layout.flow_candidates, spike_ref=sref,
                                 segment_fn=io_utils.segment_s_changes)
-    recs, meta = consensus.decode_batch(
+    legacy, _ = consensus.decode_batch(
         list(texts.items()), "aa", genome, sref, cf,
         segment_fn=io_utils.segment_s_changes,
         declared_map={k: len(v) for k, v in gold_rows.items()},
         consensus_weight=0.6, flow_fn=flow_fn)
-    ours = [set(recs[i]["tokens"]) for i in ids]
+    legacy_sets = [set(legacy[i]["tokens"]) for i in ids]
+
     out = {
         "gold_source": "AI_Chat/AI_public.yml hunyuan_part.s_aa_mutations (audited)",
         "images": len(ids), "gold_tokens": sum(len(x) for x in g),
+        "architecture": "recognizer / analyzer / layered_voter",
+        "layers": meta["layers"], "analysis_weight": meta["analysis_weight"],
         "consensus_pool_size": meta["pool_size"],
         "baselines": {
             "generic_ocr_single_pass_regex": score(b1, g),
             "generic_ocr_multivariant_regex": score(b2, g),
         },
+        "legacy_consensus_1_1": score(legacy_sets, g),
         "mutation_panel_ocr": score(ours, g),
         "per_image": [{"index": i, "gold": len(gold_rows[i]),
                        "generic": len(b1[k]), "our": len(ours[k])}

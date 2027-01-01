@@ -2,6 +2,16 @@
  "gold_source": "AI_Chat/AI_public.yml hunyuan_part.s_aa_mutations (audited)",
  "images": 63,
  "gold_tokens": 4107,
+ "architecture": "recognizer / analyzer / layered_voter",
+ "layers": [
+  "nucleotide_site",
+  "amino_acid_site",
+  "residue_transition",
+  "glycosylation",
+  "charge",
+  "other_properties"
+ ],
+ "analysis_weight": 1.0,
  "consensus_pool_size": 191,
  "baselines": {
   "generic_ocr_single_pass_regex": {
@@ -25,13 +35,23 @@
    "images": 63
   }
  },
+ "legacy_consensus_1_1": {
+  "precision": 0.9464,
+  "recall": 0.9464,
+  "f1": 0.9464,
+  "tp": 3887,
+  "fp": 220,
+  "fn": 220,
+  "exact_images": 0,
+  "images": 63
+ },
  "mutation_panel_ocr": {
-  "precision": 0.9608,
-  "recall": 0.9608,
-  "f1": 0.9608,
-  "tp": 3946,
-  "fp": 161,
-  "fn": 161,
+  "precision": 0.9688,
+  "recall": 0.9688,
+  "f1": 0.9688,
+  "tp": 3979,
+  "fp": 128,
+  "fn": 128,
   "exact_images": 0,
   "images": 63
  },

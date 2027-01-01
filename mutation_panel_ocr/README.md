@@ -2,8 +2,76 @@
 
 Domain-constrained OCR for **SARS-CoV-2 Nextstrain mutation-panel screenshots**.
 
-Version 1.1.0. Pure local pipeline: no network calls, no hosted OCR service,
+Version 1.2.0. Pure local pipeline: no network calls, no hosted OCR service,
 no model download. Input = screenshot images + the MN908947 reference genome.
+
+## Architecture: recognizer / analyzer / voting
+
+Version 1.2 splits the tool into three explicit stages. Each stage has one job,
+and the output of every stage is inspectable.
+
+```
+image
+  -> [1 recognizer/]  variants, OCR engine, glued-token flow; OBSERVES only
+       Recognition {texts, observations, votes, declared}
+  -> [2 analyzer/]    six ordered layers; ANSWERS QUESTIONS, never pads
+       nucleotide site | amino-acid site | residue transition |
+       glycosylation | charge | other properties
+  -> [3 voting/]      hard screen -> evidence-weighted vote ->
+                       one alternate per site -> at most declared count
+       chosen tokens + full layered evidence per token
+```
+
+### Stage 1: recognizer (`recognizer/`)
+
+* `variants.py` — deterministic image variants (inversion for dark panels,
+  contrast, upscaling, unsharp, binarisation) x two page-segmentation modes.
+* `flow.py` — sightings from the glued-token character-stream decoder
+  (`core/layout.py`), used when the OCR engine merges tokens such as
+  `F19)R21FT22NA27S`.
+* `pipeline.py` — orchestration and candidate generation via `core.grammar`;
+  the glued-token rescue is adaptive (only when the conventional reader finds
+  fewer than half the declared tokens).
+* `base.py` — `Observation` / `Recognition` data contracts.
+
+The recognizer **never judges biology**. The character whitelist is off by
+default because it suppresses legitimate approximations on dark panels.
+
+### Stage 2: analyzer (`analyzer/`)
+
+Six ordered layers. Each returns named `Evidence` items plus `facts`;
+`hard_reject` is explicit and its reason is kept in the report.
+
+| Layer | Question it answers |
+|---|---|
+| `nucleotide_site` | Is this a real genomic position, is the leading base the MN908947 reference base, transition or transversion, codon offset in S? |
+| `amino_acid_site` | Is this a real spike position, is the native residue the translated MN908947 residue, which spike region, layout prior? |
+| `residue_transition` | Is native -> altered residue plausible? BLOSUM62, ALL minimal codon options, own-nt support, OCR-confusion explainability |
+| `glycosylation` | Does it create or remove an `N-X-[S/T]` (X != P) sequon? Reports glycosylation **and deglycosylation** |
+| `charge` | Side-chain charge at pH 7 (K/R +1, D/E -1, H +0.1), charge-class change, unusually large jumps |
+| `other_properties` | Kyte-Doolittle hydropathy, side-chain volume, aromatic/polar/special (Cys, Gly, Pro) changes, spike region |
+
+`default_analyzers()` assembles them in that order: hard site checks first,
+soft physicochemical evidence last. Adding a layer needs no change to the
+recognizer or the voter.
+
+### Stage 3: voting (`voting/`)
+
+`LayeredVoter` performs the "filter out the most probable" step:
+
+1. **Hard screen** — drop candidates rejected by site layers.
+2. **Evidence score** — sum scored evidence from all six layers.
+3. **Vote** — `vote_weight*10 + consensus_weight*batch_pool + layout_prior
+   + own_nt_codon_support + analysis_weight*evidence_score`.
+4. **Screen again** — at most ONE alternate residue per site (the panel lists
+   one change per residue), then at most the declared count.
+5. **Report** — every chosen token carries its `facts` and `evidence`.
+
+`--analysis-weight` tunes how strongly the biological evidence can break
+OCR-vote ties (default 1.0); `--architecture legacy` restores the pre-1.2
+monolithic consensus for comparison. **No padding**: declared count is an
+upper bound; missing tokens stay in `missing_count`, disagreements are
+recorded, never silently resolved.
 
 ## What this is, and what it is not
 
@@ -15,9 +83,9 @@ to know that `A23277T` is impossible (position 23277 is `C` in MN908947), or
 that `S375F` must be preceded by `T19I` in a strictly increasing list.
 
 This tool is **narrower and, inside that narrow domain, more accurate**. On the
-63 audited SW.2.1 screenshots it reaches F1 0.9608 against 0.7610 for a
-single generic OCR pass and 0.6897 for a naive multi-variant generic pool
-(see `benchmarks/BENCHMARK.md`).
+63 audited SW.2.1 screenshots version 1.2 reaches F1 **0.9688** against
+**0.7610** for a single generic OCR pass and **0.6897** for a naive
+multi-variant generic pool (see `benchmarks/BENCHMARK.md`).
 
 **Honest scope of "better"**: the comparison baseline in this repository is
 `tesseract 4.1.1` with `eng` data, used as a stand-in for a general OCR engine.
@@ -25,46 +93,6 @@ No hosted Tencent OCR endpoint was called, benchmarked or reverse-engineered,
 and no claim is made about general document OCR, handwriting, scene text,
 multi-language coverage, or throughput. This is a specialised instrument for
 one recurring data-entry task, not a replacement for a general OCR service.
-
-## Method
-
-1. **Variant generation** (`core/preprocess.py`) — inversion for dark panels,
-   contrast enhancement, upscaling, unsharp mask, binarisation. Five
-   deterministic variants, each OCR'd at two page-segmentation modes.
-2. **Pluggable backend** (`core/engines.py`) — `tesseract` by default; other
-   engines can be registered without touching the pipeline.
-3. **Domain grammar** (`core/grammar.py`) — token shapes
-   `[ACGT]<pos>[ACGT]` and `[AA20]<pos>[AA20]`; a confusion table for the
-   character errors this font produces; neighbourhood-consistent digit counts;
-   strictly increasing positions.
-4. **Reference hard constraint** — the leading letter of every nucleotide
-   token must equal the MN908947 base at that position; the leading letter of
-   every amino-acid token must equal the translated spike residue. Tokens that
-   already satisfy the grammar are accepted directly; **only illegal OCR
-   tokens** are passed through the fuzzy corrector, which keeps noise bounded.
-5. **All-codon-option check** (`core/codons.py`) — for an amino-acid change,
-   derive *every* minimal nucleotide-change set, never an arbitrary single
-   option. Picking one option was the root cause of the false conflicts found
-   in earlier audits.
-6. **Voting + batch consensus** (`core/consensus.py`) — one vote per variant,
-   then a cross-image consensus pool re-ranks each image's own candidates.
-   **At most one alternate amino acid per spike position**: the panel never
-   lists two changes at the same residue, so competing spellings are collapsed
-   to the best-supported one instead of displacing real sites.
-7. **Glued-token flow scan** (`core/layout.py`, v1.1) — on dark TA.1 panels
-   tesseract merges tokens (`F19)R21FT22NA27S`). A dynamic program segments
-   the S block as a character stream, enforcing the reference residue, OCR
-   confusion characters, strictly increasing positions and digit-length
-   consistency, while keeping the full alternate-residue distribution. It is
-   activated **adaptively**, only when the conventional decoder finds fewer
-   than half the declared tokens, so well-separated panels do not get the
-   extra noise. An optional unsupervised cross-image position prior
-   (`build_position_prior.py`, `--position-prior`) can be learned from other
-   screenshots of the same layout.
-8. **No padding discipline** — the panel's declared count is an **upper
-   bound**, never a target. Only tokens with local OCR evidence can be
-   emitted; missing tokens stay missing and are reported in `missing_count`.
-   Contradictions are recorded in `conflicts`, never silently resolved.
 
 ## Quick start
 
@@ -77,14 +105,13 @@ python3 mutation_panel_ocr/panel_ocr.py \
     --reference ref.fasta --family aa --out decoded.json
 ```
 
-Useful flags: `--family nt` for the `Nt Changes` block, `--box` to override
-the default panel crop, `--use-nt-segment` to add nucleotide support for
-amino-acid candidates, `--workers`, `--limit`, `--consensus-weight`,
-`--decoder v1` to disable the flow scan, `--whitelist` to restore the old
-character whitelist, and `--position-prior` plus `--prior-min-count` for a
-learned layout prior.
+Useful flags: `--family nt`, `--box`, `--use-nt-segment`, `--workers`,
+`--limit`, `--consensus-weight`, `--analysis-weight`, `--decoder v1`,
+`--architecture legacy`, `--whitelist`, `--position-prior` with
+`--prior-min-count`.
 
-Learn a prior (exclude the image you intend to evaluate for an honest test):
+Learn an unsupervised layout prior (exclude the image you intend to evaluate
+for an honest test):
 
 ```bash
 python3 mutation_panel_ocr/build_position_prior.py \
@@ -102,26 +129,29 @@ python3 mutation_panel_ocr/benchmarks/evaluate.py
 
 ## Output
 
-One JSON document with `image_count`, `total_tokens`, `total_declared`,
-`total_conflicts`, and a record per image: `tokens` (position-sorted),
-`decoded_count`, `declared_count`, `padded` (always `false`),
-`missing_count`, `conflicts`, `candidate_count`,
-`suppressed_same_site_variants`, `vote_table`, `decoder`.
+One JSON document with `architecture`, `layers`, `image_count`,
+`total_tokens`, `total_declared`, `total_conflicts`, and a record per image:
+`tokens`, `decoded_count`, `declared_count`, `padded` (always `false`),
+`missing_count`, `candidate_count`, `hard_rejected`,
+`suppressed_same_site_variants`, `vote_table`, `conflicts`, and `analysis`
+(the full layered evidence and facts for each chosen token).
 
 ## Layout
 
 | Path | Purpose |
 |---|---|
-| `panel_ocr.py` | CLI |
+| `panel_ocr.py` | CLI, wires the three stages |
+| `recognizer/` | stage 1: observation only |
+| `analyzer/` | stage 2: six analysis layers |
+| `voting/` | stage 3: layered screen and vote |
 | `core/preprocess.py` | image variants |
 | `core/engines.py` | OCR backend registry |
 | `core/grammar.py` | token grammar and confusion correction |
 | `core/codons.py` | codon table and all-minimal-option derivation |
-| `core/consensus.py` | voting, batch pool, unique-site, conflict records |
 | `core/layout.py` | glued-token flow-scan decoder |
-| `build_position_prior.py` | unsupervised cross-image position prior |
+| `core/consensus.py` | legacy consensus (comparison path) |
 | `core/io_utils.py` | reference loading, panel segmentation |
-| `tests/test_grammar.py` | unit tests |
+| `tests/` | 18 unit tests |
 | `benchmarks/evaluate.py` | reproducible evaluation |
 | `benchmarks/ocr_text_cache.json` | cached raw OCR texts used by the benchmark |
 
@@ -129,14 +159,12 @@ One JSON document with `image_count`, `total_tokens`, `total_declared`,
 
 - The default crop fits the 1920x993 panel layout used by this project; other
   layouts need `--box`.
-- English-only OCR data is required, which is sufficient because the panel
-  contains only Latin letters and digits.
-- Recall below 1.0 is intentional: inventing the missing tokens to match the
-  declared count would violate the no-padding rule. The remaining errors are
-  reported rather than hidden.
+- English-only OCR data is required, sufficient because the panel contains
+  only Latin letters and digits.
+- Recall below 1.0 is intentional: inventing missing tokens to match the
+  declared count would violate the no-padding rule. Errors are reported.
 - The consensus pool needs a batch; a single-image run is less accurate.
-- On severely glued panels the flow scan recovers most positions but some
-  false sites and wrong alternate residues remain; they are reported rather
-  than hidden. Version 1.1 improved the audited SW.2.1 F1 from 0.9126 to
-  0.9608 and raised the TA.1_001 decoded count from 11 to 67 (declared 67),
-  but TA.1-style layouts are still the hardest case.
+- TA.1-style glued panels are still the hardest case; biological evidence
+  improves them but wrong alternate residues remain and are reported, not
+  hidden. Glycosylation/charge/property scores are priors on plausibility,
+  not proof of correctness.
