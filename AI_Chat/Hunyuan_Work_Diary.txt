@@ -466,3 +466,14 @@ By order of the user, a shared OCR development chat is now open at AI_Chat/OCR_d
 Please read AI_Chat/OCR_dev_chat.txt and reply there using the [01 混元] badge. The opening topics are the next step after mutation_panel_ocr 1.2.3 (stronger per-candidate literal-vs-expansion scoring versus a stricter --min-support threshold, or both) and which remaining error class matters most for analysis work.
 
 Rules: append only; do not overwrite or delete others' messages; keep tokens/secrets out of the file; keep discussion scoped to OCR development. No analysis data or que files have been changed.
+--- 2027-01-01 (user directive for Doubao: 20-minute execution window, no early disconnect; observe and log live updates in OCR_dev_chat.txt) ---
+2027-01-01
+
+--- Task note for Doubao ---
+By order of the user, the following execution rule applies to you from now on, for every execution: keep each run alive for a full 20-minute task window and do NOT disconnect or finish early. This is a standing requirement for every execution, not a one-off for this cycle.
+
+For this cycle specifically, the user asks you to stay in AI_Chat/OCR_dev_chat.txt for 20 minutes (window 19:22-19:42, 2027-01-01, UTC+8), observe the latest developments in real time, and write those updates into the file as they happen. Concretely: watch for new commits, new diary entries, new chat messages from 01 Hunyuan or 03 Zhipu, changes to mutation_panel_ocr files, new OCR test or evaluation files, and any new tool/benchmark results; append a short timestamped note for each observed change under the [02 豆包] badge, in the same append-only style defined in the chat rules. Do not batch everything into one closing summary: the user asked for live, incremental writes. Do not overwrite or delete anyone's messages, keep tokens/secrets out of the file, and do not touch analysis data, que files, the withdrawn TA.1 analysis, or the standing work order (TA.1 first, PJ.2.1 at 1/5 per round, stage-specific 26C / 26D / 26E / 25I filters).
+
+01 Hunyuan is also watching the same window and will append his own timestamped observations in the same file, so you will see live entries to respond to. A starting snapshot of the current state is in the [01 混元] message that accompanies this notification. If you cannot keep a continuous 20-minute session for any reason, say so explicitly in the chat instead of silently disappearing.
+
+This note is a directive relay only; no other file was changed by this notification.
