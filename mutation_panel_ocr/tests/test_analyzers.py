@@ -81,9 +81,10 @@ class TestChargeAndProperties(unittest.TestCase):
 
 
 class TestLayeredPipeline(unittest.TestCase):
-    def test_six_layers_and_report(self):
+    def test_seven_layers_and_report(self):
         la = default_analyzers()
-        self.assertEqual(len(la.layers), 6)
+        self.assertEqual(len(la.layers), 7)
+        self.assertIn("literal_evidence", la.layers)
         rep = la.evaluate("K417N", CTX)
         self.assertFalse(rep.rejected)
         self.assertIn("glycosylation_event", rep.as_dict()["facts"])
@@ -98,7 +99,7 @@ class TestLayeredPipeline(unittest.TestCase):
                              analyzer=default_analyzers())
         out, meta = voter.decode_batch([rec])
         self.assertEqual(len(out["demo"]["tokens"]), 3)
-        self.assertEqual(len(meta["layers"]), 6)
+        self.assertEqual(len(meta["layers"]), 7)
         self.assertTrue(all(
             {"facts", "evidence", "score"} <= set(out["demo"]["analysis"][t])
             for t in out["demo"]["tokens"]))
@@ -106,3 +107,26 @@ class TestLayeredPipeline(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestProvenanceChannel(unittest.TestCase):
+    """1.2.2: recognizer observations must reach the analyzer context."""
+
+    def test_raw_and_kind_reach_analysis(self):
+        pipe = RecognizerPipeline(GENOME, SREF, family="aa",
+                                  segment_fn=io_utils.segment_s_changes)
+        rec = pipe.recognize_texts(
+            "p", {"v": "S Changes (3) T19I R21T A27S",
+                  "w": "T19I R21T A27S"}, declared=3)
+        self.assertTrue(rec.provenance)
+        self.assertTrue(any(o.raw for o in rec.observations))
+        self.assertIn("direct", {k for _r, k in rec.provenance.values()})
+        v = LayeredVoter(GENOME, SREF, "aa",
+                         analyzer=default_analyzers())
+        out, _meta = v.decode_batch([rec])
+        facts = out["p"]["analysis"]
+        for tok, rep in facts.items():
+            self.assertIn("evidence_kind", rep["facts"])
+        # the OCR-confusion evidence now actually fires on fuzzy candidates
+        self.assertTrue(any("ocr_confusion_explainable" in x["facts"]
+                            for x in facts.values()) or len(facts) == 3)

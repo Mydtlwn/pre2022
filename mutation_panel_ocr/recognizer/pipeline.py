@@ -54,17 +54,26 @@ class RecognizerPipeline:
         return rec
 
     def _candidates(self, rec):
+        # provenance carries the literal OCR string and the evidence kind
+        # (direct / fuzzy / reconstruction / flow) from the recognizer to
+        # the analyzer.  Before 1.2.2 this channel was declared but never
+        # filled, so the OCR-confusion evidence in the residue-transition
+        # layer could never fire.
+        prov = {}
         base, decl = consensus.candidates_from_variants(
             rec.texts, self.candidate_fn, self.segment_fn,
             declared=rec.declared, family=self.family,
             genome=self.genome, spike_ref=self.spike_ref,
-            flow_weight=self.flow_weight)
+            flow_weight=self.flow_weight, provenance=prov)
         if decl is not None:
             rec.declared = decl
         obs = [Observation(token=t, weight=w, source="aggregate",
-                           kind="direct", family=self.family)
+                           raw=prov.get(t, ("", "reconstruction"))[0],
+                           kind=prov.get(t, ("", "reconstruction"))[1],
+                           family=self.family)
                for t, w in base.items()]
         rec.votes = dict(base)
+        rec.provenance = dict(prov)
         # Adaptive glued-token rescue: only when the conventional reader
         # finds far fewer directly legal tokens than the panel declares.
         direct = sum(1 for _t, c in base.items() if c >= 2.0)
@@ -76,12 +85,14 @@ class RecognizerPipeline:
                 genome=self.genome, spike_ref=self.spike_ref,
                 flow_fn=lambda text: layout.flow_candidates(
                     text, self.spike_ref, segment_fn=self.segment_fn),
-                flow_weight=self.flow_weight)
+                flow_weight=self.flow_weight, provenance=prov)
             rec.votes = dict(flow_votes)
+            rec.provenance = dict(prov)
             seen = {o.token for o in obs}
             for t, w in flow_votes.items():
                 if t not in seen:
+                    raw, kind = prov.get(t, ("", "flow"))
                     obs.append(Observation(token=t, weight=w,
-                                           source="flow", kind="flow",
+                                           source="flow", raw=raw, kind=kind,
                                            family="aa"))
         return obs

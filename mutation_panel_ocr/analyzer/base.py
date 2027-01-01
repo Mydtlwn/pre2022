@@ -30,6 +30,7 @@ class AnalysisContext:
     declared: int = None
     vote: float = 0.0
     raw: str = ""
+    evidence_kind: str = ""
 
 
 @dataclass

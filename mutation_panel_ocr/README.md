@@ -5,19 +5,14 @@ Domain-constrained OCR for **SARS-CoV-2 Nextstrain mutation-panel screenshots**.
 Version 1.2.2. Pure local pipeline: no network calls, no hosted OCR service,
 no model download. Input = screenshot images + the MN908947 reference genome.
 
-## 1.2.2 hardening
+## 1.2.2 changes (after evaluation on TA.1_429)
 
-- S-block heading recovery now accepts OCR-corrupted multi-character prefixes
-  (`LS ‘Changes`, `Ss Changes`, `A Changes`), missing closing parentheses and
-  trailing `%`/`;` characters, and selects the last valid mutation section so a
-  bare early `Changes (162)` Nt block is not mistaken for S.
-- If the S heading is completely destroyed but its token lines follow the
-  final ORF block, a token-dense tail is recovered as a heading-less S block.
-- Long OCR variants with almost no reference-valid tokens are gated out
-  instead of contributing fuzzy/flow expansion noise to the vote.
-- Re-running the same 10 raw TA.1_429 OCR passes offline raises exact-token
-  F1 from 0.8358 (56/11/11) to 0.8657 (58/9/9); SW.2.1 benchmark remains
-  0.9747.
+- The recognizer-to-analyzer provenance channel is now filled: `Observation.raw` / `kind`, `AnalysisContext.raw` / `evidence_kind`. The OCR-confusion check in `ResidueTransitionAnalyzer` was dead code in 1.2.1 (0/67 tokens); it now fires on every candidate with literal OCR evidence.
+- New seventh analyzer layer `LiteralEvidenceAnalyzer`: makes the evidence origin (`direct`, `fuzzy`, `reconstruction`, `flow`) explicit and applies a small reportable score.
+- Own-nucleotide codon support moved out of a hidden `+100` voter bonus into explicit `ResidueTransitionAnalyzer` evidence.
+- `Nt Changes` segment is read by default for amino-acid runs (`--no-nt-segment` disables it), giving the codon evidence without a manual flag.
+- Evaluated against Doubao's verified capture panel text for TA.1_429: F1 0.8358 -> 0.8507 (11 -> 10 false positives, 11 -> 10 misses). The 63-image SW.2.1 benchmark is unchanged at 0.9747; TA.1_001 is unchanged at 0.5714. See `AI_Chat/OCR_tests/ocr_eval_TA1_429.md`.
+- A cross-image layout consensus layer was prototyped and rejected: on TA.1_429 it lowered the score (OCR noise from other screenshots), so it was not enabled.
 
 ## 1.2.1 hardening
 
@@ -45,7 +40,7 @@ image
        Recognition {texts, observations, votes, declared}
   -> [2 analyzer/]    six ordered layers; ANSWERS QUESTIONS, never pads
        nucleotide site | amino-acid site | residue transition |
-       glycosylation | charge | other properties
+       glycosylation | charge | other properties | literal evidence
   -> [3 voting/]      hard screen -> evidence-weighted vote ->
                        one alternate per site -> at most declared count
        chosen tokens + full layered evidence per token
@@ -68,7 +63,7 @@ default because it suppresses legitimate approximations on dark panels.
 
 ### Stage 2: analyzer (`analyzer/`)
 
-Six ordered layers. Each returns named `Evidence` items plus `facts`;
+Seven ordered layers. Each returns named `Evidence` items plus `facts`;
 `hard_reject` is explicit and its reason is kept in the report.
 
 | Layer | Question it answers |
@@ -79,6 +74,7 @@ Six ordered layers. Each returns named `Evidence` items plus `facts`;
 | `glycosylation` | Does it create or remove an `N-X-[S/T]` (X != P) sequon? Reports glycosylation **and deglycosylation** |
 | `charge` | Side-chain charge at pH 7 (K/R +1, D/E -1, H +0.1), charge-class change, unusually large jumps |
 | `other_properties` | Kyte-Doolittle hydropathy, side-chain volume, aromatic/polar/special (Cys, Gly, Pro) changes, spike region |
+| `literal_evidence` | Did this candidate come from a literal reference-valid reading, a fuzzy confusion correction, a string rescue or a glued-token flow reconstruction? Makes the recognizer-to-analyzer provenance explicit |
 
 `default_analyzers()` assembles them in that order: hard site checks first,
 soft physicochemical evidence last. Adding a layer needs no change to the
@@ -89,7 +85,7 @@ recognizer or the voter.
 `LayeredVoter` performs the "filter out the most probable" step:
 
 1. **Hard screen** — drop candidates rejected by site layers.
-2. **Evidence score** — sum scored evidence from all six layers.
+2. **Evidence score** — sum scored evidence from all seven layers.
 3. **Vote** — `vote_weight*10 + consensus_weight*batch_pool + layout_prior
    + own_nt_codon_support + analysis_weight*evidence_score`.
 4. **Screen again** — at most ONE alternate residue per site (the panel lists
@@ -180,7 +176,7 @@ One JSON document with `architecture`, `layers`, `image_count`,
 | `core/layout.py` | glued-token flow-scan decoder |
 | `core/consensus.py` | legacy consensus (comparison path) |
 | `core/io_utils.py` | reference loading, panel segmentation |
-| `tests/` | 18 unit tests |
+| `tests/` | 24 unit tests |
 | `benchmarks/evaluate.py` | reproducible evaluation |
 | `benchmarks/ocr_text_cache.json` | cached raw OCR texts used by the benchmark |
 

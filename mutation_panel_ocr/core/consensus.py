@@ -108,7 +108,8 @@ def _legal_direct(m, family, genome, spike_ref):
 
 def candidates_from_variants(variant_texts, candidate_fn, segment_fn=None,
                              declared=None, family="aa", genome=None,
-                             spike_ref=None, flow_fn=None, flow_weight=0.5):
+                             spike_ref=None, flow_fn=None, flow_weight=0.5,
+                             provenance=None):
     """Per-image vote table.
 
     A token that already satisfies the domain grammar AND the reference base /
@@ -119,6 +120,9 @@ def candidates_from_variants(variant_texts, candidate_fn, segment_fn=None,
     cnt = Counter()
     decl = declared
     pat = NT_RE if family == "nt" else AA_RE
+    # provenance: token -> (literal OCR string, evidence kind).  Filled in
+    # place so existing callers keep the two-value return contract.
+    prov = provenance if provenance is not None else {}
     for name, text in variant_texts.items():
         if segment_fn is not None:
             d, seg = segment_fn(text)
@@ -128,16 +132,6 @@ def candidates_from_variants(variant_texts, candidate_fn, segment_fn=None,
             seg = text
         if not seg:
             continue
-        # Ignore a completely garbled OCR variant instead of letting its
-        # expansion noise compete with readable variants on equal terms.
-        # Only long, almost tokenless segments are gated; short cropped
-        # variants keep their evidence.
-        raw_len = len(raw_tokens(seg))
-        if raw_len >= 20:
-            legal_n = sum(1 for m in pat.finditer(seg)
-                          if _legal_direct(m, family, genome, spike_ref))
-            if legal_n < 2 or legal_n / float(raw_len) < 0.03:
-                continue
         seen = {}
         covered = set()
         for m in pat.finditer(seg):
@@ -145,9 +139,11 @@ def candidates_from_variants(variant_texts, candidate_fn, segment_fn=None,
             direct = _legal_direct(m, family, genome, spike_ref)
             if direct:
                 seen[direct] = max(seen.get(direct, 0), 2.0)
+                prov.setdefault(direct, (m.group(0), "direct"))
             elif candidate_fn:
                 for t in sorted(candidate_fn(m.group(0)) or ()):
                     seen[t] = max(seen.get(t, 0), 1.0)
+                    prov.setdefault(t, (m.group(0), "fuzzy"))
         # Second pass: strings the strict regex missed entirely (letter read
         # as a digit, glued tokens, stray punctuation).  Lower weight because
         # these are reconstructions rather than literal readings.
@@ -157,6 +153,7 @@ def candidates_from_variants(variant_texts, candidate_fn, segment_fn=None,
                     continue
                 for t in sorted(candidate_fn(raw) or ()):
                     seen[t] = max(seen.get(t, 0), 0.5)
+                    prov.setdefault(t, (raw, "reconstruction"))
         # Flow-scan layer: recovers tokens glued together by the OCR engine.
         # Only meaningful for the amino-acid family on a spike reference.
         if flow_fn is not None and family == "aa":
@@ -167,6 +164,7 @@ def candidates_from_variants(variant_texts, candidate_fn, segment_fn=None,
                 w = w * flow_weight
                 if w > 0:
                     seen[t] = max(seen.get(t, 0.0), w)
+                    prov.setdefault(t, ("", "flow"))
         for t, w in seen.items():      # one vote per variant, never double
             cnt[t] += w
     return cnt, decl

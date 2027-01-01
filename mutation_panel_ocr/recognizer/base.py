@@ -29,6 +29,7 @@ class Recognition:
     declared: int = None
     variant_count: int = 0
     votes: Dict[str, float] = field(default_factory=dict)
+    provenance: Dict[str, tuple] = field(default_factory=dict)
 
     def vote_table(self):
         """Token -> summed per-variant weight (one vote per variant)."""

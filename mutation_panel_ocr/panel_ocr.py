@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """CLI for domain-constrained OCR of Nextstrain mutation-panel screenshots.
 
-Architecture (1.2.0)
+Architecture (1.2.2)
 ---------------------
   recognizer/ : image variants, OCR engines, glued-token flow; OBSERVES only
   analyzer/   : nucleotide site, amino-acid site, native/altered residue
@@ -38,7 +38,7 @@ from voting import LayeredVoter
 def process_one(path, args, genome, spike_ref, pipeline):
     rec = pipeline.recognize_image(path)
     own_nt = set()
-    if args.family == "aa" and args.use_nt_segment:
+    if args.family == "aa" and not args.no_nt_segment:
         d_nt, seg_nt = io_utils.segment_nt_changes(
             max(rec.texts.values(), key=len))
         cf_nt = functools.partial(grammar.nt_candidates, genome=genome)
@@ -62,8 +62,9 @@ def main():
     p.add_argument("--out", default="-", help="output json, '-' for stdout")
     p.add_argument("--workers", type=int, default=4)
     p.add_argument("--limit", type=int, default=0, help="only first N images")
-    p.add_argument("--use-nt-segment", action="store_true",
-                   help="also decode the Nt Changes block for aa support")
+    p.add_argument("--no-nt-segment", action="store_true",
+                   help="disable the Nt Changes block as aa codon evidence "
+                        "(enabled by default since 1.2.2)")
     p.add_argument("--consensus-weight", type=float, default=0.6)
     p.add_argument("--analysis-weight", type=float, default=1.0,
                    help="weight of the analyzer evidence in the final vote")

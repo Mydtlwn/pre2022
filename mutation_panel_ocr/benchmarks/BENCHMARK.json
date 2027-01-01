@@ -9,7 +9,8 @@
   "residue_transition",
   "glycosylation",
   "charge",
-  "other_properties"
+  "other_properties",
+  "literal_evidence"
  ],
  "analysis_weight": 1.0,
  "consensus_pool_size": 176,

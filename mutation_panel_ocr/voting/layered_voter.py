@@ -19,7 +19,6 @@ from collections import Counter
 
 from analyzer import default_analyzers
 from analyzer.base import AnalysisContext
-from core.codons import minimal_nt_options
 from core.grammar import parse_position
 
 
@@ -61,18 +60,21 @@ class LayeredVoter:
                               family=self.family, own_nt=own, pool=pool,
                               position_prior=self.position_prior,
                               declared=r.declared)
+            # Stage-1 provenance -> stage-2 context (was missing in 1.2.1)
+            prov = getattr(r, "provenance", {}) or {}
+            obs_kind = {o.token: o.kind for o in r.observations if o.kind}
+            obs_raw = {o.token: o.raw for o in r.observations if o.raw}
             for t, c in r.votes.items():
-                ctx = AnalysisContext(**ctx_common, vote=c)
+                raw, kind = prov.get(t, (obs_raw.get(t, ""), obs_kind.get(t, "")))
+                ctx = AnalysisContext(**ctx_common, vote=c, raw=raw,
+                                      evidence_kind=kind)
                 rep = self.analyzer.evaluate(t, ctx)
                 reports[t] = rep
                 s = (c * 10
                      + self.consensus_weight * pool.get((parse_position(t), t[-1]), 0)
                      + 12.0 * self.position_prior.get(parse_position(t), 0.0))
-                if self.family == "aa" and own and self.genome:
-                    opts, _ = minimal_nt_options(parse_position(t), t[0], t[-1],
-                                                 self.genome, self.spike_ref)
-                    if opts and any(all(x in own for x in o) for o in opts):
-                        s += 100
+                # Own-nucleotide support is an explicit analyzer evidence
+                # (see ResidueTransitionAnalyzer), not a hidden voter bonus.
                 base_scores[t] = s
 
             def total(item):

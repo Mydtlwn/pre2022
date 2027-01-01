@@ -81,7 +81,7 @@ class ResidueTransitionAnalyzer(Analyzer):
                     supported = any(all(x in ctx.own_nt for x in o) for o in opts)
                     facts["own_nt_support"] = supported
                     if supported:
-                        ev.append(Evidence(self.layer, 1.5,
+                        ev.append(Evidence(self.layer, 8.0,
                                            "minimal codon option present in own nt list"))
         if ctx.raw and len(ctx.raw) >= 1:
             tail = ctx.raw[-1]
