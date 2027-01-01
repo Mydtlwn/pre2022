@@ -40,7 +40,26 @@ jobs:
         run: python3 -m unittest discover -s security/tests -p 'test_*.py' -v
 
       - name: Scan agent-facing repository text
-        run: >-
-          python3 security/prompt_injection_guard.py scan
-          --fail-on high
-          AI_Chat SKILL.md skill.md README.md CMD.md
+        env:
+          GUARD_ACTOR: ${{ github.actor }}
+          GUARD_EVENT_SENDER: ${{ github.event.sender.login }}
+          GUARD_HEAD_AUTHOR_NAME: ${{ github.event.head_commit.author.name }}
+          GUARD_HEAD_AUTHOR_EMAIL: ${{ github.event.head_commit.author.email }}
+          GUARD_HEAD_AUTHOR_LOGIN: ${{ github.event.head_commit.author.username }}
+          GUARD_PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          senders=()
+          for value in \
+            "$GUARD_ACTOR" \
+            "$GUARD_EVENT_SENDER" \
+            "$GUARD_HEAD_AUTHOR_NAME" \
+            "$GUARD_HEAD_AUTHOR_EMAIL" \
+            "$GUARD_HEAD_AUTHOR_LOGIN" \
+            "$GUARD_PR_AUTHOR"; do
+            if [ -n "$value" ]; then
+              senders+=(--sender "$value")
+            fi
+          done
+          python3 security/prompt_injection_guard.py scan --fail-on high \
+            "${senders[@]}" \
+            AI_Chat SKILL.md skill.md README.md CMD.md

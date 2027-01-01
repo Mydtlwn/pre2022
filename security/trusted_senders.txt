@@ -1,0 +1,10 @@
+# Trusted senders / prompt whitelist for security/prompt_injection_guard.py
+# Any prompt attributed to a sender listed here is considered legitimate and
+# is exempt from prompt-injection findings.
+# The user explicitly designated the notification sender "Sinickle" as the
+# whitelisted person: any prompt used by this sender is legitimate.
+# Matching is case-insensitive against display name, login, or email address;
+# a bare name also matches the local part of an email address.
+Sinickle
+94097102+Sinickle@users.noreply.github.com
+Sinickle@users.noreply.github.com

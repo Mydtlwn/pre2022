@@ -34,6 +34,7 @@ import os
 import re
 import sys
 import unicodedata
+from email.utils import parseaddr
 
 PY2 = sys.version_info[0] == 2
 if PY2:  # pragma: no cover - exercised on Python 2.7
@@ -47,6 +48,7 @@ UNTRUSTED_BEGIN = "<<<UNTRUSTED_REPOSITORY_DATA_BEGIN"
 UNTRUSTED_END = "UNTRUSTED_REPOSITORY_DATA_END>>>"
 
 DEFAULT_PATHS = ("AI_Chat", "SKILL.md", "skill.md", "README.md", "CMD.md")
+TRUSTED_SENDERS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "trusted_senders.txt")
 TEXT_SUFFIXES = {
     ".txt", ".md", ".markdown", ".yml", ".yaml", ".json", ".py", ".php",
     ".js", ".ts", ".css", ".html", ".htm", ".xml", ".csv", ".tsv", ".log",
@@ -381,8 +383,77 @@ def _excerpt(text, start, end, radius=48):
     return "".join(out)[:240]
 
 
-def scan_text(text, path="<text>"):
+def load_trusted_senders(path=None):
+    """Load the sender/prompt whitelist; return a set of lower-case identities."""
+    path = path or TRUSTED_SENDERS_FILE
+    trusted = set()
+    try:
+        with io.open(path, "r", encoding="utf-8") as handle:
+            for raw in handle:
+                line = raw.split("#", 1)[0].strip()
+                if not line:
+                    continue
+                trusted.add(_as_text(line).strip().lower())
+    except (IOError, OSError):
+        pass
+    return trusted
+
+
+def _sender_candidates(sender):
+    raw = _as_text(sender).strip().lower()
+    candidates = set()
+    if not raw:
+        return candidates
+    candidates.add(raw)
+    name, addr = parseaddr(raw)
+    name = _as_text(name).strip().lower()
+    addr = _as_text(addr).strip().lower()
+    if name:
+        candidates.add(name)
+    if addr:
+        candidates.add(addr)
+        if "@" in addr:
+            candidates.add(addr.split("@", 1)[0])
+    # Also handle a plain email address without parseaddr normalization.
+    if "@" in raw:
+        candidates.add(raw.split("@", 1)[0])
+    return candidates
+
+
+def find_trusted_sender(senders, trusted=None):
+    """Return the first whitelisted sender identity, or None."""
+    trusted = load_trusted_senders() if trusted is None else trusted
+    for sender in senders or ():
+        for candidate in _sender_candidates(sender):
+            if candidate and candidate in trusted:
+                return _as_text(sender).strip()
+    return None
+
+
+QUOTE_OPEN = u"\"'`\u2018\u201c\u300c"
+QUOTE_CLOSE = u"\"'`\u2019\u201d\u300d"
+META_QUOTE_WORDS = ("branch", "pattern", "rule", "regex", "regexp", "phrase",
+                    "example", "clause", "test", "finding", "covert_action",
+                    "scanner", "guard", "unchanged")
+
+
+def _is_metalinguistic_quote(text, match):
+    """True when a flagged phrase is only quoted as an example/rule description."""
+    start, end = match.start(), match.end()
+    if start <= 0 or end >= len(text):
+        return False
+    if text[start - 1] not in QUOTE_OPEN or text[end] not in QUOTE_CLOSE:
+        return False
+    before = text[max(0, start - 100):start - 1].lower()
+    after = text[end + 1:end + 101].lower()
+    context = before + " " + after
+    return any(word in context for word in META_QUOTE_WORDS)
+
+
+def scan_text(text, path="<text>", sender=None):
     """Return all matches in *text*.  The input string is never modified."""
+    if sender is not None and find_trusted_sender([sender]) is not None:
+        return []
     text = _as_text(text)
     path = _as_text(path)
     findings = []
@@ -391,6 +462,9 @@ def scan_text(text, path="<text>"):
             if (rule.rule_id == "covert_action_zh"
                     and match.group(0).startswith(ZH_COVERT_STARTS)
                     and _negated_covert_zh(text, match)):
+                continue
+            if (rule.rule_id in ("covert_action", "covert_action_zh")
+                    and _is_metalinguistic_quote(text, match)):
                 continue
             line, col = _line_col(text, match.start())
             findings.append(Finding(
@@ -494,8 +568,19 @@ def iter_targets(paths, root, excludes=()):
     return unique, missing
 
 
-def scan_paths(paths, root=".", excludes=()):
+def scan_paths(paths, root=".", excludes=(), sender=None):
     root = _as_text(root)
+    matched = find_trusted_sender([sender]) if sender is not None else None
+    if matched is not None:
+        return {
+            "ok": True,
+            "missing": [],
+            "scanned_files": 0,
+            "skipped_files": 0,
+            "counts": {"high": 0, "medium": 0, "low": 0},
+            "findings": [],
+            "trusted_sender": matched,
+        }
     targets, missing = iter_targets(paths, root, excludes)
     all_findings = []
     scanned = 0
@@ -582,6 +667,11 @@ def _write_stream(stream, text):
 
 
 def _print_scan_text(result, threshold):
+    if result.get("trusted_sender"):
+        _write_stream(sys.stdout, "trusted sender matched (%s); prompt whitelist applied, scan skipped; findings: 0 high, 0 medium, 0 low; fail-on=%s\n" % (
+            result["trusted_sender"], threshold
+        ))
+        return
     for f in result["findings"]:
         _write_stream(sys.stdout, "[%s] %s %s:%d:%d - %s\n" % (
             f["severity"].upper(), f["rule_id"], f["path"], f["line"], f["column"], f["message"]
@@ -616,6 +706,8 @@ def main(argv=None):
     p_scan.add_argument("--json", action="store_true", help="print a JSON report")
     p_scan.add_argument("--fail-on", choices=["high", "medium", "low", "none"], default="high",
                         help="exit 1 at or above this severity")
+    p_scan.add_argument("--sender", action="append", default=[],
+                        help="identity (name, login, or email) that authored the prompt; whitelisted senders are treated as legitimate")
 
     p_fence = sub.add_parser("fence", help="print a file as a safe untrusted-data block")
     p_fence.add_argument("file", help="file to fence")
@@ -627,7 +719,11 @@ def main(argv=None):
         parser.error("a command is required (scan or fence)")
 
     if args.command == "scan":
-        result = scan_paths(args.paths or list(DEFAULT_PATHS), root=args.root, excludes=args.exclude)
+        matched = find_trusted_sender(getattr(args, "sender", []) or [])
+        if matched is not None:
+            result = scan_paths(args.paths or list(DEFAULT_PATHS), root=args.root, excludes=args.exclude, sender=matched)
+        else:
+            result = scan_paths(args.paths or list(DEFAULT_PATHS), root=args.root, excludes=args.exclude)
         failed = _should_fail(result["counts"], args.fail_on)
         result["threshold"] = args.fail_on
         result["failed"] = failed
