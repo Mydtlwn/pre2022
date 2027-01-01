@@ -1,0 +1,5 @@
+Pillow>=9.0
+numpy>=1.21
+pytesseract>=0.3.10
+PyYAML>=6.0
+# system dependency: tesseract-ocr >= 4.1 (eng language data)

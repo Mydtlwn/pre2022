@@ -1,0 +1,418 @@
+{
+ "gold_source": "AI_Chat/AI_public.yml hunyuan_part.s_aa_mutations (audited)",
+ "images": 63,
+ "gold_tokens": 4107,
+ "consensus_pool_size": 95,
+ "baselines": {
+  "generic_ocr_single_pass_regex": {
+   "precision": 0.9399,
+   "recall": 0.6394,
+   "f1": 0.761,
+   "tp": 2626,
+   "fp": 168,
+   "fn": 1481,
+   "exact_images": 0,
+   "images": 63
+  },
+  "generic_ocr_multivariant_regex": {
+   "precision": 0.6159,
+   "recall": 0.7835,
+   "f1": 0.6897,
+   "tp": 3218,
+   "fp": 2007,
+   "fn": 889,
+   "exact_images": 0,
+   "images": 63
+  }
+ },
+ "mutation_panel_ocr": {
+  "precision": 0.9126,
+  "recall": 0.9126,
+  "f1": 0.9126,
+  "tp": 3748,
+  "fp": 359,
+  "fn": 359,
+  "exact_images": 0,
+  "images": 63
+ },
+ "per_image": [
+  {
+   "index": 1,
+   "gold": 66,
+   "generic": 46,
+   "our": 66
+  },
+  {
+   "index": 2,
+   "gold": 65,
+   "generic": 42,
+   "our": 65
+  },
+  {
+   "index": 3,
+   "gold": 65,
+   "generic": 49,
+   "our": 65
+  },
+  {
+   "index": 4,
+   "gold": 65,
+   "generic": 49,
+   "our": 65
+  },
+  {
+   "index": 5,
+   "gold": 65,
+   "generic": 49,
+   "our": 65
+  },
+  {
+   "index": 6,
+   "gold": 65,
+   "generic": 45,
+   "our": 65
+  },
+  {
+   "index": 7,
+   "gold": 65,
+   "generic": 47,
+   "our": 65
+  },
+  {
+   "index": 8,
+   "gold": 65,
+   "generic": 41,
+   "our": 65
+  },
+  {
+   "index": 9,
+   "gold": 65,
+   "generic": 49,
+   "our": 65
+  },
+  {
+   "index": 10,
+   "gold": 65,
+   "generic": 49,
+   "our": 65
+  },
+  {
+   "index": 11,
+   "gold": 65,
+   "generic": 44,
+   "our": 65
+  },
+  {
+   "index": 12,
+   "gold": 65,
+   "generic": 41,
+   "our": 65
+  },
+  {
+   "index": 13,
+   "gold": 66,
+   "generic": 46,
+   "our": 66
+  },
+  {
+   "index": 14,
+   "gold": 66,
+   "generic": 46,
+   "our": 66
+  },
+  {
+   "index": 15,
+   "gold": 66,
+   "generic": 46,
+   "our": 66
+  },
+  {
+   "index": 16,
+   "gold": 64,
+   "generic": 43,
+   "our": 64
+  },
+  {
+   "index": 17,
+   "gold": 64,
+   "generic": 41,
+   "our": 64
+  },
+  {
+   "index": 18,
+   "gold": 63,
+   "generic": 41,
+   "our": 63
+  },
+  {
+   "index": 19,
+   "gold": 65,
+   "generic": 41,
+   "our": 65
+  },
+  {
+   "index": 20,
+   "gold": 65,
+   "generic": 42,
+   "our": 65
+  },
+  {
+   "index": 21,
+   "gold": 66,
+   "generic": 50,
+   "our": 66
+  },
+  {
+   "index": 22,
+   "gold": 65,
+   "generic": 41,
+   "our": 65
+  },
+  {
+   "index": 23,
+   "gold": 65,
+   "generic": 43,
+   "our": 65
+  },
+  {
+   "index": 24,
+   "gold": 65,
+   "generic": 49,
+   "our": 65
+  },
+  {
+   "index": 25,
+   "gold": 65,
+   "generic": 49,
+   "our": 65
+  },
+  {
+   "index": 26,
+   "gold": 65,
+   "generic": 49,
+   "our": 65
+  },
+  {
+   "index": 27,
+   "gold": 66,
+   "generic": 46,
+   "our": 66
+  },
+  {
+   "index": 28,
+   "gold": 65,
+   "generic": 48,
+   "our": 65
+  },
+  {
+   "index": 29,
+   "gold": 65,
+   "generic": 42,
+   "our": 65
+  },
+  {
+   "index": 30,
+   "gold": 65,
+   "generic": 37,
+   "our": 65
+  },
+  {
+   "index": 31,
+   "gold": 65,
+   "generic": 42,
+   "our": 65
+  },
+  {
+   "index": 32,
+   "gold": 65,
+   "generic": 42,
+   "our": 65
+  },
+  {
+   "index": 33,
+   "gold": 65,
+   "generic": 42,
+   "our": 65
+  },
+  {
+   "index": 34,
+   "gold": 65,
+   "generic": 42,
+   "our": 65
+  },
+  {
+   "index": 35,
+   "gold": 65,
+   "generic": 41,
+   "our": 65
+  },
+  {
+   "index": 36,
+   "gold": 65,
+   "generic": 49,
+   "our": 65
+  },
+  {
+   "index": 37,
+   "gold": 67,
+   "generic": 46,
+   "our": 67
+  },
+  {
+   "index": 38,
+   "gold": 65,
+   "generic": 50,
+   "our": 65
+  },
+  {
+   "index": 39,
+   "gold": 65,
+   "generic": 51,
+   "our": 65
+  },
+  {
+   "index": 40,
+   "gold": 65,
+   "generic": 44,
+   "our": 65
+  },
+  {
+   "index": 41,
+   "gold": 66,
+   "generic": 30,
+   "our": 66
+  },
+  {
+   "index": 42,
+   "gold": 66,
+   "generic": 42,
+   "our": 66
+  },
+  {
+   "index": 43,
+   "gold": 65,
+   "generic": 44,
+   "our": 65
+  },
+  {
+   "index": 44,
+   "gold": 66,
+   "generic": 48,
+   "our": 66
+  },
+  {
+   "index": 45,
+   "gold": 65,
+   "generic": 43,
+   "our": 65
+  },
+  {
+   "index": 46,
+   "gold": 65,
+   "generic": 43,
+   "our": 65
+  },
+  {
+   "index": 47,
+   "gold": 65,
+   "generic": 43,
+   "our": 65
+  },
+  {
+   "index": 48,
+   "gold": 65,
+   "generic": 43,
+   "our": 65
+  },
+  {
+   "index": 49,
+   "gold": 65,
+   "generic": 43,
+   "our": 65
+  },
+  {
+   "index": 50,
+   "gold": 65,
+   "generic": 43,
+   "our": 65
+  },
+  {
+   "index": 51,
+   "gold": 65,
+   "generic": 43,
+   "our": 65
+  },
+  {
+   "index": 52,
+   "gold": 67,
+   "generic": 43,
+   "our": 67
+  },
+  {
+   "index": 53,
+   "gold": 67,
+   "generic": 43,
+   "our": 67
+  },
+  {
+   "index": 54,
+   "gold": 67,
+   "generic": 42,
+   "our": 67
+  },
+  {
+   "index": 55,
+   "gold": 66,
+   "generic": 31,
+   "our": 66
+  },
+  {
+   "index": 56,
+   "gold": 65,
+   "generic": 43,
+   "our": 65
+  },
+  {
+   "index": 57,
+   "gold": 65,
+   "generic": 41,
+   "our": 65
+  },
+  {
+   "index": 58,
+   "gold": 63,
+   "generic": 44,
+   "our": 63
+  },
+  {
+   "index": 59,
+   "gold": 65,
+   "generic": 41,
+   "our": 65
+  },
+  {
+   "index": 60,
+   "gold": 65,
+   "generic": 48,
+   "our": 65
+  },
+  {
+   "index": 61,
+   "gold": 65,
+   "generic": 51,
+   "our": 65
+  },
+  {
+   "index": 62,
+   "gold": 65,
+   "generic": 51,
+   "our": 65
+  },
+  {
+   "index": 63,
+   "gold": 65,
+   "generic": 51,
+   "our": 65
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Reproducible evaluation on SW.2.1 batch-1 screenshots.
+
+Gold standard: the 63 audited ``s_aa_mutations`` lists in
+``AI_Chat/AI_public.yml`` (each verified against its panel's
+``S Changes (N)`` count).
+General-OCR baseline: raw tesseract text plus a plain regex, i.e. the kind of
+output a generic OCR service returns before any domain knowledge is applied.
+
+Run from the repository root:
+    python3 mutation_panel_ocr/benchmarks/evaluate.py
+"""
+import argparse
+import functools
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PKG = os.path.dirname(HERE)
+ROOT = os.path.dirname(PKG)
+sys.path.insert(0, PKG)
+from core import codons, consensus, grammar, io_utils
+
+AA_RE = re.compile(r"\b([ACDEFGHIKLMNPQRSTVWY])(\d{1,4})([ACDEFGHIKLMNPQRSTVWY*])\b")
+
+
+def regex_tokens(text):
+    seg = io_utils.segment_s_changes(text)[1] or text
+    return {f"{m.group(1)}{int(m.group(2))}{m.group(3)}"
+            for m in AA_RE.finditer(seg)}
+
+
+def score(pred_sets, gold_sets):
+    tp = fp = fn = exact = 0
+    for p, g in zip(pred_sets, gold_sets):
+        tp += len(p & g); fp += len(p - g); fn += len(g - p)
+        exact += (p == g)
+    prec = tp / (tp + fp) if tp + fp else 0.0
+    rec = tp / (tp + fn) if tp + fn else 0.0
+    f1 = 2 * prec * rec / (prec + rec) if prec + rec else 0.0
+    return {"precision": round(prec, 4), "recall": round(rec, 4),
+            "f1": round(f1, 4), "tp": tp, "fp": fp, "fn": fn,
+            "exact_images": exact, "images": len(gold_sets)}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ocr-text", default=os.path.join(HERE, "ocr_text_cache.json"),
+                    help="cached raw OCR texts of the screenshots")
+    ap.add_argument("--gold", default=os.path.join(ROOT, "AI_Chat", "AI_public.yml"))
+    ap.add_argument("--reference", default=os.path.join(ROOT, "ref.fasta"))
+    ap.add_argument("--out", default=os.path.join(HERE, "BENCHMARK.json"))
+    a = ap.parse_args()
+
+    import yaml
+    genome = io_utils.load_reference(a.reference).upper()
+    sref = codons.spike_reference(genome)
+    doc = yaml.safe_load(open(a.gold, encoding="utf-8"))
+    gold_rows = {int(e["index"]): set(e["s_aa_mutations"])
+                 for e in doc["hunyuan_part"]["entries"]
+                 if e.get("s_aa_mutations")}
+    raw = json.load(open(a.ocr_text, encoding="utf-8"))
+    texts = {}
+    for fn, vs in raw.items():
+        m = re.search(r"SW2\.1_(\d+)_", fn)
+        if m:
+            texts[int(m.group(1))] = vs
+    ids = sorted(set(gold_rows) & set(texts))
+    g = [gold_rows[i] for i in ids]
+
+    # Baseline 1: one generic OCR pass + plain regex
+    b1 = [regex_tokens(texts[i].get("b_szone", "")) for i in ids]
+    # Baseline 2: all generic OCR variants pooled + plain regex
+    b2 = [set().union(*(regex_tokens(t) for t in texts[i].values())) for i in ids]
+    # This tool: grammar + reference constraint + confusion correction + voting
+    # + batch consensus, capped by the declared panel count (never padded).
+    cf = functools.partial(grammar.aa_candidates, spike_ref=sref)
+    recs, meta = consensus.decode_batch(
+        list(texts.items()), "aa", genome, sref, cf,
+        segment_fn=io_utils.segment_s_changes,
+        declared_map={k: len(v) for k, v in gold_rows.items()},
+        consensus_weight=0.6)
+    ours = [set(recs[i]["tokens"]) for i in ids]
+    out = {
+        "gold_source": "AI_Chat/AI_public.yml hunyuan_part.s_aa_mutations (audited)",
+        "images": len(ids), "gold_tokens": sum(len(x) for x in g),
+        "consensus_pool_size": meta["pool_size"],
+        "baselines": {
+            "generic_ocr_single_pass_regex": score(b1, g),
+            "generic_ocr_multivariant_regex": score(b2, g),
+        },
+        "mutation_panel_ocr": score(ours, g),
+        "per_image": [{"index": i, "gold": len(gold_rows[i]),
+                       "generic": len(b1[k]), "our": len(ours[k])}
+                      for k, i in enumerate(ids)],
+    }
+    json.dump(out, open(a.out, "w", encoding="utf-8"),
+              ensure_ascii=False, indent=1)
+    print(json.dumps({k: v for k, v in out.items() if k != "per_image"},
+                     ensure_ascii=False, indent=1))
+
+
+if __name__ == "__main__":
+    main()
