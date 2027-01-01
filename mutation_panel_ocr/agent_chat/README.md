@@ -8,7 +8,10 @@ not built-in logic.
 ## What it provides
 
 * **Multiple models and multiple users.** `config/identities.json` lists plate
-  ids `M##` for models and `U##` for humans. Add or remove them freely.
+  ids `M##` for models and `U##` for humans. The default roster is **3 models
+  and 2 users**; users can be raised to 3 (`U03` is an `upgrade_candidate`,
+  disabled by default), and models can grow to a hard ceiling of **8**
+  (`M01`-`M08`). The registry refuses a ninth model or a fourth user.
 * **Identity plates.** Every message carries `[M01 Hunyuan]` / `[U01 Operator]`,
   exactly like a group-chat roster.
 * **Non-self model judgement.** `IdentityRegistry.judge()` classifies each
@@ -49,7 +52,7 @@ not built-in logic.
 
 | File | Purpose |
 |---|---|
-| `identities.json` | models, human users, plate ids, backends |
+| `identities.json` | models, human users, plate ids, backends, capacity |
 | `models.json` | backend descriptors, all `enabled: false`, external dispatch |
 | `roles.json` | domains, triggers, silence policy, assignments |
 | `room.json` | room rules, activation source, scenario plugin pointer |
@@ -101,7 +104,7 @@ are enforced by the viewer-bound store, not by convention.
 python3 -m unittest discover -s agent_chat/tests -p 'test_*.py' -v
 ```
 
-17 tests cover plate parsing, non-self judgement, cross-box access denial,
+19 tests cover plate parsing, capacity ceilings and the 2->3 user upgrade,, non-self judgement, cross-box access denial,
 private-note isolation, trigger activation and silence, external reply
 consumption, judgement-matrix coverage of human users, and configuration
 templates being explicitly unimplemented.

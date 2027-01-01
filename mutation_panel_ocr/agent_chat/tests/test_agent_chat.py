@@ -53,6 +53,48 @@ class IdentityTests(unittest.TestCase):
         self.assertEqual(j.author_tag, "[M02 Doubao]")
         self.assertTrue(r.judge("M01", "M03").same_model)
 
+    def test_capacity_ceiling_and_upgrade(self):
+        r = registry()
+        cap = r.capacity()
+        self.assertEqual(cap["models"], 3)
+        self.assertEqual(cap["model_capacity"], 8)
+        self.assertEqual(cap["model_default"], 3)
+        self.assertEqual(cap["users"], 2)
+        self.assertEqual(cap["user_capacity"], 3)
+        self.assertEqual(cap["user_default"], 2)
+        self.assertTrue(cap["user_upgradeable"])
+        # raise users 2 -> 3 (the one allowed upgrade)
+        r.add(Identity("U03", "Reviewer", "human"))
+        self.assertEqual(r.capacity()["users"], 3)
+        self.assertFalse(r.capacity()["user_upgradeable"])
+        with self.assertRaises(ValueError):
+            r.add(Identity("U04", "Extra", "human"))
+        with self.assertRaises(ValueError):
+            r.add(Identity("U09", "Extra", "human"))
+        # grow models 3 -> 8, ninth refused
+        for n in range(4, 9):
+            r.add(Identity(f"M{n:02d}", f"Model{n}", "model", f"b{n}"))
+        self.assertEqual(r.capacity()["models"], 8)
+        with self.assertRaises(ValueError):
+            r.add(Identity("M09", "Ninth", "model", "b9"))
+        with self.assertRaises(ValueError):
+            r.add(Identity("M10", "Tenth", "model", "b10"))
+
+    def test_config_driven_capacity(self):
+        r = IdentityRegistry.from_config({
+            "model_capacity": 8, "user_capacity": 3, "default_users": 2,
+            "identities": [{"pid": "M01", "name": "A", "kind": "model",
+                            "backend": "a"},
+                           {"pid": "U01", "name": "X", "kind": "human"}]})
+        self.assertEqual(r.max_models, 8)
+        self.assertEqual(r.max_users, 3)
+        self.assertEqual(r.default_users, 2)
+        self.assertEqual(r.capacity()["user_slots_free"], 2)
+        with self.assertRaises(ValueError):
+            IdentityRegistry(max_models=9)
+        with self.assertRaises(ValueError):
+            IdentityRegistry(max_users=4)
+
     def test_bad_plate_ids_rejected(self):
         with self.assertRaises(ValueError):
             registry().add(Identity("U09", "X", "model", "x"))
@@ -176,6 +218,11 @@ class EngineTests(unittest.TestCase):
         v = self.e.validate()
         self.assertTrue(v["ok"], v["errors"])
         self.assertEqual(v["identities"], 5)
+        c = v["capacity"]
+        self.assertEqual((c["models"], c["users"]), (3, 2))
+        self.assertEqual((c["model_capacity"], c["user_capacity"]), (8, 3))
+        self.assertEqual((c["model_default"], c["user_default"]), (3, 2))
+        self.assertTrue(c["user_upgradeable"])
         self.assertEqual(set(v["backends"]), {"hunyuan", "doubao", "zhipu"})
         for item in json.load(open(os.path.join(CONFIG, "models.json")))["models"]:
             self.assertFalse(item["enabled"])
@@ -240,6 +287,11 @@ class EngineTests(unittest.TestCase):
                          "phylogenetics and lineage evolution")
         self.assertEqual(roster["M03"]["activation"], "silent_unless_triggered")
         self.assertIsNone(roster["U02"]["role"])
+        self.assertNotIn("U03", roster)
+        doc = json.load(open(os.path.join(CONFIG, "identities.json")))
+        self.assertEqual(doc["default_users"], 2)
+        self.assertEqual(doc["upgradeable_to_users"], 3)
+        self.assertFalse(doc["upgrade_candidates"][0]["enabled"])
 
 
 if __name__ == "__main__":

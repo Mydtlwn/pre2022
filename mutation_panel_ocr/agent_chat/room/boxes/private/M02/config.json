@@ -1,0 +1,17 @@
+{
+ "holder": "M02",
+ "scope": "private",
+ "readable_by": [
+  "M02"
+ ],
+ "writable_by": [
+  "M02"
+ ],
+ "purpose": "hidden hand and private notes for Doubao",
+ "kind": "model",
+ "backend": "doubao",
+ "can_see": [
+  "common",
+  "M02"
+ ]
+}

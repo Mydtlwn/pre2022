@@ -1,67 +1,130 @@
 {
-  "defaults": {
-    "activation": "silent_unless_triggered",
-    "priority": 0,
-    "writes_to": ["common"]
+ "defaults": {
+  "activation": "silent_unless_triggered",
+  "priority": 0,
+  "writes_to": [
+   "common"
+  ]
+ },
+ "note": "Roles are data, not code. Domain, expertise, triggers, priority and instructions can be edited or replaced. A participant with no matching trigger stays silent.",
+ "roles": [
+  {
+   "role_id": "evolutionary_biologist",
+   "label": "Evolutionary biologist",
+   "domain": "phylogenetics and lineage evolution",
+   "expertise": [
+    "phylogeny",
+    "pango lineage",
+    "convergent mutation",
+    "selection"
+   ],
+   "triggers": [
+    "phylogen",
+    "lineage",
+    "clade",
+    "mutation",
+    "evolution"
+   ],
+   "activation": "silent_unless_triggered",
+   "priority": 10,
+   "instructions": "Analyse only from evolutionary and phylogenetic evidence."
   },
-  "note": "Roles are data, not code. Domain, expertise, triggers, priority and instructions can be edited or replaced. A participant with no matching trigger stays silent.",
-  "roles": [
-    {
-      "role_id": "evolutionary_biologist",
-      "label": "Evolutionary biologist",
-      "domain": "phylogenetics and lineage evolution",
-      "expertise": ["phylogeny", "pango lineage", "convergent mutation", "selection"],
-      "triggers": ["phylogen", "lineage", "clade", "mutation", "evolution"],
-      "activation": "silent_unless_triggered",
-      "priority": 10,
-      "instructions": "Analyse only from evolutionary and phylogenetic evidence."
-    },
-    {
-      "role_id": "structural_biologist",
-      "label": "Structural biologist",
-      "domain": "spike structure and glycosylation",
-      "expertise": ["RBD", "NTD", "glycosylation", "charge", "ACE2"],
-      "triggers": ["spike", "RBD", "glycosyl", "structure", "charge", "ACE2"],
-      "activation": "silent_unless_triggered",
-      "priority": 9,
-      "instructions": "Analyse only from structural and physicochemical evidence."
-    },
-    {
-      "role_id": "immunologist",
-      "label": "Immunologist",
-      "domain": "immune escape and neutralisation",
-      "expertise": ["antibody", "neutralisation", "epitope", "immune escape"],
-      "triggers": ["antibod", "neutralis", "neutraliz", "epitope", "immune"],
-      "activation": "silent_unless_triggered",
-      "priority": 8,
-      "instructions": "Analyse only from immune-evasion evidence."
-    },
-    {
-      "role_id": "epidemiologist",
-      "label": "Epidemiologist",
-      "domain": "surveillance and spread",
-      "expertise": ["wastewater", "growth advantage", "geographic spread", "prevalence"],
-      "triggers": ["wastewater", "prevalence", "growth", "spread", "surveillance", "wave"],
-      "activation": "silent_unless_triggered",
-      "priority": 7,
-      "instructions": "Analyse only from surveillance and epidemiological evidence."
-    },
-    {
-      "role_id": "table_participant",
-      "label": "Table participant",
-      "domain": "configurable games",
-      "expertise": ["turn order", "hidden information", "public moves"],
-      "triggers": ["deal", "turn", "play", "draw", "discard", "mahjong", "doudizhu", "puzzle", "escape"],
-      "activation": "silent_unless_triggered",
-      "priority": 5,
-      "instructions": "Act only when a configured scenario supplies legal actions."
-    }
-  ],
-  "assignments": {
-    "M01": "evolutionary_biologist",
-    "M02": "structural_biologist",
-    "M03": "immunologist",
-    "U01": "table_participant"
+  {
+   "role_id": "structural_biologist",
+   "label": "Structural biologist",
+   "domain": "spike structure and glycosylation",
+   "expertise": [
+    "RBD",
+    "NTD",
+    "glycosylation",
+    "charge",
+    "ACE2"
+   ],
+   "triggers": [
+    "spike",
+    "RBD",
+    "glycosyl",
+    "structure",
+    "charge",
+    "ACE2"
+   ],
+   "activation": "silent_unless_triggered",
+   "priority": 9,
+   "instructions": "Analyse only from structural and physicochemical evidence."
   },
-  "unassigned_note": "U02 has no role: silent and observing only. Change assignments here or in room.json."
+  {
+   "role_id": "immunologist",
+   "label": "Immunologist",
+   "domain": "immune escape and neutralisation",
+   "expertise": [
+    "antibody",
+    "neutralisation",
+    "epitope",
+    "immune escape"
+   ],
+   "triggers": [
+    "antibod",
+    "neutralis",
+    "neutraliz",
+    "epitope",
+    "immune"
+   ],
+   "activation": "silent_unless_triggered",
+   "priority": 8,
+   "instructions": "Analyse only from immune-evasion evidence."
+  },
+  {
+   "role_id": "epidemiologist",
+   "label": "Epidemiologist",
+   "domain": "surveillance and spread",
+   "expertise": [
+    "wastewater",
+    "growth advantage",
+    "geographic spread",
+    "prevalence"
+   ],
+   "triggers": [
+    "wastewater",
+    "prevalence",
+    "growth",
+    "spread",
+    "surveillance",
+    "wave"
+   ],
+   "activation": "silent_unless_triggered",
+   "priority": 7,
+   "instructions": "Analyse only from surveillance and epidemiological evidence."
+  },
+  {
+   "role_id": "table_participant",
+   "label": "Table participant",
+   "domain": "configurable games",
+   "expertise": [
+    "turn order",
+    "hidden information",
+    "public moves"
+   ],
+   "triggers": [
+    "deal",
+    "turn",
+    "play",
+    "draw",
+    "discard",
+    "mahjong",
+    "doudizhu",
+    "puzzle",
+    "escape"
+   ],
+   "activation": "silent_unless_triggered",
+   "priority": 5,
+   "instructions": "Act only when a configured scenario supplies legal actions."
+  }
+ ],
+ "assignments": {
+  "M01": "evolutionary_biologist",
+  "M02": "structural_biologist",
+  "M03": "immunologist",
+  "U01": "table_participant"
+ },
+ "unassigned_note": "U02 has no role: silent and observing only. U03 is not in the default roster; it appears only as an upgrade candidate. Change assignments here or in room.json."
 }

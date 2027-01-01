@@ -14,6 +14,12 @@ from dataclasses import dataclass, asdict
 
 TAG_RE = re.compile(r"^\[([A-Z]\d{2})\s+([^\]]+)\]")
 MODEL_PREFIX, USER_PREFIX = "M", "U"
+DEFAULT_MODEL_CAPACITY = 8      # hard ceiling on the number of models
+DEFAULT_MODEL_COUNT = 3         # room starts with 3 models
+DEFAULT_USER_CAPACITY = 3       # users may be raised from 2 to 3
+DEFAULT_USER_COUNT = 2          # default users, upgradeable to capacity
+MODEL_PID_RE = re.compile(r"^M0[1-8]$")
+USER_PID_RE = re.compile(r"^U0[1-3]$")
 
 
 @dataclass(frozen=True)
@@ -53,7 +59,16 @@ class PeerJudgement:
 class IdentityRegistry:
     """Roster of models and humans; resolves plates and judges peers."""
 
-    def __init__(self, identities=None):
+    def __init__(self, identities=None, max_models=DEFAULT_MODEL_CAPACITY,
+                 max_users=DEFAULT_USER_CAPACITY,
+                 default_users=DEFAULT_USER_COUNT):
+        if not (1 <= int(max_models) <= DEFAULT_MODEL_CAPACITY):
+            raise ValueError("max_models must be between 1 and 8")
+        if not (1 <= int(max_users) <= DEFAULT_USER_CAPACITY):
+            raise ValueError("max_users must be between 1 and 3")
+        self.max_models = int(max_models)
+        self.max_users = int(max_users)
+        self.default_users = int(default_users)
         self._by_pid = {}
         for i in identities or []:
             self.add(i if isinstance(i, Identity) else Identity(**i))
@@ -61,9 +76,22 @@ class IdentityRegistry:
     def add(self, identity):
         if identity.kind not in ("model", "human"):
             raise ValueError("kind must be model or human: " + identity.kind)
-        prefix = MODEL_PREFIX if identity.kind == "model" else USER_PREFIX
-        if not identity.pid.startswith(prefix):
-            raise ValueError(f"{identity.kind} plate id must start with {prefix}")
+        if identity.kind == "model":
+            if not MODEL_PID_RE.match(identity.pid):
+                raise ValueError(
+                    f"model plate id must be in M01-M08: {identity.pid}")
+            if len(self.models) >= self.max_models:
+                raise ValueError(
+                    f"model capacity reached ({self.max_models}): "
+                    + identity.pid)
+        else:
+            if not USER_PID_RE.match(identity.pid):
+                raise ValueError("human plate id must be in U01-U03: "
+                                 + identity.pid)
+            if len(self.humans) >= self.max_users:
+                raise ValueError(
+                    f"user capacity reached ({self.max_users}); "
+                    "raise user_capacity first: " + identity.pid)
         if identity.pid in self._by_pid:
             raise ValueError("duplicate plate id: " + identity.pid)
         if identity.kind == "model" and not identity.backend:
@@ -132,4 +160,22 @@ class IdentityRegistry:
 
     @classmethod
     def from_config(cls, doc):
-        return cls([Identity(**x) for x in doc.get("identities", [])])
+        return cls([Identity(**x) for x in doc.get("identities", [])],
+                   max_models=doc.get("model_capacity",
+                                      DEFAULT_MODEL_CAPACITY),
+                   max_users=doc.get("user_capacity",
+                                     DEFAULT_USER_CAPACITY),
+                   default_users=doc.get("default_users",
+                                         DEFAULT_USER_COUNT))
+
+    def capacity(self):
+        """Configured ceilings, defaults and current counts of each kind."""
+        return {"model_capacity": self.max_models,
+                "model_default": DEFAULT_MODEL_COUNT,
+                "models": len(self.models),
+                "model_slots_free": self.max_models - len(self.models),
+                "user_capacity": self.max_users,
+                "user_default": self.default_users,
+                "users": len(self.humans),
+                "user_slots_free": self.max_users - len(self.humans),
+                "user_upgradeable": len(self.humans) < self.max_users}

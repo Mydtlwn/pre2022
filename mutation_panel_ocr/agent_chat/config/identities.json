@@ -1,5 +1,16 @@
 {
-  "note": "Initial roster. Add or remove models and human users freely; plate ids M## are models, U## are humans.",
+  "note": "Initial roster: default 2 human users (upgradeable to 3) and default 3 models (ceiling 8). Plate ids M## are models, U## are humans.",
+  "model_capacity": 8,
+  "default_models": 3,
+  "user_capacity": 3,
+  "default_users": 2,
+  "upgradeable_to_users": 3,
+  "capacity_note": "The room starts with exactly 2 users and 3 models. A third user U03 can be enabled up to user_capacity=3; a ninth model is refused by the registry.",
+  "upgrade_candidates": [
+    {"pid": "U03", "name": "Reviewer", "kind": "human", "enabled": false,
+     "note": "Not in the default roster. Add to identities and set enabled=true to raise users from 2 to 3."}
+  ],
+  "model_candidates_note": "Models may be added as M04 through M08 up to model_capacity=8; each needs a backend descriptor in models.json.",
   "identities": [
     {"pid": "M01", "name": "Hunyuan", "kind": "model", "backend": "hunyuan", "model_config": "models.json"},
     {"pid": "M02", "name": "Doubao", "kind": "model", "backend": "doubao", "model_config": "models.json"},

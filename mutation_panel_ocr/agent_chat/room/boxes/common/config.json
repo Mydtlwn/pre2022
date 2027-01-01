@@ -1,0 +1,43 @@
+{
+ "holder": "common",
+ "scope": "common",
+ "readable_by": [
+  "M01",
+  "M02",
+  "M03",
+  "U01",
+  "U02"
+ ],
+ "writable_by": [
+  "M01",
+  "M02",
+  "M03",
+  "U01",
+  "U02"
+ ],
+ "purpose": "public chat, public table state and room rules",
+ "game": "configurable",
+ "max_rounds": 200,
+ "players": [
+  "M01",
+  "M02",
+  "M03",
+  "U01",
+  "U02"
+ ],
+ "rules": {
+  "identity_plates": true,
+  "non_self_model_judgement": true,
+  "common_box_plus_own_private_box_only": true,
+  "silence_without_trigger": true,
+  "activation_window": 20,
+  "append_only_public_log": true,
+  "no_model_contact": true,
+  "model_capacity": 8,
+  "default_models": 3,
+  "default_users": 2,
+  "user_capacity": 3,
+  "user_upgradeable_to": 3
+ },
+ "visibility": "private boxes are readable only by their holder"
+}

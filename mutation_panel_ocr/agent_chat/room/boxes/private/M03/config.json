@@ -1,0 +1,17 @@
+{
+ "holder": "M03",
+ "scope": "private",
+ "readable_by": [
+  "M03"
+ ],
+ "writable_by": [
+  "M03"
+ ],
+ "purpose": "hidden hand and private notes for Zhipu",
+ "kind": "model",
+ "backend": "zhipu",
+ "can_see": [
+  "common",
+  "M03"
+ ]
+}

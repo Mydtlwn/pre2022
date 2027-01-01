@@ -1,0 +1,17 @@
+{
+ "holder": "U02",
+ "scope": "private",
+ "readable_by": [
+  "U02"
+ ],
+ "writable_by": [
+  "U02"
+ ],
+ "purpose": "hidden hand and private notes for Observer",
+ "kind": "human",
+ "backend": "",
+ "can_see": [
+  "common",
+  "U02"
+ ]
+}

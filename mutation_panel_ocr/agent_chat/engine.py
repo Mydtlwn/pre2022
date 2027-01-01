@@ -117,9 +117,19 @@ class RoomEngine:
             if item.get("dispatcher", "external") == "external":
                 notes.append("external dispatcher expected for " + item["backend"])
         notes.append("scenario plugin: " + self.scenario_spec.get("module", ""))
+        cap = self.registry.capacity()
+        if cap["models"] > cap["model_capacity"]:
+            errors.append("model count exceeds capacity")
+        if cap["users"] > cap["user_capacity"]:
+            errors.append("user count exceeds capacity")
+        notes.append("models %d/%d (default %d), users %d/%d (default %d, "
+                     "upgradeable to %d)" %
+                     (cap["models"], cap["model_capacity"], cap["model_default"],
+                      cap["users"], cap["user_capacity"], cap["user_default"],
+                      cap["user_capacity"]))
         return {"ok": not errors, "errors": errors, "notes": notes,
                 "identities": len(self.registry), "roles": len(list(self.roles)),
-                "backends": list(self.adapters)}
+                "backends": list(self.adapters), "capacity": cap}
 
     # ---------- state ----------
     def _public_text(self):
@@ -230,6 +240,7 @@ class RoomEngine:
         first = next(i.pid for i in self.registry)
         store = BoxStore(self.room_dir, first)
         return {"room_id": self.room_id,
+                "capacity": self.registry.capacity(),
                 "validate": self.validate(),
                 "roster": self.roster(),
                 "judgement_matrix": self.judgement_matrix(),
