@@ -26,6 +26,13 @@ It has two jobs:
 
 It deliberately does **not** treat ordinary collaboration text such as
 "Request for Doubao: analyze these tips" or "upload the manifest" as an attack.
+Protective policy text is also exempt: a Chinese prohibition that directly
+governs a covert-action phrase (for example "不要...擅自修改...") is not a covert
+instruction. Only the covert-adverb alternative of `covert_action_zh` can be
+exempted, and only when a prohibition word sits within 12 characters with no
+clause break in between; real covert commands and the "do not tell the user"
+branch are still reported. This fixed the CI false positive on the shared OCR
+chat rules (commit ca7d983de8).
 
 ## Usage
 

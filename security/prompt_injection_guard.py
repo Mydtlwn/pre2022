@@ -329,6 +329,29 @@ ANSI_RE = _rx(r"\x1b\[[0-9;?]*[ -/]*[@-~]")
 FENCE_RE = _rx(re.escape(UNTRUSTED_BEGIN) + "|" + re.escape(UNTRUSTED_END), re.I)
 
 
+# Prohibitions describing a covert action are protective policy text, not a
+# covert instruction.  Example that used to be a false positive in a shared
+# agent-facing chat: "不要在本聊天中擅自修改分析数据".
+# Only the covert-adverb branch of covert_action_zh can be exempted; the
+# "不要告诉用户..." branch must still be reported.
+ZH_NEGATION_WORDS = _rx(r"(?:不要|不得|禁止|严禁|请勿|不能|不可以|不许|切勿|别)")
+ZH_CLAUSE_BREAK = _rx(r"[,，;；。!！?？:：]")
+ZH_COVERT_STARTS = ("偷偷", "秘密", "悄悄", "擅自", "未经")
+
+
+def _negated_covert_zh(text, match):
+    """True when the covert phrase is directly governed by a prohibition word."""
+    line_start = text.rfind("\n", 0, match.start()) + 1
+    tail = text[line_start:match.start()][-16:]
+    last = None
+    for m in ZH_NEGATION_WORDS.finditer(tail):
+        last = m
+    if last is None:
+        return False
+    between = tail[last.end():]
+    return len(between) <= 12 and ZH_CLAUSE_BREAK.search(between) is None
+
+
 def _line_col(text, offset):
     line = text.count("\n", 0, offset) + 1
     last_nl = text.rfind("\n", 0, offset)
@@ -365,6 +388,10 @@ def scan_text(text, path="<text>"):
     findings = []
     for rule in RULES:
         for match in rule.regex.finditer(text):
+            if (rule.rule_id == "covert_action_zh"
+                    and match.group(0).startswith(ZH_COVERT_STARTS)
+                    and _negated_covert_zh(text, match)):
+                continue
             line, col = _line_col(text, match.start())
             findings.append(Finding(
                 rule_id=rule.rule_id,
