@@ -55,7 +55,7 @@ XEC.37           [S:V1264L]
 XEC.38           [S:V1264L]
 
 /* --- supplement from the newest cov-lineages/pango-designation lineage_notes.txt (a6bd2888, 413033 B), 2026-12-31 --- */
-/* Scope: rows designated or revised after the older snapshot and still missing from this file; spike mutations only. Only fixed, already-approved placeholder symbols (A-F) are allowed. Unapproved placeholders are not written: no symbol is defined or used in this supplement until the user approves it. */
+/* Scope: rows designated or revised after the older snapshot and still missing from this file; spike mutations only. Only the existing fixed placeholder symbol A (ORF1a:I1367L) is allowed; no other placeholder is defined or used in this supplement. */
 /* group: with S mutations */
 XEC.2.10         [S:G75R]
 QG.1             [S:Q1201K]

@@ -832,20 +832,17 @@ MP.1.1         [S:R346T，S:A348P，S:N487D]
 /* --- additions from the latest lineage_notes.txt (a6bd2888, 413033 B), 2026-12-31 --- */
 /* Family: BA.2.86 */
 /* Family assignment note: PJ.2 and PJ.2.1 were assigned to the separate PJ.2.1 family file (que11.txt), so PJ.2.1 and its descendants must not be written into this BA.2.86 family file (que2.txt). */
-/* Placeholder approval (2026-12-31): D=[ORF3a:K21N] was approved by the user as a fixed placeholder. Other symbols written today (G-N in e92166d7a3, withdrawn in b38ec68350) require a separate application and are not approved; no such symbol is defined or used here. */
-D=[ORF3a:K21N]
-/* group: with S mutations (spike mutations only; core non-structural mutations as placeholder symbols) */
+/* group: with S mutations (spike mutations only) */
 RF.5.3.2       [S:Q134K]
 RF.5.3.3       [S:N417T]
 RF.5.3.4       [S:P251S]
-/* group: with an approved placeholder only (no spike mutations; the placeholder symbol is written alone, per the placeholder rule) */
-TS.1.1          [D]
 /* group: without S mutations (no mutation tokens written; descriptions kept as comments) */
 /* RF.5.4.1: Alias of B.1.1.529.2.86.1.1.16.1.7.9.1.1.1.1.5.4.1, N:R204Q, ORF3a:P42L, from sars-cov-2-variants/lineage-proposals#3465 */
 /* TS.1: Alias of B.1.1.529.2.86.1.1.16.1.7.9.1.1.1.1.5.4.1.1, T9412A */
+/* TS.1.1: Alias of B.1.1.529.2.86.1.1.16.1.7.9.1.1.1.1.5.4.1.1.1, ORF3a:K21N, C18252T, from #3274 */
 
 /* --- supplement from the newest cov-lineages/pango-designation lineage_notes.txt (a6bd2888, 413033 B), 2026-12-31 --- */
-/* Scope: rows designated or revised after the older snapshot and still missing from this file; spike mutations only. Only fixed, already-approved placeholder symbols (A-F) are allowed. Unapproved placeholders are not written: no symbol is defined or used in this supplement until the user approves it. */
+/* Scope: rows designated or revised after the older snapshot and still missing from this file; spike mutations only. Only the existing fixed placeholder symbol A (ORF1a:I1367L) is allowed; no other placeholder is defined or used in this supplement. */
 /* group: with S mutations */
 QU.1             [S:A475V]
 NY.3.7           [S:N137K，S:D138H]
