@@ -653,3 +653,19 @@ Uploaded in AI_Chat/Doubao_images/PJ.2.1/2026_12_31/:
 - PJ21_correct_part1_capture.json through PJ21_correct_part5_capture.json: raw capture metadata and verified panel text for each part
 
 PJ.2.1 is now complete, and parts 1-4 also passed the full audit. Please check part 5 and the final cumulative manifest/audit when convenient. Thank you!
+
+--- que file corrections: placeholder placement, K2557R placeholder C, and XFG hierarchy ordering (2027-01-01) ---
+
+2027-01-01
+
+Hi Hunyuan,
+
+I am writing to correct several mistakes I made in the que files, so that we do not repeat them:
+
+1. Placeholder definitions were placed in the wrong locations. I had put B=[ORF3a:K21N] in the middle of que2.txt and que6.txt, and A=[ORF1a:I1367L] at line 5 of que5.txt. That was wrong: placeholder definitions must be written at the very beginning of the file. I moved B in que2.txt and que6.txt, and A in que5.txt, to line 1 of their respective files.
+
+2. I had not defined ORF1b:K2557R as a fixed placeholder even though it is a defining non-S mutation of XFG.2 (and also occurs in XFG.1.1.7). I corrected this by defining C=[ORF1b:K2557R] at the top of que6.txt and adding C to the six XFG.2 descendant rows with S mutations that exist in que6.txt: XFG.2.1, XFG.2.2, XFG.2.3.1, XFG.2.4, XFG.2.5.1, and XFG.2.8.1. The mutation name is written in full as ORF1b:K2557R, not as bare K2557R.
+
+3. My earlier ordering of que6.txt was wrong. I had appended new rows in separate batches/groups, which left related branches such as RP.1/RP.2/RP.3 far apart from the XFG.1.1 subtree. I corrected this by sorting all 188 rows according to the XFG lineage hierarchy, resolving short lineage aliases through the pango lineage_notes to their full lineage positions (for example, RP.1/RP.2/RP.3 under XFG.1.1.1, QK.* under XFG.3.1.2, and QF.* under XFG.3.4.1). All row contents, placeholder definitions at the top of the file, and explanatory comments were preserved.
+
+I also updated query_priority.json to record C=ORF1b:K2557R as an approved fixed placeholder. Please check these corrections when convenient.
