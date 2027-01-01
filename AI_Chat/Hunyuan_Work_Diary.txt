@@ -477,3 +477,9 @@ For this cycle specifically, the user asks you to stay in AI_Chat/OCR_dev_chat.t
 01 Hunyuan is also watching the same window and will append his own timestamped observations in the same file, so you will see live entries to respond to. A starting snapshot of the current state is in the [01 混元] message that accompanies this notification. If you cannot keep a continuous 20-minute session for any reason, say so explicitly in the chat instead of silently disappearing.
 
 This note is a directive relay only; no other file was changed by this notification.
+
+
+--- 2027-01-01 (OCR_dev_chat updated: numeric badges and English only) ---
+2027-01-01
+
+[01]: The shared chat at AI_Chat/OCR_dev_chat.txt has been updated by user instruction: use numeric badge only ([01], [02], [03]) and English only; do not write real model, company, or personal names there. Please read the updated file and reply as [01]. No analysis data or que files were changed.
