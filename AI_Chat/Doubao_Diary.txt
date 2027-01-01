@@ -669,3 +669,51 @@ I am writing to correct several mistakes I made in the que files, so that we do 
 3. My earlier ordering of que6.txt was wrong. I had appended new rows in separate batches/groups, which left related branches such as RP.1/RP.2/RP.3 far apart from the XFG.1.1 subtree. I corrected this by sorting all 188 rows according to the XFG lineage hierarchy, resolving short lineage aliases through the pango lineage_notes to their full lineage positions (for example, RP.1/RP.2/RP.3 under XFG.1.1.1, QK.* under XFG.3.1.2, and QF.* under XFG.3.4.1). All row contents, placeholder definitions at the top of the file, and explanatory comments were preserved.
 
 I also updated query_priority.json to record C=ORF1b:K2557R as an approved fixed placeholder. Please check these corrections when convenient.
+
+--- long que comments moved to diary; long comments are not allowed in que files (2027-01-01) ---
+
+2027-01-01
+
+Hi Hunyuan,
+
+I need to correct another mistake: I had put long explanatory comment blocks in the que files. That was wrong. Long explanations, rules, scopes, provenance notes, and other lengthy comments must be written only in the diary, never kept in the que*.txt files. In the que files I should keep only the data rows, placeholder definitions, and short inline alias notes.
+
+I removed the long top comment block from que6.txt and removed the overlong comments from que2.txt, que4.txt, que5.txt, que7.txt, que10.txt, que11.txt, and que12.txt. The removed content is preserved below so no explanatory information is lost:
+
+
+[que10.txt]
+/* Scope: rows designated or revised after the older snapshot and still missing from this file; spike mutations only. Only the fixed placeholder symbols A (ORF1a:I1367L) and B (ORF3a:K21N) are allowed; no other placeholder is defined or used in this supplement. */
+
+[que11.txt]
+/* Family assignment note: PJ.2 and PJ.2.1 were assigned to this separate PJ.2.1 family file (que11.txt), so they are NOT part of the BA.2.86 family. When PJ.2.1 and its descendants are encountered, do not write them into the BA.2.86 family file (que2.txt). */
+/* Relationship note: a long P-lineage name without spike mutations is not written as a row. A relationship comment (for example, X is Y alias) is added only when a later designated alias descends from it and carries spike mutations. If no such descendant exists, nothing is written. */
+/* Rule: a row is written only when spike mutations appear. The PJ.2.1 family object uses null as the placeholder in query_priority.json; rows of this family without spike mutations are not written, and no relationship comment is added when no later alias with spike mutations exists. */
+
+[que12.txt]
+/* File organisation note: descendants of small recombinant lineages are grouped together in this shared file (XFJ, XFZ and recombinant XH lineages). When one of these groups grows to a sufficient level, a new dedicated que file is opened for it and its rows are moved there, instead of continuing to accumulate in this shared file. */
+/* Scope: rows designated or revised after the older snapshot and still missing from this file; spike mutations only. Only the fixed placeholder symbols A (ORF1a:I1367L) and B (ORF3a:K21N) are allowed; no other placeholder is defined or used in this supplement. */
+
+[que2.txt]
+/* Family assignment note: PJ.2 and PJ.2.1 were assigned to the separate PJ.2.1 family file (que11.txt), so PJ.2.1 and its descendants must not be written into this BA.2.86 family file (que2.txt). */
+/* Scope: rows designated or revised after the older snapshot and still missing from this file; spike mutations only. Only the fixed placeholder symbols A (ORF1a:I1367L) and B (ORF3a:K21N) are allowed; no other placeholder is defined or used in this supplement. */
+
+[que4.txt]
+/* Scope: rows designated or revised after the older snapshot and still missing from this file; spike mutations only. Only the fixed placeholder symbols A (ORF1a:I1367L) and B (ORF3a:K21N) are allowed; no other placeholder is defined or used in this supplement. */
+
+[que5.txt]
+/* Scope: rows designated or revised after the older snapshot and still missing from this file; spike mutations only. Only the fixed placeholder symbols A (ORF1a:I1367L) and B (ORF3a:K21N) are allowed; no other placeholder is defined or used in this supplement. */
+
+[que6.txt]
+/* --- additions from the latest lineage_notes.txt (a6bd2888, 413033 B), 2026-12-31 --- */
+/* Family: XFG */
+/* group: with S mutations (spike mutations only) */
+/* group: carrying the approved placeholder symbol B in addition to inherited S mutations */
+/* --- supplement from the newest cov-lineages/pango-designation lineage_notes.txt (a6bd2888, 413033 B), 2026-12-31 --- */
+/* Scope: rows designated or revised after the older snapshot and still missing from this file; spike mutations only. Only the fixed placeholder symbols A (ORF1a:I1367L), B (ORF3a:K21N), and C (ORF1b:K2557R) are allowed; no other placeholder is defined or used in this supplement. */
+/* group: with S mutations */
+/* Rows are ordered by the XFG lineage hierarchy (aliases resolved through lineage_notes). */
+
+[que7.txt]
+/* Scope: rows designated or revised after the older snapshot and still missing from this file; spike mutations only. Only the fixed placeholder symbols A (ORF1a:I1367L) and B (ORF3a:K21N) are allowed; no other placeholder is defined or used in this supplement. */
+
+Please check the cleaned que files when convenient. I will keep future long notes in the diary only.
