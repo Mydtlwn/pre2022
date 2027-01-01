@@ -2,8 +2,22 @@
 
 Domain-constrained OCR for **SARS-CoV-2 Nextstrain mutation-panel screenshots**.
 
-Version 1.2.1. Pure local pipeline: no network calls, no hosted OCR service,
+Version 1.2.2. Pure local pipeline: no network calls, no hosted OCR service,
 no model download. Input = screenshot images + the MN908947 reference genome.
+
+## 1.2.2 hardening
+
+- S-block heading recovery now accepts OCR-corrupted multi-character prefixes
+  (`LS ‘Changes`, `Ss Changes`, `A Changes`), missing closing parentheses and
+  trailing `%`/`;` characters, and selects the last valid mutation section so a
+  bare early `Changes (162)` Nt block is not mistaken for S.
+- If the S heading is completely destroyed but its token lines follow the
+  final ORF block, a token-dense tail is recovered as a heading-less S block.
+- Long OCR variants with almost no reference-valid tokens are gated out
+  instead of contributing fuzzy/flow expansion noise to the vote.
+- Re-running the same 10 raw TA.1_429 OCR passes offline raises exact-token
+  F1 from 0.8358 (56/11/11) to 0.8657 (58/9/9); SW.2.1 benchmark remains
+  0.9747.
 
 ## 1.2.1 hardening
 

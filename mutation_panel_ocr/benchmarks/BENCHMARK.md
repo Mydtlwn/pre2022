@@ -36,5 +36,6 @@ F1 over the best generic baseline: **+0.1041** (12.0% relative). Relative to the
 | 1.1.0 | 0.9608 | glued-token flow scan, unique alternate per site |
 | 1.2.0 | 0.9688 | recognizer / analyzer / layered voter |
 | 1.2.1 | 0.9747 | flow noise rejection, corrupted-heading recovery, deterministic ordering, min-support guard |
+| 1.2.2 | 0.9747 | multi-char corrupted S headings, bare-Nt rejection, destroyed-heading tail recovery, garbled-variant gate; TA.1_429 offline F1 0.8358 -> 0.8657 |
 
 Numbers are reproducible from the current script; the earlier version numbers come from their own evaluation scripts and are provided as history, not as a same-script comparison.
