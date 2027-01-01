@@ -22,7 +22,6 @@ RE.2.6         [S:K356T，S:A575S，S:T124I]
 /* RE.2.7: Alias of B.1.1.529.3.2.2.2.7, N:T296I, C2638T, A15942G, A24361G, Kenya and South Africa */
 
 /* --- supplement from the newest cov-lineages/pango-designation lineage_notes.txt (a6bd2888, 413033 B), 2026-12-31 --- */
-/* Scope: rows designated or revised after the older snapshot and still missing from this file; spike mutations only. Only the fixed placeholder symbols A (ORF1a:I1367L) and B (ORF3a:K21N) are allowed; no other placeholder is defined or used in this supplement. */
 /* group: with S mutations */
 RS.3             [S:K356T，S:A575S，S:A1078S]
 RS.5             [S:K356T，S:A575S，S:L26F]
