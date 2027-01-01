@@ -1,8 +1,3 @@
-
-
-
-
-
 BA.3.2.1         [S:H681R，S:P1162R，S:V227L]
 /* RD is BA.3.2.1 alias*/
 RD.1.1           [S:H681R，S:P1162R，S:V227L]
@@ -10,25 +5,13 @@ BA.3.2.2         [S:K356T，S:A575S]
 /* RS is RE.1.1.1 alias*/
 RS.1.1.1         [S:K356T，S:A575S，S:A123V]
 RS.1.5           [S:K356T，S:T19I，S:A575S]
-
-/* --- additions from the latest lineage_notes.txt (a6bd2888, 413033 B), 2026-12-31 --- */
-/* Family: BA.3.2 */
-/* group: with S mutations (spike mutations only) */
-/* TP is RE.2.2.7 alias*/
-TP.1             [S:K356T，S:A575S，S:K300R，S:C1247F]
-TP.1.1           [S:K356T，S:A575S，S:K300R，S:C1247F，S:M153I，S:A445S]
-/* RE is BA.3.2.2 alias*/
-RE.2.6           [S:K356T，S:A575S，S:T124I]
-/* group: without S mutations (no mutation tokens written; descriptions kept as comments) */
 /* RE.2.5.1: Alias of B.1.1.529.3.2.2.2.5.1, C4084T */
 /* RE.2.5.2: Alias of B.1.1.529.3.2.2.2.5.2, C6730T */
 /* RE.2.7: Alias of B.1.1.529.3.2.2.2.7, N:T296I, C2638T, A15942G, A24361G, Kenya and South Africa */
-
-/* --- supplement from the newest cov-lineages/pango-designation lineage_notes.txt (a6bd2888, 413033 B), 2026-12-31 --- */
-/* group: with S mutations */
 RS.3             [S:K356T，S:A575S，S:A1078S]
 RS.5             [S:K356T，S:A575S，S:L26F]
 RS.6             [S:K356T，S:A575S，S:L18F]
+/* RE is BA.3.2.2 alias*/
 RE.1.1.2         [S:K356T，S:A575S，S:H49Y]
 /* SJ is RE.1.1.2 alias*/
 SJ.1             [S:K356T，S:A575S，S:H49Y，S:V1228L]
@@ -43,7 +26,11 @@ SN.1             [S:K356T，S:A575S，S:L26F]
 /* RT is RE.2.2.4 alias*/
 RT.1             [S:K356T，S:A575S，S:S98F，S:Q173H]
 RE.2.2.7         [S:K356T，S:A575S，S:K300R]
+/* TP is RE.2.2.7 alias*/
+TP.1             [S:K356T，S:A575S，S:K300R，S:C1247F]
+TP.1.1           [S:K356T，S:A575S，S:K300R，S:C1247F，S:M153I，S:A445S]
 RE.2.2.8         [S:K356T，S:A575S，S:T827I]
 /* SQ is RE.2.2.9 alias*/
 SQ.1.1           [S:K356T，S:A575S，S:K444N，S:D446N]
+RE.2.6           [S:K356T，S:A575S，S:T124I]
 RE.4             [S:K356T，S:A575S，S:D1084Y，N:H300Y]
