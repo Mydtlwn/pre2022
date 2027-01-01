@@ -1,3 +1,4 @@
+B=[ORF3a:K21N]
 
 
 
@@ -37,7 +38,6 @@ XFG.25          [S:A262V]
 
 /* --- additions from the latest lineage_notes.txt (a6bd2888, 413033 B), 2026-12-31 --- */
 /* Family: XFG */
-B=[ORF3a:K21N]
 /* group: with S mutations (spike mutations only) */
 RP.3           [S:E96D，S:R445P，S:W452R，S:L1143F]
 TL.1           [S:E96D，S:R445P，S:W452R，S:L441R]
