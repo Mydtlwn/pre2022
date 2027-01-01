@@ -7,6 +7,7 @@ from .residue_transition import ResidueTransitionAnalyzer, BLOSUM62
 from .glycosylation import GlycosylationAnalyzer, sequon_starts
 from .properties import ChargeAnalyzer, PropertiesAnalyzer
 from .literal_evidence import LiteralEvidenceAnalyzer
+from .site_literal import SiteLiteralAnalyzer, literal_profile
 
 
 def default_analyzers():
@@ -19,6 +20,7 @@ def default_analyzers():
         ChargeAnalyzer(),
         PropertiesAnalyzer(),
         LiteralEvidenceAnalyzer(),
+        SiteLiteralAnalyzer(),
     ])
 
 
@@ -27,4 +29,5 @@ __all__ = ["Analyzer", "AnalysisContext", "AnalysisReport", "Evidence",
            "NucleotideSiteAnalyzer", "ResidueTransitionAnalyzer", "BLOSUM62",
            "GlycosylationAnalyzer", "sequon_starts", "ChargeAnalyzer",
            "PropertiesAnalyzer", "LiteralEvidenceAnalyzer",
+           "SiteLiteralAnalyzer", "literal_profile",
            "spike_region", "REGIONS"]

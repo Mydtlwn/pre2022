@@ -26,7 +26,7 @@ class LayeredVoter:
     def __init__(self, genome="", spike_ref="", family="aa",
                  analyzer=None, analysis_weight=0.5,
                  consensus_weight=0.6, position_prior=None,
-                 min_support=0.5):
+                 min_support=0.5, literal_weight=1.5):
         self.genome = genome
         self.spike_ref = spike_ref
         self.family = family
@@ -35,6 +35,10 @@ class LayeredVoter:
         self.consensus_weight = consensus_weight
         self.position_prior = position_prior or {}
         self.min_support = min_support
+        self.literal_weight = literal_weight
+        for a in self.analyzer.analyzers:
+            if a.layer == "site_literal_competition":
+                a.weight = literal_weight
 
     def decode_batch(self, recognitions, own_nt_map=None, declared_map=None):
         """recognitions: iterable of Recognition objects (stage-1 output)."""
@@ -64,10 +68,22 @@ class LayeredVoter:
             prov = getattr(r, "provenance", {}) or {}
             obs_kind = {o.token: o.kind for o in r.observations if o.kind}
             obs_raw = {o.token: o.raw for o in r.observations if o.raw}
+
+            def origin(tok):
+                return prov.get(tok, (obs_raw.get(tok, ""),
+                                     obs_kind.get(tok, "")))
+
+            # Same-site peers are handed to the analyzer so literal-vs-
+            # expansion competition is resolved *within* the site (1.3.0).
+            by_site = {}
+            for t in r.votes:
+                by_site.setdefault(parse_position(t), []).append(t)
             for t, c in r.votes.items():
-                raw, kind = prov.get(t, (obs_raw.get(t, ""), obs_kind.get(t, "")))
+                raw, kind = origin(t)
+                peers = tuple((u, origin(u)[0], origin(u)[1])
+                              for u in by_site[parse_position(t)])
                 ctx = AnalysisContext(**ctx_common, vote=c, raw=raw,
-                                      evidence_kind=kind)
+                                      evidence_kind=kind, site_peers=peers)
                 rep = self.analyzer.evaluate(t, ctx)
                 reports[t] = rep
                 s = (c * 10
@@ -115,4 +131,5 @@ class LayeredVoter:
             "analysis_weight": self.analysis_weight,
             "layers": self.analyzer.layers,
             "min_support": self.min_support,
+            "literal_weight": self.literal_weight,
         }

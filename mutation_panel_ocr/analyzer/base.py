@@ -31,6 +31,10 @@ class AnalysisContext:
     vote: float = 0.0
     raw: str = ""
     evidence_kind: str = ""
+    # Same-site candidate peers as (token, literal_ocr_string, evidence_kind).
+    # Filled by the layered voter so an analyzer can compare competing
+    # alternate residues at one site without breaking the stage contract.
+    site_peers: tuple = ()
 
 
 @dataclass

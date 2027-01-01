@@ -10,9 +10,11 @@
   "glycosylation",
   "charge",
   "other_properties",
-  "literal_evidence"
+  "literal_evidence",
+  "site_literal_competition"
  ],
  "analysis_weight": 1.0,
+ "literal_weight": 1.5,
  "consensus_pool_size": 176,
  "baselines": {
   "generic_ocr_single_pass_regex": {
@@ -22,6 +24,8 @@
    "tp": 2626,
    "fp": 38,
    "fn": 1481,
+   "site_hit_rate": 0.6399,
+   "residue_accuracy": 0.9992,
    "exact_images": 0,
    "images": 63
   },
@@ -32,6 +36,8 @@
    "tp": 3218,
    "fp": 68,
    "fn": 889,
+   "site_hit_rate": 0.7835,
+   "residue_accuracy": 1.0,
    "exact_images": 0,
    "images": 63
   }
@@ -43,16 +49,20 @@
   "tp": 3975,
   "fp": 132,
   "fn": 132,
+  "site_hit_rate": 0.9832,
+  "residue_accuracy": 0.9844,
   "exact_images": 0,
   "images": 63
  },
  "mutation_panel_ocr": {
-  "precision": 0.9747,
-  "recall": 0.9747,
-  "f1": 0.9747,
-  "tp": 4003,
-  "fp": 104,
-  "fn": 104,
+  "precision": 0.9749,
+  "recall": 0.9749,
+  "f1": 0.9749,
+  "tp": 4004,
+  "fp": 103,
+  "fn": 103,
+  "site_hit_rate": 0.9752,
+  "residue_accuracy": 0.9998,
   "exact_images": 0,
   "images": 63
  },

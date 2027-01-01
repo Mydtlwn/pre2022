@@ -79,6 +79,9 @@ def main():
                    default="layered",
                    help="layered = recognizer/analyzer/voting; legacy = "
                         "pre-1.2 monolithic consensus (for comparison)")
+    p.add_argument("--literal-weight", type=float, default=1.5,
+                   help="weight of site-internal literal-vs-expansion "
+                        "competition (1.3.0, default 1.5); 0 restores the 1.2.3 ranking")
     p.add_argument("--position-prior",
                    help="JSON with a positions->count map learned from other "
                         "screenshots of the same panel layout")
@@ -127,7 +130,8 @@ def main():
             analyzer=default_analyzers(),
             analysis_weight=a.analysis_weight,
             consensus_weight=a.consensus_weight,
-            position_prior=prior, min_support=a.min_support)
+            position_prior=prior, min_support=a.min_support,
+            literal_weight=a.literal_weight)
         records, meta = voter.decode_batch(recs_in, own_nt_map=own_nt_map)
     else:
         cf = (functools.partial(grammar.aa_candidates, spike_ref=spike_ref)
@@ -158,6 +162,7 @@ def main():
         "analysis_weight": meta.get("analysis_weight", 0.0),
         "flow_weight": a.flow_weight,
         "min_support": a.min_support,
+        "literal_weight": a.literal_weight,
         "layers": meta.get("layers", []),
         "total_tokens": sum(len(r["tokens"]) for r in recs),
         "total_declared": sum(r["declared_count"] or 0 for r in recs),

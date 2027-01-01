@@ -6,17 +6,19 @@ Reproduce from the repository root with `python3 mutation_panel_ocr/benchmarks/e
 
 - Gold standard: `AI_Chat/AI_public.yml hunyuan_part.s_aa_mutations (audited)`, **63 images / 4107 tokens**, each list previously checked against its panel `S Changes (N)` count.
 - Generic baseline engine: `tesseract 4.1.1` with `eng` data, used as a stand-in for a general OCR service; no hosted OCR endpoint was called.
-- Evaluated architecture: `recognizer / analyzer / layered_voter` with 7 layers: `nucleotide_site, amino_acid_site, residue_transition, glycosylation, charge, other_properties, literal_evidence`; analysis weight 1.0, consensus pool 176 keys.
-- Metrics are micro-averaged token precision / recall / F1 over all images.
+- Evaluated architecture: `recognizer / analyzer / layered_voter` with 8 layers: `nucleotide_site, amino_acid_site, residue_transition, glycosylation, charge, other_properties, literal_evidence, site_literal_competition`; analysis weight 1.0, literal weight 1.5, consensus pool 176 keys.
+- Metrics are micro-averaged token precision / recall / F1 over all images, plus `site_hit_rate` (recovered gold sites / gold sites) and `residue_accuracy` (correct alternate residue among recovered sites).
 
-## Results (current 1.2.3 script)
+## Results (current 1.3.0 script)
 
 | Method | Precision | Recall | F1 | TP | FP | FN |
 |---|---:|---:|---:|---:|---:|---:|
 | Generic OCR, single pass + regex | 0.9857 | 0.6394 | 0.7757 | 2626 | 38 | 1481 |
 | Generic OCR, multivariant pool + regex | 0.9793 | 0.7835 | 0.8706 | 3218 | 68 | 889 |
 | Legacy consensus (control in same script) | 0.9679 | 0.9679 | 0.9679 | 3975 | 132 | 132 |
-| **mutation_panel_ocr 1.2.3 layered (7 layers)** | 0.9747 | 0.9747 | 0.9747 | 4003 | 104 | 104 |
+| **mutation_panel_ocr 1.3.0 layered (8 layers)** | 0.9749 | 0.9749 | 0.9749 | 4004 | 103 | 103 |
+
+Site hit rate 0.9752, residue accuracy 0.9998 on the 63-image gold.
 
 F1 over the best generic baseline: **+0.1041**. Relative to the legacy consensus control in the same script: **+0.0068**; false positives 132 -> **104**, misses 132 -> **104**.
 
@@ -38,9 +40,10 @@ F1 over the best generic baseline: **+0.1041**. Relative to the legacy consensus
 | 1.2.1 | 0.9747 | flow noise rejection, corrupted-heading recovery, deterministic ordering, min-support guard |
 | 1.2.2 | 0.9747 | provenance channel, 7 layers, explicit nt-codon evidence; unchanged benchmark score |
 | 1.2.3 | 0.9747 | joint release with Doubao: + segmentation recovery, garbled-variant gate, 28 tests; unchanged benchmark score |
+| 1.3.0 | 0.9749 | site-internal literal competition, 8 layers, error-separation metrics, 36 tests |
 
 The earlier version numbers come from their own evaluation scripts and are provided as history, not as a same-script comparison.
 
 ## TA.1_429 held-out check (2027-01-01)
 
-Against Doubao's verified capture panel text (67 S mutations from root, same list for capture index 1 and index 429): official tesseract + naive regex F1 0.4932; mutation_panel_ocr 1.2.1 F1 0.8358; 1.2.2 F1 0.8507 (10 false positives, 10 misses). TA.1_001, an independent OCR run of another screenshot with the same gold list, stays at 0.5714 in both versions. Full token lists and error classes are in `AI_Chat/OCR_tests/ocr_eval_TA1_429.md`. This is a single-layout check, not part of the 63-image benchmark.
+Against Doubao's verified capture panel text (67 S mutations from root, same list for capture index 1 and index 429): official tesseract + naive regex F1 0.4932; mutation_panel_ocr 1.2.1 F1 0.8358; 1.2.2 F1 0.8507 (10 false positives, 10 misses). TA.1_001, an independent OCR run of another screenshot with the same gold list, stays at 0.5714 in both versions. In 1.3.0: TA.1_429 is 0.8955 (7 FP / 7 FN) and TA.1_001 is 0.6094 (22 FP / 28 FN); see `AI_Chat/OCR_tests/mutation_panel_ocr_v1_3_regression.md`. Full token lists and error classes are in `AI_Chat/OCR_tests/ocr_eval_TA1_429.md`. This is a single-layout check, not part of the 63-image benchmark.

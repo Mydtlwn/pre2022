@@ -81,9 +81,9 @@ class TestChargeAndProperties(unittest.TestCase):
 
 
 class TestLayeredPipeline(unittest.TestCase):
-    def test_seven_layers_and_report(self):
+    def test_eight_layers_and_report(self):
         la = default_analyzers()
-        self.assertEqual(len(la.layers), 7)
+        self.assertEqual(len(la.layers), 8)
         self.assertIn("literal_evidence", la.layers)
         rep = la.evaluate("K417N", CTX)
         self.assertFalse(rep.rejected)
@@ -99,7 +99,7 @@ class TestLayeredPipeline(unittest.TestCase):
                              analyzer=default_analyzers())
         out, meta = voter.decode_batch([rec])
         self.assertEqual(len(out["demo"]["tokens"]), 3)
-        self.assertEqual(len(meta["layers"]), 7)
+        self.assertEqual(len(meta["layers"]), 8)
         self.assertTrue(all(
             {"facts", "evidence", "score"} <= set(out["demo"]["analysis"][t])
             for t in out["demo"]["tokens"]))

@@ -39,15 +39,30 @@ def regex_tokens(text):
 
 
 def score(pred_sets, gold_sets):
-    tp = fp = fn = exact = 0
+    """Token F1 plus the two error-class metrics requested in the OCR chat.
+
+    site_hit_rate   = how many gold SITES were recovered (site correct,
+                      residue may still be wrong)
+    residue_accuracy = of those recovered sites, how many also have the
+                      correct alternate residue
+    Same-site wrong-residue errors (e.g. F456I for F456L) therefore show up
+    as a residue-accuracy drop instead of hiding inside a full token count.
+    """
+    tp = fp = fn = exact = site_hits = gold_sites = 0
     for p, g in zip(pred_sets, gold_sets):
         tp += len(p & g); fp += len(p - g); fn += len(g - p)
         exact += (p == g)
+        if re.match(r"^[A-Z]\d+[A-Z*]$", next(iter(g), "")):
+            ps = {int(re.search(r"\d+", t).group()) for t in p}
+            gs = {int(re.search(r"\d+", t).group()) for t in g}
+            site_hits += len(ps & gs); gold_sites += len(gs)
     prec = tp / (tp + fp) if tp + fp else 0.0
     rec = tp / (tp + fn) if tp + fn else 0.0
     f1 = 2 * prec * rec / (prec + rec) if prec + rec else 0.0
     return {"precision": round(prec, 4), "recall": round(rec, 4),
             "f1": round(f1, 4), "tp": tp, "fp": fp, "fn": fn,
+            "site_hit_rate": round(site_hits / gold_sites, 4) if gold_sites else None,
+            "residue_accuracy": round(tp / site_hits, 4) if site_hits else None,
             "exact_images": exact, "images": len(gold_sets)}
 
 
@@ -59,6 +74,7 @@ def main():
     ap.add_argument("--reference", default=os.path.join(ROOT, "ref.fasta"))
     ap.add_argument("--out", default=os.path.join(HERE, "BENCHMARK.json"))
     ap.add_argument("--analysis-weight", type=float, default=1.0)
+    ap.add_argument("--literal-weight", type=float, default=1.5)
     a = ap.parse_args()
 
     import yaml
@@ -90,7 +106,8 @@ def main():
                                  declared=len(gold_rows[i])) for i in ids]
     voter = LayeredVoter(genome, sref, "aa",
                          analyzer=default_analyzers(),
-                         analysis_weight=a.analysis_weight)
+                         analysis_weight=a.analysis_weight,
+                         literal_weight=a.literal_weight)
     records, meta = voter.decode_batch(recs)
     ours = [set(records[str(i)]["tokens"]) for i in ids]
 
@@ -110,6 +127,7 @@ def main():
         "images": len(ids), "gold_tokens": sum(len(x) for x in g),
         "architecture": "recognizer / analyzer / layered_voter",
         "layers": meta["layers"], "analysis_weight": meta["analysis_weight"],
+        "literal_weight": meta["literal_weight"],
         "consensus_pool_size": meta["pool_size"],
         "baselines": {
             "generic_ocr_single_pass_regex": score(b1, g),

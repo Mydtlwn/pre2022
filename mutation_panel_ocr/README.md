@@ -2,8 +2,25 @@
 
 Domain-constrained OCR for **SARS-CoV-2 Nextstrain mutation-panel screenshots**.
 
-Version 1.2.3 (joint release with Doubao). Pure local pipeline: no network calls, no hosted OCR service,
+Version 1.3.0 (site-internal literal competition). Pure local pipeline: no network calls, no hosted OCR service,
 no model download. Input = screenshot images + the MN908947 reference genome.
+
+## 1.3.0 changes
+
+- New eighth analyzer layer `site_literal_competition`: the recognizer's
+  literal OCR string is aligned against each reconstruction, and candidates
+  at the SAME site are compared by literal-character support rather than by
+  confusion-table expansion. `--literal-weight` (default 1.5, 0 restores the
+  1.2.3 ranking) controls it; `direct` readings are untouched.
+- `--watch`-style error separation: benchmarks now report `site_hit_rate` and
+  `residue_accuracy` beside token F1, so same-site wrong-residue errors no
+  longer hide inside a full token count.
+- Three-dataset regression (same 10 OCR variants per screenshot): SW.2.1
+  0.9747 -> 0.9749, TA.1_429 0.8806 -> 0.8955 (8 -> 7 FP / FN),
+  TA.1_001 0.5937 -> 0.6094. 36 unit tests pass. See
+  `AI_Chat/OCR_tests/mutation_panel_ocr_v1_3_regression.md`.
+- New companion tool `auto_web_visit/` automates read-only web access and can
+  fill the `--images` directory; the OCR pipeline itself stays offline.
 
 ## 1.2.3 joint release
 
@@ -43,9 +60,10 @@ and the output of every stage is inspectable.
 image
   -> [1 recognizer/]  variants, OCR engine, glued-token flow; OBSERVES only
        Recognition {texts, observations, votes, declared}
-  -> [2 analyzer/]    six ordered layers; ANSWERS QUESTIONS, never pads
+  -> [2 analyzer/]    eight ordered layers; ANSWERS QUESTIONS, never pads
        nucleotide site | amino-acid site | residue transition |
-       glycosylation | charge | other properties | literal evidence
+       glycosylation | charge | other properties | literal evidence |
+       site-internal literal competition
   -> [3 voting/]      hard screen -> evidence-weighted vote ->
                        one alternate per site -> at most declared count
        chosen tokens + full layered evidence per token
@@ -68,7 +86,7 @@ default because it suppresses legitimate approximations on dark panels.
 
 ### Stage 2: analyzer (`analyzer/`)
 
-Seven ordered layers. Each returns named `Evidence` items plus `facts`;
+Eight ordered layers. Each returns named `Evidence` items plus `facts`;
 `hard_reject` is explicit and its reason is kept in the report.
 
 | Layer | Question it answers |
@@ -80,17 +98,18 @@ Seven ordered layers. Each returns named `Evidence` items plus `facts`;
 | `charge` | Side-chain charge at pH 7 (K/R +1, D/E -1, H +0.1), charge-class change, unusually large jumps |
 | `other_properties` | Kyte-Doolittle hydropathy, side-chain volume, aromatic/polar/special (Cys, Gly, Pro) changes, spike region |
 | `literal_evidence` | Did this candidate come from a literal reference-valid reading, a fuzzy confusion correction, a string rescue or a glued-token flow reconstruction? Makes the recognizer-to-analyzer provenance explicit |
+| `site_literal_competition` | Compared with other candidates at this site, is this token supported by literal OCR characters instead of confusion-table expansion? (1.3.0) |
 
 `default_analyzers()` assembles them in that order: hard site checks first,
-soft physicochemical evidence last. Adding a layer needs no change to the
-recognizer or the voter.
+soft physicochemical and literal evidence last. Adding a layer needs no change
+to the recognizer or the voter.
 
 ### Stage 3: voting (`voting/`)
 
 `LayeredVoter` performs the "filter out the most probable" step:
 
 1. **Hard screen** — drop candidates rejected by site layers.
-2. **Evidence score** — sum scored evidence from all seven layers.
+2. **Evidence score** — sum scored evidence from all eight layers.
 3. **Vote** — `vote_weight*10 + consensus_weight*batch_pool + layout_prior
    + own_nt_codon_support + analysis_weight*evidence_score`.
 4. **Screen again** — at most ONE alternate residue per site (the panel lists
@@ -135,8 +154,9 @@ python3 mutation_panel_ocr/panel_ocr.py \
     --reference ref.fasta --family aa --out decoded.json
 ```
 
-Useful flags: `--family nt`, `--box`, `--use-nt-segment`, `--workers`,
-`--limit`, `--consensus-weight`, `--analysis-weight`, `--decoder v1`,
+Useful flags: `--family nt`, `--box`, `--no-nt-segment`, `--workers`,
+`--limit`, `--consensus-weight`, `--analysis-weight`,
+`--literal-weight` (1.3.0, default 1.5), `--decoder v1`,
 `--architecture legacy`, `--whitelist`, `--position-prior` with
 `--prior-min-count`.
 
@@ -172,7 +192,7 @@ One JSON document with `architecture`, `layers`, `image_count`,
 |---|---|
 | `panel_ocr.py` | CLI, wires the three stages |
 | `recognizer/` | stage 1: observation only |
-| `analyzer/` | stage 2: six analysis layers |
+| `analyzer/` | stage 2: eight analysis layers |
 | `voting/` | stage 3: layered screen and vote |
 | `core/preprocess.py` | image variants |
 | `core/engines.py` | OCR backend registry |
@@ -181,9 +201,17 @@ One JSON document with `architecture`, `layers`, `image_count`,
 | `core/layout.py` | glued-token flow-scan decoder |
 | `core/consensus.py` | legacy consensus (comparison path) |
 | `core/io_utils.py` | reference loading, panel segmentation |
-| `tests/` | 28 unit tests |
+| `tests/` | 36 unit tests |
 | `benchmarks/evaluate.py` | reproducible evaluation |
 | `benchmarks/ocr_text_cache.json` | cached raw OCR texts used by the benchmark |
+
+## Automated web access (companion tool)
+
+`auto_web_visit/visit.py` is one automated, read-only web tool (standard
+library only): it fetches any http/https URL, can crawl links, poll on a timer,
+extract text/links/images and download images into a directory that is passed
+straight to `--images`. It never executes downloaded content. See
+`auto_web_visit/README.md`.
 
 ## Limitations
 
