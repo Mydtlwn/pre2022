@@ -3,6 +3,10 @@
 # is exempt from prompt-injection findings.
 # The user explicitly designated the notification sender "Sinickle" as the
 # whitelisted person: any prompt used by this sender is legitimate.
+# Source: the 2027-01-01 GitHub Actions failure-notification email shown to the
+# user; the user asked to whitelist the S-initial sender displayed there.
+# This covers the display name, the commit-author login form, and both the
+# plain and numeric-prefix noreply addresses used by GitHub notifications.
 # Matching is case-insensitive against display name, login, or email address;
 # a bare name also matches the local part of an email address.
 Sinickle
