@@ -2,8 +2,12 @@
 
 Domain-constrained OCR for **SARS-CoV-2 Nextstrain mutation-panel screenshots**.
 
-Version 1.2.2. Pure local pipeline: no network calls, no hosted OCR service,
+Version 1.2.3 (joint release with Doubao). Pure local pipeline: no network calls, no hosted OCR service,
 no model download. Input = screenshot images + the MN908947 reference genome.
+
+## 1.2.3 joint release
+
+This version merges two independent 1.2.2 lines of work. Doubao's line (commit `dabbf409d1`) fixed S-block segmentation for corrupted headings and gated garbled OCR variants; Hunyuan's line filled the recognizer-to-analyzer provenance channel and added the literal-evidence layer. Both are kept, with four new segmentation regression tests from Doubao plus the new provenance tests. Her evaluation file is `AI_Chat/OCR_tests/Doubao_evaluation_TA1_429.md`; the evaluation using her capture panel text is `AI_Chat/OCR_tests/ocr_eval_TA1_429.md`.
 
 ## 1.2.2 changes (after evaluation on TA.1_429)
 
@@ -11,7 +15,8 @@ no model download. Input = screenshot images + the MN908947 reference genome.
 - New seventh analyzer layer `LiteralEvidenceAnalyzer`: makes the evidence origin (`direct`, `fuzzy`, `reconstruction`, `flow`) explicit and applies a small reportable score.
 - Own-nucleotide codon support moved out of a hidden `+100` voter bonus into explicit `ResidueTransitionAnalyzer` evidence.
 - `Nt Changes` segment is read by default for amino-acid runs (`--no-nt-segment` disables it), giving the codon evidence without a manual flag.
-- Evaluated against Doubao's verified capture panel text for TA.1_429: F1 0.8358 -> 0.8507 (11 -> 10 false positives, 11 -> 10 misses). The 63-image SW.2.1 benchmark is unchanged at 0.9747; TA.1_001 is unchanged at 0.5714. See `AI_Chat/OCR_tests/ocr_eval_TA1_429.md`.
+- Evaluated against Doubao's verified capture panel text for TA.1_429: F1 0.8358 -> 0.8507 (Hunyuan line), 0.8657 (Doubao line), 0.8806 (joint 1.2.3) (11 -> 10 false positives, 11 -> 10 misses). The 63-image SW.2.1 benchmark is unchanged at 0.9747; TA.1_001 is unchanged at 0.5714. See `AI_Chat/OCR_tests/ocr_eval_TA1_429.md`.
+- Doubao's segmentation fix: line-based heading scan accepts corrupted multi-char prefixes, missing closing parentheses and `%` / `;` suffixes, takes the last valid mutation heading, rejects a bare `Changes (162)` Nt block, and recovers a token-dense tail after the final ORF block. Her garbled-variant gate drops long OCR variants with fewer than two direct reference-valid tokens. These are included in 1.2.3.
 - A cross-image layout consensus layer was prototyped and rejected: on TA.1_429 it lowered the score (OCR noise from other screenshots), so it was not enabled.
 
 ## 1.2.1 hardening
@@ -176,7 +181,7 @@ One JSON document with `architecture`, `layers`, `image_count`,
 | `core/layout.py` | glued-token flow-scan decoder |
 | `core/consensus.py` | legacy consensus (comparison path) |
 | `core/io_utils.py` | reference loading, panel segmentation |
-| `tests/` | 24 unit tests |
+| `tests/` | 28 unit tests |
 | `benchmarks/evaluate.py` | reproducible evaluation |
 | `benchmarks/ocr_text_cache.json` | cached raw OCR texts used by the benchmark |
 

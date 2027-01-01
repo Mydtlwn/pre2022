@@ -9,14 +9,14 @@ Reproduce from the repository root with `python3 mutation_panel_ocr/benchmarks/e
 - Evaluated architecture: `recognizer / analyzer / layered_voter` with 7 layers: `nucleotide_site, amino_acid_site, residue_transition, glycosylation, charge, other_properties, literal_evidence`; analysis weight 1.0, consensus pool 176 keys.
 - Metrics are micro-averaged token precision / recall / F1 over all images.
 
-## Results (current 1.2.2 script)
+## Results (current 1.2.3 script)
 
 | Method | Precision | Recall | F1 | TP | FP | FN |
 |---|---:|---:|---:|---:|---:|---:|
 | Generic OCR, single pass + regex | 0.9857 | 0.6394 | 0.7757 | 2626 | 38 | 1481 |
 | Generic OCR, multivariant pool + regex | 0.9793 | 0.7835 | 0.8706 | 3218 | 68 | 889 |
 | Legacy consensus (control in same script) | 0.9679 | 0.9679 | 0.9679 | 3975 | 132 | 132 |
-| **mutation_panel_ocr 1.2.2 layered (7 layers)** | 0.9747 | 0.9747 | 0.9747 | 4003 | 104 | 104 |
+| **mutation_panel_ocr 1.2.3 layered (7 layers)** | 0.9747 | 0.9747 | 0.9747 | 4003 | 104 | 104 |
 
 F1 over the best generic baseline: **+0.1041**. Relative to the legacy consensus control in the same script: **+0.0068**; false positives 132 -> **104**, misses 132 -> **104**.
 
@@ -37,6 +37,7 @@ F1 over the best generic baseline: **+0.1041**. Relative to the legacy consensus
 | 1.2.0 | 0.9688 | recognizer / analyzer / layered voter |
 | 1.2.1 | 0.9747 | flow noise rejection, corrupted-heading recovery, deterministic ordering, min-support guard |
 | 1.2.2 | 0.9747 | provenance channel, 7 layers, explicit nt-codon evidence; unchanged benchmark score |
+| 1.2.3 | 0.9747 | joint release with Doubao: + segmentation recovery, garbled-variant gate, 28 tests; unchanged benchmark score |
 
 The earlier version numbers come from their own evaluation scripts and are provided as history, not as a same-script comparison.
 

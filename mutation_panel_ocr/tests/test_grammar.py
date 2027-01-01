@@ -111,6 +111,52 @@ class TestSegmentationHardening(unittest.TestCase):
         self.assertIsNone(d)
         self.assertEqual(seg, "")
 
+    def test_long_corrupted_s_prefix_and_missing_closing_paren(self):
+        # TA.1 dark-panel OCR: ``LS ‘Changes (67%`` / ``Ss Changes (67``.
+        txt = ("ORF1b Changes (4): P314L R1315C\n"
+               "Nt Changes (162): C241T C3037T\n"
+               "LS ‘Changes (67% T191 R217 T22N A27S\n"
+               "Reversions to root (1): V1104V\n")
+        d, seg = io_utils.segment_s_changes(txt)
+        self.assertEqual(d, 67)
+        self.assertIn("T22N", seg)
+        self.assertNotIn("P314L", seg)
+        self.assertNotIn("C3037T", seg)
+
+    def test_unlabeled_nucleotide_changes_not_taken_as_s(self):
+        # A cropped ``Changes (162) C217 ...`` line is the Nt block, not S.
+        txt = ("Changes (162) C217 C44T C2447 C497A\n"
+               "s Changes (67; T19I R21T T22N A27S\n")
+        d, seg = io_utils.segment_s_changes(txt)
+        self.assertEqual(d, 67)
+        self.assertIn("R21T", seg)
+        self.assertNotIn("C44T", seg)
+
+    def test_tail_fallback_after_orf_when_s_heading_destroyed(self):
+        # The heading line can be total garbage while the S token line remains.
+        txt = ("ORF1b Changes (4): P314L R1315C\n"
+               "KS Ries GEA EA SE IES Sse Soe SSS SS Bea SE ee\n"
+               "NS325 ESS4K AS7OV D614 P621S V642G H655Y N679R P681R\n"
+               "N764K D796Y S939F Q954H N969K P1143L V1264L\n"
+               "tered tiecktl a SCRE a\n")
+        d, seg = io_utils.segment_s_changes(txt)
+        self.assertIsNone(d)
+        self.assertIn("N764K", seg)
+        self.assertNotIn("P314L", seg)
+
+    def test_long_garbled_variant_is_gated(self):
+        # A long variant with almost no legal reference-valid tokens must not
+        # contribute expansion noise to the vote table.
+        good = "S Changes (3): R21T T22N A27S"
+        garbage = "S Changes (3): " + " ".join(["QQQQ"] * 30)
+        votes, _d = consensus.candidates_from_variants(
+            {"good": good, "garbage": garbage},
+            lambda raw: grammar.aa_candidates(raw, SREF),
+            io_utils.segment_s_changes, declared=3,
+            family="aa", genome=GENOME, spike_ref=SREF)
+        self.assertIn("R21T", votes)
+        self.assertLessEqual(len(votes), 3)
+
 
 class TestNoiseRejection(unittest.TestCase):
     def test_noise_chunk_does_not_yield_flow_tokens(self):

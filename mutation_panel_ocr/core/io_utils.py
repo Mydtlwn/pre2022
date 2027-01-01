@@ -44,44 +44,93 @@ def _trim_section(seg, limit):
 def segment_s_changes(text):
     """Locate the ``S Changes (N):`` block and return (declared, segment).
 
-    The heading is sometimes OCR'd with a corrupted single-character label
-    (for example ``= Changes (66):`` or ``> Changes (66):``).  Anchoring the
-    heading at the start of a line allows that one-character corruption while
-    still refusing ``ORF1a/ORF1b/Nt Changes`` headings.
+    OCR on dark Nextstrain panels often corrupts the short label before
+    ``Changes`` (``LS ‘Changes``, ``Ss Changes``, ``A Changes``, ``$ Changes``)
+    and sometimes drops the closing parenthesis.  The S block is the last
+    mutation section before the Reversions/Gaps footer, so we collect every
+    line carrying a ``Changes (N`` heading that is not an Nt/ORF section and
+    take the last one.  This also prevents an unlabeled early
+    ``Changes (162)`` nucleotide block from being mistaken for the S block.
     """
-    m = re.search(r"^\s*[Ss5$§:=><;|2]?\s*Changes\s*\(?\s*(\d+)\s*\)?\s*:?(.*)",
-                  text, re.I | re.M | re.S)
-    if not m:
-        # Sometimes "Changes" itself is OCR-garbled (e.g. ``s ee (65):``).
-        # Recover the last non-ORF/non-Nt heading-like line carrying a
-        # ``(N):`` count; the S block is the last mutation block before the
-        # Reversions/Gaps footer on Nextstrain panels.
-        lines = text.splitlines()
-        found = None
-        for idx, line in enumerate(lines):
-            # Never treat another section's heading as an S fallback.  Lines
-            # that still contain "Changes" are Nt/ORF/other headings (the
-            # strict S pattern already had its chance); OCR variants like
-            # "Rewersions" must be excluded by pattern, not exact spelling.
-            if re.search(r"Changes|\b(?:Nt|Nucleotide)\b|\bORF\w*|"
-                         r"\bRe\w*ions\b|\bGaps?\b|\bCodons\b", line, re.I):
+    lines = text.splitlines()
+    candidates = []
+    for idx, line in enumerate(lines):
+        mc = re.search(r"Changes", line, re.I)
+        if not mc:
+            continue
+        pre = line[:mc.start()]
+        if re.search(r"\b(?:Nt|Nucleotide|ORF\w*|Re\w*ions|Gaps?|Codons)\b",
+                     pre, re.I):
+            continue
+        hm = re.search(r"Changes\s*[\(\[\{]?\s*(\d+)", line, re.I)
+        if not hm:
+            continue
+        n = int(hm.group(1))
+        if not (1 <= n <= 150):
+            continue
+        rest = line[hm.end():]
+        # Drop a missing/partial closing bracket, percent sign or colon left
+        # by tesseract: ``(67%``, ``(67;``, ``(67``.
+        rest = re.sub(r"^[\)\]\}%:;,\s]+", "", rest)
+        # A bare ``Changes (162)`` line can actually be the Nt block whose
+        # leading Nt label was cropped.  Reject it when the following sample
+        # is overwhelmingly nucleotide-shaped.
+        if not pre.strip():
+            sample = rest[:240]
+            nt = len(re.findall(r"\b[ACGT]\d{1,5}[ACGT]\b", sample))
+            aa = len(re.findall(
+                r"\b[ACDEFGHIKLMNPQRSTVWY]\d{1,4}[ACDEFGHIKLMNPQRSTVWY]\b",
+                sample))
+            if nt >= 3 and nt > aa:
                 continue
-            hm = re.search(r"\(\s*(\d+)\s*\)\s*:\s*(\S.*)$", line)
-            if hm and 1 <= int(hm.group(1)) <= 150 \
-                    and len(hm.group(2).strip()) >= 3:
-                found = (int(hm.group(1)),
-                         hm.group(2) + "\n" + "\n".join(lines[idx + 1:]))
-        if found is not None:
-            return found[0], _trim_section(found[1], 8000)
-        # Cropped variants often contain only the token block, with no
-        # heading.  Keep that fallback ONLY when the text does not contain
-        # another panel section; otherwise scanning the whole text would feed
-        # Nt/ORF mutations into the S family decoder.
-        if _OTHER_SECTION_ANY.search(text):
-            return None, ""
-        return None, text[:8000]
-    return int(m.group(1)), _trim_section(m.group(2), 8000)
+        candidates.append((idx, n, rest + "\n" + "\n".join(lines[idx + 1:])))
 
+    if candidates:
+        _idx, n, body = candidates[-1]
+        return n, _trim_section(body, 8000)
+
+    # Sometimes "Changes" itself is OCR-garbled (e.g. ``s ee (65):``).
+    # Recover the last non-ORF/non-Nt heading-like line carrying a
+    # ``(N):`` count; the S block sits before the Reversions/Gaps footer.
+    found = None
+    for idx, line in enumerate(lines):
+        if re.search(r"Changes|\b(?:Nt|Nucleotide)\b|\bORF\w*|"
+                     r"\bRe\w*ions\b|\bGaps?\b|\bCodons\b", line, re.I):
+            continue
+        hm = re.search(r"\(\s*(\d+)\s*\)\s*:\s*(\S.*)$", line)
+        if hm and 1 <= int(hm.group(1)) <= 150 \
+                and len(hm.group(2).strip()) >= 3:
+            found = (int(hm.group(1)),
+                     hm.group(2) + "\n" + "\n".join(lines[idx + 1:]))
+    if found is not None:
+        return found[0], _trim_section(found[1], 8000)
+
+    # Last-resort recovery for variants where the S heading is completely
+    # destroyed by OCR (e.g. ``KS Ries GEA ...``) but the S token lines still
+    # follow the final ORF block.  Only accept a token-dense tail so random
+    # footer noise is never fed to the S decoder.
+    other = [i for i, line in enumerate(lines)
+             if re.search(r"\b(?:Nt|Nucleotide|ORF\s*\w*)\s+Changes\b",
+                          line, re.I)]
+    if other:
+        tail = "\n".join(lines[other[-1] + 1:])
+        tail = _trim_section(tail, 8000)
+        shaped = re.findall(r"\b[A-Za-z]{1,2}\d{2,4}[A-Za-z]\b", tail)
+        if len(raw_token_shapes(tail)) >= 10 and len(shaped) >= 6:
+            return None, tail
+
+    # Cropped variants often contain only the token block, with no heading.
+    # Keep that fallback ONLY when the text does not contain another panel
+    # section; otherwise scanning the whole text would feed Nt/ORF mutations
+    # into the S family decoder.
+    if _OTHER_SECTION_ANY.search(text):
+        return None, ""
+    return None, text[:8000]
+
+
+def raw_token_shapes(text):
+    """Whitespace/comma-separated chunks, used only by the S-tail guard."""
+    return [x for x in re.split(r"[\s,;]+", text) if x]
 
 def segment_nt_changes(text):
     m = re.search(r"(?:Nt|Nucleotide)\s*Changes\s*\(?\s*(\d+)\s*\)?\s*:?(.*)",

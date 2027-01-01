@@ -132,6 +132,16 @@ def candidates_from_variants(variant_texts, candidate_fn, segment_fn=None,
             seg = text
         if not seg:
             continue
+        # Ignore a completely garbled OCR variant instead of letting its
+        # expansion noise compete with readable variants on equal terms.
+        # Only long, almost tokenless segments are gated; short cropped
+        # variants keep their evidence. (Doubao 1.2.2)
+        raw_len = len(raw_tokens(seg))
+        if raw_len >= 20:
+            legal_n = sum(1 for m in pat.finditer(seg)
+                          if _legal_direct(m, family, genome, spike_ref))
+            if legal_n < 2 or legal_n / float(raw_len) < 0.03:
+                continue
         seen = {}
         covered = set()
         for m in pat.finditer(seg):
