@@ -20,6 +20,7 @@ try:
     from .chat import GroupChat
     from .identities import IdentityRegistry
     from .roles import RoleRegistry
+    from .profiles import ProfileManager
     from .scenarios.base import ScenarioContext, load_scenario
 except ImportError:  # direct script / flat sys.path mode
     from adapters import ModelRequest, adapters_from_config
@@ -27,12 +28,14 @@ except ImportError:  # direct script / flat sys.path mode
     from chat import GroupChat
     from identities import IdentityRegistry
     from roles import RoleRegistry
+    from profiles import ProfileManager
     from scenarios.base import ScenarioContext, load_scenario
 
 CONFIG_FILES = ("identities.json", "models.json", "roles.json", "room.json")
 PENDING_REQUEST = "pending_request.json"
 PENDING_REPLY = "pending_reply.json"
 DECISIONS = "decisions.json"
+PROFILE_STATE = "profile_state.json"
 
 
 def _json(path):
@@ -56,13 +59,17 @@ class TickReport:
 
 
 class RoomEngine:
-    def __init__(self, config_dir, room_dir=None):
+    def __init__(self, config_dir, room_dir=None, mode=None,
+                 cli_settings=None):
         self.config_dir = os.path.abspath(config_dir)
         self.room_dir = os.path.abspath(room_dir or
                                         os.path.join(self.config_dir, "..", "room"))
         self.docs = {n: _json(os.path.join(self.config_dir, n))
                      for n in CONFIG_FILES}
-        room = self.docs["room.json"]
+        self.profiles = ProfileManager(
+            self.config_dir, mode=mode, cli_settings=cli_settings,
+            default_mode=self.docs["room.json"].get("profile_mode", "work"))
+        room = self.profiles.apply_room(self.docs["room.json"])
         self.registry = IdentityRegistry.from_config(self.docs["identities.json"])
         self.roles = RoleRegistry.from_config(
             self.docs["roles.json"], room.get("assignments"))
@@ -117,6 +124,9 @@ class RoomEngine:
             if item.get("dispatcher", "external") == "external":
                 notes.append("external dispatcher expected for " + item["backend"])
         notes.append("scenario plugin: " + self.scenario_spec.get("module", ""))
+        ps = self.profiles.summary()
+        notes.append("profile mode: %s (chain: %s, active: %s)" %
+                     (ps["mode"], " -> ".join(ps["chain"]), ps["active"]))
         cap = self.registry.capacity()
         if cap["models"] > cap["model_capacity"]:
             errors.append("model count exceeds capacity")
@@ -129,7 +139,8 @@ class RoomEngine:
                       cap["user_capacity"]))
         return {"ok": not errors, "errors": errors, "notes": notes,
                 "identities": len(self.registry), "roles": len(list(self.roles)),
-                "backends": list(self.adapters), "capacity": cap}
+                "backends": list(self.adapters), "capacity": cap,
+                "profile": self.profiles.summary()}
 
     # ---------- state ----------
     def _public_text(self):
@@ -236,10 +247,50 @@ class RoomEngine:
                           scenario=self.scenario_spec.get("module", ""),
                           round_end=int(state.get("round", 0)))
 
+    def init_profile(self, force=False):
+        """Apply the profile's initialization: boxes, switches, initial state.
+
+        The CLI settings that produced this state are recorded next to it for
+        any future external dispatcher. Nothing here contacts a model.
+        """
+        try:
+            from .boxes import _dump
+        except ImportError:
+            from boxes import _dump
+        eff = self.profiles.effective
+        sw = eff.get("switches", {})
+        state = _table(self.room_dir)
+        applied = False
+        initial = self.profiles.initial_state()
+        if sw.get("auto_init", True):
+            if not state or force:
+                merged = dict(initial)
+                merged.update(state or {})
+                _save_table(self.room_dir,
+                            self.scenario.public_view(self.ctx, merged))
+                applied = True
+        doc = {"mode": self.profiles.selected,
+               "chain": list(self.profiles.chain),
+               "active": eff["active"],
+               "switches": dict(sw),
+               "cli_settings": dict(self.profiles.cli_settings),
+               "initial_state_applied": applied,
+               "configured_initial_state": initial,
+               "public_initial_state": self.scenario.public_view(self.ctx, initial),
+               "create_boxes": bool(sw.get("create_boxes", True)),
+               "room_id": self.room_id,
+               "game": self.profiles.apply_room(self.docs["room.json"])
+                       .get("game"),
+               "scenario": self.scenario_spec}
+        path = os.path.join(self.room_dir, PROFILE_STATE)
+        _dump(path, doc)
+        return doc
+
     def status(self):
         first = next(i.pid for i in self.registry)
         store = BoxStore(self.room_dir, first)
         return {"room_id": self.room_id,
+                "profile": self.profiles.summary(),
                 "capacity": self.registry.capacity(),
                 "validate": self.validate(),
                 "roster": self.roster(),
@@ -256,5 +307,8 @@ def _table(room_dir):
 
 
 def _save_table(room_dir, obj):
-    from .boxes import _dump
+    try:
+        from .boxes import _dump
+    except ImportError:
+        from boxes import _dump
     _dump(os.path.join(room_dir, "boxes", "common", "table.json"), obj)

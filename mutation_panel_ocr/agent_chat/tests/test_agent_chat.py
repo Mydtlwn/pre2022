@@ -16,6 +16,8 @@ from agent_chat.engine import RoomEngine
 from agent_chat.identities import Identity, IdentityRegistry
 from agent_chat.roles import RoleRegistry, Role
 from agent_chat.scenarios.base import load_scenario
+from agent_chat.profiles import (PROFILE_FILES, ProfileManager, deep_merge,
+                                 load_yaml_file, mini_yaml, scalar, set_path)
 
 CONFIG = os.path.join(PKG, "config")
 EXAMPLES = os.path.join(PKG, "examples")
@@ -30,6 +32,11 @@ IDS = [
 
 def registry():
     return IdentityRegistry(IDS)
+
+
+def room_json():
+    with open(os.path.join(CONFIG, "room.json"), encoding="utf-8") as f:
+        return json.load(f)
 
 
 class IdentityTests(unittest.TestCase):
@@ -292,6 +299,184 @@ class EngineTests(unittest.TestCase):
         self.assertEqual(doc["default_users"], 2)
         self.assertEqual(doc["upgradeable_to_users"], 3)
         self.assertFalse(doc["upgrade_candidates"][0]["enabled"])
+
+
+
+class ProfileTests(unittest.TestCase):
+    def test_parsers_agree_on_every_profile_yaml(self):
+        for name, fn in PROFILE_FILES.items():
+            path = os.path.join(CONFIG, fn)
+            self.assertEqual(load_yaml_file(path),
+                             mini_yaml(open(path, encoding="utf-8").read()),
+                             "parsers disagree on " + fn)
+
+    def test_mini_yaml_subset_primitives(self):
+        doc = mini_yaml("""
+# comment
+enabled: true
+nothing: null
+count: 12
+ratio: 1.5
+quoted: "a: b"
+block: >
+  folded text
+  second line
+nested:
+  items:
+    - name: alpha
+      on: false
+    - name: beta
+      on: true
+""")
+        self.assertIs(doc["enabled"], True)
+        self.assertIsNone(doc["nothing"])
+        self.assertEqual((doc["count"], doc["ratio"]), (12, 1.5))
+        self.assertEqual(doc["quoted"], "a: b")
+        self.assertEqual(doc["block"], "folded text second line")
+        self.assertEqual([x["name"] for x in doc["nested"]["items"]],
+                         ["alpha", "beta"])
+        self.assertEqual(doc["nested"]["items"][1]["on"], True)
+        self.assertEqual(scalar("off"), False)
+        self.assertEqual(scalar("[]"), [])
+
+    def test_default_mode_is_work_and_games_inactive(self):
+        p = ProfileManager(CONFIG, default_mode="work")
+        s = p.summary()
+        self.assertEqual(s["mode"], "work")
+        self.assertEqual(s["chain"], ["work"])
+        self.assertTrue(s["active"])
+        self.assertTrue(s["files"]["work"]["active"])
+        self.assertFalse(s["files"]["game"]["active"])
+        self.assertFalse(s["files"]["galgame"]["active"])
+        self.assertFalse(s["switches"]["scenarios"])
+        self.assertEqual(set(s["uses"]), set(["identities.json", "models.json",
+                                              "roles.json", "room.json"]))
+
+    def test_mode_chains_and_config_relations(self):
+        g = ProfileManager(CONFIG, mode="game")
+        self.assertEqual(g.chain, ["work", "game"])
+        self.assertEqual(g.docs["game"]["extends"], "work")
+        q = ProfileManager(CONFIG, mode="galgame")
+        self.assertEqual(q.chain, ["work", "game", "galgame"])
+        self.assertEqual(q.docs["galgame"]["extends"], "game")
+        self.assertEqual(q.effective["uses"], ["identities.json", "models.json",
+                                               "roles.json", "room.json"])
+        self.assertTrue(q.effective["switches"]["hidden_state_in_private_box"])
+        self.assertTrue(q.effective["switches"]["story_branches"])
+        self.assertEqual(q.effective["init"]["room_id"], "galagame_room")
+        self.assertEqual(q.summary()["relations"].count("extends") >= 1, True)
+        with self.assertRaises(ValueError):
+            ProfileManager(CONFIG, mode="mahjong")
+
+    def test_work_mode_ignores_game_definitions(self):
+        w = ProfileManager(CONFIG)
+        eff = w.effective
+        self.assertNotIn("games", eff)
+        self.assertNotIn("scenes", eff)
+        room = w.apply_room(room_json())
+        self.assertEqual(room["room_id"], "work_room")
+        self.assertEqual(room["game"], "work")
+        self.assertEqual(room["scenario"]["module"], "scenarios.silent_round")
+
+    def test_game_mode_applies_scene_and_game_definitions(self):
+        g = ProfileManager(CONFIG, mode="game")
+        eff = g.effective
+        self.assertTrue(eff["active"])
+        self.assertEqual(len(eff["games"]), 3)
+        self.assertEqual(len(eff["scenes"]), 4)
+        self.assertFalse(any(x["implemented"] for x in eff["games"]))
+        self.assertIsNone(eff["active_game"])
+        room = g.apply_room(room_json())
+        self.assertEqual(room["room_id"], "game_room")
+        self.assertEqual(room["game"], "configurable_game")
+        self.assertTrue(room["rules"]["hidden_information_goes_to_private_box"])
+        self.assertTrue(room["rules"]["identity_plates"])  # inherited base rule
+
+    def test_cli_settings_switches_and_sets(self):
+        p = ProfileManager(CONFIG, mode="galgame", cli_settings={
+            "switches": {"story_branches": False},
+            "sets": [("init.max_rounds", 50), ("switches.auto_init", False)]})
+        self.assertFalse(p.effective["switches"]["story_branches"])
+        self.assertFalse(p.effective["switches"]["auto_init"])
+        self.assertEqual(p.effective["init"]["max_rounds"], 50)
+        room = p.apply_room(room_json())
+        self.assertEqual(room["max_rounds"], 50)
+        self.assertEqual(len(p.summary()["notes"]), 4)
+        self.assertEqual(set_path({}, "a.b.c", 7), {"a": {"b": {"c": 7}}})
+        self.assertEqual(deep_merge({"x": {"a": 1}}, {"x": {"b": 2}}),
+                         {"x": {"a": 1, "b": 2}})
+
+    def test_switch_enabled_off_falls_back_to_base_room(self):
+        p = ProfileManager(CONFIG, mode="game", cli_settings={
+            "switches": {"enabled": False}})
+        self.assertFalse(p.effective["active"])
+        base = room_json()
+        self.assertEqual(p.apply_room(base), base)
+        self.assertIn("profile disabled", " ".join(p.notes))
+        self.assertNotIn("mode selection auto-enabled", p.notes)
+
+    def test_engine_reports_profile_and_respects_switches(self):
+        with tempfile.TemporaryDirectory() as d:
+            e = RoomEngine(CONFIG, os.path.join(d, "room"))
+            v = e.validate()
+            self.assertEqual(v["profile"]["mode"], "work")
+            self.assertTrue(v["ok"])
+            self.assertIn("profile mode: work", " ".join(v["notes"]))
+            self.assertEqual(e.status()["profile"]["chain"], ["work"])
+            g = RoomEngine(CONFIG, os.path.join(d, "g"), mode="game")
+            self.assertEqual(g.room_id, "game_room")
+            self.assertEqual(g.validate()["profile"]["chain"], ["work", "game"])
+            q = RoomEngine(CONFIG, os.path.join(d, "q"), mode="galgame",
+                           cli_settings={"sets": [("init.max_rounds", 50)]})
+            self.assertEqual(q.max_rounds, 50)
+
+    def test_init_profile_writes_state_and_initial_table(self):
+        with tempfile.TemporaryDirectory() as d:
+            e = RoomEngine(CONFIG, os.path.join(d, "room"), mode="game")
+            st = e.init_profile()
+            self.assertTrue(st["initial_state_applied"])
+            self.assertEqual(st["mode"], "game")
+            self.assertEqual(st["configured_initial_state"]["scene"], None)
+            self.assertIn("round", st["public_initial_state"])
+            path = os.path.join(e.room_dir, "profile_state.json")
+            self.assertTrue(os.path.isfile(path))
+            with open(path, encoding="utf-8") as f:
+                self.assertEqual(json.load(f)["room_id"], "game_room")
+            with open(os.path.join(e.room_dir, "boxes", "common",
+                                  "table.json"), encoding="utf-8") as f:
+                table = json.load(f)
+            self.assertEqual(table["round"], 0)
+            again = e.init_profile()
+            self.assertFalse(again["initial_state_applied"])
+            forced = e.init_profile(force=True)
+            self.assertTrue(forced["initial_state_applied"])
+            w = RoomEngine(CONFIG, os.path.join(d, "w"))
+            ws = w.init_profile()
+            self.assertEqual(ws["room_id"], "work_room")
+            self.assertEqual(ws["configured_initial_state"]["task"], None)
+
+    def test_cli_mode_switch_and_config_template(self):
+        import subprocess
+        cli = os.path.join(PKG, "cli.py")
+        def run(*args):
+            r = subprocess.run([sys.executable, cli] + list(args),
+                               capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            return json.loads(r.stdout)
+        with tempfile.TemporaryDirectory() as d:
+            s = run("--mode", "game", "--switch", "scenarios=off", "profiles")
+            self.assertEqual(s["mode"], "game")
+            self.assertFalse(s["switches"]["scenarios"])
+            v = run("--mode", "galgame", "--set", "init.max_rounds=50",
+                    "validate")
+            self.assertEqual(v["profile"]["mode"], "galgame")
+            self.assertIn("cli set init.max_rounds=50", v["profile"]["notes"])
+            o = run("--mode", "game", "--room", os.path.join(d, "room"), "init")
+            self.assertEqual(o["profile_state"]["game"], "configurable_game")
+            tpl = run("config-template", "--out", os.path.join(d, "cfg"))
+            self.assertEqual(len(tpl["files"]), 7)
+            for fn in PROFILE_FILES.values():
+                self.assertIn(fn, tpl["files"])
 
 
 if __name__ == "__main__":

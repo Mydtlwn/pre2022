@@ -26,5 +26,7 @@
   "user_capacity": 3,
   "user_upgradeable_to": 3
  },
- "note": "Initial conditions only. Nothing here is fixed: scenario, roster, roles, triggers, backends and rules are all configuration. See examples/ for future scenario templates."
+ "note": "Initial conditions only. Nothing here is fixed: scenario, roster, roles, triggers, backends and rules are all configuration. See examples/ for future scenario templates.",
+ "profile_mode": "work",
+ "profile_note": "Selects which yaml profile is active by default; --mode overrides it. Work mode means game.yaml and galagame.yaml do not take effect."
 }

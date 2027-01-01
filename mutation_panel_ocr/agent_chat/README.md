@@ -46,6 +46,39 @@ not built-in logic.
   scientific workflow is implemented here. Card games, puzzles, or panels of
   domain specialists all use the same boxes, plates, triggers and loop.
 
+## Mode profiles: work.yaml / game.yaml / galagame.yaml
+
+A **mode profile** decides which configuration file is in play. Only the
+selected profile (and the ancestors in its `extends` chain) takes effect; the
+other yaml files are reported but never applied.
+
+| Profile | Active when | Contents |
+|---|---|---|
+| `work.yaml` | default (`room.json` `profile_mode`) | work tasks, e.g. a panel of biologists; game definitions do not take effect |
+| `game.yaml` | `--mode game` | scene functions, game definitions (mahjong, doudizhu, escape room templates), initialization |
+| `galagame.yaml` | `--mode galgame` | story-driven play: chapters, branches, characters |
+
+Relations between the files:
+
+* All three `uses` the same four base JSON files (identities, models, roles,
+  room), so plates, boxes, capacity and backends are shared.
+* `game.yaml` **extends** `work.yaml`; `galagame.yaml` **extends** `game.yaml`.
+  Overrides merge parent-first along the selected chain.
+* `room.json` `profile_mode` sets the default mode; the CLI `--mode` overrides
+  it. Selecting a game mode means games are in play, so the mode selection
+  auto-enables that profile's `switches.enabled` unless `--switch enabled=off`.
+* Each yaml has `switches` (on/off gates for scenarios, scene functions, game
+  definitions, auto-init, box creation, trigger-driven roles, dispatcher) and
+  `init` (room_id, game, prompt, activation source, max_rounds,
+  `initial_state`, scenario pointer, assignment/rule overrides).
+* Game definitions and scene lists are **templates** (`implemented: false`,
+  `active_game: null`); pointing `init.scenario` at a real plugin is a future
+  configuration step, not something this tool hard-codes.
+
+The active profile's `init` overlays `room.json`; `switches.scenarios: false`
+forces the silent-round fallback. `validate` / `status` / `profiles` report the
+mode, chain, active files, switches, cli settings and applied init keys.
+
 ## Initial conditions
 
 `config/` is a complete starting set, ready to edit:
@@ -55,10 +88,17 @@ not built-in logic.
 | `identities.json` | models, human users, plate ids, backends, capacity |
 | `models.json` | backend descriptors, all `enabled: false`, external dispatch |
 | `roles.json` | domains, triggers, silence policy, assignments |
-| `room.json` | room rules, activation source, scenario plugin pointer |
+| `room.json` | room rules, activation source, default `profile_mode`, scenario pointer |
+| `work.yaml` | default mode, work-task initialization and switches |
+| `game.yaml` | game definitions, scenes, initialization and switches |
+| `galagame.yaml` | story-mode definitions, initialization and switches |
 
-Copy them with `config-template` and edit freely. Nothing is fixed: roster,
-backends, roles, triggers, rules and scenario are all data.
+`config-template` copies all seven. `init` applies the active profile's
+initialization: boxes are created, `initial_state` is folded into the public
+table through the scenario's `public_view`, and `room/profile_state.json`
+records the mode, chain, switches, CLI settings and the configured vs public
+initial state. `--force` re-applies it. Nothing is fixed: roster, backends,
+roles, triggers, rules, switches, init and scenario are all data.
 
 ## CLI
 
@@ -73,8 +113,27 @@ python3 agent_chat/cli.py --config agent_chat/config --room ./room status
 python3 agent_chat/cli.py config-template --out ./my_config
 ```
 
+Command-line settings (runtime only; they never rewrite the yaml files):
+
+```bash
+python3 agent_chat/cli.py --mode game --room ./game_room init
+python3 agent_chat/cli.py --mode galgame profiles
+python3 agent_chat/cli.py --mode game --switch scenarios=off validate
+python3 agent_chat/cli.py --mode game --switch enabled=off status
+python3 agent_chat/cli.py --mode galgame --set init.max_rounds=50 validate
+```
+
+* `--mode auto|work|game|galgame` selects the profile chain.
+* `--switch KEY=on|off` flips a switch (including `enabled`, the profile gate).
+* `--set PATH=VALUE` applies any dotted override, e.g.
+  `--set init.max_rounds=50` or `--set switches.auto_init=false`.
+* `profiles` lists all three yaml files, their `extends` relations, active
+  state, switches and CLI settings; `init --force` re-applies initial state.
+
 `status` prints the roster, the full who-is-who judgement matrix, the public
-snapshot, and the private-box file list (names only, never private content).
+snapshot, profile state, and the private-box file list (names only, never
+private content). YAML loading uses PyYAML when available and a standard-library
+subset parser otherwise.
 
 ## Box layout
 
@@ -104,7 +163,9 @@ are enforced by the viewer-bound store, not by convention.
 python3 -m unittest discover -s agent_chat/tests -p 'test_*.py' -v
 ```
 
-19 tests cover plate parsing, capacity ceilings and the 2->3 user upgrade,, non-self judgement, cross-box access denial,
-private-note isolation, trigger activation and silence, external reply
-consumption, judgement-matrix coverage of human users, and configuration
-templates being explicitly unimplemented.
+30 tests cover plate parsing, capacity ceilings and the 2->3 user upgrade,
+non-self judgement, cross-box access denial, private-note isolation, trigger
+activation and silence, external reply consumption, judgement-matrix coverage
+of human users, configuration templates being explicitly unimplemented, and
+profile chains, mode selection, switches, CLI settings, initialization and
+yaml parser agreement.

@@ -1,0 +1,45 @@
+# Work profile: the default active mode.  No game definitions are applied.
+# Example: different AI models acting as biologists in a work task; roles,
+# domains, triggers and silence-by-default come from roles.json.
+profile: work
+enabled: true
+extends: null
+description: Work tasks and specialist panels. Game scenarios do not take effect here.
+uses:
+  - identities.json
+  - models.json
+  - roles.json
+  - room.json
+note_relations: "work.yaml is selected by default through room.json profile_mode. It shares the four base JSON files with all other profiles. game.yaml and galagame.yaml are ignored in this mode even though their switches and init are reported. A profile is applied by --mode; its switches.enabled is the second gate."
+
+switches:
+  enabled: true
+  scenarios: false
+  scene_functions: false
+  game_definitions: false
+  auto_init: true
+  create_boxes: true
+  trigger_driven_roles: true
+  external_dispatcher: true
+
+init:
+  room_id: work_room
+  game: work
+  initial_prompt: ""
+  activation_source: prompt_or_public
+  max_rounds: 200
+  initial_state:
+    round: 0
+    moves: []
+    task: null
+  scenario:
+    module: scenarios.silent_round
+    class: SilentRoundScenario
+    options:
+      legal_actions: []
+  assignments: {}
+  rules: {}
+
+cli_defaults:
+  mode: work
+  rounds: 1

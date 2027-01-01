@@ -1,0 +1,88 @@
+# Game profile: active only when a game is in play (--mode game).
+# Scene functions, game definitions, initialization and switches live here.
+profile: game
+enabled: false
+extends: work
+description: Configurable games with scene functions, game definitions and init.
+uses:
+  - identities.json
+  - models.json
+  - roles.json
+  - room.json
+note_relations: "game.yaml extends work.yaml, so it inherits the shared base JSON files and the work room init, then overrides only game-specific fields. It is loaded when --mode game is given; switches.enabled is auto-enabled by that selection unless --switch enabled=off is passed. galagame.yaml extends this file."
+
+switches:
+  enabled: false
+  scenarios: true
+  scene_functions: true
+  game_definitions: true
+  auto_init: true
+  create_boxes: true
+  trigger_driven_roles: true
+  external_dispatcher: true
+  hidden_state_in_private_box: true
+
+init:
+  room_id: game_room
+  game: configurable_game
+  initial_prompt: ""
+  activation_source: prompt_or_public
+  max_rounds: 200
+  initial_state:
+    round: 0
+    moves: []
+    game: null
+    scene: null
+    seats: []
+  scenario:
+    module: scenarios.silent_round
+    class: SilentRoundScenario
+    options:
+      legal_actions: []
+  assignments: {}
+  rules:
+    hidden_information_goes_to_private_box: true
+
+# Scene functions: named, reusable scene capabilities. No scene logic is
+# implemented by this tool; a future scenario plugin reads these entries.
+scenes:
+  - name: table
+    description: Shared table state in the common box, hidden hands in private boxes.
+    implemented: false
+  - name: turn_loop
+    description: Ordered turns driven by the scenario plugin and identity plates.
+    implemented: false
+  - name: bidding
+    description: Public bids recorded in the append-only chat log.
+    implemented: false
+  - name: puzzle
+    description: Clue discovery with per-participant private notes.
+    implemented: false
+
+# Game definitions: templates, not implementations. Set active_game and point
+# init.scenario at an implemented plugin when one exists.
+games:
+  - name: mahjong
+    implemented: false
+    scenario:
+      module: scenarios.mahjong
+      class: MahjongScenario
+    template: examples/mahjong.json
+  - name: doudizhu
+    implemented: false
+    scenario:
+      module: scenarios.doudizhu
+      class: DoudizhuScenario
+    template: examples/doudizhu.json
+  - name: escape_room
+    implemented: false
+    scenario:
+      module: scenarios.escape_room
+      class: EscapeRoomScenario
+    template: examples/escape_room.json
+active_game: null
+active_scene: null
+
+cli_defaults:
+  mode: game
+  rounds: 1
