@@ -1,0 +1,249 @@
+# -*- coding: utf-8 -*-
+"""Configuration-driven room engine (no model is contacted by this tool).
+
+The engine's only jobs: load config files, create the common/private boxes,
+bind each participant to its own viewer-bound store, compute identity-plate
+judgements, apply the configurable trigger/silence policy, prepare a
+``pending_request.json`` in the private box for a FUTURE external dispatcher,
+and advance an opaque scenario plugin.  If an external dispatcher ever drops
+``pending_reply.json`` into that private box, the engine consumes it and posts
+the reply to the common log.  Nothing here decides a card rule, a persona's
+opinion, or a scientific conclusion.
+"""
+import json
+import os
+from dataclasses import dataclass
+
+try:
+    from .adapters import ModelRequest, adapters_from_config
+    from .boxes import BoxRoom, BoxStore
+    from .chat import GroupChat
+    from .identities import IdentityRegistry
+    from .roles import RoleRegistry
+    from .scenarios.base import ScenarioContext, load_scenario
+except ImportError:  # direct script / flat sys.path mode
+    from adapters import ModelRequest, adapters_from_config
+    from boxes import BoxRoom, BoxStore
+    from chat import GroupChat
+    from identities import IdentityRegistry
+    from roles import RoleRegistry
+    from scenarios.base import ScenarioContext, load_scenario
+
+CONFIG_FILES = ("identities.json", "models.json", "roles.json", "room.json")
+PENDING_REQUEST = "pending_request.json"
+PENDING_REPLY = "pending_reply.json"
+DECISIONS = "decisions.json"
+
+
+def _json(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+@dataclass
+class TickReport:
+    rounds: int
+    activated: list
+    silent: list
+    replies_consumed: list
+    scenario: str
+    round_end: int
+
+    def as_dict(self):
+        return {"rounds": self.rounds, "activated": self.activated,
+                "silent": self.silent, "replies_consumed": self.replies_consumed,
+                "scenario": self.scenario, "round_end": self.round_end}
+
+
+class RoomEngine:
+    def __init__(self, config_dir, room_dir=None):
+        self.config_dir = os.path.abspath(config_dir)
+        self.room_dir = os.path.abspath(room_dir or
+                                        os.path.join(self.config_dir, "..", "room"))
+        self.docs = {n: _json(os.path.join(self.config_dir, n))
+                     for n in CONFIG_FILES}
+        room = self.docs["room.json"]
+        self.registry = IdentityRegistry.from_config(self.docs["identities.json"])
+        self.roles = RoleRegistry.from_config(
+            self.docs["roles.json"], room.get("assignments"))
+        self.adapters = adapters_from_config(self.docs["models.json"])
+        self.room_id = room.get("room_id", "room")
+        self.max_rounds = int(room.get("max_rounds", 200))
+        self.rules = dict(room.get("rules", {}))
+        self.activation_source = room.get("activation_source", "prompt_or_public")
+        self.initial_prompt = room.get("initial_prompt", "")
+        spec = room.get("scenario", {"module": "scenarios.silent_round",
+                                     "class": "SilentRoundScenario"})
+        self.scenario_spec = spec
+        self.scenario = load_scenario(
+            spec.get("module", "scenarios.silent_round"),
+            spec.get("class", "SilentRoundScenario"),
+            [__package__, os.path.basename(os.path.dirname(os.path.abspath(__file__)))])
+        boxroom = BoxRoom(self.room_dir, self.registry,
+                          game_name=room.get("game", "configurable"),
+                          rules=self.rules, max_rounds=self.max_rounds)
+        boxroom.create()
+        self.chat = GroupChat(self.room_dir, self.registry)
+        self.ctx = ScenarioContext(
+            room_id=self.room_id, max_rounds=self.max_rounds,
+            registry=self.registry, roles=self.roles, chat=self.chat,
+            room_dir=self.room_dir, options=spec.get("options", {}),
+            rules=self.rules)
+
+    # ---------- config ----------
+    def validate(self):
+        errors, notes = [], []
+        for ident in self.registry:
+            if ident.kind == "model":
+                if ident.backend not in self.adapters:
+                    errors.append(f"no backend config for {ident.pid}/{ident.backend}")
+                role = self.roles.role_of(ident.pid)
+                if role is None:
+                    notes.append(f"{ident.pid} has no role assignment; silent")
+        for pid, rid in self.roles.assignments.items():
+            try:
+                self.registry.get(pid)
+            except KeyError:
+                errors.append("assignment to unknown pid: " + pid)
+            try:
+                self.roles.get(rid)
+            except KeyError:
+                errors.append("unknown role: " + rid)
+        m = self.docs["models.json"]
+        for item in m.get("models", []):
+            if item.get("enabled"):
+                notes.append("backend enabled but this tool never connects: "
+                             + item["backend"])
+            if item.get("dispatcher", "external") == "external":
+                notes.append("external dispatcher expected for " + item["backend"])
+        notes.append("scenario plugin: " + self.scenario_spec.get("module", ""))
+        return {"ok": not errors, "errors": errors, "notes": notes,
+                "identities": len(self.registry), "roles": len(list(self.roles)),
+                "backends": list(self.adapters)}
+
+    # ---------- state ----------
+    def _public_text(self):
+        if self.activation_source == "prompt":
+            return self.initial_prompt
+        recs = []
+        path = os.path.join(self.room_dir, "boxes", "common", "chat.jsonl")
+        if os.path.isfile(path):
+            with open(path, encoding="utf-8") as f:
+                for line in f:
+                    if line.strip():
+                        recs.append(json.loads(line).get("body", ""))
+        tail = "\n".join(recs[-int(self.rules.get("activation_window", 20)):])
+        if self.activation_source == "public":
+            return tail
+        return (self.initial_prompt + "\n" + tail).strip()
+
+    def judgement_matrix(self):
+        """Who-is-who from every participant's point of view."""
+        out = {}
+        for o in self.registry:
+            out[o.pid] = {a.pid: self.registry.judge(o.pid, a.pid).as_dict()
+                          for a in self.registry}
+        return out
+
+    def roster(self):
+        out = []
+        for i in self.registry:
+            r = self.roles.role_of(i.pid)
+            out.append({"pid": i.pid, "tag": i.tag, "kind": i.kind,
+                        "backend": i.backend,
+                        "role": r.role_id if r else None,
+                        "domain": r.domain if r else "",
+                        "activation": r.activation if r else "unassigned",
+                        "triggers": list(r.triggers) if r else []})
+        return out
+
+    # ---------- engine loop ----------
+    def tick(self, prompt=None, rounds=1):
+        if prompt is not None:
+            self.initial_prompt = str(prompt)
+        state = _table(self.room_dir)
+        if not state:
+            state = self.scenario.initial_state(self.ctx)
+        acts, silents, replies = [], [], []
+        for _ in range(rounds):
+            rno = int(state.get("round", 0)) + 1
+            text = (str(prompt) if prompt is not None else "") + "\n" + \
+                   self._public_text()
+            text = text.strip()
+            for pid in self.roles.ordered_pids(
+                    [i.pid for i in self.registry if i.kind == "model"]):
+                ident = self.registry.get(pid)
+                store = BoxStore(self.room_dir, ident)
+                role = self.roles.role_of(pid)
+                decision = self.roles.evaluate(
+                    pid, text, mention_tag=ident.tag)
+                matrix = {a.pid: self.registry.judge(pid, a.pid).as_dict()
+                          for a in self.registry}
+                log_entry = {"round": rno, "pid": pid,
+                             "decision": decision.as_dict(),
+                             "judgement": matrix}
+                notes = store.read_private(DECISIONS, default=[]) or []
+                notes.append(log_entry)
+                store.write_private(DECISIONS, notes)
+                if decision.silent:
+                    silents.append(pid)
+                    continue
+                acts.append(pid)
+                req = ModelRequest(
+                    observer=pid, backend=ident.backend,
+                    visible_log=self.chat.visible(store),
+                    own_private={"role": role.as_dict() if role else {},
+                                 "box_config": store.read_config("private")},
+                    roster=self.registry.roster(),
+                    game_state=self.scenario.public_view(self.ctx, state))
+                payload = {"round": rno, "request": req.__dict__,
+                           "role_instructions": role.instructions if role else "",
+                           "judgement": matrix,
+                           "dispatch": self.adapters[ident.backend].describe()
+                           if ident.backend in self.adapters else {},
+                           "note": "no model contacted; external dispatcher "
+                                   "may consume this and write " + PENDING_REPLY}
+                store.write_private(PENDING_REQUEST, payload)
+                rep = store.read_private(PENDING_REPLY)
+                if isinstance(rep, dict) and rep.get("action"):
+                    action = str(rep["action"])
+                    state = self.scenario.apply(self.ctx, pid, action, state)
+                    msg = self.chat.say(
+                        store, str(rep.get("body", "")), round_no=rno,
+                        kind=str(rep.get("kind", "action")), audience="public")
+                    replies.append({"pid": pid, "action": action,
+                                    "seq": msg.seq})
+                    # one-shot: the external dispatcher must drop a new reply
+                    store.write_private(PENDING_REPLY, {})
+                state["activated"] = list(state.get("activated", [])) + [pid]
+            state = self.scenario.advance(self.ctx, state, rno)
+            _save_table(self.room_dir,
+                        self.scenario.public_view(self.ctx, state))
+            if self.scenario.finished(self.ctx, state, rno):
+                break
+        return TickReport(rounds=rounds, activated=acts, silent=silents,
+                          replies_consumed=replies,
+                          scenario=self.scenario_spec.get("module", ""),
+                          round_end=int(state.get("round", 0)))
+
+    def status(self):
+        first = next(i.pid for i in self.registry)
+        store = BoxStore(self.room_dir, first)
+        return {"room_id": self.room_id,
+                "validate": self.validate(),
+                "roster": self.roster(),
+                "judgement_matrix": self.judgement_matrix(),
+                "public_snapshot": store.public_snapshot(),
+                "private_box_files": sorted(os.listdir(store.own_dir)),
+                "chat_visible_count": len(self.chat.visible(store)),
+                "scenario": self.scenario_spec}
+
+
+def _table(room_dir):
+    p = os.path.join(room_dir, "boxes", "common", "table.json")
+    return _json(p) if os.path.isfile(p) and os.path.getsize(p) else {}
+
+
+def _save_table(room_dir, obj):
+    from .boxes import _dump
+    _dump(os.path.join(room_dir, "boxes", "common", "table.json"), obj)

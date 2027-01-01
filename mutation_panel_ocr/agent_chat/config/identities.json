@@ -1,0 +1,10 @@
+{
+  "note": "Initial roster. Add or remove models and human users freely; plate ids M## are models, U## are humans.",
+  "identities": [
+    {"pid": "M01", "name": "Hunyuan", "kind": "model", "backend": "hunyuan", "model_config": "models.json"},
+    {"pid": "M02", "name": "Doubao", "kind": "model", "backend": "doubao", "model_config": "models.json"},
+    {"pid": "M03", "name": "Zhipu", "kind": "model", "backend": "zhipu", "model_config": "models.json"},
+    {"pid": "U01", "name": "Operator", "kind": "human"},
+    {"pid": "U02", "name": "Observer", "kind": "human"}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+ "implemented": false,
+ "template_only": true,
+ "name": "escape_room",
+ "description": "Puzzle room where clues live in private boxes and shared discoveries go to the common box.",
+ "scenario": {
+  "module": "scenarios.escape_room",
+  "class": "EscapeRoomScenario",
+  "options": {
+   "clue_visibility": "private_first",
+   "unlock": "common_vote"
+  }
+ },
+ "note": "This is a configuration template, not an implementation. The engine does not load unimplemented modules. Add the plugin and point room.json at it when ready."
+}

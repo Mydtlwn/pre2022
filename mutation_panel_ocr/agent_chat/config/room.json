@@ -1,0 +1,23 @@
+{
+  "room_id": "initial_room",
+  "game": "configurable",
+  "max_rounds": 200,
+  "initial_prompt": "",
+  "activation_source": "prompt_or_public",
+  "scenario": {
+    "module": "scenarios.silent_round",
+    "class": "SilentRoundScenario",
+    "options": {"legal_actions": []},
+    "note": "Replace module and class to load any future scenario plugin. The engine never names a concrete game."
+  },
+  "rules": {
+    "identity_plates": true,
+    "non_self_model_judgement": true,
+    "common_box_plus_own_private_box_only": true,
+    "silence_without_trigger": true,
+    "activation_window": 20,
+    "append_only_public_log": true,
+    "no_model_contact": true
+  },
+  "note": "Initial conditions only. Nothing here is fixed: scenario, roster, roles, triggers, backends and rules are all configuration. See examples/ for future scenario templates."
+}

@@ -1,0 +1,14 @@
+{
+  "note": "Configuration only. This tool NEVER opens a connection, reads credentials, or calls a model. An external dispatcher of your choice may later consume private/pending_request.json and write private/pending_reply.json.",
+  "dispatch": {
+    "mode": "external_config_only",
+    "request_file": "pending_request.json",
+    "reply_file": "pending_reply.json",
+    "description": "The engine prepares a request in each model's own private box. No SDK, endpoint, key, or prompt template is built in."
+  },
+  "models": [
+    {"backend": "hunyuan", "endpoint": "", "model": "", "enabled": false, "dispatcher": "external"},
+    {"backend": "doubao", "endpoint": "", "model": "", "enabled": false, "dispatcher": "external"},
+    {"backend": "zhipu", "endpoint": "", "model": "", "enabled": false, "dispatcher": "external"}
+  ]
+}

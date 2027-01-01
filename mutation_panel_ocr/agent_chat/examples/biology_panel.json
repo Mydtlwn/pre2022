@@ -1,0 +1,15 @@
+{
+ "implemented": false,
+ "template_only": true,
+ "name": "biology_panel",
+ "description": "Specialists who speak only inside their own domain; no trigger means silence.",
+ "scenario": {
+  "module": "scenarios.biology_panel",
+  "class": "BiologyPanelScenario",
+  "options": {
+   "activation": "silent_unless_triggered",
+   "domains_from": "roles.json"
+  }
+ },
+ "note": "This is a configuration template, not an implementation. The engine does not load unimplemented modules. Add the plugin and point room.json at it when ready."
+}

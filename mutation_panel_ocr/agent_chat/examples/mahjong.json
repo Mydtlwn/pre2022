@@ -1,0 +1,16 @@
+{
+ "implemented": false,
+ "template_only": true,
+ "name": "mahjong",
+ "description": "Tile draw and discard with concealed hands and a public discard wall.",
+ "scenario": {
+  "module": "scenarios.mahjong",
+  "class": "MahjongScenario",
+  "options": {
+   "tiles": "configurable",
+   "turn_order": "from_assignments",
+   "hidden_state": "private_box"
+  }
+ },
+ "note": "This is a configuration template, not an implementation. The engine does not load unimplemented modules. Add the plugin and point room.json at it when ready."
+}

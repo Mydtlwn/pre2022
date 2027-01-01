@@ -1,0 +1,19 @@
+{
+ "implemented": false,
+ "template_only": true,
+ "name": "doudizhu",
+ "description": "Card-table play with a landlord, bidding and hidden hands.",
+ "scenario": {
+  "module": "scenarios.doudizhu",
+  "class": "DoudizhuScenario",
+  "options": {
+   "deck": "configurable",
+   "roles": [
+    "landlord",
+    "farmer"
+   ],
+   "hidden_state": "private_box"
+  }
+ },
+ "note": "This is a configuration template, not an implementation. The engine does not load unimplemented modules. Add the plugin and point room.json at it when ready."
+}

@@ -205,6 +205,16 @@ One JSON document with `architecture`, `layers`, `image_count`,
 | `benchmarks/evaluate.py` | reproducible evaluation |
 | `benchmarks/ocr_text_cache.json` | cached raw OCR texts used by the benchmark |
 
+## Nested agent chat tool
+
+`agent_chat/` is an independent, configuration-driven multi-agent room nested
+inside this package: identity plates for multiple models and users, non-self
+model judgement, one common box plus per-participant private boxes with their
+own config files, configurable roles/domains/triggers with silence by default,
+and pluggable scenarios. It contacts no model: it only prepares
+`pending_request.json` in a private box for a future external dispatcher.
+See `agent_chat/README.md`.
+
 ## Automated web access (companion tool)
 
 `auto_web_visit/visit.py` is one automated, read-only web tool (standard
