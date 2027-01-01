@@ -1,8 +1,5 @@
 /* --- additions from the latest lineage_notes.txt (a6bd2888, 413033 B), 2026-12-31 --- */
 /* Family: PJ.2.1 */
-/* Family assignment note: PJ.2 and PJ.2.1 were assigned to this separate PJ.2.1 family file (que11.txt), so they are NOT part of the BA.2.86 family. When PJ.2.1 and its descendants are encountered, do not write them into the BA.2.86 family file (que2.txt). */
-/* Relationship note: a long P-lineage name without spike mutations is not written as a row. A relationship comment (for example, X is Y alias) is added only when a later designated alias descends from it and carries spike mutations. If no such descendant exists, nothing is written. */
-/* Rule: a row is written only when spike mutations appear. The PJ.2.1 family object uses null as the placeholder in query_priority.json; rows of this family without spike mutations are not written, and no relationship comment is added when no later alias with spike mutations exists. */
 /* group: with S mutations (spike mutations only) */
 PJ.2           [S:L455S，S:V1104L，S:F456L，S:Q493E，S:S31del，S:A435S，S:T22N，S:N439K，S:H445P，S:Q675K，S:ins791P]
 PJ.2.1         [S:L455S，S:V1104L，S:F456L，S:Q493E，S:S31del，S:A435S，S:T22N，S:N439K，S:H445P，S:Q675K，S:R190S，S:S446T，S:T547K，S:del622-623，S:N641del，S:V642I，S:Q644E，S:D839K，S:A958S，S:D1146G，S:I1169F，S:R346T，S:W452K，S:V1264L，S:ins791P，S:ins643PMA]
