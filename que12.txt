@@ -17,7 +17,7 @@ XFZ.6          [S:K147Q]
 /* XHL: Recombinant lineage of XFG.23.1, TA.1.1, XFG.23.1 (breakpoints 2716-3259, 23635-24604) */
 
 /* --- supplement from the newest cov-lineages/pango-designation lineage_notes.txt (a6bd2888, 413033 B), 2026-12-31 --- */
-/* Scope: rows designated or revised after the older snapshot and still missing from this file; spike mutations only. Only the existing fixed placeholder symbol A (ORF1a:I1367L) is allowed; no other placeholder is defined or used in this supplement. */
+/* Scope: rows designated or revised after the older snapshot and still missing from this file; spike mutations only. Only the fixed placeholder symbols A (ORF1a:I1367L) and B (ORF3a:K21N) are allowed; no other placeholder is defined or used in this supplement. */
 /* group: with S mutations */
 XDY.3.1          [S:R346T]
 XEK.5.1          [S:A262D]

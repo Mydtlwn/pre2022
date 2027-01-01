@@ -87,7 +87,7 @@ RK.1.3.1       [S:A1174V]
 /* RK.1.6: Alias of XDV.1.5.1.1.8.1.17.7.2.1.6, N:R40C, ORF1a:G3578S, ORF1b:V1706I, ORF1b:T1896S, from sars-cov-2-variants/lineage-proposals#3430 */
 
 /* --- supplement from the newest cov-lineages/pango-designation lineage_notes.txt (a6bd2888, 413033 B), 2026-12-31 --- */
-/* Scope: rows designated or revised after the older snapshot and still missing from this file; spike mutations only. Only the existing fixed placeholder symbol A (ORF1a:I1367L) is allowed; no other placeholder is defined or used in this supplement. */
+/* Scope: rows designated or revised after the older snapshot and still missing from this file; spike mutations only. Only the fixed placeholder symbols A (ORF1a:I1367L) and B (ORF3a:K21N) are allowed; no other placeholder is defined or used in this supplement. */
 /* group: with S mutations */
 QL.1             [S:A435S]
 NB.1.5.2         [S:H445P]
