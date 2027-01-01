@@ -1,16 +1,6 @@
 B=[ORF3a:K21N]
 C=[ORF1b:K2557R]
 
-/* --- additions from the latest lineage_notes.txt (a6bd2888, 413033 B), 2026-12-31 --- */
-/* Family: XFG */
-/* group: with S mutations (spike mutations only) */
-/* group: carrying the approved placeholder symbol B in addition to inherited S mutations */
-/* --- supplement from the newest cov-lineages/pango-designation lineage_notes.txt (a6bd2888, 413033 B), 2026-12-31 --- */
-/* Scope: rows designated or revised after the older snapshot and still missing from this file; spike mutations only. Only the fixed placeholder symbols A (ORF1a:I1367L), B (ORF3a:K21N), and C (ORF1b:K2557R) are allowed; no other placeholder is defined or used in this supplement. */
-/* group: with S mutations */
-
-/* Rows are ordered by the XFG lineage hierarchy (aliases resolved through lineage_notes). */
-
 XFG.1           [S:R445P，S:E96D]
 XFG.1.1          [S:E96D，S:R445P，S:W452R]
 RP.1             [S:E96D，S:R445P，S:W452R，S:D1146G]
