@@ -57,7 +57,7 @@ RV.1.5         [S:L335F，S:A1174V，S:S446N，S:V1264L]
 RV.2.1.1       [S:L335F，S:A1174V，S:V1264L，S:S446D]
 TK.1           [S:L335F，S:A1174V，S:V1264L，S:S446D，S:K679N]
 /* group: carrying the approved placeholder symbol B in addition to inherited S mutations */
-ST.1.1           [S:L441I，S:S680Y，S:A435S，B]
+ST.1.1           [S:L441I，S:A435S，S:S680Y，B]
 /* group: without S mutations (no mutation tokens written; descriptions kept as comments) */
 /* SW.2.1.1: Alias of XFG.6.3.3.2.1.1, ORF1a:R560C */
 /* SW.2.1.2: Alias of XFG.6.3.3.2.1.2, ORF1b:A1231S */
@@ -164,7 +164,7 @@ SW.2             [S:L441I，S:S446N，S:K529T]
 SW.2.1           [S:L441I，S:S446N，S:K529T，S:N641K]
 SW.3             [S:L441I，S:S446N，S:S680P]
 XFG.6.5.1        [S:L441I，S:S680Y]
-ST.1             [S:L441I，S:S680Y，S:A435S]
+ST.1             [S:L441I，S:A435S，S:S680Y]
 XFG.6.13         [S:L441I，S:K529T，S:N532K]
 XFG.6.13.1       [S:L441I，S:K529T，S:N532K，S:K679N]
 XFG.6.13.2       [S:L441I，S:K529T，S:N532K，S:S680P]
