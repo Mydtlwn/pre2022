@@ -14,8 +14,9 @@ from .grammar import chain, parse_position, raw_tokens, NT_RE, AA_RE
 def vote(variant_texts, family, genome, spike_ref, candidate_fn,
          segment_fn=None, declared=None, own_nt=None, batch_pool=None):
     """Single-image decoder (no batch prior).  See decode_batch for the
-    recommended joint path."""
-    """Return a decoded record for one image.
+    recommended joint path.
+
+    Return a decoded record for one image.
 
     variant_texts : dict mapping variant name -> OCR text
     family        : "nt" or "aa"
@@ -107,7 +108,7 @@ def _legal_direct(m, family, genome, spike_ref):
 
 def candidates_from_variants(variant_texts, candidate_fn, segment_fn=None,
                              declared=None, family="aa", genome=None,
-                             spike_ref=None, flow_fn=None):
+                             spike_ref=None, flow_fn=None, flow_weight=0.5):
     """Per-image vote table.
 
     A token that already satisfies the domain grammar AND the reference base /
@@ -135,7 +136,7 @@ def candidates_from_variants(variant_texts, candidate_fn, segment_fn=None,
             if direct:
                 seen[direct] = max(seen.get(direct, 0), 2.0)
             elif candidate_fn:
-                for t in candidate_fn(m.group(0)) or ():
+                for t in sorted(candidate_fn(m.group(0)) or ()):
                     seen[t] = max(seen.get(t, 0), 1.0)
         # Second pass: strings the strict regex missed entirely (letter read
         # as a digit, glued tokens, stray punctuation).  Lower weight because
@@ -144,13 +145,18 @@ def candidates_from_variants(variant_texts, candidate_fn, segment_fn=None,
             for raw in raw_tokens(seg):
                 if raw in covered or len(raw) < 3:
                     continue
-                for t in candidate_fn(raw) or ():
+                for t in sorted(candidate_fn(raw) or ()):
                     seen[t] = max(seen.get(t, 0), 0.5)
         # Flow-scan layer: recovers tokens glued together by the OCR engine.
         # Only meaningful for the amino-acid family on a spike reference.
         if flow_fn is not None and family == "aa":
-            for t, w in flow_fn(text).items():
-                seen[t] = max(seen.get(t, 0.0), w)
+            for t, w in sorted(flow_fn(text).items()):
+                # Flow tokens are reconstructions, never literal readings.
+                # Keep them below a direct fuzzy candidate so noisy glued
+                # variants cannot outvote clean direct OCR evidence.
+                w = w * flow_weight
+                if w > 0:
+                    seen[t] = max(seen.get(t, 0.0), w)
         for t, w in seen.items():      # one vote per variant, never double
             cnt[t] += w
     return cnt, decl
@@ -158,7 +164,8 @@ def candidates_from_variants(variant_texts, candidate_fn, segment_fn=None,
 
 def decode_batch(images, family, genome, spike_ref, candidate_fn,
                  segment_fn=None, declared_map=None, own_nt_map=None,
-                 consensus_weight=0.6, flow_fn=None, position_prior=None):
+                 consensus_weight=0.6, flow_fn=None, position_prior=None,
+                 flow_weight=0.5, min_support=0.5):
     """Decode a batch jointly.
 
     ``images``: sequence of (key, variant_texts).  A batch consensus pool is
@@ -172,7 +179,8 @@ def decode_batch(images, family, genome, spike_ref, candidate_fn,
         decl0 = (declared_map or {}).get(key)
         v, d = candidates_from_variants(
             texts, candidate_fn, segment_fn, declared=decl0,
-            family=family, genome=genome, spike_ref=spike_ref)
+            family=family, genome=genome, spike_ref=spike_ref,
+            flow_weight=flow_weight)
         # Adaptive glued-token rescue: only when the conventional decoder
         # finds far fewer directly legal tokens than the panel declares.
         # On well-separated panels the flow layer would add noise instead.
@@ -181,7 +189,7 @@ def decode_batch(images, family, genome, spike_ref, candidate_fn,
             v, d = candidates_from_variants(
                 texts, candidate_fn, segment_fn, declared=decl0,
                 family=family, genome=genome, spike_ref=spike_ref,
-                flow_fn=flow_fn)
+                flow_fn=flow_fn, flow_weight=flow_weight)
         votes[key], decls[key] = v, d
     pool = Counter()
     for v in votes.values():
@@ -216,7 +224,11 @@ def decode_batch(images, family, genome, spike_ref, candidate_fn,
             if p not in by_pos:
                 by_pos[p] = (t, c)
         uniq = sorted(by_pos.values(), key=lambda x: sc(x), reverse=True)
-        chosen = [t for t, _ in uniq[:cap]]
+        # A declared count is an upper bound, not a quota.  Drop candidates
+        # whose own OCR support is below min_support instead of padding the
+        # result with half-weight, expansion-only guesses.
+        kept = [(t, c) for t, c in uniq if c >= min_support]
+        chosen = [t for t, _ in kept[:cap]]
         chosen.sort(key=parse_position)
         suppressed = {t: c for t, c in ranked
                       if t not in set(chosen)}
@@ -237,4 +249,7 @@ def decode_batch(images, family, genome, spike_ref, candidate_fn,
             "suppressed_same_site_variants": len(suppressed),
             "vote_table": {t: c for t, c in v.items()},
         }
-    return records, {"pool_size": len(pool), "consensus_weight": consensus_weight}
+    return records, {"pool_size": len(pool),
+                     "consensus_weight": consensus_weight,
+                     "flow_weight": flow_weight,
+                     "min_support": min_support}

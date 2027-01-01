@@ -12,46 +12,46 @@
   "other_properties"
  ],
  "analysis_weight": 1.0,
- "consensus_pool_size": 191,
+ "consensus_pool_size": 176,
  "baselines": {
   "generic_ocr_single_pass_regex": {
-   "precision": 0.9399,
+   "precision": 0.9857,
    "recall": 0.6394,
-   "f1": 0.761,
+   "f1": 0.7757,
    "tp": 2626,
-   "fp": 168,
+   "fp": 38,
    "fn": 1481,
    "exact_images": 0,
    "images": 63
   },
   "generic_ocr_multivariant_regex": {
-   "precision": 0.6159,
+   "precision": 0.9793,
    "recall": 0.7835,
-   "f1": 0.6897,
+   "f1": 0.8706,
    "tp": 3218,
-   "fp": 2007,
+   "fp": 68,
    "fn": 889,
    "exact_images": 0,
    "images": 63
   }
  },
  "legacy_consensus_1_1": {
-  "precision": 0.9464,
-  "recall": 0.9464,
-  "f1": 0.9464,
-  "tp": 3887,
-  "fp": 220,
-  "fn": 220,
+  "precision": 0.9679,
+  "recall": 0.9679,
+  "f1": 0.9679,
+  "tp": 3975,
+  "fp": 132,
+  "fn": 132,
   "exact_images": 0,
   "images": 63
  },
  "mutation_panel_ocr": {
-  "precision": 0.9688,
-  "recall": 0.9688,
-  "f1": 0.9688,
-  "tp": 3979,
-  "fp": 128,
-  "fn": 128,
+  "precision": 0.9747,
+  "recall": 0.9747,
+  "f1": 0.9747,
+  "tp": 4003,
+  "fp": 104,
+  "fn": 104,
   "exact_images": 0,
   "images": 63
  },
@@ -59,13 +59,13 @@
   {
    "index": 1,
    "gold": 66,
-   "generic": 46,
+   "generic": 43,
    "our": 66
   },
   {
    "index": 2,
    "gold": 65,
-   "generic": 42,
+   "generic": 39,
    "our": 65
   },
   {
@@ -89,19 +89,19 @@
   {
    "index": 6,
    "gold": 65,
-   "generic": 45,
+   "generic": 41,
    "our": 65
   },
   {
    "index": 7,
    "gold": 65,
-   "generic": 47,
+   "generic": 44,
    "our": 65
   },
   {
    "index": 8,
    "gold": 65,
-   "generic": 41,
+   "generic": 38,
    "our": 65
   },
   {
@@ -119,13 +119,13 @@
   {
    "index": 11,
    "gold": 65,
-   "generic": 44,
+   "generic": 40,
    "our": 65
   },
   {
    "index": 12,
    "gold": 65,
-   "generic": 41,
+   "generic": 38,
    "our": 65
   },
   {
@@ -149,49 +149,49 @@
   {
    "index": 16,
    "gold": 64,
-   "generic": 43,
+   "generic": 41,
    "our": 64
   },
   {
    "index": 17,
    "gold": 64,
-   "generic": 41,
+   "generic": 38,
    "our": 64
   },
   {
    "index": 18,
    "gold": 63,
-   "generic": 41,
+   "generic": 38,
    "our": 63
   },
   {
    "index": 19,
    "gold": 65,
-   "generic": 41,
+   "generic": 39,
    "our": 65
   },
   {
    "index": 20,
    "gold": 65,
-   "generic": 42,
+   "generic": 39,
    "our": 65
   },
   {
    "index": 21,
    "gold": 66,
-   "generic": 50,
+   "generic": 47,
    "our": 66
   },
   {
    "index": 22,
    "gold": 65,
-   "generic": 41,
+   "generic": 39,
    "our": 65
   },
   {
    "index": 23,
    "gold": 65,
-   "generic": 43,
+   "generic": 39,
    "our": 65
   },
   {
@@ -227,7 +227,7 @@
   {
    "index": 29,
    "gold": 65,
-   "generic": 42,
+   "generic": 39,
    "our": 65
   },
   {
@@ -239,31 +239,31 @@
   {
    "index": 31,
    "gold": 65,
-   "generic": 42,
+   "generic": 40,
    "our": 65
   },
   {
    "index": 32,
    "gold": 65,
-   "generic": 42,
+   "generic": 39,
    "our": 65
   },
   {
    "index": 33,
    "gold": 65,
-   "generic": 42,
+   "generic": 39,
    "our": 65
   },
   {
    "index": 34,
    "gold": 65,
-   "generic": 42,
+   "generic": 39,
    "our": 65
   },
   {
    "index": 35,
    "gold": 65,
-   "generic": 41,
+   "generic": 39,
    "our": 65
   },
   {
@@ -275,7 +275,7 @@
   {
    "index": 37,
    "gold": 67,
-   "generic": 46,
+   "generic": 42,
    "our": 67
   },
   {
@@ -293,121 +293,121 @@
   {
    "index": 40,
    "gold": 65,
-   "generic": 44,
+   "generic": 42,
    "our": 65
   },
   {
    "index": 41,
    "gold": 66,
-   "generic": 30,
+   "generic": 27,
    "our": 66
   },
   {
    "index": 42,
    "gold": 66,
-   "generic": 42,
+   "generic": 39,
    "our": 66
   },
   {
    "index": 43,
    "gold": 65,
-   "generic": 44,
+   "generic": 40,
    "our": 65
   },
   {
    "index": 44,
    "gold": 66,
-   "generic": 48,
+   "generic": 45,
    "our": 66
   },
   {
    "index": 45,
    "gold": 65,
-   "generic": 43,
+   "generic": 40,
    "our": 65
   },
   {
    "index": 46,
    "gold": 65,
-   "generic": 43,
+   "generic": 40,
    "our": 65
   },
   {
    "index": 47,
    "gold": 65,
-   "generic": 43,
+   "generic": 40,
    "our": 65
   },
   {
    "index": 48,
    "gold": 65,
-   "generic": 43,
+   "generic": 40,
    "our": 65
   },
   {
    "index": 49,
    "gold": 65,
-   "generic": 43,
+   "generic": 40,
    "our": 65
   },
   {
    "index": 50,
    "gold": 65,
-   "generic": 43,
+   "generic": 39,
    "our": 65
   },
   {
    "index": 51,
    "gold": 65,
-   "generic": 43,
+   "generic": 39,
    "our": 65
   },
   {
    "index": 52,
    "gold": 67,
-   "generic": 43,
+   "generic": 40,
    "our": 67
   },
   {
    "index": 53,
    "gold": 67,
-   "generic": 43,
+   "generic": 40,
    "our": 67
   },
   {
    "index": 54,
    "gold": 67,
-   "generic": 42,
+   "generic": 38,
    "our": 67
   },
   {
    "index": 55,
    "gold": 66,
-   "generic": 31,
+   "generic": 28,
    "our": 66
   },
   {
    "index": 56,
    "gold": 65,
-   "generic": 43,
+   "generic": 40,
    "our": 65
   },
   {
    "index": 57,
    "gold": 65,
-   "generic": 41,
+   "generic": 38,
    "our": 65
   },
   {
    "index": 58,
    "gold": 63,
-   "generic": 44,
+   "generic": 39,
    "our": 63
   },
   {
    "index": 59,
    "gold": 65,
-   "generic": 41,
+   "generic": 38,
    "our": 65
   },
   {

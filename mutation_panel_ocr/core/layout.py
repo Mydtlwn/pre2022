@@ -19,6 +19,16 @@ confusion characters expanded in each slot, strictly increasing positions, and
 a mild preference for the same number of position digits as the previous token.
 No answer key or hard-coded position list is used: only the reference genome,
 the input OCR text, and an optional cross-variant position prior.
+
+Scoring discipline
+------------------
+A token only earns a positive score for characters that match literally
+(the reference residue, a real digit, and a literal amino acid); matches that
+depend on an OCR confusion expansion earn much less.  Skipping a character has
+a real cost, so a noise chunk can no longer be chopped into a chain of
+barely-valid pseudo-tokens simply because every token used to have a positive
+score.  ``flow_candidates`` also rejects a chunk when the chosen path covers
+too little of it or when the average per-token evidence is weak.
 """
 import re
 
@@ -29,7 +39,12 @@ _HEADING_END = re.compile(
     r"^\s*(?:Revers\w*\s*(?:to|stereat|tareat)|Gaps?\s*\(|Nt\s*Changes|"
     r"ORF1[ab]\s*Changes|Codons\s*\))", re.I | re.M)
 _ALNUM = re.compile(r"[^A-Z0-9]")
-_LITERAL = frozenset("ACDEFGHIKLMNPQRSTVWY0123456789")
+# Minimum character coverage of a chunk for the flow layer to trust it, and
+# minimum evidence per covered character.  A genuine glued run is covered
+# almost end to end; random OCR garbage leaves large skipped stretches or
+# relies entirely on confusion expansions.
+_MIN_CHUNK_COVERAGE = 0.6
+_MIN_EVIDENCE_PER_CHAR = 0.55
 
 
 def s_segment(text, segment_fn=None):
@@ -43,7 +58,7 @@ def s_segment(text, segment_fn=None):
     m = _HEADING_END.search(seg)
     # ``seg`` already starts AFTER the S Changes heading, so any later panel
     # heading is a section boundary, however close to the start it is.
-    if m and m.start() > 5:
+    if m:
         seg = seg[:m.start()]
     return decl, seg
 
@@ -73,7 +88,7 @@ def _token_candidates(s, spike_ref, last_p, prev_p, pos_prior):
                 if len(poss) > 64:
                     poss = []
                     break
-            lit = sum(1 for c in s if c in _LITERAL) / n
+            digits_literal = all(ch in "0123456789" for ch in M)
             for ps in poss:
                 if not ps or len(ps) > 4:
                     continue
@@ -85,51 +100,81 @@ def _token_candidates(s, spike_ref, last_p, prev_p, pos_prior):
                 ref = spike_ref[pos - 1]
                 if ref not in refs:
                     continue
+                # Evidence comes from literal characters, not merely from a
+                # substring that can be expanded through the confusion table.
+                lead_lit = (a == 1 and A == ref)
+                digit_evidence = (0.9 if digits_literal else 0.35) * len(M)
                 for alt in alts:
                     if alt not in AA20 or alt == ref:
                         continue
-                    score = 1.0 + 2.0 * lit
+                    alt_lit = (b == 1 and B == alt)
+                    score = 0.4 + (1.2 if lead_lit else 0.45)
+                    score += digit_evidence + (0.9 if alt_lit else 0.35)
                     if pos_prior:
                         score += 0.8 * pos_prior.get(pos, 0)
                     if prev_p >= 0 and len(str(pos)) != len(str(prev_p)):
-                        score -= 0.5
+                        score -= 0.7
                     out.append((pos, alt, f"{ref}{pos}{alt}", score))
     return out
 
 
 def scan_chunk(chunk, spike_ref, pos_prior=None, last_p=-1, max_len=8):
-    """Segment one glued alphanumeric chunk; return (score, token list)."""
+    """Segment one glued alphanumeric chunk.
+
+    Returns ``(score, path, steps)`` where ``path`` is a list of
+    ``(pos, alt, token)`` and ``steps`` is a parallel list of
+    ``(pos, alt_distribution, top_score)``.  ``path`` is empty when no
+    segmentation has positive net evidence.
+    """
     n = len(chunk)
-    best = {0: (0.0, [])}
-    alt_mass = {}
+    # state value: (total_score, path, steps)
+    best = {0: (0.0, [], [])}
     for i in range(n):
         if i not in best:
             continue
-        sc, path = best[i]
+        sc, path, steps = best[i]
         prev_p = path[-1][0] if path else last_p
         for ln in range(3, min(max_len, n - i) + 1):
             s = chunk[i:i + ln]
             cands = _token_candidates(s, spike_ref,
                                       path[-1][0] if path else -1, prev_p,
                                       pos_prior)
-            if cands:
-                top = max(cands, key=lambda x: x[3])
-                cand = (sc + top[3], path + [(top[0], top[1], top[2])])
-                key = i + ln
-                if key not in best or cand[0] > best[key][0]:
-                    best[key] = cand
-                    # keep the full alternate-amino-acid distribution of the
-                    # step that won, instead of hard-picking one arbitrary alt
-                    best_alt = {}
-                    for pp, aa, _tt, ss in cands:
-                        best_alt[aa] = max(best_alt.get(aa, 0.0), ss)
-                    alt_mass[key] = (top[0], best_alt)
-        skip = (sc - 0.3, path)
+            if not cands:
+                continue
+            top = max(cands, key=lambda x: x[3])
+            step_score = top[3]
+            if step_score <= 0:
+                continue
+            alt_dist = {}
+            for _pp, aa, _tt, ss in cands:
+                alt_dist[aa] = max(alt_dist.get(aa, 0.0), ss)
+            cand = (sc + step_score,
+                    path + [(top[0], top[1], top[2])],
+                    steps + [(top[0], alt_dist, step_score)])
+            key = i + ln
+            if key not in best or cand[0] > best[key][0]:
+                best[key] = cand
+        skip = (sc - 0.55, path, steps)
         if i + 1 not in best or skip[0] > best[i + 1][0]:
             best[i + 1] = skip
     if n not in best:
-        return max(best.values(), key=lambda x: (x[0], len(x[1]))), {}
-    return best[n], alt_mass
+        return 0.0, [], []
+    return best[n]
+
+
+def _chunk_path(chunk, spike_ref, pos_prior, last):
+    """Run the flow scan on one chunk and apply the noise rejection guard."""
+    score, path, steps = scan_chunk(chunk, spike_ref, pos_prior, last)
+    if not path:
+        return []
+    covered = sum(len(tok) for _p, _a, tok in path)
+    coverage = covered / float(len(chunk))
+    if coverage < _MIN_CHUNK_COVERAGE:
+        return []
+    evidence_per_char = score / float(covered)
+    if evidence_per_char < _MIN_EVIDENCE_PER_CHAR:
+        return []
+    return list(zip(path, steps))
 
 
 def scan_flow(text, spike_ref, pos_prior=None, segment_fn=None):
@@ -142,8 +187,8 @@ def scan_flow(text, spike_ref, pos_prior=None, segment_fn=None):
     for chunk in _ALNUM.sub(" ", seg.upper()).split():
         if len(chunk) < 3:
             continue
-        (_, path), _mass = scan_chunk(chunk, spike_ref, pos_prior, last)
-        for p, alt, tok in path:
+        for (p, alt, tok), _step in _chunk_path(chunk, spike_ref, pos_prior,
+                                               last):
             if p > last:
                 out.append((p, alt, tok))
                 last = p
@@ -154,10 +199,11 @@ def flow_candidates(text, spike_ref, pos_prior=None, segment_fn=None):
     """Token -> weight table for the consensus vote.
 
     The DP fixes a reliable, strictly increasing *position* chain, while the
-    alternate amino acid at each position keeps its full candidate
-    distribution.  A variant that cannot distinguish ``T`` from ``E`` at
-    position 21 therefore contributes to both instead of being forced onto
-    the alphabetically first letter.
+    alternate amino acid at each position keeps its candidate distribution.
+    Only alternatives with evidence close to the winning alternative are
+    emitted; weak expansion-only alternatives are dropped.  Weights here are
+    relative to direct OCR readings and are additionally scaled down by
+    ``consensus.candidates_from_variants(..., flow_weight=...)``.
     """
     _, seg = s_segment(text, segment_fn)
     if not seg:
@@ -167,20 +213,24 @@ def flow_candidates(text, spike_ref, pos_prior=None, segment_fn=None):
     for chunk in _ALNUM.sub(" ", seg.upper()).split():
         if len(chunk) < 3:
             continue
-        (_sc, path), mass = scan_chunk(chunk, spike_ref, pos_prior, last)
-        steps = mass.get(len(chunk))
-        # distribute mass over the winning steps by position
-        chain_pos = [p for p, _a, _t in path]
-        for p in chain_pos:
-            for (mp, dist) in mass.values():
-                if mp != p:
+        steps = _chunk_path(chunk, spike_ref, pos_prior, last)
+        if not steps:
+            continue
+        for (p, _alt, _tok), (_sp, dist, top_score) in steps:
+            if p <= last:
+                continue
+            if not dist:
+                continue
+            mx = max(dist.values())
+            if top_score < mx:
+                continue
+            for aa, ss in dist.items():
+                # Require evidence reasonably close to the chosen alternative;
+                # expansion-only alternatives far below it are noise.
+                if ss < mx - 0.45:
                     continue
-                mx = max(dist.values()) if dist else 0.0
-                for aa, ss in dist.items():
-                    w = 1.0 if ss >= mx - 1e-9 else 0.45
-                    tok = f"{spike_ref[p - 1]}{p}{aa}"
-                    out[tok] = max(out.get(tok, 0.0), w)
-        for p, _a, _t in path:
-            if p > last:
-                last = p
+                tok = f"{spike_ref[p - 1]}{p}{aa}"
+                w = 0.6 if ss >= mx - 1e-9 else 0.35
+                out[tok] = max(out.get(tok, 0.0), w)
+            last = max(last, p)
     return out

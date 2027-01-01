@@ -67,6 +67,11 @@ def main():
     p.add_argument("--consensus-weight", type=float, default=0.6)
     p.add_argument("--analysis-weight", type=float, default=1.0,
                    help="weight of the analyzer evidence in the final vote")
+    p.add_argument("--flow-weight", type=float, default=0.5,
+                   help="weight of flow-scan reconstructions relative to "
+                        "direct OCR readings (default 0.5)")
+    p.add_argument("--min-support", type=float, default=0.5,
+                   help="minimum local OCR support needed to emit a token")
     p.add_argument("--decoder", choices=("v1", "v2"), default="v2",
                    help="v2 adds the glued-token flow-scan decoder")
     p.add_argument("--architecture", choices=("layered", "legacy"),
@@ -105,7 +110,8 @@ def main():
     pipeline = RecognizerPipeline(
         genome=genome, spike_ref=spike_ref, family=a.family,
         backend=a.backend, box=box, whitelist=a.whitelist,
-        segment_fn=seg_fn, decoder=a.decoder, position_prior=prior)
+        segment_fn=seg_fn, decoder=a.decoder, position_prior=prior,
+        flow_weight=a.flow_weight)
     with ThreadPoolExecutor(a.workers) as ex:
         pairs = list(ex.map(functools.partial(
             process_one, args=a, genome=genome, spike_ref=spike_ref,
@@ -120,7 +126,7 @@ def main():
             analyzer=default_analyzers(),
             analysis_weight=a.analysis_weight,
             consensus_weight=a.consensus_weight,
-            position_prior=prior)
+            position_prior=prior, min_support=a.min_support)
         records, meta = voter.decode_batch(recs_in, own_nt_map=own_nt_map)
     else:
         cf = (functools.partial(grammar.aa_candidates, spike_ref=spike_ref)
@@ -134,7 +140,8 @@ def main():
             [(r.key, r.texts) for r in recs_in], a.family,
             genome, spike_ref, cf, segment_fn=seg_fn,
             own_nt_map=own_nt_map, consensus_weight=a.consensus_weight,
-            flow_fn=flow_fn, position_prior=prior)
+            flow_fn=flow_fn, position_prior=prior,
+            flow_weight=a.flow_weight, min_support=a.min_support)
 
     recs = []
     for r in recs_in:
@@ -148,6 +155,8 @@ def main():
         "position_prior_size": len(prior) if prior else 0,
         "consensus_weight": meta["consensus_weight"],
         "analysis_weight": meta.get("analysis_weight", 0.0),
+        "flow_weight": a.flow_weight,
+        "min_support": a.min_support,
         "layers": meta.get("layers", []),
         "total_tokens": sum(len(r["tokens"]) for r in recs),
         "total_declared": sum(r["declared_count"] or 0 for r in recs),

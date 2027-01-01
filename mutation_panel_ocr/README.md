@@ -2,8 +2,23 @@
 
 Domain-constrained OCR for **SARS-CoV-2 Nextstrain mutation-panel screenshots**.
 
-Version 1.2.0. Pure local pipeline: no network calls, no hosted OCR service,
+Version 1.2.1. Pure local pipeline: no network calls, no hosted OCR service,
 no model download. Input = screenshot images + the MN908947 reference genome.
+
+## 1.2.1 hardening
+
+- Glued-token flow scoring now rewards literal characters much more than
+  confusion-table expansions and charges for skipped characters; low-coverage
+  or weak-evidence chunks are rejected instead of being split into pseudo-tokens.
+- S-block segmentation recovers OCR-corrupted headings (`= Changes (66)`,
+  `> Changes (66)`, `s ee (65)`) and trims trailing Nt/ORF/Reversions/Gaps text;
+  it no longer feeds unrelated panel sections into the S decoder.
+- Candidate ordering is deterministic (set iteration was hash-seed dependent).
+- Flow reconstructions receive a lower vote weight (`--flow-weight`, default
+  0.5) and weak candidates below `--min-support` (default 0.5) are dropped
+  instead of padding the declared count.
+- Declared count is taken as the majority across OCR variants, not the first
+  variant that happened to emit a number.
 
 ## Architecture: recognizer / analyzer / voting
 

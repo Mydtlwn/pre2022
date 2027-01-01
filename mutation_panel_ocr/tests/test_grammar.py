@@ -82,3 +82,57 @@ class TestUniqueSite(unittest.TestCase):
         toks = recs["x"]["tokens"]
         ps = [grammar.parse_position(t) for t in toks]
         self.assertEqual(len(ps), len(set(ps)))
+
+
+class TestSegmentationHardening(unittest.TestCase):
+    def test_corrupted_s_heading_symbol(self):
+        # tesseract often turns the S label into a symbol on SW panels
+        txt = ("ORF1b Changes (5): P218L P314L\n"
+               "= Changes (3): R21T T22N A27S\n"
+               "Reversions to root (1): V1104V\n")
+        d, seg = io_utils.segment_s_changes(txt)
+        self.assertEqual(d, 3)
+        self.assertIn("R21T", seg)
+        self.assertNotIn("P218L", seg)
+        self.assertNotIn("V1104V", seg)
+
+    def test_garbled_changes_word_recovered_by_count_line(self):
+        txt = ("ORF1b Changes (5): P218L P314L\n"
+               "s ee (3): R21T T22N A27S\n"
+               "Reversions to root (1): V1104V\n")
+        d, seg = io_utils.segment_s_changes(txt)
+        self.assertEqual(d, 3)
+        self.assertIn("A27S", seg)
+        self.assertNotIn("P218L", seg)
+
+    def test_no_s_block_does_not_feed_other_sections(self):
+        txt = "Nt Changes (3): C241T C3037T\nORF1a Changes (2): N310T T654I\n"
+        d, seg = io_utils.segment_s_changes(txt)
+        self.assertIsNone(d)
+        self.assertEqual(seg, "")
+
+
+class TestNoiseRejection(unittest.TestCase):
+    def test_noise_chunk_does_not_yield_flow_tokens(self):
+        txt = "S Changes (5): RENE AO BATS AT ah ACT Ey Se\n"
+        cands = layout.flow_candidates(txt, SREF,
+                                       segment_fn=io_utils.segment_s_changes)
+        self.assertEqual(cands, {})
+
+    def test_low_support_candidate_not_emitted_to_fill_count(self):
+        recs, _ = consensus.decode_batch(
+            [("x", {"v": "S Changes (3): R21T T22N A27S",
+                    "w": "R21T T22N A27S"})], "aa", GENOME, SREF,
+            lambda t: grammar.aa_candidates(t, SREF),
+            segment_fn=io_utils.segment_s_changes,
+            declared_map={"x": 3}, min_support=0.9)
+        # all three direct readings have strong support
+        self.assertEqual(len(recs["x"]["tokens"]), 3)
+        recs2, _ = consensus.decode_batch(
+            [("y", {"v": "S Changes (3): R21T T22N A27S",
+                    "w": "S Changes (3): R21T"})], "aa", GENOME, SREF,
+            lambda t: grammar.aa_candidates(t, SREF),
+            segment_fn=io_utils.segment_s_changes,
+            declared_map={"y": 3}, min_support=2.5)
+        # a declared count of 3 must not force low-support fillers
+        self.assertLessEqual(len(recs2["y"]["tokens"]), 2)

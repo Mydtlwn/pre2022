@@ -18,7 +18,7 @@ class RecognizerPipeline:
     def __init__(self, genome, spike_ref, family="aa",
                  backend="tesseract", box=None, whitelist=False,
                  segment_fn=None, decoder="v2", position_prior=None,
-                 psms=(6, 4)):
+                 psms=(6, 4), flow_weight=0.5):
         self.genome = genome
         self.spike_ref = spike_ref
         self.family = family
@@ -30,6 +30,7 @@ class RecognizerPipeline:
                                          whitelist=whitelist)
         self.flow = (FlowRecognizer(spike_ref, self.segment_fn, position_prior)
                      if family == "aa" and decoder == "v2" else None)
+        self.flow_weight = flow_weight
         self.candidate_fn = (
             lambda raw: grammar.aa_candidates(raw, spike_ref)
             if family == "aa" else
@@ -56,7 +57,8 @@ class RecognizerPipeline:
         base, decl = consensus.candidates_from_variants(
             rec.texts, self.candidate_fn, self.segment_fn,
             declared=rec.declared, family=self.family,
-            genome=self.genome, spike_ref=self.spike_ref)
+            genome=self.genome, spike_ref=self.spike_ref,
+            flow_weight=self.flow_weight)
         if decl is not None:
             rec.declared = decl
         obs = [Observation(token=t, weight=w, source="aggregate",
@@ -73,7 +75,8 @@ class RecognizerPipeline:
                 declared=rec.declared, family=self.family,
                 genome=self.genome, spike_ref=self.spike_ref,
                 flow_fn=lambda text: layout.flow_candidates(
-                    text, self.spike_ref, segment_fn=self.segment_fn))
+                    text, self.spike_ref, segment_fn=self.segment_fn),
+                flow_weight=self.flow_weight)
             rec.votes = dict(flow_votes)
             seen = {o.token for o in obs}
             for t, w in flow_votes.items():

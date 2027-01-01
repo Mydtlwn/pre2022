@@ -26,7 +26,8 @@ from core.grammar import parse_position
 class LayeredVoter:
     def __init__(self, genome="", spike_ref="", family="aa",
                  analyzer=None, analysis_weight=0.5,
-                 consensus_weight=0.6, position_prior=None):
+                 consensus_weight=0.6, position_prior=None,
+                 min_support=0.5):
         self.genome = genome
         self.spike_ref = spike_ref
         self.family = family
@@ -34,6 +35,7 @@ class LayeredVoter:
         self.analysis_weight = analysis_weight
         self.consensus_weight = consensus_weight
         self.position_prior = position_prior or {}
+        self.min_support = min_support
 
     def decode_batch(self, recognitions, own_nt_map=None, declared_map=None):
         """recognitions: iterable of Recognition objects (stage-1 output)."""
@@ -78,7 +80,8 @@ class LayeredVoter:
                 return base_scores[t] + self.analysis_weight * reports[t].score
 
             ranked = sorted(
-                [(t, c) for t, c in r.votes.items() if not reports[t].rejected],
+                [(t, c) for t, c in r.votes.items()
+                 if c >= self.min_support and not reports[t].rejected],
                 key=total, reverse=True)
             # one alternate per site
             best = {}
@@ -109,4 +112,5 @@ class LayeredVoter:
             "consensus_weight": self.consensus_weight,
             "analysis_weight": self.analysis_weight,
             "layers": self.analyzer.layers,
+            "min_support": self.min_support,
         }

@@ -168,7 +168,7 @@ def chain(candidate_lists, consensus=None, own_nt=None, genome=None,
     # state: last token (or None), value: (score, path)
     states = {None: (0.0, [])}
     for cands in candidate_lists:
-        options = list(cands or ()) + [None]
+        options = sorted(cands or ()) + [None]
         nxt = {}
         for last, (score, path) in states.items():
             last_p = parse_position(last) if last else -1
