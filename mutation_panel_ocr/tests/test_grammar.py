@@ -2,7 +2,7 @@
 """Run with: python3 -m unittest discover -s tests"""
 import os, sys, unittest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from core import codons, grammar, consensus
+from core import codons, grammar, consensus, io_utils, layout
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 GENOME = "".join(l.strip() for l in open(os.path.join(ROOT, "ref.fasta"))
@@ -46,3 +46,39 @@ class TestGrammar(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestLayout(unittest.TestCase):
+    def test_glued_tokens_recovered(self):
+        # tesseract merges tokens on dark TA.1 panels
+        txt = "S Changes (67) F19 R21T T22N A27S S31P S50L V127F\n"
+        got = layout.scan_flow(txt, SREF,
+                               segment_fn=io_utils.segment_s_changes)
+        pos = [p for p, _a, _t in got]
+        self.assertIn(21, pos)
+        self.assertIn(27, pos)
+        self.assertEqual(pos, sorted(pos))
+        cands = layout.flow_candidates(txt, SREF,
+                                      segment_fn=io_utils.segment_s_changes)
+        self.assertIn("R21T", cands)
+
+    def test_trailing_sections_excluded(self):
+        txt = ("S Changes (67) R21T T22N A27S\n"
+               "Reversions to root (3): V1104V\n"
+               "Gaps (5 regions, 8 codons): 24..26 69..70\n")
+        _d, seg = layout.s_segment(txt, io_utils.segment_s_changes)
+        self.assertNotIn("V1104V", seg)
+        self.assertIn("R21T", seg)
+
+
+class TestUniqueSite(unittest.TestCase):
+    def test_one_alt_per_position(self):
+        recs, _ = consensus.decode_batch(
+            [("x", {"v": "S Changes (3) R21T T22N A27S",
+                    "w": "R21T R21E T22N A27S"})], "aa", GENOME, SREF,
+            lambda t: grammar.aa_candidates(t, SREF),
+            segment_fn=io_utils.segment_s_changes,
+            declared_map={"x": 3})
+        toks = recs["x"]["tokens"]
+        ps = [grammar.parse_position(t) for t in toks]
+        self.assertEqual(len(ps), len(set(ps)))

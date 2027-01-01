@@ -22,7 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PKG = os.path.dirname(HERE)
 ROOT = os.path.dirname(PKG)
 sys.path.insert(0, PKG)
-from core import codons, consensus, grammar, io_utils
+from core import codons, consensus, grammar, io_utils, layout
 
 AA_RE = re.compile(r"\b([ACDEFGHIKLMNPQRSTVWY])(\d{1,4})([ACDEFGHIKLMNPQRSTVWY*])\b")
 
@@ -78,11 +78,13 @@ def main():
     # This tool: grammar + reference constraint + confusion correction + voting
     # + batch consensus, capped by the declared panel count (never padded).
     cf = functools.partial(grammar.aa_candidates, spike_ref=sref)
+    flow_fn = functools.partial(layout.flow_candidates, spike_ref=sref,
+                                segment_fn=io_utils.segment_s_changes)
     recs, meta = consensus.decode_batch(
         list(texts.items()), "aa", genome, sref, cf,
         segment_fn=io_utils.segment_s_changes,
         declared_map={k: len(v) for k, v in gold_rows.items()},
-        consensus_weight=0.6)
+        consensus_weight=0.6, flow_fn=flow_fn)
     ours = [set(recs[i]["tokens"]) for i in ids]
     out = {
         "gold_source": "AI_Chat/AI_public.yml hunyuan_part.s_aa_mutations (audited)",

@@ -107,7 +107,7 @@ def _legal_direct(m, family, genome, spike_ref):
 
 def candidates_from_variants(variant_texts, candidate_fn, segment_fn=None,
                              declared=None, family="aa", genome=None,
-                             spike_ref=None):
+                             spike_ref=None, flow_fn=None):
     """Per-image vote table.
 
     A token that already satisfies the domain grammar AND the reference base /
@@ -146,6 +146,11 @@ def candidates_from_variants(variant_texts, candidate_fn, segment_fn=None,
                     continue
                 for t in candidate_fn(raw) or ():
                     seen[t] = max(seen.get(t, 0), 0.5)
+        # Flow-scan layer: recovers tokens glued together by the OCR engine.
+        # Only meaningful for the amino-acid family on a spike reference.
+        if flow_fn is not None and family == "aa":
+            for t, w in flow_fn(text).items():
+                seen[t] = max(seen.get(t, 0.0), w)
         for t, w in seen.items():      # one vote per variant, never double
             cnt[t] += w
     return cnt, decl
@@ -153,7 +158,7 @@ def candidates_from_variants(variant_texts, candidate_fn, segment_fn=None,
 
 def decode_batch(images, family, genome, spike_ref, candidate_fn,
                  segment_fn=None, declared_map=None, own_nt_map=None,
-                 consensus_weight=0.6):
+                 consensus_weight=0.6, flow_fn=None, position_prior=None):
     """Decode a batch jointly.
 
     ``images``: sequence of (key, variant_texts).  A batch consensus pool is
@@ -164,22 +169,34 @@ def decode_batch(images, family, genome, spike_ref, candidate_fn,
     """
     votes, decls = {}, {}
     for key, texts in images:
+        decl0 = (declared_map or {}).get(key)
         v, d = candidates_from_variants(
-            texts, candidate_fn, segment_fn,
-            declared=(declared_map or {}).get(key),
+            texts, candidate_fn, segment_fn, declared=decl0,
             family=family, genome=genome, spike_ref=spike_ref)
+        # Adaptive glued-token rescue: only when the conventional decoder
+        # finds far fewer directly legal tokens than the panel declares.
+        # On well-separated panels the flow layer would add noise instead.
+        if (flow_fn is not None and family == "aa" and d
+                and sum(1 for _t, c in v.items() if c >= 2.0) < 0.5 * d):
+            v, d = candidates_from_variants(
+                texts, candidate_fn, segment_fn, declared=decl0,
+                family=family, genome=genome, spike_ref=spike_ref,
+                flow_fn=flow_fn)
         votes[key], decls[key] = v, d
     pool = Counter()
     for v in votes.values():
         for t, c in v.items():
-            if c >= 2.0:
+            if c >= 1.0:
                 pool[(parse_position(t), t[-1])] += 1
     records = {}
     for key, v in votes.items():
         own_nt = (own_nt_map or {}).get(key, set())
         def sc(item):
             t, c = item
-            s = c * 10 + consensus_weight * pool.get((parse_position(t), t[-1]), 0)
+            pp = parse_position(t)
+            s = c * 10 + consensus_weight * pool.get((pp, t[-1]), 0)
+            if position_prior:
+                s += 12.0 * position_prior.get(pp, 0.0)
             if family == "aa" and own_nt and genome:
                 from .codons import minimal_nt_options
                 opts, _ = minimal_nt_options(parse_position(t), t[0], t[-1],
@@ -189,8 +206,20 @@ def decode_batch(images, family, genome, spike_ref, candidate_fn,
             return s
         ranked = sorted(v.items(), key=sc, reverse=True)
         cap = decls[key] if decls[key] is not None else len(ranked)
-        chosen = [t for t, _ in ranked[:cap]]
+        # The panel lists at most ONE amino-acid change per spike position.
+        # Keep the best-supported alternate residue per position, otherwise
+        # several equally-ranked spellings of the same site displace real
+        # sites (a major false-positive source on glued-token panels).
+        by_pos = {}
+        for t, c in ranked:
+            p = parse_position(t)
+            if p not in by_pos:
+                by_pos[p] = (t, c)
+        uniq = sorted(by_pos.values(), key=lambda x: sc(x), reverse=True)
+        chosen = [t for t, _ in uniq[:cap]]
         chosen.sort(key=parse_position)
+        suppressed = {t: c for t, c in ranked
+                      if t not in set(chosen)}
         conflicts = []
         if family == "aa" and genome:
             for t in chosen:
@@ -205,6 +234,7 @@ def decode_batch(images, family, genome, spike_ref, candidate_fn,
             "missing_count": max(0, (decls[key] or 0) - len(chosen)),
             "conflicts": conflicts, "conflict_count": len(conflicts),
             "candidate_count": len(v),
+            "suppressed_same_site_variants": len(suppressed),
             "vote_table": {t: c for t, c in v.items()},
         }
     return records, {"pool_size": len(pool), "consensus_weight": consensus_weight}

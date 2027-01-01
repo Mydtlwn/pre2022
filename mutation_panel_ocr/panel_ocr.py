@@ -20,7 +20,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from core import __version__, codons, consensus, engines, grammar, io_utils, preprocess
+from core import __version__, codons, consensus, engines, grammar, io_utils, layout, preprocess
 
 
 def process_one(path, args, genome, spike_ref):
@@ -33,7 +33,7 @@ def process_one(path, args, genome, spike_ref):
     for psm in (6, 4):
         names = list(variants)
         outs = engines.run(args.backend, [variants[n] for n in names],
-                           psm=psm, workers=1)
+                           psm=psm, workers=1, whitelist=args.whitelist)
         for n, t in zip(names, outs):
             texts[f"{n}_psm{psm}"] = t
     own_nt = set()
@@ -64,6 +64,15 @@ def main():
     p.add_argument("--use-nt-segment", action="store_true",
                    help="also decode the Nt Changes block for aa support")
     p.add_argument("--consensus-weight", type=float, default=0.6)
+    p.add_argument("--decoder", choices=("v1", "v2"), default="v2",
+                   help="v2 adds the glued-token flow-scan decoder")
+    p.add_argument("--position-prior",
+                   help="JSON with a positions->count map learned from other "
+                        "screenshots of the same panel layout")
+    p.add_argument("--prior-min-count", type=int, default=2)
+    p.add_argument("--whitelist", action="store_true",
+                   help="restrict tesseract to a mutation-token alphabet "
+                        "(off by default; degrades dark TA.1 panels)")
     p.add_argument("--version", action="version", version=__version__)
     a = p.parse_args()
 
@@ -83,19 +92,30 @@ def main():
     cf = (functools.partial(grammar.aa_candidates, spike_ref=spike_ref)
           if a.family == "aa"
           else functools.partial(grammar.nt_candidates, genome=genome))
+    prior = None
+    if a.position_prior:
+        pj = json.load(open(a.position_prior, encoding="utf-8"))
+        mx = max(pj.get("positions", {}).values()) or 1
+        prior = {int(k): v / mx for k, v in pj["positions"].items()
+                 if v >= a.prior_min_count}
+    flow_fn = (functools.partial(layout.flow_candidates, spike_ref=spike_ref,
+                                 segment_fn=seg_fn, pos_prior=prior)
+               if a.family == "aa" and a.decoder == "v2" else None)
     records, meta = consensus.decode_batch(
         [(name, texts) for name, texts, _ in triples], a.family,
         genome, spike_ref, cf, segment_fn=seg_fn,
         own_nt_map={name: own for name, _, own in triples},
-        consensus_weight=a.consensus_weight)
+        consensus_weight=a.consensus_weight, flow_fn=flow_fn,
+        position_prior=prior)
     recs = []
     for name, _, _ in triples:
         r = dict(records[name]); r["image"] = name
         recs.append(r)
     out = {
         "tool": "mutation_panel_ocr", "version": __version__,
-        "family": a.family, "backend": a.backend,
+        "family": a.family, "backend": a.backend, "decoder": a.decoder,
         "image_count": len(recs), "batch_pool_size": meta["pool_size"],
+        "position_prior_size": len(prior) if prior else 0,
         "consensus_weight": meta["consensus_weight"],
         "total_tokens": sum(len(r["tokens"]) for r in recs),
         "total_declared": sum(r["declared_count"] or 0 for r in recs),

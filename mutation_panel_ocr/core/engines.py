@@ -15,10 +15,18 @@ def register(name):
 
 
 @register("tesseract")
-def tesseract(images, psm=6, workers=4):
-    """OCR a list of PIL images; returns a list of strings."""
+def tesseract(images, psm=6, workers=4, whitelist=False):
+    """OCR a list of PIL images; returns a list of strings.
+
+    The character whitelist is OFF by default: on dark mutation panels it
+    suppresses legitimate approximations (the engine is prevented from
+    emitting the character it actually sees) and glued tokens get worse.
+    Domain cleanup is done downstream by the grammar instead.
+    """
     import pytesseract
-    cfg = f"--psm {psm} -c tessedit_char_whitelist=ACDEFGHIKLMNPQRSTVWYacdefghiklmnpqrstvwy0123456789:,;.-()[] "
+    cfg = f"--psm {psm}"
+    if whitelist:
+        cfg += " -c tessedit_char_whitelist=ACDEFGHIKLMNPQRSTVWYacdefghiklmnpqrstvwy0123456789:,;.-()[] "
     def one(im):
         try:
             return pytesseract.image_to_string(im, config=cfg) or ""

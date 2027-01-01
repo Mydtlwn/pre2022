@@ -2,7 +2,7 @@
 
 Domain-constrained OCR for **SARS-CoV-2 Nextstrain mutation-panel screenshots**.
 
-Version 1.0.0. Pure local pipeline: no network calls, no hosted OCR service,
+Version 1.1.0. Pure local pipeline: no network calls, no hosted OCR service,
 no model download. Input = screenshot images + the MN908947 reference genome.
 
 ## What this is, and what it is not
@@ -15,7 +15,7 @@ to know that `A23277T` is impossible (position 23277 is `C` in MN908947), or
 that `S375F` must be preceded by `T19I` in a strictly increasing list.
 
 This tool is **narrower and, inside that narrow domain, more accurate**. On the
-63 audited SW.2.1 screenshots it reaches F1 0.9126 against 0.7610 for a
+63 audited SW.2.1 screenshots it reaches F1 0.9608 against 0.7610 for a
 single generic OCR pass and 0.6897 for a naive multi-variant generic pool
 (see `benchmarks/BENCHMARK.md`).
 
@@ -48,7 +48,20 @@ one recurring data-entry task, not a replacement for a general OCR service.
    in earlier audits.
 6. **Voting + batch consensus** (`core/consensus.py`) — one vote per variant,
    then a cross-image consensus pool re-ranks each image's own candidates.
-7. **No padding discipline** — the panel's declared count is an **upper
+   **At most one alternate amino acid per spike position**: the panel never
+   lists two changes at the same residue, so competing spellings are collapsed
+   to the best-supported one instead of displacing real sites.
+7. **Glued-token flow scan** (`core/layout.py`, v1.1) — on dark TA.1 panels
+   tesseract merges tokens (`F19)R21FT22NA27S`). A dynamic program segments
+   the S block as a character stream, enforcing the reference residue, OCR
+   confusion characters, strictly increasing positions and digit-length
+   consistency, while keeping the full alternate-residue distribution. It is
+   activated **adaptively**, only when the conventional decoder finds fewer
+   than half the declared tokens, so well-separated panels do not get the
+   extra noise. An optional unsupervised cross-image position prior
+   (`build_position_prior.py`, `--position-prior`) can be learned from other
+   screenshots of the same layout.
+8. **No padding discipline** — the panel's declared count is an **upper
    bound**, never a target. Only tokens with local OCR evidence can be
    emitted; missing tokens stay missing and are reported in `missing_count`.
    Contradictions are recorded in `conflicts`, never silently resolved.
@@ -66,7 +79,19 @@ python3 mutation_panel_ocr/panel_ocr.py \
 
 Useful flags: `--family nt` for the `Nt Changes` block, `--box` to override
 the default panel crop, `--use-nt-segment` to add nucleotide support for
-amino-acid candidates, `--workers`, `--limit`, `--consensus-weight`.
+amino-acid candidates, `--workers`, `--limit`, `--consensus-weight`,
+`--decoder v1` to disable the flow scan, `--whitelist` to restore the old
+character whitelist, and `--position-prior` plus `--prior-min-count` for a
+learned layout prior.
+
+Learn a prior (exclude the image you intend to evaluate for an honest test):
+
+```bash
+python3 mutation_panel_ocr/build_position_prior.py \
+    --images ./other_shots --reference ref.fasta --out position_prior.json
+python3 mutation_panel_ocr/panel_ocr.py --images ./shots \
+    --reference ref.fasta --position-prior position_prior.json --out decoded.json
+```
 
 Run the tests and reproduce the benchmark from the repository root:
 
@@ -80,7 +105,8 @@ python3 mutation_panel_ocr/benchmarks/evaluate.py
 One JSON document with `image_count`, `total_tokens`, `total_declared`,
 `total_conflicts`, and a record per image: `tokens` (position-sorted),
 `decoded_count`, `declared_count`, `padded` (always `false`),
-`missing_count`, `conflicts`, `candidate_count`, `vote_table`.
+`missing_count`, `conflicts`, `candidate_count`,
+`suppressed_same_site_variants`, `vote_table`, `decoder`.
 
 ## Layout
 
@@ -91,7 +117,9 @@ One JSON document with `image_count`, `total_tokens`, `total_declared`,
 | `core/engines.py` | OCR backend registry |
 | `core/grammar.py` | token grammar and confusion correction |
 | `core/codons.py` | codon table and all-minimal-option derivation |
-| `core/consensus.py` | voting, batch pool, conflict records |
+| `core/consensus.py` | voting, batch pool, unique-site, conflict records |
+| `core/layout.py` | glued-token flow-scan decoder |
+| `build_position_prior.py` | unsupervised cross-image position prior |
 | `core/io_utils.py` | reference loading, panel segmentation |
 | `tests/test_grammar.py` | unit tests |
 | `benchmarks/evaluate.py` | reproducible evaluation |
@@ -107,3 +135,8 @@ One JSON document with `image_count`, `total_tokens`, `total_declared`,
   declared count would violate the no-padding rule. The remaining errors are
   reported rather than hidden.
 - The consensus pool needs a batch; a single-image run is less accurate.
+- On severely glued panels the flow scan recovers most positions but some
+  false sites and wrong alternate residues remain; they are reported rather
+  than hidden. Version 1.1 improved the audited SW.2.1 F1 from 0.9126 to
+  0.9608 and raised the TA.1_001 decoded count from 11 to 67 (declared 67),
+  but TA.1-style layouts are still the hardest case.
