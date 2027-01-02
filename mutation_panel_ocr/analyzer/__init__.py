@@ -13,9 +13,10 @@ from .pathogens import (PathogenProfile, PathogenConfigError,
                         create_pathogen_config, DEFAULT_PATHOGEN,
                         PATHOGEN_FILES)
 from .pathogen_format import PathogenFormatAnalyzer
+from .notes_v1 import NotesV1Analyzer
 
 
-def default_analyzers(pathogen=None):
+def default_analyzers(pathogen=None, notes=None):
     """Ordered layers: hard site checks first, then soft property evidence.
 
     ``pathogen`` is optional: when a PathogenProfile is supplied, the
@@ -34,6 +35,8 @@ def default_analyzers(pathogen=None):
     ])
     if pathogen is not None:
         layers.add(PathogenFormatAnalyzer(pathogen))
+    if notes is not None:
+        layers.add(NotesV1Analyzer())
     return layers
 
 
@@ -46,4 +49,5 @@ __all__ = ["Analyzer", "AnalysisContext", "AnalysisReport", "Evidence",
            "spike_region", "REGIONS", "PathogenProfile",
            "available_pathogens", "load_pathogen", "describe_all",
            "PathogenConfigError", "create_pathogen_config",
-           "DEFAULT_PATHOGEN", "PATHOGEN_FILES", "PathogenFormatAnalyzer"]
+           "DEFAULT_PATHOGEN", "PATHOGEN_FILES", "PathogenFormatAnalyzer",
+           "NotesV1Analyzer"]

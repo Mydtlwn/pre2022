@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """CLI for domain-constrained OCR of Nextstrain mutation-panel screenshots.
 
-Architecture (1.6.0)
+Architecture (1.7.0)
 ---------------------
   recognizer/ : image variants, OCR engines, glued-token flow and crawled
                 mutation-regularity priors; OBSERVES and re-ranks sightings
@@ -34,7 +34,8 @@ from analyzer import (default_analyzers, load_pathogen, describe_all,
                       create_pathogen_config, PathogenConfigError,
                       DEFAULT_PATHOGEN)
 from core import __version__, codons, consensus, engines, grammar, io_utils, layout, preprocess
-from recognizer import MutationPriors, RecognizerPipeline
+from recognizer import (MutationPriors, RecognitionNotes, RecognizerPipeline,
+                        available_versions)
 from voting import LayeredVoter
 
 
@@ -96,6 +97,18 @@ def main():
                         "mutation prior (1.4.0); 0 disables it")
     p.add_argument("--no-priors", action="store_true",
                    help="disable both crawled priors (1.3.0 ablation)")
+    p.add_argument("--notes-version", default="v1",
+                   help="version of the user OCR identification notes "
+                        "(1.7.0; loads ocr_notes_<version>.json from "
+                        "--notes-dir; known: %s)" %
+                        ", ".join(available_versions()))
+    p.add_argument("--notes-weight", type=float, default=1.0,
+                   help="weight of the v1 note rules (0 disables them)")
+    p.add_argument("--no-notes", action="store_true",
+                   help="disable the versioned identification notes")
+    p.add_argument("--notes-dir",
+                   help="directory holding ocr_notes_<version>.json files; "
+                        "default: mutation_panel_ocr/recognizer/knowledge")
     p.add_argument("--pathogen", default=DEFAULT_PATHOGEN,
                    help="pathogen config name or config path/URL (default: "
                         "sars_cov_2); any custom name is allowed when a "
@@ -209,6 +222,10 @@ def main():
               else io_utils.segment_nt_changes)
     box = (tuple(int(x) for x in a.box.split(","))
            if a.box and a.box.lower() != "none" else None)
+    notes = RecognitionNotes(version=a.notes_version,
+                             weight=0.0 if a.no_notes else a.notes_weight,
+                             enabled=not a.no_notes,
+                             knowledge_dir=a.notes_dir)
     prior = None
     if a.position_prior:
         pj = json.load(open(a.position_prior, encoding="utf-8"))
@@ -224,7 +241,8 @@ def main():
         flow_weight=a.flow_weight, priors_dir=a.priors_dir,
         spectrum_weight=0.0 if a.no_priors else a.spectrum_weight,
         convergent_weight=0.0 if a.no_priors else a.convergent_weight,
-        min_support=a.min_support, pathogen=pathogen)
+        min_support=a.min_support, pathogen=pathogen,
+        notes_obj=notes)
     with ThreadPoolExecutor(a.workers) as ex:
         pairs = list(ex.map(functools.partial(
             process_one, args=a, genome=genome, spike_ref=spike_ref,
@@ -236,7 +254,8 @@ def main():
     if a.architecture == "layered":
         voter = LayeredVoter(
             genome=genome, spike_ref=spike_ref, family=a.family,
-            analyzer=default_analyzers(pathogen),
+            analyzer=default_analyzers(pathogen, notes=notes if notes.enabled
+                                       else None),
             analysis_weight=a.analysis_weight,
             consensus_weight=a.consensus_weight,
             position_prior=prior, min_support=a.min_support,
@@ -290,6 +309,19 @@ def main():
         "pathogen_configs": describe_all(a.pathogen_dir),
         "format_info_available": sum(1 for r in recs_in
                                      if getattr(r, "format_info", None)),
+        "notes": notes.summary(),
+        "notes_applied": sum(
+            1 for r in recs_in if getattr(r, "notes_info", None)
+            and r.notes_info.get("enabled")),
+        "notes_passthrough": sum(
+            len((getattr(r, "notes_info", {}) or {}).get("passthrough", []))
+            for r in recs_in),
+        "notes_ct_fallback": sum(
+            len((getattr(r, "notes_info", {}) or {}).get("ct_fallback", []))
+            for r in recs_in),
+        "notes_reversion_tokens": sum(
+            len((getattr(r, "notes_info", {}) or {}).get("reversion_tokens", []))
+            for r in recs_in),
         "priors": MutationPriors(knowledge_dir=a.priors_dir,
             spectrum_weight=0.0 if a.no_priors else a.spectrum_weight,
             convergent_weight=0.0 if a.no_priors else a.convergent_weight).summary(),

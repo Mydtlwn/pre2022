@@ -1,0 +1,42 @@
+{
+  "notes_version": "v1",
+  "source_doc": "OCR识别说明.txt",
+  "stage": "recognizer",
+  "description": "First version of the user-supplied OCR identification notes. Implemented as a versioned, configurable rule set so later versions can be added as ocr_notes_v2.json and selected without code changes.",
+  "file_pattern": "ocr_notes_<version>.json",
+  "versions_known": ["v1"],
+  "active": true,
+  "rules": {
+    "sparse_region": {
+      "start": 19000,
+      "end": 19999,
+      "mutation_density": "very_low",
+      "policy": "passthrough_when_unresolved",
+      "policy_text": "Nucleotide mutations in the 19000-19999 genomic region are extremely rare. If a token there cannot be identified precisely, record the recognizer's own reading as-is, without correctness enforcement.",
+      "correctness_checked": false,
+      "note": "This is a deliberately local exception to the reference-base hard constraint, limited to unresolved readings inside this interval."
+    },
+    "ambiguous_substitution": {
+      "dominant": "CtoT",
+      "anchor": "one_direct_ct_reading",
+      "anchor_text": "C->T is by far the most common substitution; when at least one nucleotide substitution in the same panel is identified with certainty, an unidentifiable substitution is preferably treated as C->T.",
+      "candidate_weight": 0.6,
+      "note": "Only a new, explicitly labelled candidate with weight below the consensus-pool threshold; it never pads a declared count or changes pool membership."
+    },
+    "reversion_alt_distribution": {
+      "to_T": 0.5714,
+      "fraction_text": "4/7",
+      "other_share": 0.4286,
+      "section_heading": "Reversions to root",
+      "policy_text": "Among reversion mutations, reverting to T is the most common, about 4/7 of cases.",
+      "note": "The remaining 3/7 is shared evenly among the other three nucleotide alternatives."
+    }
+  },
+  "implementation": {
+    "loader": "recognizer.notes.RecognitionNotes",
+    "config_dir": "recognizer/knowledge",
+    "cli": "--notes-version, --notes-weight, --no-notes",
+    "analyzer_layer": "analyzer.notes_v1.NotesV1Analyzer",
+    "output_fields": ["notes", "notes_v1", "passthrough_tokens"]
+  }
+}

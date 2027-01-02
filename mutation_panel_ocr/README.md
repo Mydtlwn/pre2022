@@ -3,10 +3,52 @@
 Domain-constrained OCR for **SARS-CoV-2 Nextstrain mutation-panel screenshots**,
 with a general pathogen-config interface for other viruses.
 
-Version 1.6.1 (1.6.0 pathogen-config interface plus bugfixes for reserved-config
-guards and observation/vote synchronization). The OCR pipeline is local;
+Version 1.7.0 (versioned user OCR identification notes; v1 is the first set). The OCR pipeline is local;
 network access happens only when a config or reference is explicitly given as
 a URL. Input = screenshot images + a reference genome FASTA.
+
+## 1.7.0 changes: versioned identification notes (v1)
+
+The first user note set (`OCR识别说明.txt`) is implemented as **data**, not
+hardcoded rules: `recognizer/knowledge/ocr_notes_v1.json`, loaded by
+`recognizer/notes.py`. Later versions can be added as
+`ocr_notes_v2.json` and selected with `--notes-version v2` (or
+`--notes-dir`) without editing code. `available_versions()` lists the
+installed sets; `--no-notes` / `--notes-weight 0` turn the channel off.
+
+Three v1 rules, all applied at the END of stage 1 and reported in
+`notes_info`, `format_info.notes_v1` and the CLI `notes` block:
+
+1. **Sparse region 19000-19999.** Mutations there are extremely rare. If a
+   reading in that interval cannot be identified precisely, the recognizer's
+   own string is recorded as a labelled `notes_v1_passthrough` sighting,
+   `correctness_checked: false` (no reference-base enforcement). The layered
+   voter lets only those labelled tokens past a site hard rejection. Resolved
+   readings in the same interval are not passed through, and nothing outside
+   the interval is affected.
+2. **C->T is dominant.** When the panel contains one confirmed direct `C..T`
+   reading (the anchor condition for "其中有一个识别无误时"), an
+   unidentifiable substitution at a reference-C position is preferably
+   treated as `C->T`, as a `notes_v1_ct_fallback` sighting. Weight is below
+   the consensus-pool threshold, so pool membership and declared counts are
+   untouched.
+3. **Reversions.** In the `Reversions to root` footer, reverting to T is
+   about **4/7**; the remaining 3/7 is shared evenly by the other three
+   bases. Footer token-shaped readings become labelled
+   `notes_v1_reversion` sightings (they were outside the Nt Changes segment),
+   and the optional `NotesV1Analyzer` layer gives the 4/7 / 3/7 evidence.
+
+Only the **nt** family can create sightings here; the aa benchmark path is
+unchanged (SW.2.1 63-image F1 **0.9749**, exactly as 1.6.1). Every added
+sighting carries provenance and is listed in the report; the declared count
+is never a padding target. `default_analyzers()` without notes is unchanged,
+so the benchmark, legacy comparison and all earlier tests keep their layer
+set. Test suite: **90 tests pass** (71 from 1.6.1 plus 19 note-rule tests).
+
+New CLI flags: `--notes-version`, `--notes-weight`, `--no-notes`,
+`--notes-dir`. New output keys: `notes` (rule summary), `notes_applied`,
+`notes_passthrough`, `notes_ct_fallback`, `notes_reversion_tokens`, plus
+per-image `passthrough_tokens` and `notes_v1`.
 
 ## 1.6.1 bugfixes
 

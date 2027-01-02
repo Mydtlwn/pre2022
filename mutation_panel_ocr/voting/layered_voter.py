@@ -59,6 +59,9 @@ class LayeredVoter:
         out = {}
         for r in recs:
             own = own_nt_map.get(r.key, set())
+            notes_digest = ((getattr(r, "format_info", {}) or {})
+                            .get("notes_v1") or {})
+            passthrough = set(notes_digest.get("passthrough_tokens") or [])
             reports, base_scores = {}, {}
             ctx_common = dict(genome=self.genome, spike_ref=self.spike_ref,
                               family=self.family, own_nt=own, pool=pool,
@@ -100,7 +103,8 @@ class LayeredVoter:
 
             ranked = sorted(
                 [(t, c) for t, c in r.votes.items()
-                 if c >= self.min_support and not reports[t].rejected],
+                 if c >= self.min_support
+                 and (not reports[t].rejected or t in passthrough)],
                 key=total, reverse=True)
             # one alternate per site
             best = {}
@@ -125,6 +129,15 @@ class LayeredVoter:
                 "vote_table": dict(r.votes),
                 "analysis": {t: reports[t].as_dict() for t in chosen},
                 "layers": self.analyzer.layers,
+                "passthrough_tokens": [t for t in chosen
+                                       if t in passthrough],
+                "notes_v1": ({"version": notes_digest.get("version"),
+                              "passthrough": notes_digest.get("passthrough_tokens"),
+                              "ct_fallback": notes_digest.get("ct_fallback_tokens"),
+                              "reversion_tokens": notes_digest.get("reversion_tokens"),
+                              "anchor_present": notes_digest.get("anchor_present"),
+                              "correctness_checked": notes_digest.get("correctness_checked")}
+                             if notes_digest else None),
             }
         return out, {
             "pool_size": len(pool),

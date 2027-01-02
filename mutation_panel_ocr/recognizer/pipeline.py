@@ -14,6 +14,7 @@ from .base import Observation
 from .flow import FlowRecognizer
 from .nt_format import NucleotideFormatRecognizer
 from .priors import MutationPriors
+from .notes import RecognitionNotes
 from .variants import VariantRecognizer
 
 
@@ -26,7 +27,9 @@ class RecognizerPipeline:
                  psms=(6, 4), flow_weight=0.5, priors=None,
                  priors_dir=None, spectrum_weight=1.0,
                  convergent_weight=1.0, min_support=0.5,
-                 nt_format=True, pathogen=None):
+                 nt_format=True, pathogen=None, notes=True,
+                 notes_version="v1", notes_weight=1.0, notes_dir=None,
+                 notes_obj=None):
         self.genome = genome
         self.spike_ref = spike_ref
         self.pathogen = pathogen
@@ -44,6 +47,10 @@ class RecognizerPipeline:
             knowledge_dir=priors_dir, spectrum_weight=spectrum_weight,
             convergent_weight=convergent_weight)
         self.min_support = min_support
+        self.notes = (notes_obj if notes_obj is not None else
+                      RecognitionNotes(version=notes_version,
+                                       weight=notes_weight, enabled=notes,
+                                       knowledge_dir=notes_dir))
         if family == "nt" and nt_format:
             if pathogen is not None:
                 if hasattr(pathogen, "ensure_usable"):
@@ -136,4 +143,8 @@ class RecognizerPipeline:
         # hands its format_info to the analyzer (analysis context).
         if self.nt_format is not None:
             self.nt_format.apply(rec, segment_fn=self.segment_fn)
+        # 1.7.0: versioned user identification notes (v1 = first version).
+        # Runs last in stage 1 so its digest is attached to format_info and
+        # handed to the analyzer through the existing channel.
+        self.notes.apply(rec, self.genome, segment_fn=self.segment_fn)
         return rec.observations
