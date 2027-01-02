@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Mode profiles: work.yaml / game.yaml / galagame.yaml.
+"""Mode profiles: work.yaml / game.yaml / galgame.yaml / robot.yaml.
 
 A profile is a configuration mode, not code.  Only the SELECTED profile (and
 the ancestors it ``extends``) takes effect; the other yaml files are loaded for
@@ -19,7 +19,8 @@ import os
 PROFILE_FILES = {
     "work": "work.yaml",
     "game": "game.yaml",
-    "galgame": "galagame.yaml",
+    "galgame": "galgame.yaml",
+    "robot": "robot.yaml",
 }
 BASE_ROOM_KEYS = ("room_id", "game", "initial_prompt", "activation_source",
                   "max_rounds")

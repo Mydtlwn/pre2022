@@ -1,15 +1,15 @@
-# Galagame profile: active only with --mode galgame. Story-driven play.
+# Galgame profile: active only with --mode galgame. Story-driven play.
 # It inherits the scene functions and game definitions of game.yaml.
 profile: galgame
 enabled: false
 extends: game
-description: Story-driven galagame mode with chapters, branches and character config.
+description: Story-driven galgame mode with chapters, branches and character config.
 uses:
   - identities.json
   - models.json
   - roles.json
   - room.json
-note_relations: "galagame.yaml extends game.yaml, which extends work.yaml: the ancestor chain shares the base JSON config and accumulates overrides parent-first. In this mode work.yaml and game.yaml act as configuration sources but their own top-level switches are not the active gate; this file switches are."
+note_relations: "galgame.yaml extends game.yaml, which extends work.yaml: the ancestor chain shares the base JSON config and accumulates overrides parent-first. In this mode work.yaml and game.yaml act as configuration sources but their own top-level switches are not the active gate; this file switches are."
 
 switches:
   enabled: false
@@ -23,8 +23,8 @@ switches:
   external_dispatcher: true
 
 init:
-  room_id: galagame_room
-  game: galagame
+  room_id: galgame_room
+  game: galgame
   initial_prompt: ""
   activation_source: prompt_or_public
   max_rounds: 200

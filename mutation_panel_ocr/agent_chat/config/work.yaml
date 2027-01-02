@@ -10,7 +10,7 @@ uses:
   - models.json
   - roles.json
   - room.json
-note_relations: "work.yaml is selected by default through room.json profile_mode. It shares the four base JSON files with all other profiles. game.yaml and galagame.yaml are ignored in this mode even though their switches and init are reported. A profile is applied by --mode; its switches.enabled is the second gate."
+note_relations: "work.yaml is selected by default through room.json profile_mode. It shares the four base JSON files with all other profiles. game.yaml, galgame.yaml and robot.yaml are ignored in this mode even though their switches and init are reported. A profile is applied by --mode; its switches.enabled is the second gate."
 
 switches:
   enabled: true

@@ -1,0 +1,193 @@
+# Robot profile: active only with --mode robot. Embodied agents and IoT.
+# Configuration only. This tool never contacts a device, account, app, model
+# or API. Addresses, paths and credential references are left empty for the
+# user to fill; never inline a private key or secret in this file.
+profile: robot
+enabled: false
+extends: work
+description: Embodied intelligence and IoT config, design routes and external/internal API surfaces.
+uses:
+  - identities.json
+  - models.json
+  - roles.json
+  - room.json
+note_relations: "robot.yaml extends work.yaml, so it shares the four base JSON config files and inherits the work room initialization, then overrides only robot-specific fields. It is loaded when --mode robot is given; switches.enabled is auto-enabled by that selection unless --switch enabled=off is passed. It does not extend game.yaml or galgame.yaml, and work, game and galgame modes do not apply anything from this file. Only the selected profile chain takes effect."
+
+switches:
+  enabled: false
+  scenarios: true
+  scene_functions: false
+  game_definitions: false
+  auto_init: true
+  create_boxes: true
+  trigger_driven_roles: true
+  external_dispatcher: true
+  iot_accounts: false
+  iot_devices: false
+  iot_apps: false
+  public_key_auth: false
+  private_key_auth: false
+  embodied_routing: false
+  external_api: false
+  internal_api: false
+
+init:
+  room_id: robot_room
+  game: robot
+  initial_prompt: ""
+  activation_source: prompt_or_public
+  max_rounds: 200
+  initial_state:
+    round: 0
+    moves: []
+    robot: null
+    route: null
+    devices: []
+  scenario:
+    module: scenarios.silent_round
+    class: SilentRoundScenario
+    options:
+      legal_actions: []
+  assignments: {}
+  rules:
+    hardware_actions_require_external_dispatcher: true
+    credentials_are_references_only: true
+
+# IoT accounts, devices, apps and key references. Every list is empty and
+# every credential is a reference path, environment variable or key id - a
+# secret value is never stored here. Fill these before enabling the switches.
+iot:
+  accounts: []
+  devices: []
+  apps: []
+  credentials:
+    public_key: ""
+    private_key: ""
+    public_key_format: ""
+    private_key_format: ""
+    key_storage: ""
+    key_rotation: ""
+  account_schema:
+    id: ""
+    provider: ""
+    username: ""
+    credential_ref: ""
+    scope: ""
+  device_schema:
+    id: ""
+    account_id: ""
+    kind: ""
+    address: ""
+    capabilities: []
+  app_schema:
+    id: ""
+    account_id: ""
+    platform: ""
+    package: ""
+    api_base: ""
+  note: "accounts hold provider logins, devices bind to an account and an address, apps bind to an account and an API base; public_key and private_key are references only."
+
+# Embodied intelligence: candidate designs and possible routing paths.
+# Nothing is implemented here - a future dispatcher or scenario plugin reads
+# these entries and decides which route an agent may take.
+embodied:
+  design:
+    form: ""
+    locomotion: ""
+    sensors: []
+    actuators: []
+    compute: ""
+    power: ""
+    safety_limits: []
+    implemented: false
+  routes: []
+  route_schema:
+    name: ""
+    source: ""
+    target: ""
+    via: ""
+    condition: ""
+    fallback: ""
+    implemented: false
+  active_route: null
+  note: "design describes a possible embodied form; routes are candidate paths between an agent, a device, an app and an API, selected by a future dispatcher, not hard-coded."
+
+# External API surface: endpoints prepared for a robot to call. This tool
+# only stores the configuration; it does not serve or invoke any endpoint.
+external_api:
+  base_address: ""
+  auth: ""
+  auth_key_ref: ""
+  endpoints:
+    - name: room_state
+      method: GET
+      path: ""
+      address: ""
+      implemented: false
+    - name: perception_event
+      method: POST
+      path: ""
+      address: ""
+      implemented: false
+    - name: action_request
+      method: POST
+      path: ""
+      address: ""
+      implemented: false
+    - name: action_result
+      method: POST
+      path: ""
+      address: ""
+      implemented: false
+    - name: device_state
+      method: GET
+      path: ""
+      address: ""
+      implemented: false
+    - name: route_query
+      method: GET
+      path: ""
+      address: ""
+      implemented: false
+  note: "These are the outward-facing calls a robot may make. Set path and address per endpoint, then enable switches.external_api."
+
+# Internal API surface: path -> api address configuration for calls made
+# inside the deployment. Each entry records a local path and the address of
+# the API behind it; no client, server or credential is created by this tool.
+internal_api:
+  base_address: ""
+  endpoints:
+    - name: identities
+      path: ""
+      address: ""
+      implemented: false
+    - name: models
+      path: ""
+      address: ""
+      implemented: false
+    - name: roles
+      path: ""
+      address: ""
+      implemented: false
+    - name: room_state
+      path: ""
+      address: ""
+      implemented: false
+    - name: boxes
+      path: ""
+      address: ""
+      implemented: false
+    - name: scenario
+      path: ""
+      address: ""
+      implemented: false
+    - name: dispatcher
+      path: ""
+      address: ""
+      implemented: false
+  path_address_map: {}
+  note: "Internal calls are configured as a mapping from a configured path to an api address. Fill path and address for each endpoint and path_address_map before use."
+
+cli_defaults:
+  mode: robot
+  rounds: 1

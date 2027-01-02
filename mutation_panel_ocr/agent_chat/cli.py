@@ -103,7 +103,7 @@ def main():
     p.add_argument("--config", default=os.path.join(HERE, "config"))
     p.add_argument("--room", default=None)
     p.add_argument("--mode", default=None,
-                   choices=["auto", "work", "game", "galgame"],
+                   choices=["auto", "work", "game", "galgame", "robot"],
                    help="select a yaml profile; defaults to room.json profile_mode")
     p.add_argument("--set", action="append", default=[], metavar="PATH=VALUE",
                    help="runtime config override, e.g. --set init.max_rounds=50")

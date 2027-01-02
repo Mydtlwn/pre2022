@@ -46,7 +46,7 @@ not built-in logic.
   scientific workflow is implemented here. Card games, puzzles, or panels of
   domain specialists all use the same boxes, plates, triggers and loop.
 
-## Mode profiles: work.yaml / game.yaml / galagame.yaml
+## Mode profiles: work.yaml / game.yaml / galgame.yaml / robot.yaml
 
 A **mode profile** decides which configuration file is in play. Only the
 selected profile (and the ancestors in its `extends` chain) takes effect; the
@@ -56,13 +56,15 @@ other yaml files are reported but never applied.
 |---|---|---|
 | `work.yaml` | default (`room.json` `profile_mode`) | work tasks, e.g. a panel of biologists; game definitions do not take effect |
 | `game.yaml` | `--mode game` | scene functions, game definitions (mahjong, doudizhu, escape room templates), initialization |
-| `galagame.yaml` | `--mode galgame` | story-driven play: chapters, branches, characters |
+| `galgame.yaml` | `--mode galgame` | story-driven play: chapters, branches, characters |
+| `robot.yaml` | `--mode robot` | embodied intelligence, IoT accounts/devices/apps, key references, design routes, external/internal APIs |
 
 Relations between the files:
 
-* All three `uses` the same four base JSON files (identities, models, roles,
+* All four `uses` the same four base JSON files (identities, models, roles,
   room), so plates, boxes, capacity and backends are shared.
-* `game.yaml` **extends** `work.yaml`; `galagame.yaml` **extends** `game.yaml`.
+* `game.yaml` **extends** `work.yaml`; `galgame.yaml` **extends** `game.yaml`.
+* `robot.yaml` **extends** `work.yaml` as a separate chain; game and galgame content never applies to robot mode.
   Overrides merge parent-first along the selected chain.
 * `room.json` `profile_mode` sets the default mode; the CLI `--mode` overrides
   it. Selecting a game mode means games are in play, so the mode selection
@@ -79,6 +81,34 @@ The active profile's `init` overlays `room.json`; `switches.scenarios: false`
 forces the silent-round fallback. `validate` / `status` / `profiles` report the
 mode, chain, active files, switches, cli settings and applied init keys.
 
+## Robot mode: embodied intelligence and IoT
+
+`robot.yaml` is an inert configuration holder, active only with `--mode robot`.
+It covers the case where an agent can move or act in the real world:
+
+* `iot`: empty `accounts`, `devices` and `apps` lists, each with a documented
+  schema (provider logins, device account/address/capabilities, app
+  account/platform/API base). `credentials.public_key` and
+  `credentials.private_key` are **references** (path, env var or key id), never
+  secret values; key format, storage and rotation are also configurable.
+* `embodied.design` describes a possible form (locomotion, sensors, actuators,
+  compute, power, safety limits), and `embodied.routes` holds candidate routing
+  paths with `source`, `target`, `via`, `condition` and `fallback`. Both are
+  data for a future dispatcher; nothing is implemented.
+* `external_api`: an outward-facing surface prepared **for robots to call**
+  (room state, perception event, action request/result, device state, route
+  query), each with `method`, `path`, `address` and `implemented: false`.
+* `internal_api`: internal calls configured primarily as **path → API address**
+  pairs (identities, models, roles, room state, boxes, scenario, dispatcher)
+  plus `path_address_map`.
+* `switches` gate every subsystem separately (`iot_accounts`, `iot_devices`,
+  `iot_apps`, `public_key_auth`, `private_key_auth`, `embodied_routing`,
+  `external_api`, `internal_api`), and `rules` state that hardware actions
+  require the external dispatcher and credentials stay references only.
+
+No device, account, app, key, network call or API is contacted by this tool.
+Fill addresses, paths and credential references before enabling any switch.
+
 ## Initial conditions
 
 `config/` is a complete starting set, ready to edit:
@@ -91,9 +121,10 @@ mode, chain, active files, switches, cli settings and applied init keys.
 | `room.json` | room rules, activation source, default `profile_mode`, scenario pointer |
 | `work.yaml` | default mode, work-task initialization and switches |
 | `game.yaml` | game definitions, scenes, initialization and switches |
-| `galagame.yaml` | story-mode definitions, initialization and switches |
+| `galgame.yaml` | story-mode definitions, initialization and switches |
+| `robot.yaml` | IoT, embodied design/routes, external and internal API surfaces, initialization and switches |
 
-`config-template` copies all seven. `init` applies the active profile's
+`config-template` copies all eight. `init` applies the active profile's
 initialization: boxes are created, `initial_state` is folded into the public
 table through the scenario's `public_view`, and `room/profile_state.json`
 records the mode, chain, switches, CLI settings and the configured vs public
@@ -121,13 +152,14 @@ python3 agent_chat/cli.py --mode galgame profiles
 python3 agent_chat/cli.py --mode game --switch scenarios=off validate
 python3 agent_chat/cli.py --mode game --switch enabled=off status
 python3 agent_chat/cli.py --mode galgame --set init.max_rounds=50 validate
+python3 agent_chat/cli.py --mode robot profiles
 ```
 
-* `--mode auto|work|game|galgame` selects the profile chain.
+* `--mode auto|work|game|galgame|robot` selects the profile chain.
 * `--switch KEY=on|off` flips a switch (including `enabled`, the profile gate).
 * `--set PATH=VALUE` applies any dotted override, e.g.
   `--set init.max_rounds=50` or `--set switches.auto_init=false`.
-* `profiles` lists all three yaml files, their `extends` relations, active
+* `profiles` lists all four yaml files, their `extends` relations, active
   state, switches and CLI settings; `init --force` re-applies initial state.
 
 `status` prints the roster, the full who-is-who judgement matrix, the public
@@ -154,7 +186,8 @@ room/boxes/
 ## Safety boundary
 
 Read-only local files; no HTTP, no credentials, no execution of downloaded
-content, no model invocation. The common log is append-only. Private boxes
+content, no model invocation, no device or robot actuation. Robot-mode keys are
+references only and must never be inlined into yaml. The common log is append-only. Private boxes
 are enforced by the viewer-bound store, not by convention.
 
 ## Tests
@@ -163,7 +196,7 @@ are enforced by the viewer-bound store, not by convention.
 python3 -m unittest discover -s agent_chat/tests -p 'test_*.py' -v
 ```
 
-30 tests cover plate parsing, capacity ceilings and the 2->3 user upgrade,
+34 tests cover plate parsing, capacity ceilings and the 2->3 user upgrade,
 non-self judgement, cross-box access denial, private-note isolation, trigger
 activation and silence, external reply consumption, judgement-matrix coverage
 of human users, configuration templates being explicitly unimplemented, and

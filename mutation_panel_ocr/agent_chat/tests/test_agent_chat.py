@@ -348,6 +348,7 @@ nested:
         self.assertTrue(s["files"]["work"]["active"])
         self.assertFalse(s["files"]["game"]["active"])
         self.assertFalse(s["files"]["galgame"]["active"])
+        self.assertFalse(s["files"]["robot"]["active"])
         self.assertFalse(s["switches"]["scenarios"])
         self.assertEqual(set(s["uses"]), set(["identities.json", "models.json",
                                               "roles.json", "room.json"]))
@@ -363,7 +364,7 @@ nested:
                                                "roles.json", "room.json"])
         self.assertTrue(q.effective["switches"]["hidden_state_in_private_box"])
         self.assertTrue(q.effective["switches"]["story_branches"])
-        self.assertEqual(q.effective["init"]["room_id"], "galagame_room")
+        self.assertEqual(q.effective["init"]["room_id"], "galgame_room")
         self.assertEqual(q.summary()["relations"].count("extends") >= 1, True)
         with self.assertRaises(ValueError):
             ProfileManager(CONFIG, mode="mahjong")
@@ -474,10 +475,89 @@ nested:
             o = run("--mode", "game", "--room", os.path.join(d, "room"), "init")
             self.assertEqual(o["profile_state"]["game"], "configurable_game")
             tpl = run("config-template", "--out", os.path.join(d, "cfg"))
-            self.assertEqual(len(tpl["files"]), 7)
+            self.assertEqual(len(tpl["files"]), 8)
             for fn in PROFILE_FILES.values():
                 self.assertIn(fn, tpl["files"])
 
+
+    def test_robot_profile_chain_and_gates(self):
+        r = ProfileManager(CONFIG, mode="robot")
+        self.assertEqual(r.chain, ["work", "robot"])
+        self.assertEqual(r.docs["robot"]["extends"], "work")
+        self.assertTrue(r.effective["active"])
+        self.assertEqual(r.effective["init"]["room_id"], "robot_room")
+        self.assertEqual(r.summary()["files"]["robot"]["file"], "robot.yaml")
+        self.assertEqual(r.summary()["files"]["galgame"]["file"], "galgame.yaml")
+        self.assertNotIn("games", r.effective)
+        self.assertNotIn("scenes", r.effective)
+        for key in ("iot_accounts", "iot_devices", "iot_apps",
+                    "public_key_auth", "private_key_auth",
+                    "embodied_routing", "external_api", "internal_api"):
+            self.assertFalse(r.effective["switches"][key])
+        w = ProfileManager(CONFIG)
+        self.assertTrue(w.effective["active"])
+        self.assertNotIn("iot", w.effective)
+
+    def test_robot_iot_keys_are_references_only(self):
+        r = ProfileManager(CONFIG, mode="robot")
+        iot = r.effective["iot"]
+        self.assertEqual((iot["accounts"], iot["devices"], iot["apps"]),
+                         ([], [], []))
+        cred = iot["credentials"]
+        self.assertEqual(cred["public_key"], "")
+        self.assertEqual(cred["private_key"], "")
+        self.assertEqual(cred["key_storage"], "")
+        self.assertIn("credential_ref", iot["account_schema"])
+        self.assertIn("address", iot["device_schema"])
+        self.assertIn("api_base", iot["app_schema"])
+        self.assertIn("reference", iot["note"].lower())
+        self.assertTrue(r.effective["init"]["rules"]["credentials_are_references_only"])
+
+    def test_robot_external_and_internal_api_surfaces(self):
+        r = ProfileManager(CONFIG, mode="robot")
+        ext = r.effective["external_api"]
+        internal = r.effective["internal_api"]
+        self.assertEqual(ext["base_address"], "")
+        self.assertEqual(internal["base_address"], "")
+        self.assertEqual(internal["path_address_map"], {})
+        names = [x["name"] for x in ext["endpoints"]]
+        self.assertIn("action_request", names)
+        self.assertIn("device_state", names)
+        for e in ext["endpoints"]:
+            self.assertEqual((e["path"], e["address"]), ("", ""))
+            self.assertFalse(e["implemented"])
+            self.assertIn("method", e)
+        inames = [x["name"] for x in internal["endpoints"]]
+        self.assertIn("dispatcher", inames)
+        self.assertIn("boxes", inames)
+        for e in internal["endpoints"]:
+            self.assertEqual((e["path"], e["address"]), ("", ""))
+            self.assertFalse(e["implemented"])
+        emb = r.effective["embodied"]
+        self.assertEqual(emb["routes"], [])
+        self.assertIsNone(emb["active_route"])
+        self.assertFalse(emb["design"]["implemented"])
+        self.assertIn("fallback", emb["route_schema"])
+
+    def test_robot_engine_and_cli_mode(self):
+        import subprocess
+        with tempfile.TemporaryDirectory() as d:
+            e = RoomEngine(CONFIG, os.path.join(d, "room"), mode="robot")
+            v = e.validate()
+            self.assertTrue(v["ok"])
+            self.assertEqual(v["profile"]["mode"], "robot")
+            self.assertEqual(v["profile"]["chain"], ["work", "robot"])
+            self.assertEqual(e.room_id, "robot_room")
+            st = e.init_profile()
+            self.assertEqual(st["mode"], "robot")
+            self.assertIsNone(st["configured_initial_state"]["route"])
+        cli = os.path.join(PKG, "cli.py")
+        r = subprocess.run([sys.executable, cli, "--mode", "robot", "profiles"],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        doc = json.loads(r.stdout)
+        self.assertEqual(doc["mode"], "robot")
+        self.assertTrue(doc["files"]["robot"]["selected"])
 
 if __name__ == "__main__":
     unittest.main()

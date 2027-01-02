@@ -9,7 +9,7 @@ uses:
   - models.json
   - roles.json
   - room.json
-note_relations: "game.yaml extends work.yaml, so it inherits the shared base JSON files and the work room init, then overrides only game-specific fields. It is loaded when --mode game is given; switches.enabled is auto-enabled by that selection unless --switch enabled=off is passed. galagame.yaml extends this file."
+note_relations: "game.yaml extends work.yaml, so it inherits the shared base JSON files and the work room init, then overrides only game-specific fields. It is loaded when --mode game is given; switches.enabled is auto-enabled by that selection unless --switch enabled=off is passed. galgame.yaml extends this file; robot.yaml is a separate chain from work.yaml and does not apply here."
 
 switches:
   enabled: false
