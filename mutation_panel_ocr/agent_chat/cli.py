@@ -40,11 +40,19 @@ def _settings(a):
         else:
             raise SystemExit("--switch value must be on/off: " + raw)
         switches[key.strip()] = b
+    # --game-mode is a shortcut for setting active_game_mode at runtime.
+    # It implies --mode game when no profile was chosen explicitly, and is
+    # ignored outside the game profile (game modes belong to game.yaml).
+    if a.game_mode and (a.mode in (None, "auto", "game")):
+        sets.append(("active_game_mode", scalar(a.game_mode)))
     return {"sets": sets, "switches": switches}
 
 
 def _engine(a):
-    return RoomEngine(a.config, a.room, mode=a.mode,
+    mode = a.mode
+    if a.game_mode and mode in (None, "auto"):
+        mode = "game"
+    return RoomEngine(a.config, a.room, mode=mode,
                       cli_settings=_settings(a))
 
 
@@ -110,6 +118,10 @@ def main():
     p.add_argument("--switch", action="append", default=[],
                    metavar="KEY=on|off",
                    help="runtime switch, e.g. --switch scenarios=off")
+    p.add_argument("--game-mode", default=None, metavar="MODE",
+                   help="game profile only: custom or escape_room; implies "
+                        "--mode game and is a runtime override of "
+                        "active_game_mode, never written to yaml")
     sub = p.add_subparsers(dest="command")
     q = sub.add_parser("validate"); q.set_defaults(fn=cmd_validate)
     q = sub.add_parser("profiles"); q.set_defaults(fn=cmd_profiles)

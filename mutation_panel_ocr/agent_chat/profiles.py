@@ -295,6 +295,66 @@ class ProfileManager:
         # so a missing field can never turn a non-default mode on by accident.
         eff["active"] = bool(eff["switches"].get("enabled", False))
         self.effective = eff
+        self._check_game_modes()
+
+    def _check_game_modes(self):
+        """Validate the two game modes and keep them scoped to the game profile.
+
+        ``game_modes`` and ``active_game_mode`` live in game.yaml. Because
+        galgame.yaml extends game.yaml, those keys are inherited, so the mode
+        is only *in scope* when the selected profile is exactly ``game`` and
+        its switches are on. No mode ever turns a profile on by itself.
+        """
+        modes = self.effective.get("game_modes")
+        self.game_modes = dict(modes) if isinstance(modes, dict) else {}
+        sel = self.effective.get("active_game_mode")
+        self.game_mode_in_scope = (self.selected == "game"
+                                   and self.effective["active"])
+        if not self.game_modes:
+            return
+        if sel is not None and sel not in self.game_modes:
+            raise ValueError("unknown active_game_mode %r (choose from %s)"
+                             % (sel, "/".join(sorted(self.game_modes))))
+        for name, m in self.game_modes.items():
+            if not isinstance(m, dict):
+                raise ValueError("game_modes.%s must be a mapping" % name)
+            parts, cap = m.get("participants"), m.get("capacity")
+            if not (isinstance(parts, dict) and isinstance(cap, dict)):
+                continue
+            keys = ("human_experience", "ai_experience",
+                    "game_generators", "game_reviewers")
+            if not all(isinstance(parts.get(k), int) for k in keys):
+                continue
+            he, ae, gen, rev = (parts[k] for k in keys)
+            if he + ae != gen:
+                raise ValueError(
+                    "game_modes.%s: one generator per experience participant "
+                    "requires human_experience + ai_experience == "
+                    "game_generators (%d + %d != %d)" % (name, he, ae, gen))
+            req = cap.get("required_models")
+            if isinstance(req, int) and ae + gen + rev != req:
+                raise ValueError(
+                    "game_modes.%s: ai_experience + game_generators + "
+                    "game_reviewers must equal required_models (%d != %d)"
+                    % (name, ae + gen + rev, req))
+            up = parts.get("human_experience_upgradeable_to")
+            ucap = cap.get("user_capacity_required")
+            if isinstance(up, int) and isinstance(ucap, int) and up != ucap:
+                raise ValueError(
+                    "game_modes.%s: human_experience_upgradeable_to "
+                    "must equal user_capacity_required" % name)
+
+    def game_mode_state(self):
+        """Runtime-only view of the active game mode (never edits yaml)."""
+        sel = self.effective.get("active_game_mode")
+        cfg = self.game_modes.get(sel) if isinstance(sel, str) else None
+        return {"active_game_mode": sel,
+                "available": sorted(self.game_modes),
+                "in_scope": bool(self.game_mode_in_scope and cfg),
+                "config": copy.deepcopy(cfg) if cfg else None,
+                "in_scope_note": (
+                    "game_modes belong to the game profile; inherited keys "
+                    "in galgame are reported but never applied there")}
 
     # ---------- effect on the shared base config ----------
     def apply_room(self, room_doc):
@@ -347,6 +407,7 @@ class ProfileManager:
                 "cli_settings": copy.deepcopy(self.cli_settings),
                 "notes": list(self.notes),
                 "init_keys": sorted((self.effective.get("init", {}) or {}).keys()),
+                "game_mode": self.game_mode_state(),
                 "relations": (
                     "All profiles share the JSON base config listed in uses; "
                     "extends chains parent-first overrides; only the selected "

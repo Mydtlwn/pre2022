@@ -78,12 +78,58 @@ games:
     template: examples/doudizhu.json
   - name: escape_room
     implemented: false
+    mode_note: "legacy unimplemented template; the real escape room is game_modes.escape_room, not a custom game definition"
     scenario:
       module: scenarios.escape_room
       class: EscapeRoomScenario
     template: examples/escape_room.json
 active_game: null
 active_scene: null
+
+# Two game modes live in this profile. Only one is active at a time.
+# custom: freely define any new game (mahjong, doudizhu, anything else).
+# escape_room: a separate mode with its own participant roster and division of
+# labour. Both are configuration only, implemented: false.
+active_game_mode: custom
+game_modes:
+  custom:
+    description: Free-form custom game mode. Any new game can be defined by adding a definition and a scenario plugin.
+    implemented: false
+    allows_new_games: true
+    game_definitions: games
+    scene_functions: scenes
+    active_game: null
+    active_scene: null
+    note: "The games and scenes lists above are the shared definition pool for this mode; active_game and active_scene pick from them at runtime. Mahjong, doudizhu and any newly defined game use this mode."
+  escape_room:
+    description: Escape-room mode with a fixed division of labour among human experience users, AI experience models, game generators and game reviewers.
+    implemented: false
+    participants:
+      human_experience: 2
+      human_experience_upgradeable_to: 3
+      ai_experience: 2
+      game_generators: 4
+      game_reviewers: 2
+    capacity:
+      required_models: 8
+      required_users: 2
+      user_capacity_required: 3
+    allocation:
+      one_generator_per_experience: true
+      generator_targets:
+        - human_experience_1
+        - human_experience_2
+        - ai_experience_1
+        - ai_experience_2
+    generator_rule: "One generator is responsible for exactly one experience participant: two generators serve the two human experience users, two serve the two AI experience models."
+    third_human_rule: "When there are three human experience users, the two generators responsible for human users jointly generate the game for the third user."
+    reviewer_rule: "Reviewers audit the creative games produced for AI experience models, because an AI could cheat by reading HTML source. They also adjust difficulty and check for cheating."
+    reviewer_scope: "Primarily the games supplied to AI experience models; when necessary a reviewer may also audit a human experience user's game."
+    cheat_risk: "An AI experience model may read the HTML source of the generated game instead of playing it."
+    difficulty_control: "Reviewers tune the difficulty of generated games."
+    anti_cheat: "Reviewers check whether AI experience models cheated, for example by inspecting source rather than solving the room."
+    private_box_policy: "A generator sees only its own target and the common box; hidden puzzle state stays in private boxes; a reviewer sees the game it audits but never another participant's private box."
+    note: "All counts and rules are configuration. No escape room, generator, reviewer or scenario plugin is implemented here."
 
 cli_defaults:
   mode: game

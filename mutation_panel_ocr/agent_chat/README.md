@@ -59,6 +59,51 @@ other yaml files are reported but never applied.
 | `galgame.yaml` | `--mode galgame` | story-driven play: chapters, branches, characters |
 | `robot.yaml` | `--mode robot` | embodied intelligence, IoT accounts/devices/apps, key references, design routes, external/internal APIs |
 
+## Two game modes inside game.yaml
+
+`game.yaml` declares exactly two modes; `active_game_mode` picks one and is
+`custom` by default. Both are **configuration only** (`implemented: false`),
+and neither can turn the game profile on by itself.
+
+| Mode | Purpose |
+|---|---|
+| `custom` | Define any new game freely (mahjong, doudizhu, or anything else). Uses the shared `games` definitions and `scenes` scene functions; `active_game` / `active_scene` pick from them. |
+| `escape_room` | Separate mode with its own roster and division of labour, not a custom game definition. |
+
+Escape-room roster (all counts are data, checked at startup):
+
+* **2 human experience users** (upgradeable to 3), **2 AI experience models**,
+  **4 game generators** (AI), **2 game reviewers** (AI). The 8 AI roles use
+  the model ceiling; users stay within the 2/3 capacity.
+* **One generator per experience participant**: two serve the human users,
+  two serve the AI models (`allocation.generator_targets`).
+* **Third human user**: the two generators serving human users jointly
+  generate the game for the third (`third_human_rule`).
+* **Reviewers** audit the creative games supplied to AI experience models,
+  because an AI could cheat by reading HTML source (`cheat_risk`); they also
+  tune difficulty (`difficulty_control`) and check for cheating (`anti_cheat`).
+  Their scope is primarily the AI-supplied games, but `reviewer_scope` allows
+  auditing a human user's game when necessary.
+* `private_box_policy` keeps hidden puzzle state in private boxes; a generator
+  sees only its own target plus the common box, and a reviewer never sees
+  another participant's private box.
+
+`ProfileManager` validates the participant/capacity arithmetic (one generator
+per experience participant, AI roles summing to `required_models`, user
+upgrade bound matching `user_capacity_required`) and rejects an unknown
+`active_game_mode`. The engine cross-checks the requested 8 models / 3-user
+capacity against `identities.json`. Because `galgame.yaml` extends
+`game.yaml`, the mode keys are inherited there but `in_scope` is false:
+`profiles` / `validate` report `game_mode` state without applying it.
+
+```bash
+python3 agent_chat/cli.py --game-mode escape_room profiles   # implies --mode game
+python3 agent_chat/cli.py --mode game --set active_game_mode=escape_room validate
+```
+
+`--game-mode` is a runtime shortcut for `--set active_game_mode=...`; outside
+the game profile it is ignored, and no yaml file is ever rewritten.
+
 **Default switch contract (enforced, not just documented).** `work.yaml` is
 the only default-on profile. `game.yaml`, `galgame.yaml` and `robot.yaml` are
 default off. Each yaml states this twice in data: a top-level `enabled`, a
@@ -170,6 +215,7 @@ python3 agent_chat/cli.py --mode robot profiles
 ```
 
 * `--mode auto|work|game|galgame|robot` selects the profile chain.
+* `--game-mode custom|escape_room` selects a game mode at runtime (implies `--mode game`).
 * `--switch KEY=on|off` flips a switch (including `enabled`, the profile gate).
 * `--set PATH=VALUE` applies any dotted override, e.g.
   `--set init.max_rounds=50` or `--set switches.auto_init=false`.
@@ -210,10 +256,11 @@ are enforced by the viewer-bound store, not by convention.
 python3 -m unittest discover -s agent_chat/tests -p 'test_*.py' -v
 ```
 
-39 tests cover plate parsing, capacity ceilings and the 2->3 user upgrade,
+46 tests cover plate parsing, capacity ceilings and the 2->3 user upgrade,
 non-self judgement, cross-box access denial, private-note isolation, trigger
 activation and silence, external reply consumption, judgement-matrix coverage
 of human users, configuration templates being explicitly unimplemented, and
 profile chains, mode selection, switches, CLI settings, initialization,
 yaml parser agreement, the default-on/default-off contract, fail-closed
-missing switches and room default cross-checks.
+missing switches, room default cross-checks, and the two game modes including
+the escape-room roster, third-user rule, reviewer scope and capacity checks.

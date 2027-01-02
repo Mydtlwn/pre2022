@@ -670,5 +670,125 @@ nested:
         finally:
             shutil.rmtree(d)
 
+    def test_game_profile_declares_exactly_two_modes(self):
+        d = load_yaml_file(os.path.join(CONFIG, "game.yaml"))
+        self.assertEqual(set(d["game_modes"]), set(["custom", "escape_room"]))
+        self.assertEqual(d["active_game_mode"], "custom")
+        self.assertFalse(d["game_modes"]["custom"]["implemented"])
+        self.assertFalse(d["game_modes"]["escape_room"]["implemented"])
+        self.assertTrue(d["game_modes"]["custom"]["allows_new_games"])
+        self.assertEqual(len(d["games"]), 3)
+        self.assertEqual(len(d["scenes"]), 4)
+        self.assertIn("game_modes.escape_room", d["games"][2]["mode_note"])
+
+    def test_escape_room_roster_and_capacity(self):
+        d = load_yaml_file(os.path.join(CONFIG, "game.yaml"))
+        e = d["game_modes"]["escape_room"]
+        p, c = e["participants"], e["capacity"]
+        self.assertEqual((p["human_experience"], p["ai_experience"],
+                          p["game_generators"], p["game_reviewers"]),
+                         (2, 2, 4, 2))
+        self.assertEqual(p["human_experience_upgradeable_to"], 3)
+        self.assertEqual(c["required_models"], 8)
+        self.assertEqual(c["user_capacity_required"], 3)
+        self.assertTrue(e["allocation"]["one_generator_per_experience"])
+        self.assertEqual(len(e["allocation"]["generator_targets"]),
+                         p["human_experience"] + p["ai_experience"])
+        self.assertEqual(e["allocation"]["generator_targets"][:2],
+                         ["human_experience_1", "human_experience_2"])
+
+    def test_escape_room_rules_third_user_reviewers_and_cheat(self):
+        e = load_yaml_file(os.path.join(CONFIG, "game.yaml"))["game_modes"]["escape_room"]
+        self.assertIn("one generator", e["generator_rule"].lower())
+        self.assertIn("third user", e["third_human_rule"])
+        self.assertIn("jointly", e["third_human_rule"])
+        self.assertIn("AI experience", e["reviewer_rule"])
+        self.assertIn("HTML", e["cheat_risk"])
+        self.assertIn("difficulty", e["difficulty_control"])
+        self.assertIn("cheat", e["anti_cheat"])
+        self.assertIn("human experience user", e["reviewer_scope"])
+        self.assertIn("private box", e["private_box_policy"])
+
+    def test_game_mode_scope_and_runtime_selection(self):
+        g = ProfileManager(CONFIG, mode="game").game_mode_state()
+        self.assertEqual(g["active_game_mode"], "custom")
+        self.assertTrue(g["in_scope"])
+        self.assertEqual(g["available"], ["custom", "escape_room"])
+        q = ProfileManager(CONFIG, mode="game", cli_settings={
+            "sets": [("active_game_mode", "escape_room")]}).game_mode_state()
+        self.assertEqual(q["active_game_mode"], "escape_room")
+        self.assertTrue(q["in_scope"])
+        self.assertEqual(q["config"]["capacity"]["required_models"], 8)
+        gl = ProfileManager(CONFIG, mode="galgame").game_mode_state()
+        self.assertFalse(gl["in_scope"])
+        self.assertEqual(gl["active_game_mode"], "custom")
+        w = ProfileManager(CONFIG).game_mode_state()
+        self.assertFalse(w["in_scope"])
+        self.assertIsNone(w["config"])
+        self.assertEqual(w["available"], [])
+        off = ProfileManager(CONFIG, mode="game", cli_settings={
+            "switches": {"enabled": False}}).game_mode_state()
+        self.assertFalse(off["in_scope"])
+
+    def test_unknown_or_inconsistent_game_mode_is_rejected(self):
+        with self.assertRaises(ValueError) as cm:
+            ProfileManager(CONFIG, mode="game", cli_settings={
+                "sets": [("active_game_mode", "mahjong")]})
+        self.assertIn("unknown active_game_mode", str(cm.exception))
+        d = tempfile.mkdtemp()
+        try:
+            for fn in os.listdir(CONFIG):
+                shutil.copyfile(os.path.join(CONFIG, fn),
+                                os.path.join(d, fn))
+            p = os.path.join(d, "game.yaml")
+            with open(p, encoding="utf-8") as f:
+                s = f.read()
+            with open(p, "w", encoding="utf-8") as f:
+                f.write(s.replace("      game_generators: 4",
+                                  "      game_generators: 3", 1))
+            with self.assertRaises(ValueError) as cm:
+                ProfileManager(d, mode="game")
+            self.assertIn("one generator per experience", str(cm.exception))
+        finally:
+            shutil.rmtree(d)
+
+    def test_engine_capacity_check_and_validate_notes(self):
+        with tempfile.TemporaryDirectory() as d:
+            e = RoomEngine(CONFIG, os.path.join(d, "room"),
+                           mode="game", cli_settings={
+                               "sets": [("active_game_mode", "escape_room")]})
+            v = e.validate()
+            self.assertTrue(v["ok"])
+            self.assertTrue(any("game mode: escape_room" in n
+                                for n in v["notes"]))
+            cap = e.registry.capacity()
+            self.assertEqual(cap["model_capacity"], 8)
+            self.assertEqual(cap["user_capacity"], 3)
+            g = RoomEngine(CONFIG, os.path.join(d, "g"), mode="galgame")
+            self.assertFalse(g.profiles.game_mode_state()["in_scope"])
+            self.assertTrue(any("out of scope" in n
+                                for n in g.validate()["notes"]))
+
+    def test_cli_game_mode_shortcut(self):
+        import subprocess
+        cli = os.path.join(PKG, "cli.py")
+        def run(*args):
+            r = subprocess.run([sys.executable, cli] + list(args),
+                               capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            return json.loads(r.stdout)
+        d = run("--game-mode", "escape_room", "profiles")
+        self.assertEqual(d["mode"], "game")
+        self.assertEqual(d["game_mode"]["active_game_mode"], "escape_room")
+        self.assertTrue(d["game_mode"]["in_scope"])
+        v = run("--mode", "game", "--set",
+                "active_game_mode=escape_room", "validate")
+        self.assertTrue(v["ok"])
+        self.assertEqual(v["profile"]["game_mode"]["active_game_mode"],
+                         "escape_room")
+        w = run("--mode", "work", "--game-mode", "escape_room", "profiles")
+        self.assertEqual(w["mode"], "work")
+        self.assertFalse(w["game_mode"]["in_scope"])
+
 if __name__ == "__main__":
     unittest.main()

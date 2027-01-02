@@ -1,6 +1,8 @@
 # DEFAULT OFF: this profile stays off unless --mode galgame selects it explicitly.
 # Galgame profile: active only with --mode galgame. Story-driven play.
 # It inherits the scene functions and game definitions of game.yaml.
+# game_modes (custom / escape_room) belong to the game profile only: they are
+# inherited as keys here but are never in scope in galgame mode.
 profile: galgame
 default_active: false
 enabled: false

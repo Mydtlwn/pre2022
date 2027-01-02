@@ -153,6 +153,24 @@ class RoomEngine:
                      (cap["models"], cap["model_capacity"], cap["model_default"],
                       cap["users"], cap["user_capacity"], cap["user_default"],
                       cap["user_capacity"]))
+        gm = self.profiles.game_mode_state()
+        if gm["in_scope"] and gm["config"]:
+            cap_cfg = gm["config"].get("capacity") or {}
+            req = cap_cfg.get("required_models")
+            ucap = cap_cfg.get("user_capacity_required")
+            if isinstance(req, int) and req > cap["model_capacity"]:
+                errors.append("game mode %s needs %d models but capacity is %d"
+                              % (gm["active_game_mode"], req,
+                                 cap["model_capacity"]))
+            if isinstance(ucap, int) and ucap > cap["user_capacity"]:
+                errors.append("game mode %s needs user capacity %d but it is %d"
+                              % (gm["active_game_mode"], ucap,
+                                 cap["user_capacity"]))
+            notes.append("game mode: %s (in scope; custom/escape_room only "
+                         "inside --mode game)" % gm["active_game_mode"])
+        elif gm["available"]:
+            notes.append("game modes inherited but out of scope: %s"
+                         % "/".join(gm["available"]))
         return {"ok": not errors, "errors": errors, "notes": notes,
                 "identities": len(self.registry), "roles": len(list(self.roles)),
                 "backends": list(self.adapters), "capacity": cap,
