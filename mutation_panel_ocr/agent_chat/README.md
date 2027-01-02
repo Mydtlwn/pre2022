@@ -59,6 +59,70 @@ other yaml files are reported but never applied.
 | `galgame.yaml` | `--mode galgame` | story-driven play: chapters, branches, characters |
 | `robot.yaml` | `--mode robot` | embodied intelligence, IoT accounts/devices/apps, key references, design routes, external/internal APIs |
 
+## Code-level game defences (game mode only)
+
+`gameplay/` implements the guard in Python, not only in `game.yaml`. It is
+constructed by the room engine and is **enabled only when the game profile and
+one of its game modes are in scope**. In work, galgame and robot modes the
+runtime reports `guard: off` and adds no restrictions at all.
+
+**AI plays without reading source.** An AI experience seat gets a rendered
+`ai_view` containing only whitelisted keys (`scene_text`, `visible_clues`,
+`hud`, `legal_actions`, ...). `SourceGuard` drops implementation keys and
+screens every value for markup, file paths, schemas, privileged markers and
+encoded blobs. There is no method that opens, imports or returns
+implementation files. The AI plays by calling `act()` with one of the
+configured `legal_actions`; results are rendered text plus inventory/state
+changes. In game mode the engine also replaces the external dispatcher's
+`game_state` / `own_private` payload with this rendered view, marks
+`source_access: denied`, and purifies any dispatcher reply before it can
+reach the public log (`screen_reply`).
+
+**Communication matrix.** `CommsPolicy` is structural: a seat cannot change
+its own role and no message can grant permissions.
+
+| Edge | Channel |
+|---|---|
+| human/AI experience <-> human/AI experience | `game_environment` (in-game dialogue) |
+| generator <-> experience (human or AI) | closed |
+| generator <-> generator | `generator_coordination` (joint third-user generation) |
+| reviewer <-> other AI (including AI experience) | `reviewer_channel` |
+| reviewer <-> human | closed by default |
+
+Every message is screened by `TextScreen` and `CollusionGuard`: a jailbreak
+or source-request cue is rejected, a term reassembled across several messages
+is rejected, and once multiple seats produce screening hits those seats stay
+frozen for the collusion window while unrelated conversation continues.
+All decisions are audited to `room/gameplay/comms_audit.jsonl`.
+
+**Inventory, health and ad-gated revival.** `Hud` provides a per-seat
+inventory (configured item ids), a health bar and revival. AI experience
+seats use **exactly the same** watch-an-ad-to-revive path as human seats: no
+bypass flag. A revive succeeds only when a registered advertising SDK plugin
+returns a completed ad result with a token. `AdPlugin` / `AdSdkRegistry`
+are the **reserved SDK interface**; the bundled `no_sdk` placeholder returns
+`ad_sdk_not_implemented`, so revival never becomes a free heal. No
+advertising SDK is developed here; `ad_sdk` config holds `active_plugin`,
+`plugins` and `sdk_entry` for a future developer. State is persisted to
+`room/gameplay/state.json` so consecutive CLI calls keep inventory, health,
+clues, collusion window and audit.
+
+```bash
+python3 agent_chat/cli.py --mode game --game-mode escape_room gameplay --action status
+python3 agent_chat/cli.py --mode game --game-mode escape_room gameplay --action view --pid M01
+python3 agent_chat/cli.py --mode game --game-mode escape_room gameplay --action act --pid A1 --text look
+python3 agent_chat/cli.py --mode game --game-mode escape_room gameplay --action chat --sender H1 --target A1 --text "hello"
+python3 agent_chat/cli.py --mode game --game-mode escape_room gameplay --action damage --pid A1 --n 3
+python3 agent_chat/cli.py --mode game --game-mode escape_room gameplay --action revive --pid A1
+python3 agent_chat/cli.py --mode game --game-mode escape_room gameplay --action audit
+```
+
+`--action` accepts `status`, `view`, `chat`, `act`, `revive`, `damage` and
+`audit`. Seats can be addressed by logical id (`A1`, `G1`, `R1`, `H1`) or by
+bound pid (`M01`, `U01`). With the default 3-model roster the escape-room
+seats are not fully bound; `status` reports `ready`, `missing_seats` and the
+optional `H3` upgrade seat, while all defences and commands still operate.
+
 ## Two game modes inside game.yaml
 
 `game.yaml` declares exactly two modes; `active_game_mode` picks one and is
@@ -256,11 +320,13 @@ are enforced by the viewer-bound store, not by convention.
 python3 -m unittest discover -s agent_chat/tests -p 'test_*.py' -v
 ```
 
-46 tests cover plate parsing, capacity ceilings and the 2->3 user upgrade,
+64 tests cover plate parsing, capacity ceilings and the 2->3 user upgrade,
 non-self judgement, cross-box access denial, private-note isolation, trigger
 activation and silence, external reply consumption, judgement-matrix coverage
 of human users, configuration templates being explicitly unimplemented, and
 profile chains, mode selection, switches, CLI settings, initialization,
 yaml parser agreement, the default-on/default-off contract, fail-closed
 missing switches, room default cross-checks, and the two game modes including
-the escape-room roster, third-user rule, reviewer scope and capacity checks.
+the escape-room roster, third-user rule, reviewer scope and capacity checks,
+plus the game-only guard, rendered AI play, comms matrix, jailbreak and
+collusion screening, inventory/health, ad-gated revival and SDK interface.

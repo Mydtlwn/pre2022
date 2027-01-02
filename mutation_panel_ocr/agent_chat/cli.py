@@ -106,6 +106,30 @@ def cmd_status(a):
     return 0
 
 
+def cmd_gameplay(a):
+    e = _engine(a)
+    g = e.gameplay
+    act = a.action
+    if act == "status":
+        out = g.status()
+    elif act == "view":
+        out = g.ai_view(a.pid)
+    elif act == "chat":
+        out = g.chat(a.sender, a.target, a.text)
+    elif act == "act":
+        out = g.act(a.pid, a.text)
+    elif act == "revive":
+        out = g.revive(a.pid)
+    elif act == "damage":
+        out = g.damage(a.pid, a.n)
+    else:
+        out = {"audit_entries": len(g.comms.audit),
+               "audit": list(g.comms.audit[-20:])}
+    g.save()
+    print(json.dumps(out, ensure_ascii=False, indent=1))
+    return 0
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--config", default=os.path.join(HERE, "config"))
@@ -135,6 +159,16 @@ def main():
     q.add_argument("--prompt", default=None)
     q.add_argument("--rounds", type=int, default=1); q.set_defaults(fn=cmd_tick)
     q = sub.add_parser("status"); q.set_defaults(fn=cmd_status)
+    q = sub.add_parser("gameplay")
+    q.add_argument("--action", default="status",
+                   choices=["status", "view", "chat", "act", "revive",
+                            "damage", "audit"])
+    q.add_argument("--sender", default=None)
+    q.add_argument("--target", default=None)
+    q.add_argument("--pid", default=None)
+    q.add_argument("--text", default="")
+    q.add_argument("--n", type=int, default=1)
+    q.set_defaults(fn=cmd_gameplay)
     a = p.parse_args()
     if not getattr(a, "fn", None):
         p.print_help(); return 0

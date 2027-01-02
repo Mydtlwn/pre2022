@@ -131,6 +131,59 @@ game_modes:
     private_box_policy: "A generator sees only its own target and the common box; hidden puzzle state stays in private boxes; a reviewer sees the game it audits but never another participant's private box."
     note: "All counts and rules are configuration. No escape room, generator, reviewer or scenario plugin is implemented here."
 
+# Code-level runtime defences. These apply only when the game profile and one
+# of the game modes are in scope. Work, galgame and robot modes load no guard.
+runtime_guard:
+  description: "Rendered play surface and communication control for game mode only."
+  enabled_in_game_only: true
+  ai_play_without_source: true
+  source_exposure:
+    ai_view_whitelist:
+      - room
+      - round
+      - seat
+      - scene_text
+      - visible_clues
+      - hud
+      - legal_actions
+      - status
+      - inventory
+      - health
+    redacted_marker: "[redacted]"
+    max_text_length: 400
+  legal_actions:
+    - look
+    - take
+    - use
+    - move
+    - talk
+    - solve
+    - wait
+  comms:
+    game_environment_channel: experience_to_experience
+    generator_to_experience: false
+    reviewer_to_ai: true
+    reviewer_to_human: false
+    generator_to_generator: true
+    max_message_length: 280
+    collusion_window: 12
+    collusion_min_seats: 2
+  hud:
+    max_hp: 3
+    starting_hp: 3
+    items:
+      - key
+      - hint
+      - medkit
+    ad_revival_applies_to_ai: true
+    require_ad_completion: true
+  ad_sdk:
+    implemented: false
+    active_plugin: null
+    plugins: []
+    sdk_entry: ""
+    note: "AdPlugin interface and registry are reserved; no advertising SDK is developed here."
+
 cli_defaults:
   mode: game
   rounds: 1

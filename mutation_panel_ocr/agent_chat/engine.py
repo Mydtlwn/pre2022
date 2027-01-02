@@ -22,6 +22,7 @@ try:
     from .roles import RoleRegistry
     from .profiles import PROFILE_FILES, ProfileManager
     from .scenarios.base import ScenarioContext, load_scenario
+    from .gameplay import GameplayRuntime
 except ImportError:  # direct script / flat sys.path mode
     from adapters import ModelRequest, adapters_from_config
     from boxes import BoxRoom, BoxStore
@@ -30,6 +31,7 @@ except ImportError:  # direct script / flat sys.path mode
     from roles import RoleRegistry
     from profiles import PROFILE_FILES, ProfileManager
     from scenarios.base import ScenarioContext, load_scenario
+    from gameplay import GameplayRuntime
 
 CONFIG_FILES = ("identities.json", "models.json", "roles.json", "room.json")
 PENDING_REQUEST = "pending_request.json"
@@ -98,6 +100,9 @@ class RoomEngine:
         spec = room.get("scenario", {"module": "scenarios.silent_round",
                                      "class": "SilentRoundScenario"})
         self.scenario_spec = spec
+        self.gameplay = GameplayRuntime(
+            self.room_dir, self.profiles, self.registry,
+            self.profiles.effective.get("runtime_guard"))
         self.scenario = load_scenario(
             spec.get("module", "scenarios.silent_round"),
             spec.get("class", "SilentRoundScenario"),
@@ -171,6 +176,11 @@ class RoomEngine:
         elif gm["available"]:
             notes.append("game modes inherited but out of scope: %s"
                          % "/".join(gm["available"]))
+        if self.gameplay.enabled:
+            notes.append("gameplay guard: on (%s), source exposure blocked, "
+                         "comms matrix active" % self.gameplay.mode)
+        else:
+            notes.append("gameplay guard: off (defences apply only in game mode)")
         return {"ok": not errors, "errors": errors, "notes": notes,
                 "identities": len(self.registry), "roles": len(list(self.roles)),
                 "backends": list(self.adapters), "capacity": cap,
@@ -244,13 +254,16 @@ class RoomEngine:
                     silents.append(pid)
                     continue
                 acts.append(pid)
+                guarded = self.gameplay.enabled
                 req = ModelRequest(
                     observer=pid, backend=ident.backend,
                     visible_log=self.chat.visible(store),
-                    own_private={"role": role.as_dict() if role else {},
-                                 "box_config": store.read_config("private")},
+                    own_private=(self.gameplay.ai_private(pid) if guarded else
+                                 {"role": role.as_dict() if role else {},
+                                  "box_config": store.read_config("private")}),
                     roster=self.registry.roster(),
-                    game_state=self.scenario.public_view(self.ctx, state))
+                    game_state=(self.gameplay.ai_view(pid) if guarded else
+                                self.scenario.public_view(self.ctx, state)))
                 payload = {"round": rno, "request": req.__dict__,
                            "role_instructions": role.instructions if role else "",
                            "judgement": matrix,
@@ -258,16 +271,40 @@ class RoomEngine:
                            if ident.backend in self.adapters else {},
                            "note": "no model contacted; external dispatcher "
                                    "may consume this and write " + PENDING_REPLY}
+                if guarded:
+                    payload["source_access"] = "denied"
+                    payload["gameplay"] = {
+                        "mode": self.gameplay.mode,
+                        "view": "rendered",
+                        "legal_actions": list(self.gameplay.legal_actions)}
                 store.write_private(PENDING_REQUEST, payload)
                 rep = store.read_private(PENDING_REPLY)
                 if isinstance(rep, dict) and rep.get("action"):
                     action = str(rep["action"])
-                    state = self.scenario.apply(self.ctx, pid, action, state)
-                    msg = self.chat.say(
-                        store, str(rep.get("body", "")), round_no=rno,
-                        kind=str(rep.get("kind", "action")), audience="public")
-                    replies.append({"pid": pid, "action": action,
-                                    "seq": msg.seq})
+                    body = str(rep.get("body", ""))
+                    rejected = None
+                    if guarded:
+                        a_chk = self.gameplay.screen_reply(action)
+                        b_chk = self.gameplay.screen_reply(body)
+                        if a_chk.ok and b_chk.ok:
+                            action, body = (a_chk.payload["text"],
+                                            b_chk.payload["text"])
+                        else:
+                            rejected = [a_chk.reason, b_chk.reason]
+                    if rejected is None:
+                        state = self.scenario.apply(self.ctx, pid, action, state)
+                        msg = self.chat.say(
+                            store, body, round_no=rno,
+                            kind=str(rep.get("kind", "action")),
+                            audience="public")
+                        replies.append({"pid": pid, "action": action,
+                                        "seq": msg.seq})
+                    else:
+                        log = store.read_private(DECISIONS, default=[]) or []
+                        log.append({"round": rno, "pid": pid,
+                                    "reply_screen": "rejected",
+                                    "reasons": rejected})
+                        store.write_private(DECISIONS, log)
                     # one-shot: the external dispatcher must drop a new reply
                     store.write_private(PENDING_REPLY, {})
                 state["activated"] = list(state.get("activated", [])) + [pid]
@@ -276,6 +313,8 @@ class RoomEngine:
                         self.scenario.public_view(self.ctx, state))
             if self.scenario.finished(self.ctx, state, rno):
                 break
+        if self.gameplay.enabled:
+            self.gameplay.save()
         return TickReport(rounds=rounds, activated=acts, silent=silents,
                           replies_consumed=replies,
                           scenario=self.scenario_spec.get("module", ""),
@@ -332,7 +371,8 @@ class RoomEngine:
                 "public_snapshot": store.public_snapshot(),
                 "private_box_files": sorted(os.listdir(store.own_dir)),
                 "chat_visible_count": len(self.chat.visible(store)),
-                "scenario": self.scenario_spec}
+                "scenario": self.scenario_spec,
+                "gameplay": self.gameplay.status()}
 
 
 def _table(room_dir):
