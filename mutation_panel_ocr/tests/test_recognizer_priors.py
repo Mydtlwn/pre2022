@@ -137,6 +137,28 @@ class ApplyTests(unittest.TestCase):
         self.assertGreater(r.votes['C23277T'] - 2.0,
                            r.votes['C23277G'] - 1.0)
         self.assertGreater(rep['tokens_boosted'], 0)
+        for t, c in r.votes.items():
+            self.assertAlmostEqual(r.vote_table()[t], c, places=6)
+
+    def test_vote_table_stays_synchronized_with_multiple_observations(self):
+        from recognizer.base import Observation, Recognition
+        p = MutationPriors()
+        r = Recognition(key='x', texts=self.texts, declared=67)
+        r.votes = {'R346T': 3.0, 'F456L': 2.0}
+        r.provenance = {t: (t, 'direct') for t in r.votes}
+        r.observations = [
+            Observation(token='R346T', weight=1.5, source='variant1',
+                        kind='direct', family='aa'),
+            Observation(token='R346T', weight=1.5, source='variant2',
+                        kind='direct', family='aa'),
+            Observation(token='F456L', weight=2.0, source='variant1',
+                        kind='direct', family='aa'),
+        ]
+        rep = p.apply(r, GENOME, SPIKE, 'aa', min_support=0.5)
+        self.assertGreater(rep['tokens_boosted'], 0)
+        vt = r.vote_table()
+        for t, c in r.votes.items():
+            self.assertAlmostEqual(vt[t], c, places=6)
 
     def test_pipeline_applies_priors_and_can_disable_them(self):
         texts = self.texts
@@ -149,6 +171,8 @@ class ApplyTests(unittest.TestCase):
         self.assertTrue(a.prior_info['tokens_boosted'] > 0)
         self.assertFalse(b.prior_info['enabled'])
         self.assertTrue(any(a.votes[t] > b.votes[t] for t in a.votes))
+        for t, c in a.votes.items():
+            self.assertAlmostEqual(a.vote_table()[t], c, places=6)
 
 
 if __name__ == '__main__':

@@ -101,6 +101,7 @@ class RecognizerPipeline:
                for t, w in base.items()]
         rec.votes = dict(base)
         rec.provenance = dict(prov)
+        rec.observations = obs
         # Adaptive glued-token rescue: only when the conventional reader
         # finds far fewer directly legal tokens than the panel declares.
         direct = sum(1 for _t, c in base.items() if c >= 2.0)
@@ -115,13 +116,18 @@ class RecognizerPipeline:
                 flow_weight=self.flow_weight, provenance=prov)
             rec.votes = dict(flow_votes)
             rec.provenance = dict(prov)
-            seen = {o.token for o in obs}
+            # Rebuild observations from the rescanned vote table so that
+            # rec.vote_table() matches rec.votes before priors run.  The
+            # previous incremental append could keep stale aggregate weights
+            # and duplicate/miss flow-rescue sightings.
+            obs = []
             for t, w in flow_votes.items():
-                if t not in seen:
-                    raw, kind = prov.get(t, ("", "flow"))
-                    obs.append(Observation(token=t, weight=w,
-                                           source="flow", raw=raw, kind=kind,
-                                           family="aa"))
+                raw, kind = prov.get(t, ("", "flow"))
+                obs.append(Observation(
+                    token=t, weight=w,
+                    source="flow" if kind == "flow" else "aggregate",
+                    raw=raw, kind=kind, family="aa"))
+            rec.observations = obs
         # 1.4.0: crawled nucleotide-spectrum and convergence regularities
         # re-rank EXISTING sightings only; no candidate is added or removed.
         self.priors.apply(rec, self.genome, self.spike_ref, self.family,
@@ -130,4 +136,4 @@ class RecognizerPipeline:
         # hands its format_info to the analyzer (analysis context).
         if self.nt_format is not None:
             self.nt_format.apply(rec, segment_fn=self.segment_fn)
-        return obs
+        return rec.observations

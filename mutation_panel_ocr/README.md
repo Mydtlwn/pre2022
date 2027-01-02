@@ -3,10 +3,27 @@
 Domain-constrained OCR for **SARS-CoV-2 Nextstrain mutation-panel screenshots**,
 with a general pathogen-config interface for other viruses.
 
-Version 1.6.0 (validated pathogen configs, custom pathogen creation, local/FASTA
-and CDN/HTTP(S) config/reference paths). The OCR pipeline is local; network
-access happens only when a config or reference is explicitly given as a URL.
-Input = screenshot images + a reference genome FASTA.
+Version 1.6.1 (1.6.0 pathogen-config interface plus bugfixes for reserved-config
+guards and observation/vote synchronization). The OCR pipeline is local;
+network access happens only when a config or reference is explicitly given as
+a URL. Input = screenshot images + a reference genome FASTA.
+
+## 1.6.1 bugfixes
+
+- `NucleotideFormatRecognizer.from_pathogen()` now calls
+  `profile.ensure_usable()` too, so a reserved/empty profile is rejected even
+  when the observer is constructed directly instead of through the pipeline.
+- `PathogenFormatAnalyzer` reads its alphabet and `max_position` strictly from
+  the validated profile rather than falling back to hardcoded SARS-CoV-2
+  values; custom alphabet/confusion/leading rules are exercised by tests.
+- `MutationPriors.apply()` now synchronizes every observation for a boosted
+  token (`vote_table()` equals `votes`, including multi-observation and
+  flow-rescue inputs). `RecognizerPipeline` attaches `rec.observations`
+  before priors and format observation run, and rebuilds observations from
+  the rescan vote table after flow rescue, so prior boosts and format meta
+  are no longer overwritten when `_candidates()` returns.
+- Test suite: 71 tests pass (69 from 1.6.0 plus the new guard/analyzer/sync
+  regressions).
 
 ## 1.6.0 changes
 

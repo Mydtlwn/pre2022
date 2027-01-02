@@ -166,7 +166,14 @@ class NucleotideFormatRecognizer:
 
     @classmethod
     def from_pathogen(cls, profile, genome_length=None):
-        """Build a format observer from an active PathogenProfile."""
+        """Build a format observer from an active PathogenProfile.
+
+        Reserved or incomplete profiles are rejected here as well as in the
+        analyzer, so a direct caller cannot bypass validation and silently
+        fall back to SARS-CoV-2 defaults.
+        """
+        if hasattr(profile, "ensure_usable"):
+            profile.ensure_usable()
         conf = profile.doc.get("confusion_rules") or {}
         return cls(
             genome_length=(genome_length if genome_length is not None

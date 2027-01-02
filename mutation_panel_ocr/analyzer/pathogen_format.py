@@ -38,11 +38,11 @@ class PathogenFormatAnalyzer(Analyzer):
         length = len(digits)
         lo, hi = p.length_range(length)
         pos = int(digits)
-        max_pos = int(p.max_position or 30000)
+        max_pos = int(p.max_position)
         lower = lo if lo is not None else 0
         upper = min(hi if hi is not None else max_pos, max_pos)
         in_range = (lower <= pos <= upper)
-        alphabet = [str(x).upper() for x in (p.alphabet or ["T", "C", "A", "G"])]
+        alphabet = [str(x).upper() for x in p.alphabet]
         if length == 5:
             leading_ok = bool(digits) and (
                 digits[0] in {str(x) for x in p.five_digit_leading})

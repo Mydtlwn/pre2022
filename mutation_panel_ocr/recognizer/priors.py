@@ -134,7 +134,9 @@ class MutationPriors:
         if not self.enabled:
             rec.prior_info = report
             return report
-        obs_by_token = {o.token: o for o in rec.observations}
+        obs_by_token = {}
+        for o in rec.observations:
+            obs_by_token.setdefault(o.token, []).append(o)
         for token, c in list(rec.votes.items()):
             if c < min_support:
                 continue
@@ -152,9 +154,30 @@ class MutationPriors:
             if new <= c:
                 continue
             rec.votes[token] = new
-            o = obs_by_token.get(token)
-            if o is not None and o.weight == c:
-                o.weight = new
+            # Keep Recognition.vote_table() consistent even when a token has
+            # several observations (per-variant or flow-rescue sightings).
+            # Scaling every observation preserves relative support while
+            # making the sum of per-source maxima equal the new vote.
+            obs_list = obs_by_token.get(token, [])
+            if obs_list:
+                src_max = {}
+                for o in obs_list:
+                    if o.weight > src_max.get(o.source, float("-inf")):
+                        src_max[o.source] = o.weight
+                current = sum(max(0.0, w) for w in src_max.values())
+                if current > 0:
+                    scale = new / current
+                    for o in obs_list:
+                        o.weight *= scale
+                else:
+                    obs_list[0].weight = new
+            else:
+                # A caller may build a Recognition with votes only; retain
+                # the audit record instead of letting vote_table() diverge.
+                from .base import Observation
+                rec.observations.append(Observation(
+                    token=token, weight=new, source="prior", kind="prior",
+                    family=family))
             report["tokens_boosted"] += 1
             report["max_boost"] = max(report["max_boost"], new - c)
             if len(report["examples"]) < 8:

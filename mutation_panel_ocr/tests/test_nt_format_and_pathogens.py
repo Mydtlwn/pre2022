@@ -327,6 +327,40 @@ class CustomPathogenConfigTests(unittest.TestCase):
         p = load_pathogen('mers', validate=False)
         with self.assertRaises(PathogenConfigError):
             PathogenFormatAnalyzer(p)
+        with self.assertRaises(PathogenConfigError):
+            NucleotideFormatRecognizer.from_pathogen(p)
+
+    def test_format_analyzer_uses_custom_alphabet_and_rules(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = pathlib.Path(d) / 'custom_virus.yaml'
+            doc = _base_doc('custom_virus', ref='/tmp/custom.fasta')
+            doc['nucleotide_alphabet'] = ['A', 'C', 'G', 'R']
+            doc['confusion_rules'] = {
+                'stable_letters': ['A', 'C'],
+                'easy_confusion': ['G', 'R'],
+                'stable_similarity': 0.3,
+                'easy_confusion_similarity': 0.77,
+                'identical_similarity': 1.0,
+            }
+            doc['five_digit_leading'] = ['5']
+            doc['length_ranges'] = {
+                '1': {'min': 1, 'max': 9},
+                '2': {'min': 10, 'max': 12},
+            }
+            doc['length_priors'] = {'1': 0.2, '2': 1.0}
+            doc['theory_frequency_order'] = [2, 1]
+            doc['nucleotide_spectrum'] = {'AtoC': {'relative': 0.2}}
+            path.write_text(yaml.safe_dump(doc, sort_keys=False), encoding='utf-8')
+            p = load_pathogen('custom_virus', config_dir=d)
+            a = PathogenFormatAnalyzer(p)
+            ev, facts = a.analyze('T12R', AnalysisContext(
+                family='nt', raw='T12R', format_info={'token_hints': []}))
+            self.assertTrue(ev)
+            # T is not in the configured alphabet (A,C,G,R), so it must not
+            # receive the old hardcoded TCAG identity score 1.0.
+            self.assertEqual(facts['format_letter_similarity'], [0.35, 1.0])
+            self.assertTrue(facts['format_in_range'])
+            self.assertEqual(facts['pathogen'], 'custom_virus')
 
 
 if __name__ == '__main__':
