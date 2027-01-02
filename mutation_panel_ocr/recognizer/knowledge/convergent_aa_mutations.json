@@ -1,0 +1,622 @@
+{
+ "name": "Recurrent and convergent SARS-CoV-2 spike amino-acid mutations",
+ "version": "2027-01-02",
+ "sources": [
+  {
+   "name": "cov-lineages/pango-designation lineage_notes.txt",
+   "blob_sha": "a6bd28883d7bbb45c8eeddc9ef76cd7204713bc7",
+   "bytes": 413033,
+   "lines": 6357,
+   "distinct_s_tokens": 714,
+   "distinct_s_sites": 424,
+   "meaning": "A token appearing on many distinct lineage-note lines has arisen independently on multiple phylogenetic branches, i.e. convergence."
+  },
+  {
+   "name": "sars-cov-2-variants/lineage-proposals open-issue S:<site> labels",
+   "snapshot": "snapshot_lp.json",
+   "open_issues": 47,
+   "distinct_s_sites": 28
+  },
+  {
+   "name": "covSPECTRUM collection 42 (Tracking/Designated Lineages)",
+   "url": "https://cov-spectrum.org/collections/42",
+   "maintainer": "Andrew Urquhart (@wolfeagle1989)",
+   "ideator": "Nick Frohberg (@asinickle)",
+   "FLiRT": "S:F456L and S:R346T in a JN.1 descendant",
+   "FLuQE": "S:F456L and S:Q493E in a JN.1 descendant",
+   "note": "Both patterns have evolved several times."
+  },
+  {
+   "name": "MurrellGroup/lineages README.md",
+   "blob_sha": "34aeea3dc12f658fea6fc986f4e0146a08574ab5",
+   "note": "Growth model explicitly includes terms for convergent spike mutations occurring on multiple branches of the phylogeny."
+  },
+  {
+   "name": "neherlab/SARS-CoV-2_variant-reports latest draft",
+   "blob_sha": "4c75666dd6eda68667a7740411274b4724e76a54",
+   "convergent_mention_lines": 47
+  },
+  {
+   "name": "Ryan Hisner public posts (via LightNews) and lungfish wastewater dashboard",
+   "note": "PJ.2.1 diversification via antibody-evading spike mutations (A475V, T572I, K478E); wastewater RBD haplotype 403K-405N-408S-417N-435S-439N-445P-446T-450D-452K-455S-456L."
+  },
+  {
+   "name": "CDC genomic surveillance / Nextstrain / GenBank overview",
+   "note": "Pango nomenclature and 1% proportion threshold; open INSDC data underpins the surveillance datasets used by these sources."
+  }
+ ],
+ "tokens": {
+  "A1174V": {
+   "lineage_note_lines": 11,
+   "lp_label_issues": 1,
+   "strength": 0.5058,
+   "evidence": [
+    "pango_lineage_notes",
+    "lineage_proposals_S_label"
+   ]
+  },
+  "A435S": {
+   "lineage_note_lines": 46,
+   "lp_label_issues": 4,
+   "strength": 0.7837,
+   "evidence": [
+    "pango_lineage_notes",
+    "lineage_proposals_S_label"
+   ]
+  },
+  "A475V": {
+   "lineage_note_lines": 53,
+   "lp_label_issues": 1,
+   "strength": 0.812,
+   "evidence": [
+    "pango_lineage_notes",
+    "lineage_proposals_S_label"
+   ]
+  },
+  "A688V": {
+   "lineage_note_lines": 18,
+   "lp_label_issues": 0,
+   "strength": 0.5994,
+   "evidence": [
+    "pango_lineage_notes"
+   ]
+  },
+  "E554K": {
+   "lineage_note_lines": 26,
+   "lp_label_issues": 0,
+   "strength": 0.6709,
+   "evidence": [
+    "pango_lineage_notes"
+   ]
+  },
+  "F157L": {
+   "lineage_note_lines": 12,
+   "lp_label_issues": 0,
+   "strength": 0.5221,
+   "evidence": [
+    "pango_lineage_notes"
+   ]
+  },
+  "F456L": {
+   "lineage_note_lines": 97,
+   "lp_label_issues": 0,
+   "strength": 0.9333,
+   "evidence": [
+    "pango_lineage_notes"
+   ]
+  },
+  "F456V": {
+   "lineage_note_lines": 11,
+   "lp_label_issues": 0,
+   "strength": 0.5058,
+   "evidence": [
+    "pango_lineage_notes"
+   ]
+  },
+  "F59S": {
+   "lineage_note_lines": 15,
+   "lp_label_issues": 0,
+   "strength": 0.5644,
+   "evidence": [
+    "pango_lineage_notes"
+   ]
+  },
+  "H445P": {
+   "lineage_note_lines": 52,
+   "lp_label_issues": 0,
+   "strength": 0.8082,
+   "evidence": [
+    "pango_lineage_notes"
+   ]
+  },
+  "H445R": {
+   "lineage_note_lines": 11,
+   "lp_label_issues": 0,
+   "strength": 0.5058,
+   "evidence": [
+    "pango_lineage_notes"
+   ]
+  },
+  "I478T": {
+   "lineage_note_lines": 21,
+   "lp_label_issues": 2,
+   "strength": 0.6292,
+   "evidence": [
+    "pango_lineage_notes",
+    "lineage_proposals_S_label"
+   ]
+  },
+  "K182E": {
+   "lineage_note_lines": 12,
+   "lp_label_issues": 1,
+   "strength": 0.5221,
+   "evidence": [
+    "pango_lineage_notes",
+    "lineage_proposals_S_label"
+   ]
+  },
+  "K356T": {
+   "lineage_note_lines": 16,
+   "lp_label_issues": 0,
+   "strength": 0.5767,
+   "evidence": [
+    "pango_lineage_notes"
+   ]
+  },
+  "K444R": {
+   "lineage_note_lines": 13,
+   "lp_label_issues": 1,
+   "strength": 0.5372,
+   "evidence": [
+    "pango_lineage_notes",
+    "lineage_proposals_S_label"
+   ]
+  },
+  "K478E": {
+   "lineage_note_lines": 14,
+   "lp_label_issues": 2,
+   "strength": 0.5512,
+   "evidence": [
+    "pango_lineage_notes",
+    "lineage_proposals_S_label"
+   ]
+  },
+  "K478R": {
+   "lineage_note_lines": 27,
+   "lp_label_issues": 2,
+   "strength": 0.6783,
+   "evidence": [
+    "pango_lineage_notes",
+    "lineage_proposals_S_label"
+   ]
+  },
+  "K478T": {
+   "lineage_note_lines": 46,
+   "lp_label_issues": 2,
+   "strength": 0.7837,
+   "evidence": [
+    "pango_lineage_notes",
+    "lineage_proposals_S_label"
+   ]
+  },
+  "K679R": {
+   "lineage_note_lines": 40,
+   "lp_label_issues": 0,
+   "strength": 0.7559,
+   "evidence": [
+    "pango_lineage_notes"
+   ]
+  },
+  "L176F": {
+   "lineage_note_lines": 18,
+   "lp_label_issues": 0,
+   "strength": 0.5994,
+   "evidence": [
+    "pango_lineage_notes"
+   ]
+  },
+  "L452R": {
+   "lineage_note_lines": 13,
+   "lp_label_issues": 1,
+   "strength": 0.5372,
+   "evidence": [
+    "pango_lineage_notes",
+    "lineage_proposals_S_label"
+   ]
+  },
+  "L455F": {
+   "lineage_note_lines": 36,
+   "lp_label_issues": 0,
+   "strength": 0.735,
+   "evidence": [
+    "pango_lineage_notes"
+   ]
+  },
+  "M153I": {
+   "lineage_note_lines": 13,
+   "lp_label_issues": 0,
+   "strength": 0.5372,
+   "evidence": [
+    "pango_lineage_notes"
+   ]
+  },
+  "N185D": {
+   "lineage_note_lines": 20,
+   "lp_label_issues": 0,
+   "strength": 0.6197,
+   "evidence": [
+    "pango_lineage_notes"
+   ]
+  },
+  "N450D": {
+   "lineage_note_lines": 22,
+   "lp_label_issues": 0,
+   "strength": 0.6382,
+   "evidence": [
+    "pango_lineage_notes"
+   ]
+  },
+  "Q613H": {
+   "lineage_note_lines": 25,
+   "lp_label_issues": 0,
+   "strength": 0.6632,
+   "evidence": [
+    "pango_lineage_notes"
+   ]
+  },
+  "Q677H": {
+   "lineage_note_lines": 17,
+   "lp_label_issues": 1,
+   "strength": 0.5884,
+   "evidence": [
+    "pango_lineage_notes",
+    "lineage_proposals_S_label"
+   ]
+  },
+  "R190S": {
+   "lineage_note_lines": 25,
+   "lp_label_issues": 1,
+   "strength": 0.6632,
+   "evidence": [
+    "pango_lineage_notes",
+    "lineage_proposals_S_label"
+   ]
+  },
+  "R346T": {
+   "lineage_note_lines": 135,
+   "lp_label_issues": 0,
+   "strength": 1.0,
+   "evidence": [
+    "pango_lineage_notes"
+   ]
+  },
+  "S31F": {
+   "lineage_note_lines": 16,
+   "lp_label_issues": 0,
+   "strength": 0.5767,
+   "evidence": [
+    "pango_lineage_notes"
+   ]
+  },
+  "S494P": {
+   "lineage_note_lines": 19,
+   "lp_label_issues": 0,
+   "strength": 0.6098,
+   "evidence": [
+    "pango_lineage_notes"
+   ]
+  },
+  "S60P": {
+   "lineage_note_lines": 15,
+   "lp_label_issues": 0,
+   "strength": 0.5644,
+   "evidence": [
+    "pango_lineage_notes"
+   ]
+  },
+  "S680F": {
+   "lineage_note_lines": 28,
+   "lp_label_issues": 2,
+   "strength": 0.6854,
+   "evidence": [
+    "pango_lineage_notes",
+    "lineage_proposals_S_label"
+   ]
+  },
+  "S680P": {
+   "lineage_note_lines": 19,
+   "lp_label_issues": 2,
+   "strength": 0.6098,
+   "evidence": [
+    "pango_lineage_notes",
+    "lineage_proposals_S_label"
+   ]
+  },
+  "S704L": {
+   "lineage_note_lines": 25,
+   "lp_label_issues": 0,
+   "strength": 0.6632,
+   "evidence": [
+    "pango_lineage_notes"
+   ]
+  },
+  "T22N": {
+   "lineage_note_lines": 36,
+   "lp_label_issues": 0,
+   "strength": 0.735,
+   "evidence": [
+    "pango_lineage_notes"
+   ]
+  },
+  "T572I": {
+   "lineage_note_lines": 95,
+   "lp_label_issues": 1,
+   "strength": 0.9291,
+   "evidence": [
+    "pango_lineage_notes",
+    "lineage_proposals_S_label"
+   ]
+  },
+  "T883I": {
+   "lineage_note_lines": 16,
+   "lp_label_issues": 0,
+   "strength": 0.5767,
+   "evidence": [
+    "pango_lineage_notes"
+   ]
+  },
+  "V1264L": {
+   "lineage_note_lines": 35,
+   "lp_label_issues": 1,
+   "strength": 0.7294,
+   "evidence": [
+    "pango_lineage_notes",
+    "lineage_proposals_S_label"
+   ]
+  },
+  "V445A": {
+   "lineage_note_lines": 24,
+   "lp_label_issues": 0,
+   "strength": 0.6552,
+   "evidence": [
+    "pango_lineage_notes"
+   ]
+  }
+ },
+ "sites": {
+  "22": {
+   "lineage_note_lines": 36,
+   "lp_label_issues": 0,
+   "strength": 0.7133
+  },
+  "31": {
+   "lineage_note_lines": 23,
+   "lp_label_issues": 0,
+   "strength": 0.6278
+  },
+  "59": {
+   "lineage_note_lines": 22,
+   "lp_label_issues": 0,
+   "strength": 0.6193
+  },
+  "60": {
+   "lineage_note_lines": 15,
+   "lp_label_issues": 0,
+   "strength": 0.5477
+  },
+  "147": {
+   "lineage_note_lines": 25,
+   "lp_label_issues": 1,
+   "strength": 0.6436
+  },
+  "148": {
+   "lineage_note_lines": 13,
+   "lp_label_issues": 0,
+   "strength": 0.5213
+  },
+  "153": {
+   "lineage_note_lines": 16,
+   "lp_label_issues": 0,
+   "strength": 0.5596
+  },
+  "176": {
+   "lineage_note_lines": 18,
+   "lp_label_issues": 0,
+   "strength": 0.5816
+  },
+  "181": {
+   "lineage_note_lines": 20,
+   "lp_label_issues": 0,
+   "strength": 0.6014
+  },
+  "182": {
+   "lineage_note_lines": 32,
+   "lp_label_issues": 1,
+   "strength": 0.6907
+  },
+  "185": {
+   "lineage_note_lines": 27,
+   "lp_label_issues": 0,
+   "strength": 0.6582
+  },
+  "186": {
+   "lineage_note_lines": 16,
+   "lp_label_issues": 0,
+   "strength": 0.5596
+  },
+  "190": {
+   "lineage_note_lines": 32,
+   "lp_label_issues": 1,
+   "strength": 0.6907
+  },
+  "253": {
+   "lineage_note_lines": 14,
+   "lp_label_issues": 0,
+   "strength": 0.5349
+  },
+  "346": {
+   "lineage_note_lines": 157,
+   "lp_label_issues": 0,
+   "strength": 1.0
+  },
+  "356": {
+   "lineage_note_lines": 17,
+   "lp_label_issues": 0,
+   "strength": 0.5709
+  },
+  "435": {
+   "lineage_note_lines": 46,
+   "lp_label_issues": 4,
+   "strength": 0.7605
+  },
+  "444": {
+   "lineage_note_lines": 29,
+   "lp_label_issues": 1,
+   "strength": 0.6718
+  },
+  "445": {
+   "lineage_note_lines": 93,
+   "lp_label_issues": 0,
+   "strength": 0.8974
+  },
+  "446": {
+   "lineage_note_lines": 26,
+   "lp_label_issues": 4,
+   "strength": 0.651
+  },
+  "450": {
+   "lineage_note_lines": 24,
+   "lp_label_issues": 0,
+   "strength": 0.6358
+  },
+  "452": {
+   "lineage_note_lines": 22,
+   "lp_label_issues": 1,
+   "strength": 0.6193
+  },
+  "455": {
+   "lineage_note_lines": 46,
+   "lp_label_issues": 0,
+   "strength": 0.7605
+  },
+  "456": {
+   "lineage_note_lines": 108,
+   "lp_label_issues": 0,
+   "strength": 0.9267
+  },
+  "475": {
+   "lineage_note_lines": 54,
+   "lp_label_issues": 1,
+   "strength": 0.7916
+  },
+  "478": {
+   "lineage_note_lines": 124,
+   "lp_label_issues": 2,
+   "strength": 0.9537
+  },
+  "486": {
+   "lineage_note_lines": 27,
+   "lp_label_issues": 0,
+   "strength": 0.6582
+  },
+  "494": {
+   "lineage_note_lines": 20,
+   "lp_label_issues": 0,
+   "strength": 0.6014
+  },
+  "521": {
+   "lineage_note_lines": 15,
+   "lp_label_issues": 0,
+   "strength": 0.5477
+  },
+  "554": {
+   "lineage_note_lines": 35,
+   "lp_label_issues": 0,
+   "strength": 0.7078
+  },
+  "572": {
+   "lineage_note_lines": 95,
+   "lp_label_issues": 1,
+   "strength": 0.9016
+  },
+  "613": {
+   "lineage_note_lines": 26,
+   "lp_label_issues": 0,
+   "strength": 0.651
+  },
+  "677": {
+   "lineage_note_lines": 25,
+   "lp_label_issues": 1,
+   "strength": 0.6436
+  },
+  "679": {
+   "lineage_note_lines": 49,
+   "lp_label_issues": 0,
+   "strength": 0.7727
+  },
+  "680": {
+   "lineage_note_lines": 58,
+   "lp_label_issues": 2,
+   "strength": 0.8054
+  },
+  "681": {
+   "lineage_note_lines": 14,
+   "lp_label_issues": 0,
+   "strength": 0.5349
+  },
+  "688": {
+   "lineage_note_lines": 22,
+   "lp_label_issues": 0,
+   "strength": 0.6193
+  },
+  "704": {
+   "lineage_note_lines": 26,
+   "lp_label_issues": 0,
+   "strength": 0.651
+  },
+  "883": {
+   "lineage_note_lines": 16,
+   "lp_label_issues": 0,
+   "strength": 0.5596
+  },
+  "1264": {
+   "lineage_note_lines": 35,
+   "lp_label_issues": 1,
+   "strength": 0.7078
+  }
+ },
+ "named_patterns": {
+  "FLiRT": [
+   "F456L",
+   "R346T"
+  ],
+  "FLuQE": [
+   "F456L",
+   "Q493E"
+  ],
+  "PJ2_1_escape_branches": [
+   "A475V",
+   "T572I",
+   "K478E"
+  ],
+  "wastewater_RBD_haplotype": [
+   "R403K",
+   "D405N",
+   "R408S",
+   "K417N",
+   "A435S",
+   "K439N",
+   "V445P",
+   "G446T",
+   "N450D",
+   "L452K",
+   "L455S",
+   "F456L"
+  ]
+ },
+ "use_in_recognizer": {
+  "token_prior": "A candidate whose exact residue change is recurrent across lineage notes gets a small additive bonus.",
+  "site_prior": "A candidate at a recurrent spike site gets a smaller bonus (the site is a hotspot, the exact residue still needs OCR evidence).",
+  "no_new_candidates": "Convergent priors never invent a token: only tokens the OCR variants already proposed can be boosted."
+ }
+}

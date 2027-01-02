@@ -1,14 +1,16 @@
 # -*- coding: utf-8 -*-
 """Recognizer orchestration: image -> Recognition with candidate sightings.
 
-The candidate-generation grammar lives in `core.grammar`; this module only
-wires it into the layered architecture and decides when the glued-token
-rescue is needed (a structural decision, not a biological one).
+The candidate-generation grammar lives in `core.grammar`; this module wires
+it into the layered architecture, decides when the glued-token rescue is
+needed (a structural decision), and applies the crawled mutation-regularity
+priors to the sighting weights (1.4.0).  Priors never add or remove tokens.
 """
 from core import consensus, grammar, io_utils, layout
 
 from .base import Observation
 from .flow import FlowRecognizer
+from .priors import MutationPriors
 from .variants import VariantRecognizer
 
 
@@ -18,7 +20,9 @@ class RecognizerPipeline:
     def __init__(self, genome, spike_ref, family="aa",
                  backend="tesseract", box=None, whitelist=False,
                  segment_fn=None, decoder="v2", position_prior=None,
-                 psms=(6, 4), flow_weight=0.5):
+                 psms=(6, 4), flow_weight=0.5, priors=None,
+                 priors_dir=None, spectrum_weight=1.0,
+                 convergent_weight=1.0, min_support=0.5):
         self.genome = genome
         self.spike_ref = spike_ref
         self.family = family
@@ -31,6 +35,10 @@ class RecognizerPipeline:
         self.flow = (FlowRecognizer(spike_ref, self.segment_fn, position_prior)
                      if family == "aa" and decoder == "v2" else None)
         self.flow_weight = flow_weight
+        self.priors = priors if priors is not None else MutationPriors(
+            knowledge_dir=priors_dir, spectrum_weight=spectrum_weight,
+            convergent_weight=convergent_weight)
+        self.min_support = min_support
         self.candidate_fn = (
             lambda raw: grammar.aa_candidates(raw, spike_ref)
             if family == "aa" else
@@ -95,4 +103,8 @@ class RecognizerPipeline:
                     obs.append(Observation(token=t, weight=w,
                                            source="flow", raw=raw, kind=kind,
                                            family="aa"))
+        # 1.4.0: crawled nucleotide-spectrum and convergence regularities
+        # re-rank EXISTING sightings only; no candidate is added or removed.
+        self.priors.apply(rec, self.genome, self.spike_ref, self.family,
+                          min_support=self.min_support)
         return obs

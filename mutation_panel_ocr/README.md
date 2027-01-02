@@ -2,8 +2,46 @@
 
 Domain-constrained OCR for **SARS-CoV-2 Nextstrain mutation-panel screenshots**.
 
-Version 1.3.0 (site-internal literal competition). Pure local pipeline: no network calls, no hosted OCR service,
+Version 1.4.0 (crawled mutation-regularity priors in the recognizer). Pure local pipeline: no network calls, no hosted OCR service,
 no model download. Input = screenshot images + the MN908947 reference genome.
+
+## 1.4.0 changes
+
+Two knowledge files under `recognizer/knowledge/` were compiled from open,
+citable sources by a read-only collection run (see `SOURCES.json` there for
+URLs, blob SHAs, request log and extraction method):
+
+| File | Content |
+|---|---|
+| `nt_mutation_spectrum.json` | Relative rates of the 12 nucleotide substitutions; medians across 24 Nextstrain clades from `jbloomlab/SARS2-mut-fitness` (`results/synonymous_mut_rates/rates_by_clade.csv`, 4-fold degenerate synonymous sites). C->T dominates, then G->T, G->A, A->G, T->C; C->G is rarest. |
+| `convergent_aa_mutations.json` | 40 recurrent spike changes and 40 hotspot sites from `cov-lineages/pango-designation` `lineage_notes.txt` (distinct lineage-note lines), lineage-proposals `S:<site>` labels, covSPECTRUM collection 42 (FLiRT `F456L+R346T`, FLuQE `F456L+Q493E`), MurrellGroup convergent-mutation modelling, neherlab variant reports, and public variant-tracker / wastewater notes. |
+
+`recognizer/priors.py` turns them into small, explainable vote bonuses:
+
+- `nt` family: the ref->alt substitution rate of the token.
+- `aa` family: the rate of the nucleotide changes required to reach the
+  candidate residue, evaluated over **all** minimal codon options; plus the
+  recurrent-token and recurrent-site strengths of that exact spike change.
+- Only **existing** candidate sightings are re-weighted. No token is created
+  or removed, provenance (literal OCR string and evidence kind) is untouched,
+  the declared count is never a padding target, and a candidate below the
+  consensus threshold cannot be boosted into the pool.
+- The recurrent-token prior is the strongest because a recurrent change is
+  specific evidence that a same-site wrong residue is wrong. On TA.1_429 the
+  `F456I` false positive (expected `F456L`) is removed and `F456L` recovered.
+
+Measured with the same 10 OCR variants and the same gold/evaluation scripts
+(`--no-priors` restores 1.3.0 exactly):
+
+| Dataset | 1.3.0 | 1.4.0 |
+|---|---:|---:|
+| SW.2.1 (63 images, 4107 tokens) F1 | 0.9749 | 0.9749 |
+| TA.1_429 F1 | 0.8955 | **0.9104** |
+| TA.1_001 F1 | 0.6094 | 0.6094 |
+
+New CLI switches: `--spectrum-weight`, `--convergent-weight` (both default
+1.0, 0 disables), `--no-priors`, `--priors-dir`. The output records the
+prior settings, source list and number of boosted sightings. 47 unit tests.
 
 ## 1.3.0 changes
 
@@ -156,7 +194,9 @@ python3 mutation_panel_ocr/panel_ocr.py \
 
 Useful flags: `--family nt`, `--box`, `--no-nt-segment`, `--workers`,
 `--limit`, `--consensus-weight`, `--analysis-weight`,
-`--literal-weight` (1.3.0, default 1.5), `--decoder v1`,
+`--literal-weight` (1.3.0, default 1.5), `--spectrum-weight` /
+`--convergent-weight` (1.4.0, default 1.0), `--no-priors`, `--priors-dir`,
+`--decoder v1`,
 `--architecture legacy`, `--whitelist`, `--position-prior` with
 `--prior-min-count`.
 
@@ -191,7 +231,7 @@ One JSON document with `architecture`, `layers`, `image_count`,
 | Path | Purpose |
 |---|---|
 | `panel_ocr.py` | CLI, wires the three stages |
-| `recognizer/` | stage 1: observation only |
+| `recognizer/` | stage 1: observation + crawled regularity priors (`priors.py`, `knowledge/`) |
 | `analyzer/` | stage 2: eight analysis layers |
 | `voting/` | stage 3: layered screen and vote |
 | `core/preprocess.py` | image variants |
@@ -201,7 +241,7 @@ One JSON document with `architecture`, `layers`, `image_count`,
 | `core/layout.py` | glued-token flow-scan decoder |
 | `core/consensus.py` | legacy consensus (comparison path) |
 | `core/io_utils.py` | reference loading, panel segmentation |
-| `tests/` | 36 unit tests |
+| `tests/` | 47 unit tests |
 | `benchmarks/evaluate.py` | reproducible evaluation |
 | `benchmarks/ocr_text_cache.json` | cached raw OCR texts used by the benchmark |
 

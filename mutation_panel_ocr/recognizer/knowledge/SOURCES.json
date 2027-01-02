@@ -1,0 +1,670 @@
+{
+ "bloom": {
+  "blob_sha": "ebd2ce583a40af178841450843a3ed4b6cf3da01",
+  "bytes": 30595,
+  "rows": 600,
+  "clades": [
+   "20A",
+   "20B",
+   "20C",
+   "20E",
+   "20G",
+   "20I",
+   "20J",
+   "21C",
+   "21I",
+   "21J",
+   "21K",
+   "21L",
+   "22A",
+   "22B",
+   "22C",
+   "22D",
+   "22E",
+   "22F",
+   "23A",
+   "23B",
+   "23C",
+   "23D",
+   "23F",
+   "24A"
+  ],
+  "subsets": [
+   "England",
+   "USA",
+   "all"
+  ],
+  "spectrum": {
+   "AtoC": {
+    "mean_rate": 0.04449058333333333,
+    "median_rate": 0.043649,
+    "min_rate": 0.03505,
+    "max_rate": 0.055525,
+    "clades": 24,
+    "relative": 0.0143
+   },
+   "AtoG": {
+    "mean_rate": 0.3749516666666666,
+    "median_rate": 0.38712,
+    "min_rate": 0.31404,
+    "max_rate": 0.44241,
+    "clades": 24,
+    "relative": 0.1266
+   },
+   "AtoT": {
+    "mean_rate": 0.10935858333333333,
+    "median_rate": 0.1117,
+    "min_rate": 0.090278,
+    "max_rate": 0.13356,
+    "clades": 24,
+    "relative": 0.0365
+   },
+   "CtoA": {
+    "mean_rate": 0.20350708333333334,
+    "median_rate": 0.20691,
+    "min_rate": 0.14585,
+    "max_rate": 0.27395,
+    "clades": 24,
+    "relative": 0.0677
+   },
+   "CtoG": {
+    "mean_rate": 0.046635750000000004,
+    "median_rate": 0.035104,
+    "min_rate": 0.016102,
+    "max_rate": 0.17903,
+    "clades": 24,
+    "relative": 0.0115
+   },
+   "CtoT": {
+    "mean_rate": 2.9985708333333334,
+    "median_rate": 3.0584,
+    "min_rate": 2.6717,
+    "max_rate": 3.285,
+    "clades": 24,
+    "relative": 1.0
+   },
+   "GtoA": {
+    "mean_rate": 0.8440479166666667,
+    "median_rate": 0.83141,
+    "min_rate": 0.63537,
+    "max_rate": 1.1107,
+    "clades": 24,
+    "relative": 0.2718
+   },
+   "GtoC": {
+    "mean_rate": 0.09552741666666666,
+    "median_rate": 0.098966,
+    "min_rate": 0.065991,
+    "max_rate": 0.13369,
+    "clades": 24,
+    "relative": 0.0324
+   },
+   "GtoT": {
+    "mean_rate": 1.5683254166666665,
+    "median_rate": 1.3178,
+    "min_rate": 0.82974,
+    "max_rate": 2.6613,
+    "clades": 24,
+    "relative": 0.4309
+   },
+   "TtoA": {
+    "mean_rate": 0.07647041666666667,
+    "median_rate": 0.075928,
+    "min_rate": 0.053857,
+    "max_rate": 0.10803,
+    "clades": 24,
+    "relative": 0.0248
+   },
+   "TtoC": {
+    "mean_rate": 0.35649125,
+    "median_rate": 0.36502,
+    "min_rate": 0.25589,
+    "max_rate": 0.47856,
+    "clades": 24,
+    "relative": 0.1193
+   },
+   "TtoG": {
+    "mean_rate": 0.05007795833333333,
+    "median_rate": 0.045641,
+    "min_rate": 0.040452,
+    "max_rate": 0.10177,
+    "clades": 24,
+    "relative": 0.0149
+   }
+  },
+  "top_substitutions": [
+   "CtoT",
+   "GtoT",
+   "GtoA",
+   "AtoG",
+   "TtoC",
+   "CtoA"
+  ]
+ },
+ "bloom_config": {
+  "blob_sha": "dcbb627a229d7dcec1e7d39837d9445e7d9bf6f5",
+  "bytes": 11087,
+  "head": "# Configuration file for pipeline\n\n# List matutils pre-built mutation-annotated tree. We do the analysis for each tree and put\n# in a subdirectory called `results_{mat}` where `{mat}` is the name of that tree.\n# The most recent public trees are at\n# http://hgdownload.soe.ucsc.edu/goldenPath/wuhCor1/UShER_SARS-CoV-2/\nmat_trees:\n  public_2024-11-06: http://hgdownload.soe.ucsc.edu/goldenPath/wuhCor1/UShER_SARS-CoV-2/2024/11/06/public-2024-11-06.all.masked.pb.gz\n  public_2024-04-19: http://hgdownload.soe.ucsc.edu/goldenPath/wuhCor1/UShER_SARS-CoV-2/2024/04/19/public-2024-04-19.all.masked.pb.gz\n  public_2023-10-01: http://hgdownload.soe.ucsc.edu/goldenPath/wuhCor1/UShER_SARS-CoV-2/2023/10/01/public-2023-10-01.all.masked.nextclade.pangolin.pb.gz\n  public_2023-06-21: http://hgdownload.soe.ucsc.edu/goldenPath/wuhCor1/UShER_SARS-CoV-2/2023/06/21/public-2023-06-21.all.masked.nextclade.pangolin.pb.gz\n  public_2023-05-11: http://hgdownload.soe.ucsc.edu/goldenPath/wuhCor1/UShER_SARS-CoV-2/2023/05/11/public-2023-05-11.all.masked.nextclade.pangolin.pb.gz\n  public_2023-03-27: http://hgdownload.soe.ucsc.edu/goldenPath/wuhCor1/UShER_SARS-CoV-2/2023/03/27/public-2023-03-27.all.masked.nextclade.pangol",
+  "mentions": {
+   "mask": 15,
+   "error": 1,
+   "exclude": 11,
+   "spurious": 0,
+   "reversion": 5,
+   "synonymous": 2
+  }
+ },
+ "murrell": {
+  "blob_sha": "34aeea3dc12f658fea6fc986f4e0146a08574ab5",
+  "bytes": 10871,
+  "convergent_lines": [
+   "Variants are colored (from blue to red) in order of the number (low to high) of convergent mutations they exhibit (ie. those in mutation plot above).",
+   "We model growth rates using a hierarchical approach. The growth rate for a lineage in a country is the sum of two components: a global rate, and a country-specific random effect. The global rate for each lineage is itself a sum of : i) branch-specific terms, f"
+  ],
+  "lineage_count": 130
+ },
+ "neher_report": {
+  "blob_sha": "4c75666dd6eda68667a7740411274b4724e76a54",
+  "bytes": 238618,
+  "mention_lines": 47,
+  "sample": [
+   "As has been repeatedly observed in the past within successful variants, some beneficial spike mutations have arisen several times independently. In the case of XFG, these include S:L335F, S:A435S, S:S680P/F/Y, S:S704L.",
+   "Despite the common ancestor of BA.3.2.2 being more than a year old, no recurrent, beneficial spike mutations have been observed so far.",
+   "Within NB.1.8.1 (alias PQ), the reversion S:I478T is very homoplasic and might offer a substantial growth advantage over NB.1.8.1's ancestral state. There are numerous designated sublineages with this mutation (PQ.1.2, PQ.2.1, PQ.8.1, PQ.9.1, PQ.10.1, PQ.13.1 ",
+   "- S:T22N has now also essentially fixed, having been very homoplasic and beneficial in many lineages. It's in NB.1.8.1, XFG, and LF.7. LP.8 was notably lacking it, but it is being outcompeted.",
+   "- S:A435S has been very homoplasic and beneficial in various KP.3 and XEC lineages, and is in all of NB.1.8.1. It hasn't arisen in LP.8.1 or XFG. Unclear.",
+   "- P extremely homoplasic, e.g. LB.1.3.1, MV.1.1.1, LF.7.9, LF.7.1.10, LF.7.6.2, XFJ, XFP (it was also P in XBB)",
+   "- S:475V has been homoplasic, but has never risen above 10% overall",
+   "The 2 most recently acquired Spike mutations are Q493E and A435S. Both are convergent across JN.1 sublineages, potentially explaining the onset of growth.",
+   "While the most recent common ancestor of almost all diversity is still JN.1 from mid 2023 (as opposed to a more recent variant), there has been widespread convergent evolution. The clearest example is S:F456L which has essentially fixed: less than 1% of sequen",
+   "No other site is mutated as commonly as S:456, but there are a number of mutations that have arisen repeatedly and are in at least a third of sequences collected since March 2025:",
+   "- S:A475V appearing homoplasically in at least 3 large independent clusters",
+   "Ben Murrell's lineage competition model infers fitness of recurrent mutations as well as fitness of lineages, available at https://github.com/MurrellGroup/lineages",
+   "![Recurrent mutations](images/mutations-2024-10.png)",
+   "Fig 1: Fitness effect of recurrent mutations in units of multiplicative growth advantage per week if mutation is present. The plot clearly shows the singular importance of T22N.",
+   "Fig 2: Lineage fitness derived from a combination of observed counts and inferred fitness of recurrent mutations with KP.3.1.1 fixed to 1.0.",
+   "The following is a summary of mutations that have arisen repeatedly in JN.1 and appear to confer growth advantages. It is likely that many of them will become more common over the coming months. Percentages are approximate and based on sequences collected glob"
+  ]
+ },
+ "pango_notes": {
+  "blob_sha": "a6bd28883d7bbb45c8eeddc9ef76cd7204713bc7",
+  "bytes": 413033,
+  "lines": 6357,
+  "distinct_s_tokens": 714,
+  "distinct_s_sites": 424,
+  "top_tokens": [
+   {
+    "token": "R346T",
+    "lines": 135
+   },
+   {
+    "token": "F456L",
+    "lines": 97
+   },
+   {
+    "token": "T572I",
+    "lines": 95
+   },
+   {
+    "token": "A475V",
+    "lines": 53
+   },
+   {
+    "token": "H445P",
+    "lines": 52
+   },
+   {
+    "token": "K478T",
+    "lines": 46
+   },
+   {
+    "token": "A435S",
+    "lines": 46
+   },
+   {
+    "token": "K679R",
+    "lines": 40
+   },
+   {
+    "token": "T22N",
+    "lines": 36
+   },
+   {
+    "token": "L455F",
+    "lines": 36
+   },
+   {
+    "token": "V1264L",
+    "lines": 35
+   },
+   {
+    "token": "S680F",
+    "lines": 28
+   },
+   {
+    "token": "K478R",
+    "lines": 27
+   },
+   {
+    "token": "E554K",
+    "lines": 26
+   },
+   {
+    "token": "Q613H",
+    "lines": 25
+   },
+   {
+    "token": "S704L",
+    "lines": 25
+   },
+   {
+    "token": "R190S",
+    "lines": 25
+   },
+   {
+    "token": "V445A",
+    "lines": 24
+   },
+   {
+    "token": "N450D",
+    "lines": 22
+   },
+   {
+    "token": "I478T",
+    "lines": 21
+   },
+   {
+    "token": "N185D",
+    "lines": 20
+   },
+   {
+    "token": "S494P",
+    "lines": 19
+   },
+   {
+    "token": "S680P",
+    "lines": 19
+   },
+   {
+    "token": "L176F",
+    "lines": 18
+   },
+   {
+    "token": "A688V",
+    "lines": 18
+   },
+   {
+    "token": "Q677H",
+    "lines": 17
+   },
+   {
+    "token": "K356T",
+    "lines": 16
+   },
+   {
+    "token": "T883I",
+    "lines": 16
+   },
+   {
+    "token": "S31F",
+    "lines": 16
+   },
+   {
+    "token": "S60P",
+    "lines": 15
+   },
+   {
+    "token": "F59S",
+    "lines": 15
+   },
+   {
+    "token": "K478E",
+    "lines": 14
+   },
+   {
+    "token": "L452R",
+    "lines": 13
+   },
+   {
+    "token": "M153I",
+    "lines": 13
+   },
+   {
+    "token": "K444R",
+    "lines": 13
+   },
+   {
+    "token": "K182E",
+    "lines": 12
+   },
+   {
+    "token": "F157L",
+    "lines": 12
+   },
+   {
+    "token": "F456V",
+    "lines": 11
+   },
+   {
+    "token": "H445R",
+    "lines": 11
+   },
+   {
+    "token": "A1174V",
+    "lines": 11
+   }
+  ],
+  "top_sites": [
+   {
+    "site": 346,
+    "lines": 157
+   },
+   {
+    "site": 478,
+    "lines": 124
+   },
+   {
+    "site": 456,
+    "lines": 108
+   },
+   {
+    "site": 572,
+    "lines": 95
+   },
+   {
+    "site": 445,
+    "lines": 93
+   },
+   {
+    "site": 680,
+    "lines": 58
+   },
+   {
+    "site": 475,
+    "lines": 54
+   },
+   {
+    "site": 679,
+    "lines": 49
+   },
+   {
+    "site": 455,
+    "lines": 46
+   },
+   {
+    "site": 435,
+    "lines": 46
+   },
+   {
+    "site": 22,
+    "lines": 36
+   },
+   {
+    "site": 1264,
+    "lines": 35
+   },
+   {
+    "site": 554,
+    "lines": 35
+   },
+   {
+    "site": 182,
+    "lines": 32
+   },
+   {
+    "site": 190,
+    "lines": 32
+   },
+   {
+    "site": 444,
+    "lines": 29
+   },
+   {
+    "site": 486,
+    "lines": 27
+   },
+   {
+    "site": 185,
+    "lines": 27
+   },
+   {
+    "site": 446,
+    "lines": 26
+   },
+   {
+    "site": 613,
+    "lines": 26
+   },
+   {
+    "site": 704,
+    "lines": 26
+   },
+   {
+    "site": 147,
+    "lines": 25
+   },
+   {
+    "site": 677,
+    "lines": 25
+   },
+   {
+    "site": 450,
+    "lines": 24
+   },
+   {
+    "site": 31,
+    "lines": 23
+   },
+   {
+    "site": 452,
+    "lines": 22
+   },
+   {
+    "site": 59,
+    "lines": 22
+   },
+   {
+    "site": 688,
+    "lines": 22
+   },
+   {
+    "site": 494,
+    "lines": 20
+   },
+   {
+    "site": 181,
+    "lines": 20
+   },
+   {
+    "site": 176,
+    "lines": 18
+   },
+   {
+    "site": 356,
+    "lines": 17
+   },
+   {
+    "site": 883,
+    "lines": 16
+   },
+   {
+    "site": 153,
+    "lines": 16
+   },
+   {
+    "site": 186,
+    "lines": 16
+   },
+   {
+    "site": 60,
+    "lines": 15
+   },
+   {
+    "site": 521,
+    "lines": 15
+   },
+   {
+    "site": 681,
+    "lines": 14
+   },
+   {
+    "site": 253,
+    "lines": 14
+   },
+   {
+    "site": 148,
+    "lines": 13
+   }
+  ]
+ },
+ "lp_labels": {
+  "snapshot": "snapshot_lp.json",
+  "open_count": 47,
+  "distinct_s_sites": 28,
+  "top_sites": [
+   {
+    "site": 446,
+    "issues": 4
+   },
+   {
+    "site": 435,
+    "issues": 4
+   },
+   {
+    "site": 441,
+    "issues": 2
+   },
+   {
+    "site": 680,
+    "issues": 2
+   },
+   {
+    "site": 478,
+    "issues": 2
+   },
+   {
+    "site": 500,
+    "issues": 2
+   },
+   {
+    "site": 452,
+    "issues": 1
+   },
+   {
+    "site": 1174,
+    "issues": 1
+   },
+   {
+    "site": 961,
+    "issues": 1
+   },
+   {
+    "site": 475,
+    "issues": 1
+   },
+   {
+    "site": 943,
+    "issues": 1
+   },
+   {
+    "site": 444,
+    "issues": 1
+   },
+   {
+    "site": 572,
+    "issues": 1
+   },
+   {
+    "site": 182,
+    "issues": 1
+   },
+   {
+    "site": 147,
+    "issues": 1
+   },
+   {
+    "site": 1072,
+    "issues": 1
+   },
+   {
+    "site": 14,
+    "issues": 1
+   },
+   {
+    "site": 845,
+    "issues": 1
+   },
+   {
+    "site": 532,
+    "issues": 1
+   },
+   {
+    "site": 190,
+    "issues": 1
+   },
+   {
+    "site": 490,
+    "issues": 1
+   },
+   {
+    "site": 640,
+    "issues": 1
+   },
+   {
+    "site": 658,
+    "issues": 1
+   },
+   {
+    "site": 677,
+    "issues": 1
+   },
+   {
+    "site": 345,
+    "issues": 1
+   },
+   {
+    "site": 1264,
+    "issues": 1
+   },
+   {
+    "site": 67,
+    "issues": 1
+   },
+   {
+    "site": 256,
+    "issues": 1
+   }
+  ]
+ },
+ "_meta": {
+  "requests": 5,
+  "at": "2027-01-02T10:25:51+08:00",
+  "log": [
+   {
+    "path": "/repos/jbloomlab/SARS2-mut-fitness/contents/results/synonymous_mut_rates/rates_by_clade.csv",
+    "at": "2027-01-02T10:25:48+08:00",
+    "status": 200
+   },
+   {
+    "path": "/repos/jbloomlab/SARS2-mut-fitness/contents/config.yaml",
+    "at": "2027-01-02T10:25:49+08:00",
+    "status": 200
+   },
+   {
+    "path": "/repos/MurrellGroup/lineages/contents/README.md",
+    "at": "2027-01-02T10:25:50+08:00",
+    "status": 200
+   },
+   {
+    "path": "/repos/neherlab/SARS-CoV-2_variant-reports/contents/reports/variant_report_latest_draft.md",
+    "at": "2027-01-02T10:25:50+08:00",
+    "status": 200
+   },
+   {
+    "path": "/repos/cov-lineages/pango-designation/contents/lineage_notes.txt",
+    "at": "2027-01-02T10:25:51+08:00",
+    "status": 200
+   }
+  ]
+ }
+}

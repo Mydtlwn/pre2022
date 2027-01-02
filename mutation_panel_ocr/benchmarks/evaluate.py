@@ -75,6 +75,9 @@ def main():
     ap.add_argument("--out", default=os.path.join(HERE, "BENCHMARK.json"))
     ap.add_argument("--analysis-weight", type=float, default=1.0)
     ap.add_argument("--literal-weight", type=float, default=1.5)
+    ap.add_argument("--spectrum-weight", type=float, default=1.0)
+    ap.add_argument("--convergent-weight", type=float, default=1.0)
+    ap.add_argument("--no-priors", action="store_true")
     a = ap.parse_args()
 
     import yaml
@@ -101,7 +104,9 @@ def main():
     # Three-stage path: recognizer -> analyzer -> layered voter
     pipe = RecognizerPipeline(genome, sref, family="aa",
                               segment_fn=io_utils.segment_s_changes,
-                              decoder="v2")
+                              decoder="v2",
+                              spectrum_weight=0.0 if a.no_priors else a.spectrum_weight,
+                              convergent_weight=0.0 if a.no_priors else a.convergent_weight)
     recs = [pipe.recognize_texts(str(i), texts[i],
                                  declared=len(gold_rows[i])) for i in ids]
     voter = LayeredVoter(genome, sref, "aa",
@@ -128,6 +133,10 @@ def main():
         "architecture": "recognizer / analyzer / layered_voter",
         "layers": meta["layers"], "analysis_weight": meta["analysis_weight"],
         "literal_weight": meta["literal_weight"],
+        "spectrum_weight": 0.0 if a.no_priors else a.spectrum_weight,
+        "convergent_weight": 0.0 if a.no_priors else a.convergent_weight,
+        "prior_tokens_boosted": sum(r.prior_info.get("tokens_boosted", 0)
+                                    for r in recs),
         "consensus_pool_size": meta["pool_size"],
         "baselines": {
             "generic_ocr_single_pass_regex": score(b1, g),

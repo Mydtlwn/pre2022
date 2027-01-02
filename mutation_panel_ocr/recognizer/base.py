@@ -1,9 +1,11 @@
 # -*- coding: utf-8 -*-
 """Recognizer layer: data contracts shared by all recognition backends.
 
-Stage 1 of the pipeline only OBSERVES.  It never decides whether a token is
-biologically plausible; that is the analyzer layer's job.  Keeping the two
-apart means a new OCR engine can be added without touching any analysis rule.
+Stage 1 of the pipeline OBSERVES and re-ranks its own sightings with
+crawled domain regularities (nucleotide substitution spectrum, recurrent
+spike mutations).  It never decides whether a token is biologically
+plausible; that is the analyzer layer's job.  Priors only re-weight existing
+candidates, so a new OCR engine can be added without touching any analysis rule.
 """
 from dataclasses import dataclass, field
 from typing import Dict, List
@@ -30,6 +32,7 @@ class Recognition:
     variant_count: int = 0
     votes: Dict[str, float] = field(default_factory=dict)
     provenance: Dict[str, tuple] = field(default_factory=dict)
+    prior_info: Dict = field(default_factory=dict)
 
     def vote_table(self):
         """Token -> summed per-variant weight (one vote per variant)."""

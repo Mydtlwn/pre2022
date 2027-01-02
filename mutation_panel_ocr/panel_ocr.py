@@ -2,9 +2,10 @@
 # -*- coding: utf-8 -*-
 """CLI for domain-constrained OCR of Nextstrain mutation-panel screenshots.
 
-Architecture (1.2.2)
+Architecture (1.4.0)
 ---------------------
-  recognizer/ : image variants, OCR engines, glued-token flow; OBSERVES only
+  recognizer/ : image variants, OCR engines, glued-token flow and crawled
+                mutation-regularity priors; OBSERVES and re-ranks sightings
   analyzer/   : nucleotide site, amino-acid site, native/altered residue
                 plausibility, glycosylation / deglycosylation, charge and
                 other physicochemical properties; ANSWERS QUESTIONS
@@ -31,7 +32,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from analyzer import default_analyzers
 from core import __version__, codons, consensus, engines, grammar, io_utils, layout, preprocess
-from recognizer import RecognizerPipeline
+from recognizer import MutationPriors, RecognizerPipeline
 from voting import LayeredVoter
 
 
@@ -82,6 +83,17 @@ def main():
     p.add_argument("--literal-weight", type=float, default=1.5,
                    help="weight of site-internal literal-vs-expansion "
                         "competition (1.3.0, default 1.5); 0 restores the 1.2.3 ranking")
+    p.add_argument("--spectrum-weight", type=float, default=1.0,
+                   help="weight of the crawled nucleotide substitution "
+                        "spectrum prior (1.4.0); 0 disables it")
+    p.add_argument("--convergent-weight", type=float, default=1.0,
+                   help="weight of the crawled recurrent/convergent spike "
+                        "mutation prior (1.4.0); 0 disables it")
+    p.add_argument("--no-priors", action="store_true",
+                   help="disable both crawled priors (1.3.0 ablation)")
+    p.add_argument("--priors-dir",
+                   help="directory holding nt_mutation_spectrum.json and "
+                        "convergent_aa_mutations.json")
     p.add_argument("--position-prior",
                    help="JSON with a positions->count map learned from other "
                         "screenshots of the same panel layout")
@@ -115,7 +127,10 @@ def main():
         genome=genome, spike_ref=spike_ref, family=a.family,
         backend=a.backend, box=box, whitelist=a.whitelist,
         segment_fn=seg_fn, decoder=a.decoder, position_prior=prior,
-        flow_weight=a.flow_weight)
+        flow_weight=a.flow_weight, priors_dir=a.priors_dir,
+        spectrum_weight=0.0 if a.no_priors else a.spectrum_weight,
+        convergent_weight=0.0 if a.no_priors else a.convergent_weight,
+        min_support=a.min_support)
     with ThreadPoolExecutor(a.workers) as ex:
         pairs = list(ex.map(functools.partial(
             process_one, args=a, genome=genome, spike_ref=spike_ref,
@@ -163,6 +178,14 @@ def main():
         "flow_weight": a.flow_weight,
         "min_support": a.min_support,
         "literal_weight": a.literal_weight,
+        "spectrum_weight": 0.0 if a.no_priors else a.spectrum_weight,
+        "convergent_weight": 0.0 if a.no_priors else a.convergent_weight,
+        "priors": MutationPriors(knowledge_dir=a.priors_dir,
+            spectrum_weight=0.0 if a.no_priors else a.spectrum_weight,
+            convergent_weight=0.0 if a.no_priors else a.convergent_weight).summary(),
+        "prior_tokens_boosted": sum(
+            (getattr(r, "prior_info", {}) or {}).get("tokens_boosted", 0)
+            for r in recs_in),
         "layers": meta.get("layers", []),
         "total_tokens": sum(len(r["tokens"]) for r in recs),
         "total_declared": sum(r["declared_count"] or 0 for r in recs),
