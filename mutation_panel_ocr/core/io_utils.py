@@ -1,14 +1,67 @@
 # -*- coding: utf-8 -*-
 """Reference loading and structured output."""
+import gzip
 import json
 import os
 import re
+import urllib.parse
+import urllib.request
 
 
-def load_reference(path):
-    seq = "".join(l.strip() for l in open(path, encoding="utf-8")
-                  if not l.startswith(">"))
-    return seq.upper()
+def read_source_text(source, timeout=30, max_bytes=8_000_000):
+    """Read UTF-8 text from a local path, file:// URL or http(s)/CDN URL.
+
+    Gzip-compressed local/remote files are transparently decompressed when
+    their magic bytes match.  Network access happens only when the caller
+    explicitly passes a URL.
+    """
+    source = os.path.expanduser(str(source))
+    parsed = urllib.parse.urlparse(source)
+    if parsed.scheme in ("http", "https"):
+        req = urllib.request.Request(
+            source, headers={"User-Agent": "mutation_panel_ocr/1.6.0"})
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            data = resp.read(max_bytes + 1)
+        if len(data) > max_bytes:
+            raise ValueError("source is larger than %d bytes: %s" %
+                             (max_bytes, source))
+    elif parsed.scheme == "file":
+        local = urllib.request.url2pathname(parsed.path)
+        with open(local, "rb") as f:
+            data = f.read(max_bytes + 1)
+        if len(data) > max_bytes:
+            raise ValueError("file is larger than %d bytes: %s" %
+                             (max_bytes, local))
+    else:
+        with open(source, "rb") as f:
+            data = f.read(max_bytes + 1)
+        if len(data) > max_bytes:
+            raise ValueError("file is larger than %d bytes: %s" %
+                             (max_bytes, source))
+    if data[:2] == b"\x1f\x8b":
+        data = gzip.decompress(data)
+    return data.decode("utf-8-sig")
+
+
+def load_reference(source):
+    """Load a FASTA reference from a local path or a CDN/http(s) URL."""
+    text = read_source_text(source)
+    pieces = []
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith(";") or line.startswith(">"):
+            continue
+        line = "".join(line.split())
+        if not line:
+            continue
+        pieces.append(line)
+    seq = "".join(pieces).upper()
+    if not seq:
+        raise ValueError("reference contains no sequence: %s" % (source,))
+    if not re.fullmatch(r"[A-Z*.-]+", seq):
+        raise ValueError("reference is not a valid FASTA/sequence: %s" %
+                         (source,))
+    return seq
 
 
 def list_images(path):

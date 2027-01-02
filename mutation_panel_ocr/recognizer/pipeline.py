@@ -26,9 +26,10 @@ class RecognizerPipeline:
                  psms=(6, 4), flow_weight=0.5, priors=None,
                  priors_dir=None, spectrum_weight=1.0,
                  convergent_weight=1.0, min_support=0.5,
-                 nt_format=True):
+                 nt_format=True, pathogen=None):
         self.genome = genome
         self.spike_ref = spike_ref
+        self.pathogen = pathogen
         self.family = family
         self.segment_fn = segment_fn or (
             io_utils.segment_s_changes if family == "aa"
@@ -43,8 +44,17 @@ class RecognizerPipeline:
             knowledge_dir=priors_dir, spectrum_weight=spectrum_weight,
             convergent_weight=convergent_weight)
         self.min_support = min_support
-        self.nt_format = (NucleotideFormatRecognizer(
-            genome_length=len(genome)) if family == "nt" and nt_format else None)
+        if family == "nt" and nt_format:
+            if pathogen is not None:
+                if hasattr(pathogen, "ensure_usable"):
+                    pathogen.ensure_usable()
+                self.nt_format = NucleotideFormatRecognizer.from_pathogen(
+                    pathogen, genome_length=len(genome))
+            else:
+                self.nt_format = NucleotideFormatRecognizer(
+                    genome_length=len(genome))
+        else:
+            self.nt_format = None
         # NOTE: a conditional expression inside a lambda body silently
         # returned a *function* for the nt family (1.4.0 bug); explicit
         # partials bind the reference once and behave the same for both.

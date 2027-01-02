@@ -8,8 +8,10 @@ from .glycosylation import GlycosylationAnalyzer, sequon_starts
 from .properties import ChargeAnalyzer, PropertiesAnalyzer
 from .literal_evidence import LiteralEvidenceAnalyzer
 from .site_literal import SiteLiteralAnalyzer, literal_profile
-from .pathogens import (PathogenProfile, available_pathogens, load_pathogen,
-                        describe_all, DEFAULT_PATHOGEN, PATHOGEN_FILES)
+from .pathogens import (PathogenProfile, PathogenConfigError,
+                        available_pathogens, load_pathogen, describe_all,
+                        create_pathogen_config, DEFAULT_PATHOGEN,
+                        PATHOGEN_FILES)
 from .pathogen_format import PathogenFormatAnalyzer
 
 
@@ -43,4 +45,5 @@ __all__ = ["Analyzer", "AnalysisContext", "AnalysisReport", "Evidence",
            "SiteLiteralAnalyzer", "literal_profile",
            "spike_region", "REGIONS", "PathogenProfile",
            "available_pathogens", "load_pathogen", "describe_all",
+           "PathogenConfigError", "create_pathogen_config",
            "DEFAULT_PATHOGEN", "PATHOGEN_FILES", "PathogenFormatAnalyzer"]

@@ -1,9 +1,72 @@
 # mutation_panel_ocr
 
-Domain-constrained OCR for **SARS-CoV-2 Nextstrain mutation-panel screenshots**.
+Domain-constrained OCR for **SARS-CoV-2 Nextstrain mutation-panel screenshots**,
+with a general pathogen-config interface for other viruses.
 
-Version 1.5.0 (nucleotide format observation in the recognizer, reserved three-pathogen analyzer interface). Pure local pipeline: no network calls, no hosted OCR service,
-no model download. Input = screenshot images + the MN908947 reference genome.
+Version 1.6.0 (validated pathogen configs, custom pathogen creation, local/FASTA
+and CDN/HTTP(S) config/reference paths). The OCR pipeline is local; network
+access happens only when a config or reference is explicitly given as a URL.
+Input = screenshot images + a reference genome FASTA.
+
+## 1.6.0 changes
+
+### Default pathogen, validation and actionable errors
+
+- Default remains `--pathogen sars_cov_2`; the default config is complete and
+  active.
+- `load_pathogen()` now validates the selected config before it can be used.
+  Selecting a reserved/empty config such as `--pathogen sars` or
+  `--pathogen mers` fails with an explicit message (`病原体 "<name>" 没有配置数据...`),
+  telling the user to create/edit the file or submit it via
+  `--create-pathogen` / `--pathogen-config`. A filled config with any
+  empty/missing analytic attribute fails with the list of offending fields.
+- `PathogenFormatAnalyzer` also refuses reserved profiles, so an empty config
+  cannot silently run a partial analyzer layer.
+- `--check-pathogen` validates the selected config, prints JSON status/issues,
+  and exits 0 (usable) or 2 (unusable).
+
+### Custom pathogens (any name, not limited to three)
+
+- `--pathogen <name>` accepts any safe name resolved in `--pathogen-dir` or the
+  built-in `analyzer/pathogens/` directory (`.yaml`, `.yml`, `.json`).
+- `--create-pathogen <NAME>` writes an English YAML template (use
+  `--pathogen-dir <dir>` or `--pathogen-config <local-target>` to choose its
+  location; `--force` overwrites). The template starts `filled: false`; fill
+  the fields and set `filled: true` / `status: active`.
+- Passing `--reference <fasta-or-url>` together with `--create-pathogen`
+  records the reference and, when readable, pre-fills `genome_length` and
+  `max_position` from the FASTA length.
+- The nt-format observer (`NucleotideFormatRecognizer`) now reads alphabet,
+  confusion rules/similarities, leading-digit rule, length ranges/priors,
+  genome length and max position from the active pathogen config instead of
+  hardcoding SARS-CoV-2 values.
+
+### FASTA and CDN/HTTP(S) paths
+
+- `--reference` (alias `--reference-fasta`) accepts a local FASTA path,
+  `file://` URI, or `http(s)://` / CDN URL. If omitted, the active pathogen
+  config may supply `reference_fasta`, `reference_path`, `reference_url`, or
+  a `reference` value that is itself a path/URL.
+- `--pathogen-config <path-or-url>` loads an explicit local or CDN YAML/JSON
+  config; `--pathogen` may also be given a config URL/path directly.
+- Reference loading checks that the sequence is non-empty and FASTA-shaped and
+  checks its length against the config `genome_length` when both are known.
+
+Example: create and check a custom virus config, then run it:
+
+```bash
+python3 mutation_panel_ocr/panel_ocr.py --create-pathogen my_virus \
+    --pathogen-dir ./pathogens --reference https://cdn.example/my_virus.fasta
+# edit ./pathogens/my_virus.yaml, set filled: true / status: active
+python3 mutation_panel_ocr/panel_ocr.py --check-pathogen \
+    --pathogen my_virus --pathogen-dir ./pathogens
+python3 mutation_panel_ocr/panel_ocr.py --images ./shots \
+    --pathogen my_virus --pathogen-dir ./pathogens --family nt --out decoded.json
+# or load config + reference directly from a CDN URL
+python3 mutation_panel_ocr/panel_ocr.py --images ./shots \
+    --pathogen-config https://cdn.example/my_virus.yaml \
+    --reference https://cdn.example/my_virus.fasta --family nt --out decoded.json
+```
 
 ## 1.5.0 changes
 
@@ -247,9 +310,11 @@ Useful flags: `--family nt`, `--box`, `--no-nt-segment`, `--workers`,
 `--limit`, `--consensus-weight`, `--analysis-weight`,
 `--literal-weight` (1.3.0, default 1.5), `--spectrum-weight` /
 `--convergent-weight` (1.4.0, default 1.0), `--no-priors`, `--priors-dir`,
-`--pathogen` / `--pathogen-dir` / `--no-pathogen` (1.5.0), `--decoder v1`,
-`--architecture legacy`, `--whitelist`, `--position-prior` with
-`--prior-min-count`.
+`--pathogen` / `--pathogen-dir` / `--pathogen-config` / `--no-pathogen`
+(1.5.0-1.6.0), `--create-pathogen`, `--check-pathogen`, `--force` (1.6.0),
+`--reference` / `--reference-fasta` (local FASTA or CDN/HTTP(S) URL),
+`--decoder v1`, `--architecture legacy`, `--whitelist`, `--position-prior`
+with `--prior-min-count`.
 
 Learn an unsupervised layout prior (exclude the image you intend to evaluate
 for an honest test):

@@ -1,15 +1,23 @@
 # -*- coding: utf-8 -*-
 """Tests for stage-1 nucleotide format observation and the three-pathogen
 reserved analyzer interface (1.5.0)."""
+import http.server
 import os
+import pathlib
 import sys
+import tempfile
+import threading
 import unittest
+
+import yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PKG = os.path.dirname(HERE)
 sys.path.insert(0, PKG)
 from analyzer import (default_analyzers, available_pathogens, load_pathogen,
-                      describe_all, DEFAULT_PATHOGEN)
+                      describe_all, create_pathogen_config, DEFAULT_PATHOGEN,
+                      PathogenConfigError)
+from analyzer.pathogens import CONFIG_DIR
 from analyzer.base import AnalysisContext
 from analyzer.pathogen_format import PathogenFormatAnalyzer
 from core import codons, io_utils
@@ -116,7 +124,7 @@ class PathogenConfigTests(unittest.TestCase):
 
     def test_sars_and_mers_are_two_empty_objects(self):
         for name in ('sars', 'mers'):
-            p = load_pathogen(name)
+            p = load_pathogen(name, validate=False)
             self.assertTrue(p.is_reserved())
             self.assertEqual(len(p.objects), 2)
             self.assertTrue(p.objects)
@@ -126,6 +134,18 @@ class PathogenConfigTests(unittest.TestCase):
                 for v in obj.values():
                     self.assertEqual(v, "", (name, obj))
             self.assertEqual(p.spectrum, {})
+
+    def test_reserved_configs_fail_with_actionable_error(self):
+        for name in ('sars', 'mers'):
+            with self.assertRaises(PathogenConfigError) as ctx:
+                load_pathogen(name)
+            msg = str(ctx.exception)
+            self.assertIn('没有配置数据', msg)
+            self.assertIn('--create-pathogen', msg)
+            self.assertIn('--pathogen-config', msg)
+            summary = describe_all()[name]
+            self.assertFalse(summary['usable'])
+            self.assertIn('没有配置数据', summary['issues'][0])
 
     def test_only_selected_config_is_active(self):
         p = load_pathogen('sars_cov_2')
@@ -170,6 +190,143 @@ class PathogenConfigTests(unittest.TestCase):
                              analyzer=default_analyzers(load_pathogen('sars_cov_2')))
         out, _ = voter.decode_batch([rec])
         self.assertIn('n', out)
+
+
+def _base_doc(name='custom_virus', ref=''):
+    with open(os.path.join(CONFIG_DIR, 'sars_cov_2.yaml'), encoding='utf-8') as f:
+        doc = yaml.safe_load(f)
+    doc['pathogen'] = name
+    doc['filled'] = True
+    doc['status'] = 'active'
+    doc['pending_user_content'] = False
+    doc['user_notes'] = ''
+    doc['reference'] = ref or '/tmp/demo.fasta'
+    doc['genome_length'] = 12
+    doc['max_position'] = 12
+    doc['five_digit_leading'] = []
+    return doc
+
+
+class CustomPathogenConfigTests(unittest.TestCase):
+    def test_create_template_is_arbitrary_name_and_starts_unfilled(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = create_pathogen_config('new_virus_variant', config_dir=d)
+            self.assertTrue(os.path.isfile(path))
+            self.assertTrue(path.endswith('new_virus_variant.yaml'))
+            with open(path, encoding='utf-8') as f:
+                text = f.read()
+            # YAML file content is English-only per project convention.
+            self.assertIn('# Pathogen config template', text)
+            self.assertNotIn('病原体', text)
+            with self.assertRaises(PathogenConfigError) as ctx:
+                load_pathogen('new_virus_variant', config_dir=d)
+            self.assertIn('没有配置数据', str(ctx.exception))
+
+    def test_create_template_prefills_lengths_from_local_fasta(self):
+        with tempfile.TemporaryDirectory() as d:
+            fa = pathlib.Path(d) / 'demo.fasta'
+            fa.write_text('>demo\nACGTACGTACGT\n', encoding='utf-8')
+            path = create_pathogen_config('fasta_virus', config_dir=d,
+                                          reference_fasta=str(fa))
+            with open(path, encoding='utf-8') as f:
+                doc = yaml.safe_load(f)
+            self.assertEqual(doc['reference'], str(fa))
+            self.assertEqual(doc['genome_length'], 12)
+            self.assertEqual(doc['max_position'], 12)
+
+    def test_custom_config_can_be_completed_and_loaded(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = pathlib.Path(d) / 'custom_virus.yaml'
+            doc = _base_doc('custom_virus', ref='/tmp/custom.fasta')
+            doc['nucleotide_alphabet'] = ['A', 'C', 'G', 'R']
+            doc['confusion_rules'] = {
+                'stable_letters': ['A', 'C'],
+                'easy_confusion': ['G', 'R'],
+                'stable_similarity': 0.3,
+                'easy_confusion_similarity': 0.77,
+                'identical_similarity': 1.0,
+            }
+            doc['five_digit_leading'] = ['5']
+            doc['length_ranges'] = {
+                '1': {'min': 1, 'max': 9},
+                '2': {'min': 10, 'max': 12},
+            }
+            doc['length_priors'] = {'1': 0.2, '2': 1.0}
+            doc['theory_frequency_order'] = [2, 1]
+            doc['nucleotide_spectrum'] = {'AtoC': {'relative': 0.2}}
+            path.write_text(yaml.safe_dump(doc, sort_keys=False), encoding='utf-8')
+            p = load_pathogen('custom_virus', config_dir=d)
+            self.assertEqual(p.name, 'custom_virus')
+            self.assertTrue(p.summary()['usable'])
+            self.assertIn('custom_virus', available_pathogens(d))
+            self.assertEqual(p.letter_similarity('G', 'R'), 0.77)
+            self.assertEqual(p.letter_similarity('A', 'C'), 0.3)
+            # nt-format observer uses the config, not hardcoded SARS values.
+            r = NucleotideFormatRecognizer.from_pathogen(p)
+            self.assertEqual(r.alphabet_order, ('A', 'C', 'G', 'R'))
+            self.assertEqual(r.max_position, 12)
+            self.assertEqual(r.length_ranges[2], (10, 12))
+            self.assertEqual(r.length_candidates('G12R')['2'],
+                             round(1.0 * 3.0 * 1.5, 4))
+
+    def test_incomplete_filled_config_lists_empty_attributes(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = pathlib.Path(d) / 'broken.yaml'
+            doc = _base_doc('broken', ref='/tmp/broken.fasta')
+            doc['genome_length'] = None
+            doc['confusion_rules'] = {}
+            doc['nucleotide_spectrum'] = {}
+            path.write_text(yaml.safe_dump(doc, sort_keys=False), encoding='utf-8')
+            with self.assertRaises(PathogenConfigError) as ctx:
+                load_pathogen('broken', config_dir=d)
+            msg = str(ctx.exception)
+            self.assertIn('不能用于判定', msg)
+            self.assertIn('genome_length', msg)
+            self.assertIn('confusion_rules', msg)
+            self.assertIn('nucleotide_spectrum', msg)
+
+    def test_explicit_config_path_and_file_uri(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = pathlib.Path(d) / 'explicit.yaml'
+            path.write_text(yaml.safe_dump(_base_doc('explicit', ref='/tmp/x.fasta'),
+                                           sort_keys=False), encoding='utf-8')
+            p1 = load_pathogen(config_path=str(path))
+            p2 = load_pathogen(config_path=path.as_uri())
+            self.assertEqual(p1.name, 'explicit')
+            self.assertEqual(p2.name, 'explicit')
+
+    def test_cdn_http_config_and_reference_urls(self):
+        class Handler(http.server.SimpleHTTPRequestHandler):
+            def log_message(self, *args):
+                pass
+        with tempfile.TemporaryDirectory() as d:
+            fa = pathlib.Path(d) / 'cdn.fasta'
+            fa.write_text('>cdn\nACGTACGTACGT\n', encoding='utf-8')
+            cfg = pathlib.Path(d) / 'cdn_virus.yaml'
+            doc = _base_doc('cdn_virus', ref='placeholder')
+            doc['reference'] = '__BASE__cdn.fasta'
+            cfg.write_text(yaml.safe_dump(doc, sort_keys=False), encoding='utf-8')
+            server = http.server.ThreadingHTTPServer(
+                ('127.0.0.1', 0),
+                lambda *a, **k: Handler(*a, directory=d, **k))
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            try:
+                base = 'http://127.0.0.1:%d/' % server.server_address[1]
+                text = cfg.read_text(encoding='utf-8').replace('__BASE__', base)
+                cfg.write_text(text, encoding='utf-8')
+                p = load_pathogen(config_path=base + 'cdn_virus.yaml')
+                self.assertEqual(p.reference_source(), base + 'cdn.fasta')
+                seq = io_utils.load_reference(p.reference_source())
+                self.assertEqual(len(seq), 12)
+            finally:
+                server.shutdown()
+                server.server_close()
+
+    def test_format_analyzer_refuses_reserved_profile(self):
+        p = load_pathogen('mers', validate=False)
+        with self.assertRaises(PathogenConfigError):
+            PathogenFormatAnalyzer(p)
 
 
 if __name__ == '__main__':

@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """CLI for domain-constrained OCR of Nextstrain mutation-panel screenshots.
 
-Architecture (1.5.0)
+Architecture (1.6.0)
 ---------------------
   recognizer/ : image variants, OCR engines, glued-token flow and crawled
                 mutation-regularity priors; OBSERVES and re-ranks sightings
@@ -30,7 +30,9 @@ from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from analyzer import default_analyzers, load_pathogen, describe_all, DEFAULT_PATHOGEN
+from analyzer import (default_analyzers, load_pathogen, describe_all,
+                      create_pathogen_config, PathogenConfigError,
+                      DEFAULT_PATHOGEN)
 from core import __version__, codons, consensus, engines, grammar, io_utils, layout, preprocess
 from recognizer import MutationPriors, RecognizerPipeline
 from voting import LayeredVoter
@@ -52,8 +54,11 @@ def process_one(path, args, genome, spike_ref, pipeline):
 def main():
     p = argparse.ArgumentParser(description=__doc__,
                                 formatter_class=argparse.RawTextHelpFormatter)
-    p.add_argument("--images", required=True, help="image file or directory")
-    p.add_argument("--reference", required=True, help="MN908947 full genome fasta")
+    p.add_argument("--images", help="image file or directory (required for analysis)")
+    p.add_argument("--reference", "--reference-fasta", dest="reference", default=None,
+                   help="reference genome FASTA: local path, file://, or "
+                        "http(s)/CDN URL; optional if the pathogen config "
+                        "supplies reference_fasta/reference_path/reference_url")
     p.add_argument("--family", choices=("aa", "nt"), default="aa")
     p.add_argument("--backend", default="tesseract",
                    help=f"OCR backend ({', '.join(engines.available())})")
@@ -92,10 +97,25 @@ def main():
     p.add_argument("--no-priors", action="store_true",
                    help="disable both crawled priors (1.3.0 ablation)")
     p.add_argument("--pathogen", default=DEFAULT_PATHOGEN,
-                   help="active pathogen config: sars_cov_2 / sars / mers; "
-                        "sars and mers are reserved empty interfaces")
+                   help="pathogen config name or config path/URL (default: "
+                        "sars_cov_2); any custom name is allowed when a "
+                        "matching config exists in --pathogen-dir or builtin; "
+                        "unconfigured configs fail validation with instructions")
     p.add_argument("--pathogen-dir",
-                   help="directory with sars.yaml, sars_cov_2.yaml, mers.yaml")
+                   help="directory containing custom pathogen YAML/JSON configs; "
+                        "default: mutation_panel_ocr/analyzer/pathogens")
+    p.add_argument("--pathogen-config", metavar="PATH_OR_URL",
+                   help="explicit pathogen YAML/JSON config: local path, "
+                        "file://, or http(s)/CDN URL")
+    p.add_argument("--create-pathogen", metavar="NAME",
+                   help="create a new pathogen config template and exit; use "
+                        "--pathogen-dir or --pathogen-config <local target> to "
+                        "choose where it is written")
+    p.add_argument("--check-pathogen", action="store_true",
+                   help="validate the selected pathogen config, print its "
+                        "status/issues, and exit (0 usable, 2 unusable)")
+    p.add_argument("--force", action="store_true",
+                   help="overwrite an existing template with --create-pathogen")
     p.add_argument("--no-pathogen", action="store_true",
                    help="do not load any pathogen config (1.4.0 analyzer set)")
     p.add_argument("--priors-dir",
@@ -111,8 +131,75 @@ def main():
     p.add_argument("--version", action="version", version=__version__)
     a = p.parse_args()
 
-    genome = io_utils.load_reference(a.reference)
-    spike_ref = codons.spike_reference(genome)
+    if a.create_pathogen:
+        try:
+            target = create_pathogen_config(
+                a.create_pathogen,
+                config_dir=a.pathogen_dir,
+                target_path=a.pathogen_config,
+                reference_fasta=a.reference,
+                force=a.force)
+        except PathogenConfigError as exc:
+            print("错误: %s" % exc, file=sys.stderr)
+            return 2
+        print("已创建病原体配置模板: %s" % target)
+        print("请填写模板中的空字段，并把 filled 改为 true、status 改为 active；"
+              "随后用 --check-pathogen 检查，再运行分析。")
+        return 0
+
+    if a.check_pathogen:
+        try:
+            profile = load_pathogen(
+                a.pathogen, config_dir=a.pathogen_dir,
+                config_path=a.pathogen_config, validate=False)
+        except PathogenConfigError as exc:
+            print("错误: %s" % exc, file=sys.stderr)
+            return 2
+        print(json.dumps(profile.summary(), ensure_ascii=False, indent=1))
+        if profile.validate():
+            try:
+                profile.ensure_usable()
+            except PathogenConfigError as exc:
+                print("错误: %s" % exc, file=sys.stderr)
+            return 2
+        return 0
+
+    pathogen = None
+    if not a.no_pathogen:
+        try:
+            pathogen = load_pathogen(
+                a.pathogen, config_dir=a.pathogen_dir,
+                config_path=a.pathogen_config, validate=True)
+        except PathogenConfigError as exc:
+            p.error(str(exc))
+
+    if not a.images:
+        p.error("--images is required")
+
+    ref_source = a.reference
+    if not ref_source and pathogen is not None:
+        ref_source = pathogen.reference_source()
+    if not ref_source:
+        p.error("缺少参考序列：请使用 --reference <FASTA 本地路径或 CDN/HTTP(S) URL>，"
+                "或在病原体配置中填写 reference_fasta / reference_path / "
+                "reference_url。")
+    try:
+        genome = io_utils.load_reference(ref_source)
+    except Exception as exc:
+        p.error("无法加载参考序列 %s: %s" % (ref_source, exc))
+    if pathogen is not None and pathogen.genome_length:
+        try:
+            expected_len = int(pathogen.genome_length)
+        except (TypeError, ValueError):
+            expected_len = None
+        if expected_len and len(genome) != expected_len:
+            p.error("参考序列长度 %d 与病原体 \"%s\" 配置 genome_length=%d "
+                    "不一致，请检查 FASTA 或配置文件。" %
+                    (len(genome), pathogen.name, expected_len))
+    try:
+        spike_ref = codons.spike_reference(genome)
+    except Exception:
+        spike_ref = ""
     paths = io_utils.list_images(a.images)
     if a.limit:
         paths = paths[:a.limit]
@@ -129,8 +216,6 @@ def main():
         prior = {int(k): v / mx for k, v in pj["positions"].items()
                  if v >= a.prior_min_count}
 
-    pathogen = (None if a.no_pathogen
-                else load_pathogen(a.pathogen, a.pathogen_dir))
     # ---- Stage 1: recognizer -------------------------------------------
     pipeline = RecognizerPipeline(
         genome=genome, spike_ref=spike_ref, family=a.family,
@@ -139,7 +224,7 @@ def main():
         flow_weight=a.flow_weight, priors_dir=a.priors_dir,
         spectrum_weight=0.0 if a.no_priors else a.spectrum_weight,
         convergent_weight=0.0 if a.no_priors else a.convergent_weight,
-        min_support=a.min_support)
+        min_support=a.min_support, pathogen=pathogen)
     with ThreadPoolExecutor(a.workers) as ex:
         pairs = list(ex.map(functools.partial(
             process_one, args=a, genome=genome, spike_ref=spike_ref,
@@ -201,6 +286,7 @@ def main():
         "spectrum_weight": 0.0 if a.no_priors else a.spectrum_weight,
         "convergent_weight": 0.0 if a.no_priors else a.convergent_weight,
         "pathogen": pathogen.summary() if pathogen else None,
+        "pathogen_config_path": pathogen.path if pathogen else None,
         "pathogen_configs": describe_all(a.pathogen_dir),
         "format_info_available": sum(1 for r in recs_in
                                      if getattr(r, "format_info", None)),

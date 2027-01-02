@@ -110,10 +110,91 @@ class NucleotideFormatRecognizer:
     name = "nucleotide_format"
 
     def __init__(self, genome_length=GENOME_LENGTH_TYPICAL,
-                 max_position=MAX_POSITION, window=4):
+                 max_position=MAX_POSITION, window=4,
+                 alphabet=None, stable_letters=None, easy_confusion=None,
+                 stable_similarity=None, easy_confusion_similarity=None,
+                 identical_similarity=None, five_digit_leading=None,
+                 length_ranges=None, length_priors=None,
+                 theory_frequency_order=None, rules=None,
+                 token_shape=None):
         self.genome_length = int(genome_length)
         self.max_position = int(max_position)
         self.window = int(window)
+        self.alphabet_order = tuple(
+            str(x).upper() for x in (alphabet if alphabet is not None else "TCAG"))
+        self.alphabet = frozenset(self.alphabet_order)
+        self.stable_letters_order = tuple(
+            str(x).upper() for x in (stable_letters if stable_letters is not None else "TA"))
+        self.stable_letters = frozenset(self.stable_letters_order)
+        self.easy_confusion_order = tuple(
+            str(x).upper() for x in (easy_confusion if easy_confusion is not None else "GC"))
+        self.easy_confusion = frozenset(self.easy_confusion_order)
+        self.stable_similarity = float(
+            stable_similarity if stable_similarity is not None else 0.12)
+        self.easy_confusion_similarity = float(
+            easy_confusion_similarity if easy_confusion_similarity is not None else 0.85)
+        self.identical_similarity = float(
+            identical_similarity if identical_similarity is not None else 1.0)
+        if five_digit_leading is None:
+            self.five_digit_leading = frozenset(FIVE_DIGIT_LEADING)
+        else:
+            self.five_digit_leading = frozenset(str(x) for x in five_digit_leading)
+        if length_ranges is None:
+            self.length_ranges = dict(LENGTH_RANGES)
+        else:
+            self.length_ranges = {}
+            for k, v in dict(length_ranges).items():
+                if isinstance(v, dict):
+                    lo, hi = v.get("min"), v.get("max")
+                else:
+                    lo, hi = v[0], v[1]
+                self.length_ranges[int(k)] = (int(lo), int(hi))
+        if not self.length_ranges:
+            self.length_ranges = dict(LENGTH_RANGES)
+        if length_priors is None:
+            self.length_priors = dict(LENGTH_PRIORS)
+        else:
+            self.length_priors = {int(k): float(v)
+                                  for k, v in dict(length_priors).items()}
+        if not self.length_priors:
+            self.length_priors = dict(LENGTH_PRIORS)
+        self.theory_frequency_order = list(
+            theory_frequency_order if theory_frequency_order is not None
+            else THEORY_FREQUENCY_ORDER)
+        self.rules = list(rules if rules is not None else RULES)
+        self.token_shape = token_shape or "letter + digits + letter"
+
+    @classmethod
+    def from_pathogen(cls, profile, genome_length=None):
+        """Build a format observer from an active PathogenProfile."""
+        conf = profile.doc.get("confusion_rules") or {}
+        return cls(
+            genome_length=(genome_length if genome_length is not None
+                           else profile.genome_length),
+            max_position=profile.max_position,
+            alphabet=profile.alphabet or None,
+            stable_letters=profile.stable_letters or None,
+            easy_confusion=profile.easy_confusion or None,
+            stable_similarity=conf.get("stable_similarity"),
+            easy_confusion_similarity=conf.get("easy_confusion_similarity"),
+            identical_similarity=conf.get("identical_similarity"),
+            five_digit_leading=profile.five_digit_leading,
+            length_ranges=profile.length_ranges,
+            length_priors=profile.length_priors,
+            theory_frequency_order=profile.doc.get("theory_frequency_order"),
+            rules=profile.neighbour_rules or None,
+            token_shape=profile.doc.get("token_shape") or None)
+
+    def letter_similarity(self, expected, observed):
+        """Similarity using this instance's configured alphabet rules."""
+        e, o = str(expected).upper(), str(observed).upper()
+        if e == o:
+            return self.identical_similarity
+        if e in self.easy_confusion and o in self.easy_confusion:
+            return self.easy_confusion_similarity
+        if e in self.stable_letters or o in self.stable_letters:
+            return self.stable_similarity
+        return 0.35
 
     # ---------- single token ----------
     def length_candidates(self, raw, hints=None):
@@ -131,14 +212,14 @@ class NucleotideFormatRecognizer:
         n = len(digits)
         dense = (hints or {}).get("dominant_length")
         out = {}
-        for length, (lo, hi) in LENGTH_RANGES.items():
-            w = LENGTH_PRIORS[length]
+        for length, (lo, hi) in self.length_ranges.items():
+            w = self.length_priors.get(length, 0.0)
             if length == n:
                 w *= 3.0
             # leading-digit rule for five-digit strings
-            if length == 5 and digits and digits[0] not in FIVE_DIGIT_LEADING:
+            if length == 5 and digits and digits[0] not in self.five_digit_leading:
                 w *= 0.15
-            if length == 5 and digits and digits[0] in FIVE_DIGIT_LEADING:
+            if length == 5 and digits and digits[0] in self.five_digit_leading:
                 w *= 1.5
             # range / genome bound check for the observed digit string
             if length == n:
@@ -152,18 +233,19 @@ class NucleotideFormatRecognizer:
             out[str(length)] = round(w, 4)
         return out
 
-    @staticmethod
-    def letter_scores(raw):
+    def letter_scores(self, raw):
         """Similarity of the two observed letters to the legal alphabet."""
         parts = split_raw(raw)
         if not parts:
             return {}
         l, _d, r = parts
         return {
-            "front": {b: round(letter_similarity(b, l), 3) for b in "TCAG"},
-            "end": {b: round(letter_similarity(b, r), 3) for b in "TCAG"},
-            "front_in_alphabet": l in BASES,
-            "end_in_alphabet": r in BASES,
+            "front": {b: round(self.letter_similarity(b, l), 3)
+                      for b in self.alphabet_order},
+            "end": {b: round(self.letter_similarity(b, r), 3)
+                    for b in self.alphabet_order},
+            "front_in_alphabet": l in self.alphabet,
+            "end_in_alphabet": r in self.alphabet,
         }
 
     # ---------- local geometry ----------
@@ -252,17 +334,19 @@ class NucleotideFormatRecognizer:
             })
 
         prof = {
-            "alphabet": "TCAG",
-            "stable_letters": sorted(STABLE_LETTERS),
-            "confusable_pair": "GC",
-            "token_shape": "letter + digits + letter",
+            "alphabet": "".join(self.alphabet_order),
+            "stable_letters": sorted(self.stable_letters),
+            "confusable_pair": "".join(self.easy_confusion_order),
+            "token_shape": self.token_shape,
             "genome_length": self.genome_length,
             "max_position": self.max_position,
-            "five_digit_leading": sorted(FIVE_DIGIT_LEADING),
-            "length_ranges": {str(k): list(v) for k, v in LENGTH_RANGES.items()},
-            "length_priors": {str(k): v for k, v in LENGTH_PRIORS.items()},
-            "theory_frequency_order": THEORY_FREQUENCY_ORDER,
-            "rules": RULES,
+            "five_digit_leading": sorted(self.five_digit_leading),
+            "length_ranges": {str(k): list(self.length_ranges[k])
+                              for k in sorted(self.length_ranges)},
+            "length_priors": {str(k): self.length_priors[k]
+                              for k in sorted(self.length_priors)},
+            "theory_frequency_order": self.theory_frequency_order,
+            "rules": self.rules,
             "token_count": len(items),
             "lengths": lengths,
             "density_by_length": density,

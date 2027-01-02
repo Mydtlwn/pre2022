@@ -1,17 +1,17 @@
 # -*- coding: utf-8 -*-
-"""Optional analyzer layer consuming stage-1 nucleotide format info (1.5.0).
+"""Optional analyzer layer consuming stage-1 nucleotide format info (1.6.0).
 
-This is the first consumer of the reserved pathogen interface.  It answers
-format questions using the selected YAML config plus the ``format_info``
-handed over by the recognizer: alphabet / letter confusion, digit length,
-position range, five-digit leading digit, local density and boundary hints.
+This is the first consumer of the pathogen interface.  It answers format
+questions using the selected YAML config plus the ``format_info`` handed
+over by the recognizer: alphabet / letter confusion, digit length, position
+range, five-digit leading digit, local density and boundary hints.
 
-It is inert unless BOTH the pathogen is selected (``--pathogen``) and the
-recognition is in the ``nt`` family with format information present, so the
-default amino-acid pipeline is bit-for-bit unchanged.
+The analyzer refuses to run on a reserved/unconfigured pathogen profile, so
+selecting an empty config cannot silently produce partial evidence.
 """
 from .base import Analyzer, Evidence
-from recognizer.nt_format import letter_similarity, split_raw
+from .pathogens import PathogenConfigError
+from recognizer.nt_format import split_raw
 
 
 class PathogenFormatAnalyzer(Analyzer):
@@ -20,6 +20,10 @@ class PathogenFormatAnalyzer(Analyzer):
     weight = 0.5
 
     def __init__(self, profile):
+        if profile is None:
+            raise PathogenConfigError("未提供病原体配置，无法启用 pathogen_format 层。")
+        if hasattr(profile, "ensure_usable"):
+            profile.ensure_usable()
         self.profile = profile
 
     def analyze(self, token, ctx):
@@ -32,13 +36,22 @@ class PathogenFormatAnalyzer(Analyzer):
             return [], {}
         left, digits, right = parts
         length = len(digits)
-        lo, hi = p.length_range(length) or (None, None)
+        lo, hi = p.length_range(length)
         pos = int(digits)
-        in_range = (lo is None or lo <= pos <= min(hi, int(p.max_position or 30000)))
-        leading_ok = (length != 5 or not digits or
-                      str(digits[0]) in {str(x) for x in p.five_digit_leading})
-        sim_left = max((letter_similarity(b, left) for b in "TCAG"), default=0.0)
-        sim_right = max((letter_similarity(b, right) for b in "TCAG"), default=0.0)
+        max_pos = int(p.max_position or 30000)
+        lower = lo if lo is not None else 0
+        upper = min(hi if hi is not None else max_pos, max_pos)
+        in_range = (lower <= pos <= upper)
+        alphabet = [str(x).upper() for x in (p.alphabet or ["T", "C", "A", "G"])]
+        if length == 5:
+            leading_ok = bool(digits) and (
+                digits[0] in {str(x) for x in p.five_digit_leading})
+        else:
+            leading_ok = True
+        sim_left = max((p.letter_similarity(b, left) for b in alphabet),
+                       default=0.0)
+        sim_right = max((p.letter_similarity(b, right) for b in alphabet),
+                        default=0.0)
         hint = next((h for h in info.get("token_hints", [])
                      if h.get("raw") == getattr(ctx, "raw", "")), None)
         facts = {
@@ -64,7 +77,7 @@ class PathogenFormatAnalyzer(Analyzer):
             score -= 0.4
         if not leading_ok:
             ev.append(Evidence(self.layer, -0.4,
-                               "five-digit leading digit is not 1 or 2"))
+                               "five-digit leading digit is not allowed by config"))
             score -= 0.4
         if p.length_prior(length):
             s = 0.2 * p.length_prior(length)
