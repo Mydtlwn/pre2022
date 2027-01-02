@@ -1,6 +1,8 @@
+# DEFAULT OFF: this profile stays off unless --mode game selects it explicitly.
 # Game profile: active only when a game is in play (--mode game).
 # Scene functions, game definitions, initialization and switches live here.
 profile: game
+default_active: false
 enabled: false
 extends: work
 description: Configurable games with scene functions, game definitions and init.

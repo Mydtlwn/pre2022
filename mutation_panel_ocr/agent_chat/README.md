@@ -59,6 +59,20 @@ other yaml files are reported but never applied.
 | `galgame.yaml` | `--mode galgame` | story-driven play: chapters, branches, characters |
 | `robot.yaml` | `--mode robot` | embodied intelligence, IoT accounts/devices/apps, key references, design routes, external/internal APIs |
 
+**Default switch contract (enforced, not just documented).** `work.yaml` is
+the only default-on profile. `game.yaml`, `galgame.yaml` and `robot.yaml` are
+default off. Each yaml states this twice in data: a top-level `enabled`, a
+`switches.enabled` gate, and `default_active`; `room.json` declares
+`default_profile`, `default_active_profiles: ["work"]` and
+`default_inactive_profiles: ["game","galgame","robot"]`. `ProfileManager`
+validates these on startup and raises `ValueError` if any non-default file
+is switched on, if the default file is switched off, or if a flag is missing.
+`room.json`'s two default fields are cross-checked by the engine. Switches
+are **fail-closed**: a profile without an explicit `enabled` value is off,
+so a missing field can never turn a game or robot mode on by accident.
+`--mode game|galgame|robot` auto-enables that profile only at runtime for that
+invocation; it never rewrites the yaml files.
+
 Relations between the files:
 
 * All four `uses` the same four base JSON files (identities, models, roles,
@@ -196,9 +210,10 @@ are enforced by the viewer-bound store, not by convention.
 python3 -m unittest discover -s agent_chat/tests -p 'test_*.py' -v
 ```
 
-34 tests cover plate parsing, capacity ceilings and the 2->3 user upgrade,
+39 tests cover plate parsing, capacity ceilings and the 2->3 user upgrade,
 non-self judgement, cross-box access denial, private-note isolation, trigger
 activation and silence, external reply consumption, judgement-matrix coverage
 of human users, configuration templates being explicitly unimplemented, and
-profile chains, mode selection, switches, CLI settings, initialization and
-yaml parser agreement.
+profile chains, mode selection, switches, CLI settings, initialization,
+yaml parser agreement, the default-on/default-off contract, fail-closed
+missing switches and room default cross-checks.

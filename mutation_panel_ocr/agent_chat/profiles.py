@@ -219,7 +219,41 @@ class ProfileManager:
         self.selected_explicit = bool(mode and mode not in ("auto", default_mode))
         self.auto_enable_on_select = auto_enable_on_select
         self.notes = []
+        self._check_defaults()
         self._resolve()
+
+    def _check_defaults(self):
+        """Fail fast if the static default-on / default-off contract is broken.
+
+        Exactly one profile (``default_mode``, normally work.yaml) may be on
+        by default. Every other profile must declare ``enabled: false``,
+        ``switches.enabled: false`` and ``default_active: false``. A missing
+        or mistyped switch is rejected rather than silently treated as on.
+        """
+        if self.default_mode not in PROFILE_FILES:
+            raise ValueError("unknown default_mode: " + str(self.default_mode))
+        problems = []
+        for name, fn in PROFILE_FILES.items():
+            d = self.docs.get(name)
+            if d is None:
+                continue
+            want = (name == self.default_mode)
+            sw = d.get("switches")
+            sw_enabled = sw.get("enabled") if isinstance(sw, dict) else None
+            for label, got in (("enabled", d.get("enabled")),
+                               ("switches.enabled", sw_enabled),
+                               ("default_active", d.get("default_active"))):
+                if got is not want:
+                    problems.append("%s: %s=%r (expected %r)"
+                                    % (fn, label, got, want))
+        if self.default_mode not in self.docs:
+            problems.append("default profile %s.yaml is missing"
+                            % self.default_mode)
+        if problems:
+            raise ValueError(
+                "profile default invariant violated; exactly one default-on "
+                "profile (%s) is allowed: %s"
+                % (self.default_mode, "; ".join(problems)))
 
     # ---------- resolution ----------
     def _chain(self):
@@ -257,7 +291,9 @@ class ProfileManager:
                 and eff["switches"].get("enabled") is False):
             eff["switches"]["enabled"] = True
             self.notes.append("mode selection auto-enabled switches.enabled")
-        eff["active"] = bool(eff["switches"].get("enabled", True))
+        # Fail closed: a profile with no explicit enabled switch is off,
+        # so a missing field can never turn a non-default mode on by accident.
+        eff["active"] = bool(eff["switches"].get("enabled", False))
         self.effective = eff
 
     # ---------- effect on the shared base config ----------
@@ -299,6 +335,11 @@ class ProfileManager:
                 "selected": name == self.selected,
             }
         return {"mode": self.selected, "selected": self.selected,
+                "default_mode": self.default_mode,
+                "defaults": ("exactly one default-on profile (%s); game, "
+                             "galgame and robot are default off and only "
+                             "become active when --mode selects them"
+                             % self.default_mode),
                 "chain": list(self.chain), "active": self.effective["active"],
                 "files": files,
                 "switches": dict(self.effective.get("switches", {})),

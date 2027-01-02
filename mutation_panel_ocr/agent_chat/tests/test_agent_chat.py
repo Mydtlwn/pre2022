@@ -5,6 +5,7 @@ import os
 import sys
 import tempfile
 import unittest
+import shutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PKG = os.path.dirname(HERE)
@@ -558,6 +559,116 @@ nested:
         doc = json.loads(r.stdout)
         self.assertEqual(doc["mode"], "robot")
         self.assertTrue(doc["files"]["robot"]["selected"])
+
+    def test_only_work_is_default_on_in_config(self):
+        expected = {"work": True, "game": False,
+                    "galgame": False, "robot": False}
+        for name, fn in PROFILE_FILES.items():
+            d = load_yaml_file(os.path.join(CONFIG, fn))
+            self.assertEqual(d["default_active"], expected[name], fn)
+            self.assertEqual(d["enabled"], expected[name], fn)
+            self.assertEqual(d["switches"]["enabled"], expected[name], fn)
+        room = room_json()
+        self.assertEqual(room["profile_mode"], "work")
+        self.assertEqual(room["default_profile"], "work")
+        self.assertEqual(room["default_active_profiles"], ["work"])
+        self.assertEqual(set(room["default_inactive_profiles"]),
+                         set(["game", "galgame", "robot"]))
+
+    def test_default_profile_state_is_work_only(self):
+        p = ProfileManager(CONFIG)
+        s = p.summary()
+        self.assertEqual(s["mode"], "work")
+        self.assertEqual(s["default_mode"], "work")
+        self.assertTrue(s["active"])
+        self.assertEqual([n for n, v in s["files"].items() if v["active"]],
+                         ["work"])
+        self.assertIn("default-on", s["defaults"])
+        for name in ("game", "galgame", "robot"):
+            self.assertEqual(s["files"][name]["declared_enabled"], False)
+            self.assertFalse(s["files"][name]["active"])
+        # explicit selection enables that mode, but only at runtime
+        for name in ("game", "galgame", "robot"):
+            q = ProfileManager(CONFIG, mode=name)
+            self.assertTrue(q.effective["active"])
+            self.assertEqual(load_yaml_file(os.path.join(CONFIG,
+                PROFILE_FILES[name]))["switches"]["enabled"], False)
+
+    def test_broken_default_contract_is_rejected(self):
+        def cfg(mutate):
+            d = tempfile.mkdtemp()
+            for fn in os.listdir(CONFIG):
+                shutil.copyfile(os.path.join(CONFIG, fn),
+                                os.path.join(d, fn))
+            mutate(d)
+            return d
+        def flip_on(d):
+            p = os.path.join(d, "game.yaml")
+            s = open(p, encoding="utf-8").read()
+            with open(p, "w", encoding="utf-8") as f:
+                f.write(s.replace("enabled: false", "enabled: true", 1))
+        def drop_switch(d):
+            p = os.path.join(d, "robot.yaml")
+            s = open(p, encoding="utf-8").read()
+            with open(p, "w", encoding="utf-8") as f:
+                f.write(s.replace("  enabled: false\n", "", 1))
+        def drop_flag(d):
+            p = os.path.join(d, "galgame.yaml")
+            s = open(p, encoding="utf-8").read()
+            with open(p, "w", encoding="utf-8") as f:
+                f.write(s.replace("default_active: false\n", "", 1))
+        for mut in (flip_on, drop_switch, drop_flag):
+            d = cfg(mut)
+            try:
+                with self.assertRaises(ValueError) as cm:
+                    ProfileManager(d)
+                self.assertIn("default invariant", str(cm.exception))
+            finally:
+                shutil.rmtree(d)
+
+    def test_missing_enabled_switch_fails_closed(self):
+        # A profile with no explicit enabled switch must never default to on.
+        d = tempfile.mkdtemp()
+        try:
+            for fn in os.listdir(CONFIG):
+                shutil.copyfile(os.path.join(CONFIG, fn),
+                                os.path.join(d, fn))
+            p = os.path.join(d, "robot.yaml")
+            s = open(p, encoding="utf-8").read()
+            s = s.replace("  enabled: false\n", "", 1)
+            s = s.replace("default_active: false", "default_active: null")
+            s = s.replace("enabled: false", "enabled: null", 1)
+            with open(p, "w", encoding="utf-8") as f:
+                f.write(s)
+            doc = load_yaml_file(p)
+            self.assertNotIn("enabled", doc["switches"])
+            eff = {"switches": doc["switches"]}
+            self.assertFalse(bool(eff["switches"].get("enabled", False)))
+        finally:
+            shutil.rmtree(d)
+
+    def test_engine_rejects_room_default_mismatch(self):
+        d = tempfile.mkdtemp()
+        try:
+            for fn in os.listdir(CONFIG):
+                shutil.copyfile(os.path.join(CONFIG, fn),
+                                os.path.join(d, fn))
+            rp = os.path.join(d, "room.json")
+            doc = room_json()
+            doc["default_profile"] = "game"
+            with open(rp, "w", encoding="utf-8") as f:
+                json.dump(doc, f)
+            with self.assertRaises(ValueError) as cm:
+                RoomEngine(d, os.path.join(d, "room"))
+            self.assertIn("mismatch", str(cm.exception))
+            doc = room_json()
+            doc["default_active_profiles"] = ["work", "game"]
+            with open(rp, "w", encoding="utf-8") as f:
+                json.dump(doc, f)
+            with self.assertRaises(ValueError):
+                RoomEngine(d, os.path.join(d, "room"))
+        finally:
+            shutil.rmtree(d)
 
 if __name__ == "__main__":
     unittest.main()

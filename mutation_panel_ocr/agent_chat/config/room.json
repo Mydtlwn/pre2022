@@ -28,5 +28,14 @@
  },
  "note": "Initial conditions only. Nothing here is fixed: scenario, roster, roles, triggers, backends and rules are all configuration. See examples/ for future scenario templates.",
  "profile_mode": "work",
- "profile_note": "Selects which yaml profile is active by default; --mode overrides it. Work mode means game.yaml, galgame.yaml and robot.yaml do not take effect."
+ "profile_note": "Selects which yaml profile is active by default; --mode overrides it. work.yaml is the only default-on profile; game.yaml, galgame.yaml and robot.yaml are default off and take effect only when --mode selects them.",
+ "default_profile": "work",
+ "default_active_profiles": [
+  "work"
+ ],
+ "default_inactive_profiles": [
+  "game",
+  "galgame",
+  "robot"
+ ]
 }

@@ -1,8 +1,10 @@
+# DEFAULT OFF: this profile stays off unless --mode robot selects it explicitly.
 # Robot profile: active only with --mode robot. Embodied agents and IoT.
 # Configuration only. This tool never contacts a device, account, app, model
 # or API. Addresses, paths and credential references are left empty for the
 # user to fill; never inline a private key or secret in this file.
 profile: robot
+default_active: false
 enabled: false
 extends: work
 description: Embodied intelligence and IoT config, design routes and external/internal API surfaces.

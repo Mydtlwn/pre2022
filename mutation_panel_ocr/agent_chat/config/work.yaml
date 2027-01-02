@@ -1,7 +1,9 @@
+# DEFAULT ON: work.yaml is the only profile active by default (room.json profile_mode).
 # Work profile: the default active mode.  No game definitions are applied.
 # Example: different AI models acting as biologists in a work task; roles,
 # domains, triggers and silence-by-default come from roles.json.
 profile: work
+default_active: true
 enabled: true
 extends: null
 description: Work tasks and specialist panels. Game scenarios do not take effect here.

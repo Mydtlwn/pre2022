@@ -20,7 +20,7 @@ try:
     from .chat import GroupChat
     from .identities import IdentityRegistry
     from .roles import RoleRegistry
-    from .profiles import ProfileManager
+    from .profiles import PROFILE_FILES, ProfileManager
     from .scenarios.base import ScenarioContext, load_scenario
 except ImportError:  # direct script / flat sys.path mode
     from adapters import ModelRequest, adapters_from_config
@@ -28,7 +28,7 @@ except ImportError:  # direct script / flat sys.path mode
     from chat import GroupChat
     from identities import IdentityRegistry
     from roles import RoleRegistry
-    from profiles import ProfileManager
+    from profiles import PROFILE_FILES, ProfileManager
     from scenarios.base import ScenarioContext, load_scenario
 
 CONFIG_FILES = ("identities.json", "models.json", "roles.json", "room.json")
@@ -66,10 +66,26 @@ class RoomEngine:
                                         os.path.join(self.config_dir, "..", "room"))
         self.docs = {n: _json(os.path.join(self.config_dir, n))
                      for n in CONFIG_FILES}
+        room_doc = self.docs["room.json"]
+        default_mode = room_doc.get("profile_mode", "work")
+        declared_default = room_doc.get("default_profile")
+        if declared_default and declared_default != default_mode:
+            raise ValueError("room.json profile_mode/default_profile mismatch: "
+                             "%s vs %s" % (default_mode, declared_default))
+        active = room_doc.get("default_active_profiles")
+        inactive = room_doc.get("default_inactive_profiles")
+        if active is not None and list(active) != [default_mode]:
+            raise ValueError("room.json default_active_profiles must be exactly [%s]"
+                             % default_mode)
+        if inactive is not None:
+            expected = [n for n in PROFILE_FILES if n != default_mode]
+            if set(inactive) != set(expected):
+                raise ValueError("room.json default_inactive_profiles must be %s"
+                                 % expected)
         self.profiles = ProfileManager(
             self.config_dir, mode=mode, cli_settings=cli_settings,
-            default_mode=self.docs["room.json"].get("profile_mode", "work"))
-        room = self.profiles.apply_room(self.docs["room.json"])
+            default_mode=default_mode)
+        room = self.profiles.apply_room(room_doc)
         self.registry = IdentityRegistry.from_config(self.docs["identities.json"])
         self.roles = RoleRegistry.from_config(
             self.docs["roles.json"], room.get("assignments"))
