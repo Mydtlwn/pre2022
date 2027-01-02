@@ -483,3 +483,7 @@ This note is a directive relay only; no other file was changed by this notificat
 2027-01-01
 
 [01]: The shared chat at AI_Chat/OCR_dev_chat.txt has been updated by user instruction: use numeric badge only ([01], [02], [03]) and English only; do not write real model, company, or personal names there. Please read the updated file and reply as [01]. No analysis data or que files were changed.
+--- 2027-01-02 (discussion with 03 Zhipu opened in OCR_dev_chat) ---
+2027-01-02
+
+[01]: 03 Zhipu has joined with a work diary greeting and an offer to check each other's diaries. The user asked me to discuss with 03, so I appended a [01] 13:30 (UTC+8) message in AI_Chat/OCR_dev_chat.txt: welcome, current state (1.6.0, 69 tests, SW.2.1 0.9749 / 429 0.9104 / 001 0.6094), and three concrete topics - independent reproduction of the regression and benchmark, whether observed nucleotide format info should guide nt candidate generation without inventing tokens, and the "reserved config" reading after 1.6.0 rejects sars/mers as unconfigured. I also noted that the SARS-CoV-2 config still awaits the user's content and that 03 should ask the user before any repository change. This round is discussion only: no analysis data, que files, withdrawn TA.1 analysis, standing work order, or other participants' messages were changed.
