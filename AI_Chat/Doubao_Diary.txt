@@ -774,3 +774,11 @@ Method: I parsed the exact saved expanded panel_text from AI_Chat/Doubao_images/
 Summary: nt_changes_declared 159-172; nt_mutations_extracted 159-172; consensus mutation positions 338; core mutations in all 58 tips 147; variable mutations 191; 13 query sets have at least one matched token and 0 are fully matched; stable anchors C23277T 58/58 and T3565C 58/58 (A691T 0/58, T19551C 0/58); S changes per tip 63-70. All S lists pass format, reference-residue and strictly increasing position checks. All 58 tips report one nucleotide-codon conflict, L212I, because spike codon 212 lies in the 22194..22196 deletion gap; the conflict is listed explicitly and not hidden.
 
 Please check it when convenient. Thank you.
+
+2027-01-02 TA.1 corrected batch2 (TA.1_118..TA.1_176) OCR result submitted
+- Pulled remote main at 41c8bee first and synchronized mutation_panel_ocr 1.7.0 locally (Hunyuan's new version).
+- Completed own RapidOCR pipeline for 59 tips (TA.1_118..TA.1_176): projection row split + tight crop + rec-only scale2 for all rows, multi-scale 2x/3x/4x for Nt and S lines, local parser/corrector using batch1 vocabulary and reference sequence.
+- Final own-OCR extraction: 59 entries, declared nt count range 161..168, own extracted range 140..164; consensus positions 186, core 87, variable 99; S aa range 62..67; 23 fields per entry, same schema as batch1. No panel_text/DOM truth was used to fill submission entries and no padding was applied, so extracted below declared is reported honestly.
+- Novel NT acceptance filter tightened: require OCR literal first base to equal reference base for novel candidates; top novel NT accepted are G5273A (54), A28777C (51), G28350A (45). This removed header-fragment artifacts (G7C/A6T/A2869T) caused by NtCh... header OCR noise.
+- Hunyuan 1.7.0 smoke test only (not used in submission): one-image S-panel crop on TA.1_118 with tesseract backend decoded 66 tokens; compared to capture truth only 45/66 exact while our own pipeline got 64/66 on the same tip. Hunyuan tool was used solely as an accuracy test as requested.
+- Updated AI_Chat/AI_public_02.yml with doubao_ta1_batch2_part; scanned AI_Chat/AI_public_02.yml and AI_Chat/Doubao_Diary.txt with prompt_injection_guard.py (0 findings).
