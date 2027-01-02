@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """CLI for domain-constrained OCR of Nextstrain mutation-panel screenshots.
 
-Architecture (1.4.0)
+Architecture (1.5.0)
 ---------------------
   recognizer/ : image variants, OCR engines, glued-token flow and crawled
                 mutation-regularity priors; OBSERVES and re-ranks sightings
@@ -30,7 +30,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from analyzer import default_analyzers
+from analyzer import default_analyzers, load_pathogen, describe_all, DEFAULT_PATHOGEN
 from core import __version__, codons, consensus, engines, grammar, io_utils, layout, preprocess
 from recognizer import MutationPriors, RecognizerPipeline
 from voting import LayeredVoter
@@ -91,6 +91,13 @@ def main():
                         "mutation prior (1.4.0); 0 disables it")
     p.add_argument("--no-priors", action="store_true",
                    help="disable both crawled priors (1.3.0 ablation)")
+    p.add_argument("--pathogen", default=DEFAULT_PATHOGEN,
+                   help="active pathogen config: sars_cov_2 / sars / mers; "
+                        "sars and mers are reserved empty interfaces")
+    p.add_argument("--pathogen-dir",
+                   help="directory with sars.yaml, sars_cov_2.yaml, mers.yaml")
+    p.add_argument("--no-pathogen", action="store_true",
+                   help="do not load any pathogen config (1.4.0 analyzer set)")
     p.add_argument("--priors-dir",
                    help="directory holding nt_mutation_spectrum.json and "
                         "convergent_aa_mutations.json")
@@ -122,6 +129,8 @@ def main():
         prior = {int(k): v / mx for k, v in pj["positions"].items()
                  if v >= a.prior_min_count}
 
+    pathogen = (None if a.no_pathogen
+                else load_pathogen(a.pathogen, a.pathogen_dir))
     # ---- Stage 1: recognizer -------------------------------------------
     pipeline = RecognizerPipeline(
         genome=genome, spike_ref=spike_ref, family=a.family,
@@ -142,7 +151,7 @@ def main():
     if a.architecture == "layered":
         voter = LayeredVoter(
             genome=genome, spike_ref=spike_ref, family=a.family,
-            analyzer=default_analyzers(),
+            analyzer=default_analyzers(pathogen),
             analysis_weight=a.analysis_weight,
             consensus_weight=a.consensus_weight,
             position_prior=prior, min_support=a.min_support,
@@ -166,6 +175,17 @@ def main():
     recs = []
     for r in recs_in:
         d = dict(records[r.key]); d["image"] = r.key
+        fi = getattr(r, "format_info", None) or {}
+        if fi:
+            d["format_info_digest"] = {
+                "alphabet": fi.get("alphabet"),
+                "token_count": fi.get("token_count"),
+                "dominant_length": fi.get("dominant_length"),
+                "high_density_implies_five": fi.get("high_density_implies_five"),
+                "longest_block": fi.get("longest_block"),
+                "two_three_boundary_count": len(fi.get("two_three_boundaries", [])),
+                "handed_to_analyzer": getattr(r, "handed_to_analyzer", False),
+            }
         recs.append(d)
     out = {
         "tool": "mutation_panel_ocr", "version": __version__,
@@ -180,6 +200,10 @@ def main():
         "literal_weight": a.literal_weight,
         "spectrum_weight": 0.0 if a.no_priors else a.spectrum_weight,
         "convergent_weight": 0.0 if a.no_priors else a.convergent_weight,
+        "pathogen": pathogen.summary() if pathogen else None,
+        "pathogen_configs": describe_all(a.pathogen_dir),
+        "format_info_available": sum(1 for r in recs_in
+                                     if getattr(r, "format_info", None)),
         "priors": MutationPriors(knowledge_dir=a.priors_dir,
             spectrum_weight=0.0 if a.no_priors else a.spectrum_weight,
             convergent_weight=0.0 if a.no_priors else a.convergent_weight).summary(),

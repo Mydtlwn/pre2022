@@ -6,10 +6,13 @@ it into the layered architecture, decides when the glued-token rescue is
 needed (a structural decision), and applies the crawled mutation-regularity
 priors to the sighting weights (1.4.0).  Priors never add or remove tokens.
 """
+import functools
+
 from core import consensus, grammar, io_utils, layout
 
 from .base import Observation
 from .flow import FlowRecognizer
+from .nt_format import NucleotideFormatRecognizer
 from .priors import MutationPriors
 from .variants import VariantRecognizer
 
@@ -22,7 +25,8 @@ class RecognizerPipeline:
                  segment_fn=None, decoder="v2", position_prior=None,
                  psms=(6, 4), flow_weight=0.5, priors=None,
                  priors_dir=None, spectrum_weight=1.0,
-                 convergent_weight=1.0, min_support=0.5):
+                 convergent_weight=1.0, min_support=0.5,
+                 nt_format=True):
         self.genome = genome
         self.spike_ref = spike_ref
         self.family = family
@@ -39,10 +43,15 @@ class RecognizerPipeline:
             knowledge_dir=priors_dir, spectrum_weight=spectrum_weight,
             convergent_weight=convergent_weight)
         self.min_support = min_support
+        self.nt_format = (NucleotideFormatRecognizer(
+            genome_length=len(genome)) if family == "nt" and nt_format else None)
+        # NOTE: a conditional expression inside a lambda body silently
+        # returned a *function* for the nt family (1.4.0 bug); explicit
+        # partials bind the reference once and behave the same for both.
         self.candidate_fn = (
-            lambda raw: grammar.aa_candidates(raw, spike_ref)
+            functools.partial(grammar.aa_candidates, spike_ref=spike_ref)
             if family == "aa" else
-            lambda raw: grammar.nt_candidates(raw, genome))
+            functools.partial(grammar.nt_candidates, genome=genome))
 
     def recognize_image(self, path):
         from PIL import Image
@@ -107,4 +116,8 @@ class RecognizerPipeline:
         # re-rank EXISTING sightings only; no candidate is added or removed.
         self.priors.apply(rec, self.genome, self.spike_ref, self.family,
                           min_support=self.min_support)
+        # 1.5.0: the nucleotide format observer runs last in stage 1 and
+        # hands its format_info to the analyzer (analysis context).
+        if self.nt_format is not None:
+            self.nt_format.apply(rec, segment_fn=self.segment_fn)
         return obs

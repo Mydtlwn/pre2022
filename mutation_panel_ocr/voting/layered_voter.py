@@ -63,7 +63,8 @@ class LayeredVoter:
             ctx_common = dict(genome=self.genome, spike_ref=self.spike_ref,
                               family=self.family, own_nt=own, pool=pool,
                               position_prior=self.position_prior,
-                              declared=r.declared)
+                              declared=r.declared,
+                              format_info=getattr(r, "format_info", {}) or {})
             # Stage-1 provenance -> stage-2 context (was missing in 1.2.1)
             prov = getattr(r, "provenance", {}) or {}
             obs_kind = {o.token: o.kind for o in r.observations if o.kind}

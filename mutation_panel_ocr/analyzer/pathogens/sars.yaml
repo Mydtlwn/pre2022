@@ -1,0 +1,28 @@
+# Reserved pathogen interface: SARS.
+# Two objects; every attribute value of both objects is an empty string.
+# Content is supplied later; this file only reserves the shape of the config.
+pathogen: sars
+filled: false
+status: reserved
+objects:
+  - reference: ""
+    genome_length: ""
+    max_position: ""
+    nucleotide_alphabet: ""
+    confusion_rules: ""
+    token_shape: ""
+    five_digit_leading: ""
+    length_ranges: ""
+    length_priors: ""
+    neighbour_rules: ""
+    spectrum: ""
+    recurrent_mutations: ""
+  - analyzer_layer: ""
+    easy_confusion: ""
+    stable_letters: ""
+    high_density_length: ""
+    left_of_five_digit: ""
+    two_three_boundary: ""
+    named_patterns: ""
+    pending_user_content: ""
+    user_notes: ""

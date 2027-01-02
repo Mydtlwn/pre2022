@@ -2,8 +2,59 @@
 
 Domain-constrained OCR for **SARS-CoV-2 Nextstrain mutation-panel screenshots**.
 
-Version 1.4.0 (crawled mutation-regularity priors in the recognizer). Pure local pipeline: no network calls, no hosted OCR service,
+Version 1.5.0 (nucleotide format observation in the recognizer, reserved three-pathogen analyzer interface). Pure local pipeline: no network calls, no hosted OCR service,
 no model download. Input = screenshot images + the MN908947 reference genome.
+
+## 1.5.0 changes
+
+### Stage 1: nucleotide format observation, then hand-off to the analyzer
+
+`recognizer/nt_format.py` encodes the user's format rules as explicit,
+reportable knowledge (no biological judgement):
+
+| Rule | Implementation |
+|---|---|
+| Alphabet only T, C, A, G | `BASES` and `letter_scores` |
+| T/A not easily confused, G/C easily confused | `letter_similarity`: G<->C 0.85, T/A 0.12, identical 1.0 |
+| Letter + digits + letter | `split_raw`, `TOKEN_SHAPE` |
+| Positions 1..~29000+, some up to 30000 | `genome_length` 29903, `max_position` 30000 |
+| Five digits only lead with 1 or 2; otherwise 2-4 digits | `FIVE_DIGIT_LEADING`, down-weighted five-digit candidate |
+| One digit rare | lowest `length_prior` |
+| 4 digits = 1000-9999; fewer than 5-digit, more than 2/3-digit | `LENGTH_RANGES`, `THEORY_FREQUENCY_ORDER` |
+| 10-99 may hold more mutations than 100-999 | `length_priors[2] >= length_priors[3]` |
+| High-density length block is likely five-digit | `dominant_length`, `high_density_implies_five` |
+| Longest nearby block likely nucleotide, may also be highest-length | `longest_block`, `highest_length_block`, `longest_is_highest`; prose-only blocks excluded |
+| Four-digit block expected left of a five-digit block | `left_of_five_digit_blocks[].expect_four` |
+| Walk lengths on both sides; obvious difference marks the 2/3-digit boundary | `token_hints[].left_lengths/right_lengths`, `boundary_points`, `two_three_boundaries` |
+
+`apply()` writes `Recognition.format_info` and per-observation format hints;
+the layered voter passes it into `AnalysisContext.format_info`, so the
+recognizer's observations are handed to the analyzer instead of being lost.
+
+Also fixed a latent 1.4.0 bug: an inline conditional inside the candidate
+lambda made the `nt` family bind a function rather than candidates. Explicit
+`functools.partial` now binds both families identically.
+
+### Stage 2: reserved three-pathogen interface
+
+`analyzer/pathogens.py` plus three files under `analyzer/pathogens/`:
+
+| Config | State | Content |
+|---|---|---|
+| `sars_cov_2.yaml` | active | 1.4.0-compiled regularities: 12 substitution rates, 15 recurrent spike tokens, FLiRT/FLuQE, confusion rules, length ranges/priors, neighbour rules. `pending_user_content: true`, `user_notes: ""` |
+| `sars.yaml` | reserved | exactly two objects, every attribute value `""` |
+| `mers.yaml` | reserved | exactly two objects, every attribute value `""` |
+
+`load_pathogen(name)` activates exactly one config; `describe_all()` is for
+reporting only. `default_analyzers(pathogen=None)` keeps the eight 1.4.0
+layers bit-for-bit unchanged; passing a profile appends the optional
+`PathogenFormatAnalyzer` layer, which is inert for the `aa` family and uses
+both the config and `format_info` for `nt`.
+
+New CLI: `--pathogen` (default `sars_cov_2`), `--pathogen-dir`,
+`--no-pathogen`; output records the active profile, all three config states
+and a `format_info_digest` per image. 61 unit tests; all three 1.4.0 datasets
+unchanged (SW.2.1 0.9749, TA.1_429 0.9104, TA.1_001 0.6094).
 
 ## 1.4.0 changes
 
@@ -196,7 +247,7 @@ Useful flags: `--family nt`, `--box`, `--no-nt-segment`, `--workers`,
 `--limit`, `--consensus-weight`, `--analysis-weight`,
 `--literal-weight` (1.3.0, default 1.5), `--spectrum-weight` /
 `--convergent-weight` (1.4.0, default 1.0), `--no-priors`, `--priors-dir`,
-`--decoder v1`,
+`--pathogen` / `--pathogen-dir` / `--no-pathogen` (1.5.0), `--decoder v1`,
 `--architecture legacy`, `--whitelist`, `--position-prior` with
 `--prior-min-count`.
 
@@ -231,8 +282,8 @@ One JSON document with `architecture`, `layers`, `image_count`,
 | Path | Purpose |
 |---|---|
 | `panel_ocr.py` | CLI, wires the three stages |
-| `recognizer/` | stage 1: observation + crawled regularity priors (`priors.py`, `knowledge/`) |
-| `analyzer/` | stage 2: eight analysis layers |
+| `recognizer/` | stage 1: observation + nucleotide format (`nt_format.py`) + crawled regularity priors (`priors.py`, `knowledge/`) |
+| `analyzer/` | stage 2: eight analysis layers + optional pathogen format layer (`pathogens/`) |
 | `voting/` | stage 3: layered screen and vote |
 | `core/preprocess.py` | image variants |
 | `core/engines.py` | OCR backend registry |
@@ -241,7 +292,7 @@ One JSON document with `architecture`, `layers`, `image_count`,
 | `core/layout.py` | glued-token flow-scan decoder |
 | `core/consensus.py` | legacy consensus (comparison path) |
 | `core/io_utils.py` | reference loading, panel segmentation |
-| `tests/` | 47 unit tests |
+| `tests/` | 61 unit tests |
 | `benchmarks/evaluate.py` | reproducible evaluation |
 | `benchmarks/ocr_text_cache.json` | cached raw OCR texts used by the benchmark |
 

@@ -1,0 +1,151 @@
+# Active pathogen interface: SARS-CoV-2.
+# Current content is the open-source regularity set compiled in 1.4.0
+# (Bloom lab synonymous substitution rates, pango lineage_notes recurrence,
+# covSPECTRUM collection 42, MurrellGroup and neherlab sources).
+# The user said further content will be supplied later; user_notes is
+# deliberately empty and pending_user_content is true, so nothing is invented.
+pathogen: sars_cov_2
+filled: true
+status: active
+pending_user_content: true
+user_notes: ""
+reference: MN908947
+genome_length: 29903
+max_position: 30000
+token_shape: letter + digits + letter
+nucleotide_alphabet:
+  - T
+  - C
+  - A
+  - G
+confusion_rules:
+  stable_letters:
+    - T
+    - A
+  easy_confusion:
+    - G
+    - C
+  stable_similarity: 0.12
+  easy_confusion_similarity: 0.85
+  identical_similarity: 1.0
+five_digit_leading:
+  - "1"
+  - "2"
+length_ranges:
+  "1":
+    min: 1
+    max: 9
+  "2":
+    min: 10
+    max: 99
+  "3":
+    min: 100
+    max: 999
+  "4":
+    min: 1000
+    max: 9999
+  "5":
+    min: 10000
+    max: 29999
+length_priors:
+  "5": 1.0
+  "4": 0.6
+  "2": 0.35
+  "3": 0.3
+  "1": 0.05
+theory_frequency_order:
+  - 5
+  - 4
+  - 2
+  - 3
+  - 1
+neighbour_rules:
+  - "alphabet is exactly T, C, A, G"
+  - "T and A are stable; G and C are easily confused"
+  - "five-digit positions only start with 1 or 2; other leading digits point to 2-4 digits"
+  - "one-digit positions are rare"
+  - "a high-density local length block is most likely five-digit"
+  - "the longest nearby block is very likely a nucleotide block and may also be the highest-length block"
+  - "a four-digit block is expected immediately left of a five-digit block"
+  - "four digits = 1000-9999: fewer than five-digit, more than 2/3-digit"
+  - "10-99 may contain more mutations than 100-999"
+  - "compute lengths on both sides one by one; an obvious length difference marks the 2/3-digit boundary"
+nucleotide_spectrum:
+  AtoC:
+    relative: 0.0143
+    median_rate: 0.04365
+  AtoG:
+    relative: 0.1266
+    median_rate: 0.38712
+  AtoT:
+    relative: 0.0365
+    median_rate: 0.1117
+  CtoA:
+    relative: 0.0677
+    median_rate: 0.20691
+  CtoG:
+    relative: 0.0115
+    median_rate: 0.0351
+  CtoT:
+    relative: 1.0
+    median_rate: 3.0584
+  GtoA:
+    relative: 0.2718
+    median_rate: 0.83141
+  GtoC:
+    relative: 0.0324
+    median_rate: 0.09897
+  GtoT:
+    relative: 0.4309
+    median_rate: 1.3178
+  TtoA:
+    relative: 0.0248
+    median_rate: 0.07593
+  TtoC:
+    relative: 0.1193
+    median_rate: 0.36502
+  TtoG:
+    relative: 0.0149
+    median_rate: 0.04564
+spectrum_source: jbloomlab/SARS2-mut-fitness results/synonymous_mut_rates/rates_by_clade.csv
+spectrum_blob_sha: ebd2ce583a40af178841450843a3ed4b6cf3da01
+recurrent_spike_mutations:
+  R346T:
+    lineage_note_lines: 135
+  F456L:
+    lineage_note_lines: 97
+  T572I:
+    lineage_note_lines: 95
+  A475V:
+    lineage_note_lines: 53
+  H445P:
+    lineage_note_lines: 52
+  A435S:
+    lineage_note_lines: 46
+  K478T:
+    lineage_note_lines: 46
+  K679R:
+    lineage_note_lines: 40
+  L455F:
+    lineage_note_lines: 36
+  T22N:
+    lineage_note_lines: 36
+  V1264L:
+    lineage_note_lines: 35
+  S680F:
+    lineage_note_lines: 28
+  K478R:
+    lineage_note_lines: 27
+  E554K:
+    lineage_note_lines: 26
+  Q613H:
+    lineage_note_lines: 25
+named_patterns:
+  FLiRT:
+    - F456L
+    - R346T
+  FLuQE:
+    - F456L
+    - Q493E
+recurrence_source: cov-lineages/pango-designation lineage_notes.txt
+recurrence_blob_sha: a6bd28883d7bbb45c8eeddc9ef76cd7204713bc7

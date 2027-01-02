@@ -35,6 +35,8 @@ class AnalysisContext:
     # Filled by the layered voter so an analyzer can compare competing
     # alternate residues at one site without breaking the stage contract.
     site_peers: tuple = ()
+    # Stage-1 nucleotide format observations handed to stage 2 (1.5.0).
+    format_info: dict = field(default_factory=dict)
 
 
 @dataclass

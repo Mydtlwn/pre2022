@@ -8,11 +8,19 @@ from .glycosylation import GlycosylationAnalyzer, sequon_starts
 from .properties import ChargeAnalyzer, PropertiesAnalyzer
 from .literal_evidence import LiteralEvidenceAnalyzer
 from .site_literal import SiteLiteralAnalyzer, literal_profile
+from .pathogens import (PathogenProfile, available_pathogens, load_pathogen,
+                        describe_all, DEFAULT_PATHOGEN, PATHOGEN_FILES)
+from .pathogen_format import PathogenFormatAnalyzer
 
 
-def default_analyzers():
-    """Ordered layers: hard site checks first, then soft property evidence."""
-    return LayeredAnalyzer([
+def default_analyzers(pathogen=None):
+    """Ordered layers: hard site checks first, then soft property evidence.
+
+    ``pathogen`` is optional: when a PathogenProfile is supplied, the
+    reserved pathogen format layer is appended.  With no argument the eight
+    layers stay exactly as in 1.4.0.
+    """
+    layers = LayeredAnalyzer([
         NucleotideSiteAnalyzer(),
         AminoAcidSiteAnalyzer(),
         ResidueTransitionAnalyzer(),
@@ -22,6 +30,9 @@ def default_analyzers():
         LiteralEvidenceAnalyzer(),
         SiteLiteralAnalyzer(),
     ])
+    if pathogen is not None:
+        layers.add(PathogenFormatAnalyzer(pathogen))
+    return layers
 
 
 __all__ = ["Analyzer", "AnalysisContext", "AnalysisReport", "Evidence",
@@ -30,4 +41,6 @@ __all__ = ["Analyzer", "AnalysisContext", "AnalysisReport", "Evidence",
            "GlycosylationAnalyzer", "sequon_starts", "ChargeAnalyzer",
            "PropertiesAnalyzer", "LiteralEvidenceAnalyzer",
            "SiteLiteralAnalyzer", "literal_profile",
-           "spike_region", "REGIONS"]
+           "spike_region", "REGIONS", "PathogenProfile",
+           "available_pathogens", "load_pathogen", "describe_all",
+           "DEFAULT_PATHOGEN", "PATHOGEN_FILES", "PathogenFormatAnalyzer"]

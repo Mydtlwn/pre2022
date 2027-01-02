@@ -20,6 +20,7 @@ class Observation:
     raw: str = ""               # literal OCR string it came from
     kind: str = "direct"        # direct | fuzzy | flow
     family: str = "aa"          # aa | nt
+    meta: Dict = field(default_factory=dict)   # stage-1 format hints
 
 
 @dataclass
@@ -33,6 +34,8 @@ class Recognition:
     votes: Dict[str, float] = field(default_factory=dict)
     provenance: Dict[str, tuple] = field(default_factory=dict)
     prior_info: Dict = field(default_factory=dict)
+    format_info: Dict = field(default_factory=dict)
+    handed_to_analyzer: bool = False
 
     def vote_table(self):
         """Token -> summed per-variant weight (one vote per variant)."""
